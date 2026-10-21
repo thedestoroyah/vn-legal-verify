@@ -88,3 +88,10 @@ class FakeRetriever:
     def get_article(self, law_id, number):
         self.lookups.append((law_id, number))
         return self.articles.get(f"{law_id}_Dieu{number}")
+
+
+# --- Câu trả lời cuối hợp lệ dùng chung cho test của các cấu hình ---
+
+ANSWER_OK = {"claims": [{"text": "Lãi suất tối đa là 20%/năm.", "citations": ["BLDS2015_Dieu468"]}],
+             "conclusion": "Không quá 20%/năm.", "abstain": False, "abstain_reason": ""}
+ANSWER_ABSTAIN = {"claims": [], "conclusion": "", "abstain": True, "abstain_reason": "thiếu ngày vay"}
