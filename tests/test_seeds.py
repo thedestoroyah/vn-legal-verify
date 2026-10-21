@@ -1,4 +1,5 @@
 import json
+import unicodedata
 
 import pytest
 
@@ -40,8 +41,11 @@ def test_alqac_maps_laws_skips_mcq_and_unknown(alqac_dir, store):
 
 
 def test_alqac_dedups_same_text_across_years(alqac_dir, store):
-    seeds = [s for s in alqac_seeds(alqac_dir, store) if "lãi suất" in s.question.lower()]
-    assert [s.seed_id for s in seeds] == ["alqac2022:q1"]
+    # bản 2024 khác hoa-thường/khoảng trắng, bản 2025 ở dạng NFD: cả hai phải bị khử trùng
+    _write(alqac_dir / "ALQAC_2025/train.json", [
+        _q("n1", unicodedata.normalize("NFD", "Lãi suất vay tối đa là bao nhiêu?"), "Tự luận", [BLDS_468])])
+    seeds = alqac_seeds(alqac_dir, store)
+    assert [s.seed_id for s in seeds if s.gold_citations == ("BLDS2015_Dieu468",)] == ["alqac2022:q1"]
 
 
 def test_alqac_requires_every_article_known(alqac_dir, store):
@@ -75,3 +79,11 @@ def test_cli_writes_jsonl_and_prints_counts(alqac_dir, store, tmp_path, monkeypa
     rows = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
     assert rows[0]["seed_id"] == "alqac2022:q1"
     assert "BLDS2015" in capsys.readouterr().out
+
+
+def test_cli_exits_1_when_no_alqac_files(tmp_path, store, monkeypatch, capsys):
+    monkeypatch.setattr("legal_verify.seeds.ArticleStore.from_qa", classmethod(lambda cls: store))
+    with pytest.raises(SystemExit) as exc:
+        main(["--alqac", str(tmp_path), "--out", str(tmp_path / "o.jsonl")])
+    assert exc.value.code == 1
+    assert "ALQAC" in capsys.readouterr().err

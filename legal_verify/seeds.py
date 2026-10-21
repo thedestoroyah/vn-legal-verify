@@ -5,6 +5,7 @@ Chạy: python -m legal_verify.seeds --alqac ../ALQAC --out data/seeds/seeds.jso
 import argparse
 import json
 import re
+import sys
 import unicodedata
 from collections import Counter
 from dataclasses import asdict, dataclass
@@ -105,6 +106,9 @@ def main(argv=None):
     parser.add_argument("--zalo", type=Path, default=QA_DIR / "eval/test_cases.json")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
+    if not _alqac_files(args.alqac):
+        print(f"cảnh báo: không thấy file ALQAC nào trong {args.alqac}", file=sys.stderr)
+        raise SystemExit(1)
     store = ArticleStore.from_qa()
     seeds = alqac_seeds(args.alqac, store) + zalo_seeds(args.zalo, store)
     args.out.parent.mkdir(parents=True, exist_ok=True)
