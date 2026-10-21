@@ -92,8 +92,8 @@ def _check_case(c, store, ids):
         errs.append("multi_hop cần ít nhất 2 Điều khác nhau")
     if (c.group == "insufficient") != c.requires_abstention:
         errs.append("group == insufficient phải khớp requires_abstention")
-    if c.source == "fact_removal" and (c.parent_id not in ids or c.group != "insufficient"):
-        errs.append("fact_removal cần parent_id có trong tập và group insufficient")
+    if c.source == "fact_removal" and (c.parent_id not in ids or c.parent_id == c.id or c.group != "insufficient"):
+        errs.append("fact_removal cần parent_id là case khác có trong tập và group insufficient")
     if c.group == "conflict" and c.domain == "dan_su":
         errs.append("conflict không được thuộc domain dan_su")
     if c.event_date and date_ok:
@@ -129,24 +129,26 @@ def _quotas(sizes, n_dev):
 
 
 def assign_split(cases, n_dev=20, seed=2026):
-    """Gán split cho các case chưa có (split None): n_dev case dev phân tầng theo (domain, group), còn lại locked.
+    """Gán split cho các case chưa có (split None) sao cho tổng số case dev đạt n_dev, phần còn lại là locked.
 
     Args:
-        cases: list[Case]; case đã có split được giữ nguyên.
-        n_dev: số case dev cần lấy trong số case chưa gán.
+        cases: list[Case]; case đã có split được giữ nguyên và tính vào n_dev.
+        n_dev: tổng số case dev mong muốn; chỉ bù phần thiếu, phân tầng theo (domain, group).
         seed: hạt giống cho random.Random để kết quả lặp lại được.
 
     Returns:
-        list[Case] mới, cùng thứ tự đầu vào.
+        list[Case] mới, cùng thứ tự đầu vào; chạy lại sau khi thêm case không làm dev vượt n_dev.
     """
     strata = defaultdict(list)
     for c in cases:
         if c.split is None:
             strata[(c.domain, c.group)].append(c.id)
-    if not strata:
+    pool = sum(map(len, strata.values()))
+    shortfall = min(max(0, n_dev - sum(c.split == "dev" for c in cases)), pool)
+    if not pool:
         return list(cases)
     rng = random.Random(seed)
-    quota = _quotas({k: len(v) for k, v in strata.items()}, min(n_dev, sum(map(len, strata.values()))))
+    quota = _quotas({k: len(v) for k, v in strata.items()}, shortfall)
     dev = {i for k in sorted(strata) for i in rng.sample(strata[k], quota[k])}
     return [c if c.split else replace(c, split="dev" if c.id in dev else "locked") for c in cases]
 
@@ -208,6 +210,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(prog="legal_verify.cases")
     p.add_argument("command", choices=["validate", "split", "freeze", "stats"])
     p.add_argument("--file", type=Path, default=Path(DEFAULT_FILE))
+    p.add_argument("--force", action="store_true", help="cho phép freeze ghi đè freeze.json đã có")
     args = p.parse_args(argv)
     cases = load_cases(args.file)
     folder = args.file.parent
@@ -219,8 +222,12 @@ def main(argv=None):
         cases = assign_split(cases)
         save_cases(cases, args.file)
     elif args.command == "freeze":
-        freeze(cases, folder / "freeze.json")
-        print(f"đã ghi {folder / 'freeze.json'}")
+        target = folder / "freeze.json"
+        if target.exists() and not args.force:
+            print(f"{target} đã tồn tại; tập locked không được đóng băng lại (dùng --force nếu thật sự cần)")
+            return 2
+        freeze(cases, target)
+        print(f"đã ghi {target}")
         return 0
     print(f"{'domain':<14}{'group':<14}n")
     for (domain, group), n in sorted(distribution(cases).items()):

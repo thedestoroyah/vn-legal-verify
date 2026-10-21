@@ -13,67 +13,74 @@ def errors_for(store, *cases, target="c1"):
     return [e for e in validate(list(cases), store) if e.startswith(f"{target}:")]
 
 
+def has_error(store, msg, *cases):
+    """True nếu case c1 có lỗi chứa chuỗi msg."""
+    return any(msg in e for e in errors_for(store, *cases))
+
+
 def test_valid_case_has_no_errors(store):
     assert validate([make_case()], store) == []
 
 
 def test_duplicate_id(store):
-    assert any("trùng" in e for e in validate([make_case(), make_case()], store))
+    assert any("c1: id trùng" in e for e in validate([make_case(), make_case()], store))
 
 
 @pytest.mark.parametrize("field,value", [("domain", "hinh_su"), ("group", "x"), ("source", "x"), ("split", "x")])
 def test_value_outside_allowed_set(store, field, value):
-    assert errors_for(store, make_case(**{field: value}))
+    assert has_error(store, f"{field} '{value}' ngoài tập cho phép", make_case(**{field: value}))
 
 
 def test_empty_question(store):
-    assert errors_for(store, make_case(question="  "))
+    assert has_error(store, "question rỗng", make_case(question="  "))
 
 
 @pytest.mark.parametrize("bad", ["2023-3-1", "01/03/2023", "2023-13-01", "20230301"])
 def test_bad_event_date(store, bad):
-    assert errors_for(store, make_case(event_date=bad))
+    assert has_error(store, "không phải YYYY-MM-DD", make_case(event_date=bad))
 
 
 def test_unknown_gold_code(store):
-    assert any("BLDS2015_Dieu9999" in e for e in errors_for(store, make_case(gold_citations=("BLDS2015_Dieu9999",))))
+    assert has_error(store, "'BLDS2015_Dieu9999' không tồn tại", make_case(gold_citations=("BLDS2015_Dieu9999",)))
 
 
 def test_empty_gold_only_allowed_for_insufficient(store):
-    assert errors_for(store, make_case(gold_citations=()))
+    assert has_error(store, "gold rỗng", make_case(gold_citations=()))
     ok = make_case(group="insufficient", requires_abstention=True, gold_citations=())
     assert errors_for(store, ok) == []
 
 
 def test_multi_hop_needs_two_distinct_articles(store):
     same = make_case(group="multi_hop", gold_citations=("BLDS2015_Dieu468_Khoan1", "BLDS2015_Dieu468_Khoan2"))
-    assert errors_for(store, same)
+    assert has_error(store, "multi_hop cần ít nhất 2 Điều", same)
     two = make_case(group="multi_hop", gold_citations=("BLDS2015_Dieu468", "BLDS2015_Dieu357"))
     assert errors_for(store, two) == []
 
 
 def test_insufficient_iff_requires_abstention(store):
-    assert errors_for(store, make_case(group="insufficient", requires_abstention=False))
-    assert errors_for(store, make_case(requires_abstention=True))
+    assert has_error(store, "requires_abstention", make_case(group="insufficient", requires_abstention=False))
+    assert has_error(store, "requires_abstention", make_case(requires_abstention=True))
 
 
 def test_fact_removal_needs_valid_parent_and_insufficient(store):
+    msg = "fact_removal cần parent_id"
     base = dict(source="fact_removal", group="insufficient", requires_abstention=True)
-    assert errors_for(store, make_case(**base))  # thiếu parent
-    assert errors_for(store, make_case(parent_id="nope", **base))  # parent không có trong tập
+    assert has_error(store, msg, make_case(**base))  # thiếu parent
+    assert has_error(store, msg, make_case(parent_id="nope", **base))  # parent không có trong tập
+    assert has_error(store, msg, make_case(parent_id="c1", **base))  # parent là chính nó
     parent = make_case(id="p1")
     assert errors_for(store, make_case(parent_id="p1", **base), parent) == []
-    assert errors_for(store, make_case(source="fact_removal", parent_id="p1"), parent)  # sai group
+    assert has_error(store, msg, make_case(source="fact_removal", parent_id="p1"), parent)  # sai group
 
 
 def test_conflict_not_in_civil_domain(store):
-    assert errors_for(store, make_case(group="conflict"))
+    assert has_error(store, "conflict không được thuộc domain dan_su", make_case(group="conflict"))
     ok = make_case(group="conflict", domain="thuong_mai", gold_citations=("LTM2005_Dieu306",))
     assert errors_for(store, ok) == []
 
 
 def test_gold_law_must_be_in_force_at_event_date(store):
-    assert errors_for(store, make_case(event_date="2016-01-01"))
+    assert has_error(store, "BLDS2015 không có hiệu lực tại 2016-01-01", make_case(event_date="2016-01-01"))
     assert errors_for(store, make_case(event_date=None)) == []
 
 
@@ -84,6 +91,20 @@ def test_assign_split_is_deterministic_and_stratified():
     dev = [c for c in a if c.split == "dev"]
     assert len(dev) == 4 and {c.group for c in dev} == {"single_hop", "multi_hop"}
     assert all(c.split == "locked" for c in a if c not in dev)
+
+
+def test_assign_split_tops_up_to_n_dev_total():
+    cases = [make_case(id=f"c{i}", group=g) for i, g in enumerate(["single_hop", "multi_hop"] * 20)]
+    first = assign_split(cases, n_dev=4)
+    assert sum(c.split == "dev" for c in first) == 4
+    new = [make_case(id=f"n{i}") for i in range(10)]
+    second = assign_split(first + new, n_dev=4)
+    assert sum(c.split == "dev" for c in second) == 4
+    assert all(c.split == "locked" for c in second[-10:])
+    # đã có 2 dev: chỉ bù thêm 2
+    partial = [replace(c, split="dev") if i < 2 else c for i, c in enumerate(cases)]
+    topped = assign_split(partial, n_dev=4)
+    assert sum(c.split == "dev" for c in topped) == 4 and [c.split for c in topped[:2]] == ["dev", "dev"]
 
 
 def test_assign_split_keeps_existing_and_does_not_mutate():
@@ -133,3 +154,15 @@ def test_cli_validate_exit_code(tmp_path, monkeypatch, store):
     assert cases_mod.main(["validate", "--file", str(path)]) == 0
     save_cases([make_case(question="")], path)
     assert cases_mod.main(["validate", "--file", str(path)]) == 1
+
+
+def test_cli_freeze_refuses_overwrite_unless_forced(tmp_path):
+    path = tmp_path / "cases.jsonl"
+    save_cases([make_case(id="x1", split="locked")], path)
+    assert cases_mod.main(["freeze", "--file", str(path)]) == 0
+    first = (tmp_path / "freeze.json").read_text()
+    save_cases([make_case(id="x1", split="locked"), make_case(id="x2", split="locked")], path)
+    assert cases_mod.main(["freeze", "--file", str(path)]) == 2
+    assert (tmp_path / "freeze.json").read_text() == first
+    assert cases_mod.main(["freeze", "--file", str(path), "--force"]) == 0
+    assert set(json.loads((tmp_path / "freeze.json").read_text())) == {"x1", "x2"}
