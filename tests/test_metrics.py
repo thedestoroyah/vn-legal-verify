@@ -1,3 +1,5 @@
+import pytest
+
 from fakes import NO_CIT, OK_CIT, V, make_answer, make_case, score_row
 from legal_verify.scoring.metrics import (
     abstention_outcome, aggregate, citation_scores, classify_error, retrieval_scores)
@@ -17,7 +19,7 @@ def test_citation_scores_edge_cases(store):
     assert (none["cited"], none["precision"], none["recall"]) == ([], None, 0.0)
     dup = citation_scores("[BLDS2015_Dieu468_Khoan1] [BLDS2015_Dieu468_Khoan2]", GOLD, store)
     assert dup["cited"] == ["BLDS2015_Dieu468"] and dup["precision"] == 1.0 and dup["recall"] == 0.5
-    assert citation_scores("[BLDS2015_Dieu468]", (), store)["recall"] == 0.0
+    assert citation_scores("[BLDS2015_Dieu468]", (), store)["recall"] is None
 
 
 def test_retrieval_scores():
@@ -26,6 +28,8 @@ def test_retrieval_scores():
     assert retrieval_scores(ranked, GOLD, 5) == (1.0, 2 / 3)
     assert retrieval_scores((), GOLD, 5) == (None, None)
     assert retrieval_scores(ranked, (), 5) == (None, None)
+    with pytest.raises(ValueError):
+        retrieval_scores(ranked, GOLD, 0)
 
 
 def test_abstention_outcome():
@@ -92,7 +96,7 @@ def test_aggregate_means_over_answered_and_errors():
             score_row(answered=False, citation=None, retrieval_precision=0.0, f_claim=0.1)]
     s = aggregate(rows)
     assert s["citation_precision"] == 0.5 and s["citation_recall"] == 0.75 and s["f_claim"] == 0.8
-    assert s["retrieval_recall"] == 1.0 and s["retrieval_precision"] == 1.0
+    assert s["retrieval_recall"] == 1.0 and s["retrieval_precision"] == 2 / 3
     assert s["mean_seen_articles"] == 5 / 3 and s["mean_llm_requests"] == 5 / 3
     assert s["errors"] == {"E1": 0, "E2": 0, "E3": 1, "E4": 0, "E5": 0, "OTHER": 0}
 
@@ -101,3 +105,21 @@ def test_aggregate_empty_denominators_are_none():
     s = aggregate([score_row(answered=False)])
     assert s["far"] is None and s["selective_accuracy"] is None and s["citation_precision"] is None
     assert s["frr"] == 1.0 and aggregate([])["coverage"] is None
+
+
+def test_retrieval_means_include_abstained_rows():
+    rows = [score_row(), score_row(answered=False, retrieval_recall=0.0, retrieval_precision=0.0)]
+    s = aggregate(rows)
+    assert s["retrieval_recall"] == 0.5 and s["retrieval_precision"] == 0.5
+
+
+def test_citation_and_fclaim_means_exclude_must_abstain_rows():
+    rows = [score_row(f_claim=0.8),
+            score_row(requires_abstention=True, answered=True, citation={**NO_CIT, "precision": 0.0}, f_claim=0.0)]
+    s = aggregate(rows)
+    assert (s["citation_precision"], s["citation_recall"], s["f_claim"]) == (1.0, 1.0, 0.8)
+
+
+def test_answered_must_abstain_with_none_judgement_is_wrong_in_selective():
+    rows = [score_row(), score_row(requires_abstention=True, answered=True, reasoning_correct=None)]
+    assert aggregate(rows)["selective_accuracy"] == 0.5
