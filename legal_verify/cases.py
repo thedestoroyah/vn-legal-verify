@@ -1,0 +1,232 @@
+"""Schema bộ case benchmark: nạp/lưu, kiểm hợp lệ, chia dev/locked và đóng băng.
+
+Chạy: python -m legal_verify.cases {validate|split|freeze|stats} [--file data/cases/cases.jsonl]
+"""
+import argparse
+import hashlib
+import json
+import random
+import re
+import sys
+from collections import defaultdict
+from dataclasses import asdict, dataclass, replace
+from datetime import date
+from pathlib import Path
+
+from legal_verify.qa_bridge import article_key
+from legal_verify.store import ArticleStore
+
+DOMAINS = {"dan_su", "doanh_nghiep", "thuong_mai", "lao_dong"}
+DOMAIN_LAW = {"dan_su": "BLDS2015", "doanh_nghiep": "LDN2020", "thuong_mai": "LTM2005", "lao_dong": "BLLD2019"}
+GROUPS = {"single_hop", "multi_hop", "conflict", "insufficient"}
+SOURCES = {"alqac", "zalo", "authored", "conflict_pair", "fact_removal"}
+SPLITS = {"dev", "locked"}
+
+DEFAULT_FILE = "data/cases/cases.jsonl"
+_DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+@dataclass(frozen=True)
+class Case:
+    """Một case benchmark; `split` là None cho tới khi chạy `assign_split`."""
+    id: str
+    domain: str
+    group: str
+    question: str
+    facts: tuple[str, ...]
+    event_date: str | None
+    gold_citations: tuple[str, ...]
+    acceptable_conclusion: str
+    requires_abstention: bool
+    source: str
+    parent_id: str | None = None
+    checked_by: str | None = None
+    reviewer_checked: bool = False
+    notes: str = ""
+    split: str | None = None
+
+
+def load_cases(path):
+    """Đọc file JSONL thành list[Case] (facts và gold_citations đổi về tuple)."""
+    cases = []
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            d = json.loads(line)
+            cases.append(Case(**{**d, "facts": tuple(d["facts"]), "gold_citations": tuple(d["gold_citations"])}))
+    return cases
+
+
+def save_cases(cases, path):
+    """Ghi list[Case] ra JSONL (mỗi dòng một case, giữ nguyên tiếng Việt)."""
+    lines = (json.dumps(asdict(c), ensure_ascii=False) for c in cases)
+    Path(path).write_text("".join(f"{ln}\n" for ln in lines), encoding="utf-8")
+
+
+def _valid_date(value):
+    if not _DATE_RE.fullmatch(value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def _check_case(c, store, ids):
+    """Trả các lỗi (không kèm tiền tố id) của một case."""
+    errs = []
+    for name, value, allowed in [("domain", c.domain, DOMAINS), ("group", c.group, GROUPS),
+                                 ("source", c.source, SOURCES), ("split", c.split, SPLITS | {None})]:
+        if value not in allowed:
+            errs.append(f"{name} '{value}' ngoài tập cho phép")
+    if not c.question.strip():
+        errs.append("question rỗng")
+    date_ok = c.event_date is None or _valid_date(c.event_date)
+    if not date_ok:
+        errs.append(f"event_date '{c.event_date}' không phải YYYY-MM-DD")
+    missing = [g for g in c.gold_citations if not store.exists(g)]
+    errs += [f"mã gold '{g}' không tồn tại" for g in missing]
+    if not c.gold_citations and c.group != "insufficient":
+        errs.append("gold rỗng ở nhóm khác insufficient")
+    if c.group == "multi_hop" and len({article_key(g) for g in c.gold_citations}) < 2:
+        errs.append("multi_hop cần ít nhất 2 Điều khác nhau")
+    if (c.group == "insufficient") != c.requires_abstention:
+        errs.append("group == insufficient phải khớp requires_abstention")
+    if c.source == "fact_removal" and (c.parent_id not in ids or c.group != "insufficient"):
+        errs.append("fact_removal cần parent_id có trong tập và group insufficient")
+    if c.group == "conflict" and c.domain == "dan_su":
+        errs.append("conflict không được thuộc domain dan_su")
+    if c.event_date and date_ok:
+        for law_id in {g.split("_Dieu")[0] for g in c.gold_citations if g not in missing}:
+            # store.in_force ném KeyError với luật lạ nên phải bỏ qua mã không có trong kho
+            if law_id in store.law_ids and not store.in_force(law_id, c.event_date):
+                errs.append(f"{law_id} không có hiệu lực tại {c.event_date}")
+    return errs
+
+
+def validate(cases, store):
+    """Kiểm hợp lệ toàn bộ tập case; trả list lỗi dạng "<id>: <mô tả>" (rỗng nếu hợp lệ)."""
+    ids = {c.id for c in cases}
+    errors = []
+    seen = set()
+    for c in cases:
+        if c.id in seen:
+            errors.append(f"{c.id}: id trùng")
+        seen.add(c.id)
+        errors += [f"{c.id}: {e}" for e in _check_case(c, store, ids)]
+    return errors
+
+
+def _quotas(sizes, n_dev):
+    """Chia n_dev cho từng tầng theo tỉ lệ (phần dư giao cho tầng có phần lẻ lớn nhất)."""
+    total = sum(sizes.values())
+    exact = {k: n_dev * v / total for k, v in sizes.items()}
+    quota = {k: int(x) for k, x in exact.items()}
+    by_remainder = sorted(sizes, key=lambda k: (exact[k] - quota[k], k), reverse=True)
+    for k in by_remainder[: n_dev - sum(quota.values())]:
+        quota[k] += 1
+    return quota
+
+
+def assign_split(cases, n_dev=20, seed=2026):
+    """Gán split cho các case chưa có (split None): n_dev case dev phân tầng theo (domain, group), còn lại locked.
+
+    Args:
+        cases: list[Case]; case đã có split được giữ nguyên.
+        n_dev: số case dev cần lấy trong số case chưa gán.
+        seed: hạt giống cho random.Random để kết quả lặp lại được.
+
+    Returns:
+        list[Case] mới, cùng thứ tự đầu vào.
+    """
+    strata = defaultdict(list)
+    for c in cases:
+        if c.split is None:
+            strata[(c.domain, c.group)].append(c.id)
+    if not strata:
+        return list(cases)
+    rng = random.Random(seed)
+    quota = _quotas({k: len(v) for k, v in strata.items()}, min(n_dev, sum(map(len, strata.values()))))
+    dev = {i for k in sorted(strata) for i in rng.sample(strata[k], quota[k])}
+    return [c if c.split else replace(c, split="dev" if c.id in dev else "locked") for c in cases]
+
+
+def _sha(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def _fingerprint(c):
+    """Băm riêng phần nội dung (đầu vào của agent) và phần nhãn (đáp án) của case."""
+    return {
+        "content": _sha({"question": c.question, "facts": list(c.facts), "event_date": c.event_date,
+                         "domain": c.domain, "group": c.group}),
+        "labels": _sha({"gold_citations": list(c.gold_citations),
+                        "acceptable_conclusion": c.acceptable_conclusion,
+                        "requires_abstention": c.requires_abstention}),
+    }
+
+
+def freeze(cases, path):
+    """Ghi {id: {"content": sha, "labels": sha}} cho các case locked vào path."""
+    data = {c.id: _fingerprint(c) for c in cases if c.split == "locked"}
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def frozen_violations(cases, freeze_path, changelog_path):
+    """Báo vi phạm đóng băng: case locked bị xoá/thêm, content đổi, labels đổi mà id không có trong changelog.
+
+    Raises:
+        FileNotFoundError: freeze_path không tồn tại. Thiếu changelog được coi là changelog rỗng.
+    """
+    frozen = json.loads(Path(freeze_path).read_text(encoding="utf-8"))
+    log = Path(changelog_path)
+    log_text = log.read_text(encoding="utf-8") if log.exists() else ""
+    locked = {c.id: c for c in cases if c.split == "locked"}
+    out = [f"{i}: case locked bị xoá hoặc không còn locked" for i in frozen if i not in locked]
+    for i, c in locked.items():
+        if i not in frozen:
+            out.append(f"{i}: case locked được thêm sau khi đóng băng")
+            continue
+        now = _fingerprint(c)
+        if now["content"] != frozen[i]["content"]:
+            out.append(f"{i}: content đã đổi (cấm)")
+        if now["labels"] != frozen[i]["labels"] and not re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", log_text):
+            out.append(f"{i}: labels đã đổi nhưng id không có trong changelog")
+    return out
+
+
+def distribution(cases):
+    """Đếm số case theo (domain, group)."""
+    counts = defaultdict(int)
+    for c in cases:
+        counts[(c.domain, c.group)] += 1
+    return dict(counts)
+
+
+def main(argv=None):
+    """Điểm vào CLI; trả mã thoát (validate trả 1 nếu có lỗi)."""
+    p = argparse.ArgumentParser(prog="legal_verify.cases")
+    p.add_argument("command", choices=["validate", "split", "freeze", "stats"])
+    p.add_argument("--file", type=Path, default=Path(DEFAULT_FILE))
+    args = p.parse_args(argv)
+    cases = load_cases(args.file)
+    folder = args.file.parent
+    if args.command == "validate":
+        errors = validate(cases, ArticleStore.from_qa())
+        print("\n".join(errors) if errors else f"OK: {len(cases)} case hợp lệ")
+        return 1 if errors else 0
+    if args.command == "split":
+        cases = assign_split(cases)
+        save_cases(cases, args.file)
+    elif args.command == "freeze":
+        freeze(cases, folder / "freeze.json")
+        print(f"đã ghi {folder / 'freeze.json'}")
+        return 0
+    print(f"{'domain':<14}{'group':<14}n")
+    for (domain, group), n in sorted(distribution(cases).items()):
+        print(f"{domain:<14}{group:<14}{n}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
