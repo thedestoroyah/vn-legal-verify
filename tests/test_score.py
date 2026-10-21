@@ -1,12 +1,14 @@
 import json
 
+import httpx
+import openai
 import pytest
 
 from legal_verify import score
 from legal_verify.cases import save_cases
 from legal_verify.score import score_answer, write_summary_md
 from legal_verify.store import ArticleStore
-from fakes import CLAIM_SUPPORTED_468, RAISE_RATE_LIMIT, make_answer, make_case, make_llm
+from fakes import CLAIM_SUPPORTED_468, RAISE_RATE_LIMIT, make_answer, make_case, make_llm, score_row
 
 CLAIM_468 = ({"text": "x", "citations": ["BLDS2015_Dieu468"]},)
 
@@ -37,7 +39,7 @@ def test_score_answer_full_path(tmp_path, store):
 def test_score_answer_error_row_is_wrong_without_judge(tmp_path, store):
     row = score_answer(make_case(), make_answer(claims=(), conclusion="", error="invalid_json"), store, make_llm(tmp_path), 5)
     assert row["error"] == "invalid_json" and row["reasoning_correct"] is False and row["judge_error"] is None
-    assert row["answered"] is True and row["claims"] == []
+    assert row["answered"] is True and row["claims"] == [] and row["f_claim"] == 0.0  # trả lời hỏng = đã trả lời và sai
 
 
 def test_score_answer_records_retrieval_for_every_row(tmp_path, store):
@@ -72,6 +74,9 @@ def test_summary_md_has_one_row_per_config(tmp_path):
     table = [l for l in lines if l.startswith("|")]
     assert len(table) == 2 + 2  # tiêu đề, dòng phân cách, 2 hàng dữ liệu
     assert table[2].split("|")[1].strip() == "b1"
+    assert table[0] == ("| Config | Coverage | FAR | FRR | Selective Acc | Reasoning Acc | Cit P | Cit R | F_claim | Recall@k "
+                        "| Precision@k | Điều đã đọc TB | Lượt LLM TB | E1 | E2 | E3 | E4 | E5 | OTHER |")
+    assert table[1] == "|" + "---|" * 19
     assert "0.123" in table[2] and "—" in table[2] and "| 1 | 0 | 2 | 0 | 0 | 3 |" in table[2]
 
 
@@ -136,3 +141,62 @@ def test_cli_stops_on_api_error_and_keeps_done_rows(cli, capsys, store):
     captured = capsys.readouterr()
     assert "--tag dev" in captured.out and not (out / "summary.json").exists()
     assert captured.out.splitlines()[-1].startswith("calls=")
+
+
+def test_summary_md_shows_dash_for_unset_main_model(tmp_path):
+    (tmp_path / "b0").mkdir()
+    (tmp_path / "b0" / "summary.json").write_text(json.dumps({**{k: None for _, k in score.COLUMNS}, "judge_model": "j", "main_model": None,
+                                                              "errors": dict.fromkeys(score.ERROR_TYPES, 0)}), encoding="utf-8")
+    assert "Model chính: —" in write_summary_md(tmp_path, ["b0"]).read_text(encoding="utf-8").splitlines()[0]
+
+
+def test_cli_stamps_rows_with_judge_model_and_lists_versions(cli, capsys):
+    cases_file, out, _, _ = cli
+    run_cli(cases_file, "--configs", "b0")
+    assert {json.loads(l)["judge_model"] for l in (out / "scores.jsonl").read_text().splitlines()} == {"judge-real-v1"}
+    summary = json.loads((out / "summary.json").read_text())
+    assert summary["judge_models"] == ["judge-real-v1"] and "lẫn" not in capsys.readouterr().err
+
+
+def test_cli_warns_when_judge_versions_are_mixed(cli, capsys, monkeypatch):
+    cases_file, out, _, _ = cli
+    first = json.dumps({**score_row(case_id="d1"), "judge_model": "judge-old"}) + "\n"
+    (out / "scores.jsonl").write_text(first, encoding="utf-8")
+    run_cli(cases_file, "--configs", "b0")
+    assert json.loads((out / "summary.json").read_text())["judge_models"] == ["judge-old", "judge-real-v1"]
+    assert "judge-old" in capsys.readouterr().err
+
+
+def test_cli_ping_failure_stops_before_writing_anything(cli, capsys, monkeypatch):
+    cases_file, out, _, _ = cli
+    def boom(llm):
+        raise openai.APIConnectionError(request=httpx.Request("POST", "http://fake"))
+    monkeypatch.setattr(score, "model_version", boom)
+    assert run_cli(cases_file, "--configs", "b0") == 3
+    assert not (out / "scores.jsonl").exists() and not (out / "summary.json").exists()
+    assert "Dừng do lỗi API" in capsys.readouterr().out
+
+
+def test_cli_never_modifies_answers_file(cli, capsys):
+    cases_file, out, _, _ = cli
+    good = (out / "answers.jsonl").read_bytes()
+    broken = good + b'{"case_id": "d3", "conf'  # runner bị ngắt giữa dòng
+    (out / "answers.jsonl").write_bytes(broken)
+    assert run_cli(cases_file, "--configs", "b0") == 0
+    assert (out / "answers.jsonl").read_bytes() == broken
+    assert "dòng cuối" in capsys.readouterr().err
+    assert len((out / "scores.jsonl").read_text().splitlines()) == 2
+
+
+def test_cli_rejects_corrupt_middle_line(cli, capsys):
+    cases_file, out, _, _ = cli
+    (out / "answers.jsonl").write_text("{hỏng\n" + (out / "answers.jsonl").read_text(), encoding="utf-8")
+    assert run_cli(cases_file, "--configs", "b0") == 2
+    assert "file đã hỏng" in capsys.readouterr().err
+
+
+def test_cli_exits_1_without_any_answers_file(cli, monkeypatch, capsys):
+    cases_file, _, _, _ = cli
+    monkeypatch.setattr(score.qa_bridge, "load_llm", lambda prefix: pytest.fail("không được tải giám khảo"))
+    assert run_cli(cases_file, "--configs", "b1,b1plus") == 1
+    assert "legal_verify.run" in capsys.readouterr().err

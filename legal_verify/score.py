@@ -62,7 +62,8 @@ def score_answer(case, answer, store, judge, k):
                 reasoning, reason = judge_reasoning(judge, case, text, store)
             except ValueError:
                 judge_error = "invalid_json"
-    scored = f_claim(verdicts)
+    # câu trả lời hỏng JSON đã trả lời và sai nên F_claim = 0 (không phải None, vì None bị bỏ khỏi trung bình)
+    scored = 0.0 if answered and answer.error and not case.requires_abstention else f_claim(verdicts)
     return {
         "case_id": case.id, "config": answer.config, "group": case.group, "domain": case.domain,
         "requires_abstention": case.requires_abstention, "answered": answered,
@@ -93,7 +94,7 @@ def write_summary_md(tag_dir, configs):
     """
     tag_dir = Path(tag_dir)
     summaries = [json.loads((tag_dir / c / "summary.json").read_text(encoding="utf-8")) for c in configs]
-    models = [", ".join(sorted({str(s.get(key)) for s in summaries})) for key in ("judge_model", "main_model")]
+    models = [", ".join(sorted({_cell(s.get(key)) for s in summaries})) for key in ("judge_model", "main_model")]
     header = ["Config", *(name for name, _ in COLUMNS), *ERROR_TYPES]
     lines = [f"Giám khảo: {models[0]} · Model chính: {models[1]}", "",
              "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
@@ -106,24 +107,37 @@ def write_summary_md(tag_dir, configs):
 
 
 def _read_answers(path, cases_by_id):
-    """Đọc answers.jsonl thành list[Answer]; ValueError nếu có case_id ngoài split (sai file cases hoặc sai --split)."""
-    done_ids(path)  # sửa dòng cuối bị cắt dở giống runner
-    answers = [Answer.from_dict(json.loads(l)) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    """Đọc answers.jsonl (chỉ đọc, không sửa file của runner) thành list[Answer].
+
+    Dòng cuối không đọc được (runner bị ngắt giữa chừng) bị bỏ qua kèm cảnh báo trên stderr.
+
+    Raises:
+        ValueError: dòng giữa file không đọc được, hoặc có case_id ngoài split (sai --cases hoặc --split).
+    """
+    lines = [(n, l) for n, l in enumerate(path.read_text(encoding="utf-8").splitlines(), 1) if l.strip()]
+    answers = []
+    for i, (n, line) in enumerate(lines):
+        try:
+            answers.append(Answer.from_dict(json.loads(line)))
+        except (ValueError, KeyError, TypeError):
+            if i < len(lines) - 1:
+                raise ValueError(f"{path}:{n}: dòng không đọc được, file đã hỏng (kiểm tra thủ công)") from None
+            print(f"Cảnh báo: {path}:{n}: dòng cuối không đọc được, bỏ qua (runner có thể bị ngắt giữa chừng)", file=sys.stderr)
     strays = sorted({a.case_id for a in answers if a.case_id not in cases_by_id})
     if strays:
         raise ValueError(f"{path}: case_id không thuộc split đã chọn (sai --cases hoặc --split?): {', '.join(strays)}")
     return answers
 
 
-def _score_config(answers, cases_by_id, scores_path, store, judge, k):
-    """Chấm các câu trả lời chưa có trong scores_path, ghi nối tiếp từng dòng; trả None hoặc "<tên lỗi>: <thông điệp>"."""
+def _score_config(answers, cases_by_id, scores_path, store, judge, k, judge_name):
+    """Chấm các câu trả lời chưa có trong scores_path, ghi nối tiếp từng dòng kèm `judge_model`; trả None hoặc "<tên lỗi>: <thông điệp>"."""
     seen = done_ids(scores_path)
     with scores_path.open("a", encoding="utf-8") as f:
         for answer in answers:
             if answer.case_id in seen:
                 continue
             try:
-                row = score_answer(cases_by_id[answer.case_id], answer, store, judge, k)
+                row = {**score_answer(cases_by_id[answer.case_id], answer, store, judge, k), "judge_model": judge_name}
             except openai.APIError as e:
                 return f"{type(e).__name__}: {e}"
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -132,14 +146,61 @@ def _score_config(answers, cases_by_id, scores_path, store, judge, k):
 
 
 def _write_summary(config_dir, judge_name, cases_sha):
+    """Ghi summary.json của một config; `judge_models` là các phiên bản giám khảo thật sự đã chấm các dòng.
+
+    Returns:
+        list phiên bản khác nhau (đã sắp xếp) để người gọi cảnh báo khi lẫn nhiều phiên bản.
+    """
     rows = [json.loads(l) for l in (config_dir / "scores.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-    summary = {**aggregate(rows), "judge_model": judge_name, "main_model": os.environ.get("LLM_MODEL"),
+    models = sorted({r["judge_model"] for r in rows if r.get("judge_model")})
+    summary = {**aggregate(rows), "judge_model": judge_name, "judge_models": models,
+               "main_model": os.environ.get("LLM_MODEL"),
                "scored_at": datetime.now(timezone.utc).isoformat(), "cases_file_sha256": cases_sha}
     (config_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return models
+
+
+def _stop_message(args, tag, reason):
+    """Thông báo dừng do lỗi API kèm lệnh chạy lại."""
+    resume = ["python", "-m", "legal_verify.score", "--split", args.split, "--cases", str(args.cases),
+              "--configs", args.configs, "--k", str(args.k), "--tag", tag]
+    return (f"Dừng do lỗi API ({reason}). Chạy lại sau khi quota phục hồi để tiếp tục từ case kế tiếp:\n"
+            f"  {shlex.join(resume)}\n"
+            "Nếu lỗi không phải hết quota (vd 400) thì cần kiểm tra thủ công trước khi chạy lại.")
+
+
+def _collect_answers(configs, tag_dir, cases_by_id):
+    """{config: list[Answer]} cho các config có answers.jsonl (thiếu thì cảnh báo và bỏ qua); None nếu file không hợp lệ."""
+    todo = {}
+    for config in configs:
+        path = tag_dir / config / "answers.jsonl"
+        if not path.exists():
+            print(f"Cảnh báo: không thấy {path}, bỏ qua config {config}", file=sys.stderr)
+            continue
+        try:
+            todo[config] = _read_answers(path, cases_by_id)
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            return None
+    return todo
+
+
+def _score_all(todo, cases_by_id, tag_dir, k, judge):
+    """Dò phiên bản giám khảo rồi chấm lần lượt các config; trả (tên phiên bản, None) hoặc (None, lý do dừng do lỗi API)."""
+    store = ArticleStore.from_qa()
+    try:
+        judge_name = model_version(judge)  # gọi thật không cache; gọi trước khi chấm để mọi dòng mang đúng phiên bản
+        for config, answers in todo.items():
+            stopped = _score_config(answers, cases_by_id, tag_dir / config / "scores.jsonl", store, judge, k, judge_name)
+            if stopped:
+                return None, stopped
+    except openai.APIError as e:
+        return None, f"{type(e).__name__}: {e}"
+    return judge_name, None
 
 
 def main(argv=None):
-    """Điểm vào CLI; trả mã thoát: 0 xong, 2 answers không khớp file cases, 3 dừng do lỗi API của giám khảo."""
+    """Điểm vào CLI; trả mã thoát: 0 xong, 1 không có answers nào, 2 answers không khớp file cases, 3 dừng do lỗi API."""
     p = argparse.ArgumentParser(prog="legal_verify.score")
     p.add_argument("--split", required=True, choices=["dev", "locked"])
     p.add_argument("--cases", type=Path, default=Path(DEFAULT_FILE))
@@ -151,41 +212,22 @@ def main(argv=None):
     tag_dir = qa_bridge.ROOT / "results" / tag
     cases_by_id = {c.id: c for c in load_cases(args.cases) if c.split == args.split}
 
-    todo = {}  # đọc và kiểm tra hết trước khi tải giám khảo/kho (chậm, tốn quota)
-    for config in configs:
-        path = tag_dir / config / "answers.jsonl"
-        if not path.exists():
-            print(f"Cảnh báo: không thấy {path}, bỏ qua config {config}", file=sys.stderr)
-            continue
-        try:
-            todo[config] = _read_answers(path, cases_by_id)
-        except ValueError as e:
-            print(e, file=sys.stderr)
-            return 2
-    judge, store = qa_bridge.load_llm("JUDGE"), ArticleStore.from_qa()
-    stopped = None
-    for config, answers in todo.items():
-        stopped = _score_config(answers, cases_by_id, tag_dir / config / "scores.jsonl", store, judge, args.k)
-        if stopped:
-            break
-    if not stopped:
-        try:
-            judge_name = model_version(judge)  # một lượt gọi thật không cache, nên chỉ gọi một lần mỗi lần chạy
-        except openai.APIError as e:
-            stopped = f"{type(e).__name__}: {e}"
+    todo = _collect_answers(configs, tag_dir, cases_by_id)  # kiểm tra hết trước khi tải giám khảo/kho (chậm, tốn quota)
+    if todo is None:
+        return 2
+    if not todo:
+        print(f"Không có config nào có answers.jsonl trong {tag_dir}; chạy legal_verify.run trước.", file=sys.stderr)
+        return 1
+    judge = qa_bridge.load_llm("JUDGE")
+    judge_name, stopped = _score_all(todo, cases_by_id, tag_dir, args.k, judge)
     if stopped:
-        resume = ["python", "-m", "legal_verify.score", "--split", args.split, "--cases", str(args.cases),
-                  "--configs", args.configs, "--k", str(args.k), "--tag", tag]
-        print(f"Dừng do lỗi API ({stopped}). Chạy lại sau khi quota phục hồi để tiếp tục từ case kế tiếp:\n"
-              f"  {shlex.join(resume)}\n"
-              "Nếu lỗi không phải hết quota (vd 400) thì cần kiểm tra thủ công trước khi chạy lại.")
+        print(_stop_message(args, tag, stopped))
     else:
         sha = hashlib.sha256(args.cases.read_bytes()).hexdigest()
-        for config in todo:
-            _write_summary(tag_dir / config, judge_name, sha)
-        with_summary = [c for c in configs if (tag_dir / c / "summary.json").exists()]
-        if with_summary:
-            write_summary_md(tag_dir, with_summary)
+        mixed = sorted({m for c in todo for m in _write_summary(tag_dir / c, judge_name, sha)})
+        if len(mixed) > 1:
+            print(f"Cảnh báo: scores.jsonl lẫn nhiều phiên bản giám khảo ({', '.join(mixed)}); dùng --tag mới để chấm lại sạch.", file=sys.stderr)
+        write_summary_md(tag_dir, [c for c in configs if (tag_dir / c / "summary.json").exists()])
     print(f"calls={judge.calls} requests={judge.requests}")
     return 3 if stopped else 0
 
