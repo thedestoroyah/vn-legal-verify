@@ -1,6 +1,7 @@
 """Dữ liệu giả dùng chung cho test."""
 import json
 import re
+from collections import namedtuple
 from dataclasses import replace
 from types import SimpleNamespace
 
@@ -8,6 +9,7 @@ import httpx
 import openai
 
 from legal_verify.cases import Case
+from legal_verify.pipelines.base import Answer
 from legal_verify.prompts import ROLES
 from legal_verify.qa_bridge import LLM
 
@@ -95,3 +97,28 @@ class FakeRetriever:
 ANSWER_OK = {"claims": [{"text": "Lãi suất tối đa là 20%/năm.", "citations": ["BLDS2015_Dieu468"]}],
              "conclusion": "Không quá 20%/năm.", "abstain": False, "abstain_reason": ""}
 ANSWER_ABSTAIN = {"claims": [], "conclusion": "", "abstain": True, "abstain_reason": "thiếu ngày vay"}
+
+
+# --- Dữ liệu giả cho bộ chấm (Task 8) ---
+
+def make_answer(**overrides):
+    """Tạo Answer hợp lệ (đã trả lời, một claim trích BLDS2015_Dieu468, không lỗi); overrides ghi đè từng trường."""
+    base = Answer(case_id="c1", config="B0", claims=({"text": "Lãi suất tối đa là 20%/năm.", "citations": ["BLDS2015_Dieu468"]},),
+                  conclusion="Không quá 20%/năm.", abstained=False)
+    return replace(base, **overrides)
+
+
+V = namedtuple("V", ["label", "citations"], defaults=((),))  # verdict giả: chỉ cần .label và .citations
+
+NO_CIT = {"cited": [], "fabricated": [], "precision": None, "recall": 0.0}
+OK_CIT = {"cited": ["BLDS2015_Dieu468"], "fabricated": [], "precision": 1.0, "recall": 1.0}
+
+
+def score_row(**overrides):
+    """Dòng scores.jsonl hợp lệ mặc định: ca trả lời được, đã trả lời và đúng, precision/recall 1.0."""
+    row = {"case_id": "c1", "config": "B0", "group": "single_hop", "domain": "dan_su", "requires_abstention": False,
+           "answered": True, "abstention_outcome": "answered", "error": None, "citation": dict(OK_CIT),
+           "retrieval_recall": 1.0, "retrieval_precision": 1.0, "claims": [], "f_claim": None,
+           "reasoning_correct": True, "reasoning_reason": "", "error_type": None, "seen_articles": 1,
+           "llm_requests": 1, "judge_error": None}
+    return {**row, **overrides}
