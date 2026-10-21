@@ -29,3 +29,26 @@ BASE_RULES = (
     "4. Chỉ trả về một đối tượng JSON, không kèm giải thích, đúng schema:\n"
     '{"claims": [{"text": str, "citations": [mã]}], "conclusion": str, "abstain": bool, "abstain_reason": str}\n'
 )
+
+# Giám khảo chấm mù: prompt không nêu cấu hình nào sinh ra câu trả lời.
+ROLES["judge_claims"] = "Bạn là giám khảo kiểm chứng từng mệnh đề của một câu trả lời pháp lý dựa trên văn bản luật được cung cấp."
+ROLES["judge_reasoning"] = "Bạn là giám khảo chấm lập luận pháp lý của một câu trả lời so với kết luận chấp nhận được."
+
+JUDGE_CLAIMS_RULES = (
+    "\nNhiệm vụ: tách câu trả lời thành các mệnh đề pháp lý nguyên tử (giữ thứ tự), rồi với mỗi mệnh đề cho nhãn:\n"
+    '- "supported": mệnh đề được văn bản luật hoặc dữ kiện của tình huống xác nhận;\n'
+    '- "contradicted": văn bản luật hoặc dữ kiện mâu thuẫn với mệnh đề;\n'
+    '- "not_enough": không đủ căn cứ để xác nhận hay bác bỏ.\n'
+    "Mỗi mệnh đề phải kèm quote: câu TRÍCH NGUYÊN VĂN, không diễn đạt lại, từ đúng một nguồn, và source là mã của Điều "
+    '(đúng mã ghi ở đầu mỗi văn bản) chứa câu đó, hoặc "facts" nếu câu lấy từ dữ kiện tình huống. '
+    "Không bịa câu trích; không có câu trích nguyên văn thì dùng not_enough với quote rỗng.\n"
+    "Chỉ trả về một đối tượng JSON, đúng schema:\n"
+    '{"claims": [{"text": str, "citations": [mã], "label": str, "quote": str, "source": str}]}\n'
+)
+
+JUDGE_REASONING_RULES = (
+    "\nNhiệm vụ: xét câu trả lời có đi đến kết luận phù hợp với kết luận chấp nhận được và lập luận trên đúng các Điều luật "
+    "căn cứ được cung cấp hay không (không phạt khác biệt về cách diễn đạt).\n"
+    "Chỉ trả về một đối tượng JSON, đúng schema:\n"
+    '{"correct": bool, "reason": str}\n'
+)

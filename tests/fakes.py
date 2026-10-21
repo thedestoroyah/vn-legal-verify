@@ -122,3 +122,9 @@ def score_row(**overrides):
            "reasoning_correct": True, "reasoning_reason": "", "error_type": None, "seen_articles": 1,
            "llm_requests": 1, "judge_error": None}
     return {**row, **overrides}
+
+
+# --- Dữ liệu giả cho giám khảo (Task 9) ---
+
+CLAIM_SUPPORTED_468 = {"text": "Lãi suất tối đa là 20%/năm.", "citations": ["BLDS2015_Dieu468"], "label": "supported",
+                       "quote": "không được vượt quá 20%/năm", "source": "BLDS2015_Dieu468"}
