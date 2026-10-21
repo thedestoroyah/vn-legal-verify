@@ -77,3 +77,24 @@ def test_b1plus_has_no_tool_access():
 
 def test_roles_are_distinct():
     assert len({ROLES["answer"], ROLES["reflect"], ROLES["revise"]}) == 3
+
+
+def _run_with_reflection(tmp_path, reflection):
+    llm = make_llm(tmp_path, answer=[ANSWER_OK], reflect=[reflection])
+    a = SelfReflectPipeline(llm, FakeRetriever([[chunk("BLDS2015_Dieu468")]])).run(make_case())
+    return a, llm
+
+
+def test_b1plus_unhashable_elements_are_ignored(tmp_path):
+    a, llm = _run_with_reflection(tmp_path, {**CLEAN, "irrelevant": [["a"], {"id": "a"}, None, 3]})
+    assert a.trace["reflection"]["irrelevant"] == [] and a.trace["revised"] is False and llm.requests == 2
+
+
+def test_b1plus_out_of_range_claim_indices_do_not_trigger_revise(tmp_path):
+    a, llm = _run_with_reflection(tmp_path, {**CLEAN, "unsupported_claims": [-1, 1, 99]})
+    assert a.trace["reflection"]["unsupported_claims"] == [] and a.trace["revised"] is False and llm.requests == 2
+
+
+def test_b1plus_unknown_irrelevant_id_is_dropped_without_revise(tmp_path):
+    a, llm = _run_with_reflection(tmp_path, {**CLEAN, "irrelevant": ["KHONG_CO_Dieu1"]})
+    assert a.trace["reflection"]["irrelevant"] == [] and a.trace["revised"] is False and llm.requests == 2

@@ -17,13 +17,13 @@ REFLECT_SYSTEM = (
 REVISE_SYSTEM = ROLES["revise"] + BASE_RULES + "Chỉ dựa vào các đoạn trích luật được cung cấp."
 
 
-def parse_reflection(raw, retrieved_ids):
-    """Chuẩn hoá JSON phản tỉnh: trường thiếu/sai kiểu coi là rỗng/False; mã irrelevant lạ bị bỏ."""
+def parse_reflection(raw, retrieved_ids, n_claims):
+    """Chuẩn hoá JSON phản tỉnh: trường/phần tử sai kiểu coi là rỗng/False; mã irrelevant lạ và chỉ số claim ngoài khoảng bị bỏ."""
     irrelevant, unsupported = raw.get("irrelevant"), raw.get("unsupported_claims")
     should_abstain, notes = raw.get("should_abstain"), raw.get("notes")
     return {
-        "irrelevant": [x for x in irrelevant if x in retrieved_ids] if isinstance(irrelevant, list) else [],
-        "unsupported_claims": [x for x in unsupported if type(x) is int] if isinstance(unsupported, list) else [],
+        "irrelevant": [x for x in irrelevant if isinstance(x, str) and x in retrieved_ids] if isinstance(irrelevant, list) else [],
+        "unsupported_claims": [x for x in unsupported if type(x) is int and 0 <= x < n_claims] if isinstance(unsupported, list) else [],
         "should_abstain": should_abstain if isinstance(should_abstain, bool) else False,
         "notes": notes if isinstance(notes, str) else "",
     }
@@ -49,9 +49,9 @@ class SelfReflectPipeline:
         ranking = tuple(article_ranking(chunks))
         trace = {"retrieved": [c["chunk_id"] for c in chunks]}
 
-        def result(fields, trace, error=None):
-            claims, conclusion, abstained, reason = fields
-            return Answer(case.id, self.name, claims, conclusion, abstained, reason, error, trace=trace,
+        def result(parsed, final_trace, error=None):
+            claims, conclusion, abstained, reason = parsed
+            return Answer(case.id, self.name, claims, conclusion, abstained, reason, error, trace=final_trace,
                           seen_articles=ranking, first_retrieval=ranking, llm_requests=self.llm.requests - before)
 
         if fields is None:
@@ -65,7 +65,8 @@ class SelfReflectPipeline:
         try:
             reflection = parse_reflection(self.llm.chat_json([
                 {"role": "system", "content": REFLECT_SYSTEM},
-                {"role": "user", "content": context + "\n\n" + draft_text}]), {c["chunk_id"] for c in chunks})
+                {"role": "user", "content": context + "\n\n" + draft_text}]),
+                {c["chunk_id"] for c in chunks}, len(fields[0]))
         except ValueError:
             return result(fields, {**trace, "reflection": None, "revised": False})
         trace = {**trace, "reflection": reflection}
