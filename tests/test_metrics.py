@@ -58,6 +58,14 @@ def test_classify_error_order():
     assert classify_error(make_case(), make_answer(), OK_CIT, (), None) is None
 
 
+def test_classify_error_answer_error_is_other():
+    conflict = make_case(group="conflict", domain="thuong_mai")
+    bad = make_answer(claims=(), conclusion="", error="invalid_json")
+    assert classify_error(conflict, bad, OK_CIT, (), False) == "OTHER"  # không phải E4: chưa hề có lập luận để đánh giá
+    assert classify_error(conflict, bad, {**OK_CIT, "fabricated": ["X_Dieu1"]}, (), False) == "OTHER"
+    assert classify_error(make_case(group="insufficient", requires_abstention=True), bad, NO_CIT, (), None) == "E5"
+
+
 def test_classify_error_e2_beats_e4_and_requires_unsupported_off_gold():
     conflict = make_case(group="conflict", domain="thuong_mai")
     off = V("not_enough", ("LTM2005_Dieu306",))

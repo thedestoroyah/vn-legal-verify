@@ -17,8 +17,10 @@ from legal_verify.cases import DEFAULT_FILE, frozen_violations, load_cases
 from legal_verify.pipelines import CONFIGS, build_pipeline
 
 
-def done_ids(path):
+def done_ids(path, is_current=None):
     """Đọc các `case_id` đã ghi trong một file JSONL (answers.jsonl, scores.jsonl); file chưa có thì trả set rỗng.
+
+    `is_current(row) -> bool` (tuỳ chọn): chỉ dòng cho kết quả True mới tính là đã xong (vd dòng chấm theo nhãn cũ thì không).
 
     Dòng cuối không đọc được (bị ngắt giữa chừng khi Ctrl+C) coi như chưa xong: file được cắt về cuối dòng
     hợp lệ cuối cùng để lần ghi sau không dính vào mảnh dở. Dòng không đọc được ở giữa file là hỏng thật.
@@ -35,7 +37,9 @@ def done_ids(path):
     for n, raw in enumerate(lines, 1):
         if raw.strip():
             try:
-                ids.add(json.loads(raw)["case_id"])
+                row = json.loads(raw)
+                if is_current is None or is_current(row):
+                    ids.add(row["case_id"])
             except (ValueError, KeyError, TypeError):
                 if n < len(lines):
                     raise ValueError(f"{path}:{n}: dòng không đọc được, file đã hỏng (kiểm tra thủ công)") from None
@@ -47,7 +51,10 @@ def done_ids(path):
     return ids
 
 
-def run_cases(pipeline, cases, out_path, llm):
+DEFAULT_K = 5
+
+
+def run_cases(pipeline, cases, out_path, llm, k=None):
     """Chạy pipeline trên từng case, nối mỗi câu trả lời vào out_path (JSONL) và flush ngay.
 
     Args:
@@ -55,6 +62,7 @@ def run_cases(pipeline, cases, out_path, llm):
         cases: list[Case]; case có case_id đã nằm trong out_path thì bỏ qua.
         out_path: Path của answers.jsonl (tạo mới nếu chưa có).
         llm: LLM dùng bởi pipeline; `llm_requests` ghi ra là chênh lệch `llm.requests` quanh case.
+        k: số kết quả mỗi lượt truy xuất; ghi cùng tên model chính vào trace["k"], trace["model"] để bộ chấm đọc lại.
 
     Returns:
         {"done": số case mới chạy, "skipped": số case bỏ qua, "stopped": None hoặc "<tên lỗi>: <thông điệp>"}.
@@ -74,11 +82,21 @@ def run_cases(pipeline, cases, out_path, llm):
                 answer = pipeline.run(case)
             except openai.APIError as e:
                 return {"done": done, "skipped": skipped, "stopped": f"{type(e).__name__}: {e}"}
-            answer = dataclasses.replace(answer, llm_requests=llm.requests - before)
+            answer = dataclasses.replace(answer, llm_requests=llm.requests - before,
+                                         trace={**answer.trace, "model": llm.model, "k": k})
             f.write(json.dumps(answer.to_dict(), ensure_ascii=False) + "\n")
             f.flush()
             done += 1
     return {"done": done, "skipped": skipped, "stopped": None}
+
+
+def locked_violations(cases, cases_path):
+    """Các vi phạm đóng băng của tập locked (freeze.json và changelog.md nằm cạnh cases_path); thiếu freeze.json cũng là vi phạm."""
+    folder = Path(cases_path).parent
+    try:
+        return frozen_violations(cases, folder / "freeze.json", folder / "changelog.md")
+    except FileNotFoundError:
+        return [f"thiếu {folder / 'freeze.json'}: tập locked chưa được đóng băng"]
 
 
 def _select_cases(args):
@@ -88,12 +106,7 @@ def _select_cases(args):
         return [c for c in cases if c.split == args.split], []
     if not args.allow_locked:
         return [], ["split locked cần --allow-locked"]
-    folder = args.cases.parent
-    try:
-        violations = frozen_violations(cases, folder / "freeze.json", folder / "changelog.md")
-    except FileNotFoundError:
-        violations = [f"thiếu {folder / 'freeze.json'}: tập locked chưa được đóng băng"]
-    return [c for c in cases if c.split == "locked"], violations
+    return [c for c in cases if c.split == "locked"], locked_violations(cases, args.cases)
 
 
 def main(argv=None):
@@ -102,7 +115,7 @@ def main(argv=None):
     p.add_argument("--config", required=True, choices=sorted(CONFIGS))
     p.add_argument("--split", required=True, choices=["dev", "locked"])
     p.add_argument("--cases", type=Path, default=Path(DEFAULT_FILE))
-    p.add_argument("--k", type=int, default=5, help="đổi --k hoặc --cases thì phải dùng --tag mới")
+    p.add_argument("--k", type=int, default=DEFAULT_K, help="đổi --k hoặc --cases thì phải dùng --tag mới")
     p.add_argument("--tag")
     p.add_argument("--allow-locked", action="store_true")
     args = p.parse_args(argv)
@@ -117,7 +130,7 @@ def main(argv=None):
     pipeline = build_pipeline(args.config, llm, retriever, args.k)
     out_dir = qa_bridge.ROOT / "results" / tag / args.config
     out_dir.mkdir(parents=True, exist_ok=True)
-    stats = run_cases(pipeline, cases, out_dir / "answers.jsonl", llm)
+    stats = run_cases(pipeline, cases, out_dir / "answers.jsonl", llm, args.k)
     print(f"done={stats['done']} skipped={stats['skipped']}")
     if stats["stopped"]:
         resume = ["python", "-m", "legal_verify.run", "--config", args.config, "--split", args.split,

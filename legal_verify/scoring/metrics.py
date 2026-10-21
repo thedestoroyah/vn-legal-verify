@@ -48,7 +48,7 @@ def abstention_outcome(case, answer):
 
 
 def classify_error(case, answer, cit, verdicts, reasoning_correct):
-    """Gán một mã lỗi theo thứ tự ưu tiên E5, (bỏ qua nếu từ chối), E1, E2, E4, E3, OTHER; None nếu không lỗi.
+    """Gán một mã lỗi theo thứ tự ưu tiên E5, (bỏ qua nếu từ chối), OTHER nếu `answer.error`, E1, E2, E4, E3, OTHER; None nếu không lỗi.
 
     Args:
         cit: dict từ `citation_scores`.
@@ -62,6 +62,8 @@ def classify_error(case, answer, cit, verdicts, reasoning_correct):
         return None if answer.abstained else "E5"
     if answer.abstained:  # từ chối ca trả lời được: tính vào FRR, không phải lỗi E
         return None
+    if answer.error:  # đầu ra hỏng (vd invalid_json) chưa có lập luận hay trích dẫn nào để quy E1-E4
+        return "OTHER"
     if cit["fabricated"]:
         return "E1"
     gold_keys = {article_key(g) for g in case.gold_citations}

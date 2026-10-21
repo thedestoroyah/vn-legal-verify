@@ -19,6 +19,14 @@ def test_run_writes_and_skips_done(tmp_path):
     assert [json.loads(l)["llm_requests"] for l in out.read_text().splitlines()] == [1, 1]
 
 
+def test_run_stamps_main_model_and_k_in_trace(tmp_path):
+    out = tmp_path / "answers.jsonl"
+    llm = make_llm(tmp_path, answer=[ANSWER_OK])
+    run_cases(DirectPipeline(llm), [make_case(id="a")], out, llm, k=3)
+    trace = json.loads(out.read_text())["trace"]
+    assert trace["model"] == "fake" and trace["k"] == 3
+
+
 def test_run_stops_on_api_error_and_resumes(tmp_path):
     out = tmp_path / "answers.jsonl"
     # câu hỏi khác nhau: nếu giống nhau thì case b trúng cache của a và không bao giờ chạm tới lỗi 429

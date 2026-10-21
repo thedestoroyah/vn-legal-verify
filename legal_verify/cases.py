@@ -157,7 +157,7 @@ def _sha(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
-def _fingerprint(c):
+def fingerprint(c):
     """Băm riêng phần nội dung (đầu vào của agent) và phần nhãn (đáp án) của case."""
     return {
         "content": _sha({"question": c.question, "facts": list(c.facts), "event_date": c.event_date,
@@ -170,7 +170,7 @@ def _fingerprint(c):
 
 def freeze(cases, path):
     """Ghi {id: {"content": sha, "labels": sha}} cho các case locked vào path."""
-    data = {c.id: _fingerprint(c) for c in cases if c.split == "locked"}
+    data = {c.id: fingerprint(c) for c in cases if c.split == "locked"}
     Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8")
 
 
@@ -189,7 +189,7 @@ def frozen_violations(cases, freeze_path, changelog_path):
         if i not in frozen:
             out.append(f"{i}: case locked được thêm sau khi đóng băng")
             continue
-        now = _fingerprint(c)
+        now = fingerprint(c)
         if now["content"] != frozen[i]["content"]:
             out.append(f"{i}: content đã đổi (cấm)")
         if now["labels"] != frozen[i]["labels"] and not re.search(rf"(?<![\w-]){re.escape(i)}(?![\w-])", log_text):
