@@ -5,6 +5,8 @@ ROLES = {
 }
 
 ROLES["answer"] = "Bạn là trợ lý pháp lý giải quyết tình huống pháp luật Việt Nam."
+ROLES["reflect"] = "Bạn là người tự rà soát bản nháp trả lời pháp lý dựa trên các đoạn trích luật đã truy xuất."
+ROLES["revise"] = "Bạn là trợ lý pháp lý sửa lại bản nháp trả lời sau khi đã tự rà soát."
 
 # Bảng mã luật và luật chung dưới đây dùng NGUYÊN VĂN cho mọi cấu hình (B0..B4) để so sánh công bằng.
 LAW_TABLE = (
