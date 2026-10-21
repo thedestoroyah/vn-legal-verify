@@ -1,6 +1,7 @@
 """Chạy một cấu hình trên một split, ghi answers.jsonl và nối tiếp được.
 
 Chạy: python -m legal_verify.run --config b1 --split dev [--cases data/cases/cases.jsonl] [--k 5] [--tag <tên>] [--allow-locked]
+Đổi --k hoặc file cases giữa chừng thì phải dùng --tag mới, nếu không các dòng cũ (chạy với thiết lập khác) bị tái sử dụng.
 """
 import argparse
 import dataclasses
@@ -14,6 +15,36 @@ import openai
 from legal_verify import qa_bridge
 from legal_verify.cases import DEFAULT_FILE, frozen_violations, load_cases
 from legal_verify.pipelines import CONFIGS, build_pipeline
+
+
+def done_ids(path):
+    """Đọc các `case_id` đã ghi trong một file JSONL (answers.jsonl, scores.jsonl); file chưa có thì trả set rỗng.
+
+    Dòng cuối không đọc được (bị ngắt giữa chừng khi Ctrl+C) coi như chưa xong: file được cắt về cuối dòng
+    hợp lệ cuối cùng để lần ghi sau không dính vào mảnh dở. Dòng không đọc được ở giữa file là hỏng thật.
+
+    Raises:
+        ValueError: có dòng không phải cuối file mà không đọc được (kèm tên file và số dòng).
+    """
+    path = Path(path)
+    if not path.exists():
+        return set()
+    data = path.read_bytes()
+    lines = data.splitlines(keepends=True)
+    ids, good_end = set(), 0
+    for n, raw in enumerate(lines, 1):
+        if raw.strip():
+            try:
+                ids.add(json.loads(raw)["case_id"])
+            except (ValueError, KeyError, TypeError):
+                if n < len(lines):
+                    raise ValueError(f"{path}:{n}: dòng không đọc được, file đã hỏng (kiểm tra thủ công)") from None
+                path.write_bytes(data[:good_end])
+                return ids
+        good_end += len(raw)
+    if data and not data.endswith(b"\n"):  # dòng cuối hợp lệ nhưng thiếu xuống dòng
+        path.write_bytes(data + b"\n")
+    return ids
 
 
 def run_cases(pipeline, cases, out_path, llm):
@@ -31,13 +62,11 @@ def run_cases(pipeline, cases, out_path, llm):
         Mọi ngoại lệ khác được ném lên.
     """
     out_path = Path(out_path)
-    done_ids = set()
-    if out_path.exists():
-        done_ids = {json.loads(ln)["case_id"] for ln in out_path.read_text(encoding="utf-8").splitlines() if ln.strip()}
+    seen = done_ids(out_path)
     done = skipped = 0
     with out_path.open("a", encoding="utf-8") as f:
         for case in cases:
-            if case.id in done_ids:
+            if case.id in seen:
                 skipped += 1
                 continue
             before = llm.requests
@@ -73,7 +102,7 @@ def main(argv=None):
     p.add_argument("--config", required=True, choices=sorted(CONFIGS))
     p.add_argument("--split", required=True, choices=["dev", "locked"])
     p.add_argument("--cases", type=Path, default=Path(DEFAULT_FILE))
-    p.add_argument("--k", type=int, default=5)
+    p.add_argument("--k", type=int, default=5, help="đổi --k hoặc --cases thì phải dùng --tag mới")
     p.add_argument("--tag")
     p.add_argument("--allow-locked", action="store_true")
     args = p.parse_args(argv)
@@ -94,7 +123,8 @@ def main(argv=None):
         resume = ["python", "-m", "legal_verify.run", "--config", args.config, "--split", args.split,
                   "--cases", str(args.cases), "--k", str(args.k), "--tag", tag]
         print(f"Dừng do lỗi API ({stats['stopped']}). Chạy lại sau khi quota phục hồi để tiếp tục từ case kế tiếp:\n"
-              f"  {shlex.join(resume + ['--allow-locked'] * args.allow_locked)}")
+              f"  {shlex.join(resume + ['--allow-locked'] * args.allow_locked)}\n"
+              "Nếu lỗi không phải hết quota (vd 400) thì cần kiểm tra thủ công trước khi chạy lại.")
     print(f"calls={llm.calls} requests={llm.requests}")
     return 3 if stats["stopped"] else 0
 

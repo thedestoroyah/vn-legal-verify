@@ -1,11 +1,12 @@
 import json
+from dataclasses import replace
 
 import pytest
 
 from legal_verify import run
-from legal_verify.cases import save_cases
+from legal_verify.cases import freeze, load_cases, save_cases
 from legal_verify.pipelines.b0_direct import DirectPipeline
-from legal_verify.run import run_cases
+from legal_verify.run import done_ids, run_cases
 from fakes import ANSWER_OK, RAISE_RATE_LIMIT, make_case, make_llm
 
 
@@ -70,3 +71,54 @@ def test_cli_runs_b0_without_retriever_and_exits_3_on_quota(cli, tmp_path, monke
     assert "--config b0 --split dev" in out and out.splitlines()[-1] == "calls=0 requests=1"
     assert loaded == []  # b0 không tải retriever
     assert (tmp_path / "results" / "dev" / "b0" / "answers.jsonl").exists()
+
+
+def test_resume_reruns_truncated_last_line(tmp_path):
+    out = tmp_path / "answers.jsonl"
+    cases = [make_case(id="a", question="Câu a?"), make_case(id="b", question="Câu b?")]
+    llm = make_llm(tmp_path, answer=[ANSWER_OK, ANSWER_OK])
+    run_cases(DirectPipeline(llm), cases, out, llm)
+    first = out.read_text().splitlines()[0]
+    out.write_text(first + "\n" + '{"case_id": "b", "conf')  # bị ngắt giữa chừng
+    llm = make_llm(tmp_path / "again", answer=[ANSWER_OK])
+    assert run_cases(DirectPipeline(llm), cases, out, llm) == {"done": 1, "skipped": 1, "stopped": None}
+    assert [json.loads(l)["case_id"] for l in out.read_text().splitlines()] == ["a", "b"]
+
+
+def test_done_ids_adds_missing_newline_and_raises_on_corrupt_middle(tmp_path):
+    path = tmp_path / "x.jsonl"
+    path.write_text('{"case_id": "a"}')
+    assert done_ids(path) == {"a"} and path.read_text() == '{"case_id": "a"}\n'
+    path.write_text('{"case_id": "a"}\nnot json\n{"case_id": "c"}\n')
+    with pytest.raises(ValueError, match=r"x\.jsonl:2"):
+        done_ids(path)
+    assert done_ids(tmp_path / "missing.jsonl") == set()
+
+
+def _freeze_and_run(cli, tmp_path, monkeypatch, mutate=False):
+    cases_file, loaded = cli
+    freeze(load_cases(cases_file), cases_file.parent / "freeze.json")
+    if mutate:
+        save_cases([c if c.id != "l1" else replace(c, question="đã bị sửa") for c in load_cases(cases_file)], cases_file)
+    llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK])
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
+    return run.main(["--config", "b0", "--split", "locked", "--allow-locked", "--cases", str(cases_file)])
+
+
+def test_cli_locked_with_valid_freeze_runs(cli, tmp_path, monkeypatch, capsys):
+    assert _freeze_and_run(cli, tmp_path, monkeypatch) == 0
+    assert capsys.readouterr().out.splitlines()[-1] == "calls=1 requests=1"
+    lines = (tmp_path / "results" / "locked" / "b0" / "answers.jsonl").read_text().splitlines()
+    assert [json.loads(l)["case_id"] for l in lines] == ["l1"]
+
+
+def test_cli_locked_with_freeze_violations_exits_2(cli, tmp_path, monkeypatch, capsys):
+    assert _freeze_and_run(cli, tmp_path, monkeypatch, mutate=True) == 2
+    assert "content đã đổi" in capsys.readouterr().err
+    assert not (tmp_path / "results").exists()
+
+
+def test_cli_dev_success_exits_0(cli, tmp_path, monkeypatch):
+    llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK])
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
+    assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0])]) == 0
