@@ -1,6 +1,7 @@
 """Schema bộ case benchmark: nạp/lưu, kiểm hợp lệ, chia dev/locked và đóng băng.
 
-Chạy: python -m legal_verify.cases {validate|split|freeze|stats} [--file data/cases/cases.jsonl]
+Chạy: python -m legal_verify.cases {validate|split|freeze|stats|md} [--file data/cases/cases.jsonl]
+(md ghi bản đọc <file>.view.md cạnh file JSONL)
 """
 import argparse
 import hashlib
@@ -205,10 +206,25 @@ def distribution(cases):
     return dict(counts)
 
 
+def render_md(cases):
+    """Trả bản Markdown dễ đọc của list[Case] (chỉ để xem/kiểm; nguồn dữ liệu vẫn là JSONL)."""
+    blocks = []
+    for c in cases:
+        facts = "\n".join(f"{i}. {f}" for i, f in enumerate(c.facts, 1))
+        gold = ", ".join(f"`{g}`" for g in c.gold_citations) or "(không có)"
+        meta = f"{c.domain} · {c.group} · ngày {c.event_date or '—'} · nguồn {c.source}"
+        if c.parent_id:
+            meta += f" · từ {c.parent_id}"
+        blocks.append(f"## {c.id}\n\n_{meta}_\n\n**Câu hỏi:** {c.question}\n\n**Dữ kiện:**\n\n{facts}\n\n"
+                      f"**Căn cứ bắt buộc:** {gold}\n\n**Kết luận chấp nhận được:** {c.acceptable_conclusion}\n\n"
+                      f"**Phải từ chối:** {'có' if c.requires_abstention else 'không'}\n\n**Ghi chú:** {c.notes or '—'}\n")
+    return "\n---\n\n".join(blocks)
+
+
 def main(argv=None):
     """Điểm vào CLI; trả mã thoát (validate trả 1 nếu có lỗi)."""
     p = argparse.ArgumentParser(prog="legal_verify.cases")
-    p.add_argument("command", choices=["validate", "split", "freeze", "stats"])
+    p.add_argument("command", choices=["validate", "split", "freeze", "stats", "md"])
     p.add_argument("--file", type=Path, default=Path(DEFAULT_FILE))
     p.add_argument("--force", action="store_true", help="cho phép freeze ghi đè freeze.json đã có")
     args = p.parse_args(argv)
@@ -218,6 +234,11 @@ def main(argv=None):
         errors = validate(cases, ArticleStore.from_qa())
         print("\n".join(errors) if errors else f"OK: {len(cases)} case hợp lệ")
         return 1 if errors else 0
+    if args.command == "md":
+        target = args.file.with_suffix(".view.md")
+        target.write_text(render_md(cases), encoding="utf-8")
+        print(f"đã ghi {target}")
+        return 0
     if args.command == "split":
         cases = assign_split(cases)
         save_cases(cases, args.file)
