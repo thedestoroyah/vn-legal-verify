@@ -6,7 +6,7 @@ from fakes import make_case
 
 from legal_verify import cases as cases_mod
 from legal_verify.cases import (assign_split, distribution, freeze, frozen_violations, load_cases,
-                                save_cases, validate)
+                                render_md, save_cases, validate)
 
 
 def errors_for(store, *cases, target="c1"):
@@ -166,3 +166,8 @@ def test_cli_freeze_refuses_overwrite_unless_forced(tmp_path):
     assert (tmp_path / "freeze.json").read_text() == first
     assert cases_mod.main(["freeze", "--file", str(path), "--force"]) == 0
     assert set(json.loads((tmp_path / "freeze.json").read_text())) == {"x1", "x2"}
+
+
+def test_render_md_shows_each_field_readably():
+    md = render_md([make_case(id="c1", facts=("Dữ kiện một.", "Dữ kiện hai."), notes="ghi chú")])
+    assert "## c1" in md and "1. Dữ kiện một.\n2. Dữ kiện hai." in md and "ghi chú" in md
