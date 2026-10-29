@@ -17,7 +17,7 @@ Demo `legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến độ. Nó 
 - Kiểm trích dẫn chỉ theo số Điều, không theo luật.
 - 20 case pilot do Gemini sinh và đã bị dùng để chỉnh prompt.
 
-**Thành công** với tác giả = làm đủ những gì đề cương hứa, với thực nghiệm công bằng. **Một kết quả trung thực trong đó B4 chỉ thắng ở vài chiều (ví dụ từ chối, xung đột luật) và ngang/thua B1 ở chiều khác vẫn là thành công.** Thái độ của GVHD với điều này chưa được hỏi (xem §11).
+**Thành công** với tác giả = làm đủ những gì đề cương hứa, với thực nghiệm công bằng. **Một kết quả trung thực trong đó B4 chỉ thắng ở vài chiều (ví dụ từ chối, xung đột luật) và ngang/thua B1 ở chiều khác vẫn là thành công.** GVHD đã đồng ý (29/10/2026): B4 có thể thua ở một số chiều; GVHD cũng đồng ý cách ánh xạ baseline.
 
 ## 2. Mục tiêu, phi mục tiêu, phản mục tiêu
 
@@ -138,7 +138,7 @@ Chi tiết prompt, schema JSON, cách gộp nhãn NLI, giá trị k để builde
 **Nguồn**
 - ALQAC (`Graduation_Thesis/ALQAC/`, tải tay từ HF `nguyenlab/ALQAC`, gated): BLDS ~295 câu (2022: 202; 2023–25: 93, không trùng), BLLĐ 80 câu (2022). Zalo (`vn-legal-qa` đã nhập): BLDS ~65, LDN ~21. **LTM: không có nguồn nào.**
 - Câu ALQAC/Zalo đều một Điều, dạng hỏi kiến thức/Đúng-Sai → dùng làm câu gốc cho nhóm một bước, và làm mảnh ghép (2–3 Điều đã có nhãn) để viết case nhiều bước. **Mọi câu gốc được viết lại thành tình huống ngắn 2–3 câu có ngày xảy ra** (AI soạn nháp, tác giả sửa), giữ nguyên Điều căn cứ; bỏ câu trắc nghiệm (lựa chọn của tác giả).
-- Nhóm xung đột: tác giả lập danh sách 10–15 cặp quy định luật chung/chuyên ngành mâu thuẫn (ví dụ thời hiệu Điều 319 LTM với Điều 429 BLDS; phạt vi phạm Điều 301 LTM với Điều 418 BLDS), mỗi cặp 2–3 tình huống. AI chỉ hỗ trợ viết lời.
+- Nhóm xung đột: danh sách 10–15 cặp quy định luật chung/chuyên ngành mâu thuẫn (ví dụ thời hiệu Điều 319 LTM với Điều 429 BLDS; phạt vi phạm Điều 301 LTM với Điều 418 BLDS), mỗi cặp 2–3 tình huống. **AI đề xuất ứng viên từ kho luật** (quét Điều luật chuyên ngành có dẫn chiếu BLDS, truy xuất theo chủ đề, cặp đã biết; nguyên văn được code đối chiếu với kho) trong `data/cases/conflict_candidates.md`, **tác giả chọn, người học Luật kiểm** các cặp đã chọn cùng lượt kiểm case (sửa 29/10, vì tác giả chưa học Luật). Đã chọn 15 cặp; mỗi cặp 1–2 tình huống cho đủ ~20 case. Nháp tình huống do Claude soạn, **không dùng model chính (Gemini) để soạn**, tránh để model được kiểm thử tự viết đề. Điều đã bị sửa đổi sau này vẫn dùng được nếu ngày xảy ra đặt trước ngày văn bản sửa đổi có hiệu lực (ghi trong `notes`).
 - Nhóm thiếu căn cứ: từ một case đủ dữ kiện, xoá đúng dữ kiện quyết định kết luận; nhãn đúng là từ chối.
 - LTM sẽ có tỉ lệ case tự soạn cao nhất; ghi vào phần giới hạn.
 - Văn bản luật trích trong ALQAC phải đối chiếu với kho `vn-legal-qa` (cùng số hiệu, còn hiệu lực).
@@ -185,7 +185,6 @@ Lịch này trễ ~1 tháng so với bảng tiến độ đề cương; đổi l
 
 ## 11. Điểm còn mở
 
-- **Thái độ GVHD** với kết quả "B4 không thắng mọi chiều" — tác giả sẽ hỏi khi có dịp; không chặn việc triển khai.
 - **Nghị định / Thông tư**: đề cương hứa đưa vào "có giới hạn, liên quan trực tiếp" nhưng kho hiện chưa có. **[quyết định của Claude]**: chỉ bổ sung những văn bản mà case trong bộ test thực sự cần, sau khi bộ test có bản nháp; nếu không kịp, ghi vào giới hạn.
 
 ## 12. Để builder quyết
