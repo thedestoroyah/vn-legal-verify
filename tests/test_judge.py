@@ -96,8 +96,14 @@ def test_model_version_reports_response_model():
 
     def create(**kw):
         calls.append(kw)
-        return SimpleNamespace(model="deepseek-v4-0901")
+        return SimpleNamespace(model="deepseek-v4-0901", system_fingerprint=None)
 
     llm = SimpleNamespace(model="deepseek-flash", client=SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create))))
     assert model_version(llm) == "deepseek-v4-0901"
     assert calls == [{"model": "deepseek-flash", "messages": [{"role": "user", "content": "ping"}], "max_tokens": 1}]
+
+
+def test_model_version_appends_fingerprint_when_server_echoes_alias():
+    resp = SimpleNamespace(model="deepseek-flash", system_fingerprint="bc19ba97")
+    llm = SimpleNamespace(model="deepseek-flash", client=SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **kw: resp))))
+    assert model_version(llm) == "deepseek-flash@bc19ba97"

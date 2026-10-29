@@ -116,7 +116,12 @@ def f_claim(verdicts):
 
 
 def model_version(llm):
-    """Gọi một lượt "ping" (không cache) và trả tên model thật mà máy chủ báo về, để ghi vào kết quả chấm."""
+    """Gọi một lượt "ping" (không cache) và trả tên model thật mà máy chủ báo về, để ghi vào kết quả chấm.
+
+    Returns:
+        resp.model, kèm "@<system_fingerprint>" nếu máy chủ có trả (DeepSeek chỉ lặp lại alias nên fingerprint là dấu vết duy nhất khi backend đổi).
+    """
     resp = llm.client.chat.completions.create(
         model=llm.model, messages=[{"role": "user", "content": "ping"}], max_tokens=1)
-    return resp.model
+    fp = getattr(resp, "system_fingerprint", None)
+    return f"{resp.model}@{fp}" if fp else resp.model
