@@ -2,11 +2,11 @@
 from dataclasses import asdict, dataclass
 
 from legal_verify.pipelines.base import case_prompt, format_context, parse_final
-from legal_verify.prompts import BASE_RULES, EXCERPTS_ONLY, ROLES
+from legal_verify.prompts import BASE_RULES, EXCERPTS_ONLY, FIX_RULES, ROLES
 from legal_verify.qa_bridge import article_key
 from legal_verify.verify import _usable, check_citations, issue_lines, verify_claims
 
-FIX_SYSTEM = ROLES["fix"] + BASE_RULES + EXCERPTS_ONLY
+FIX_SYSTEM = ROLES["fix"] + BASE_RULES + EXCERPTS_ONLY + " " + FIX_RULES
 
 
 @dataclass(frozen=True)
