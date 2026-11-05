@@ -7,7 +7,7 @@ from legal_verify import run
 from legal_verify.cases import freeze, load_cases, save_cases
 from legal_verify.pipelines.b0_direct import DirectPipeline
 from legal_verify.run import done_ids, run_cases
-from fakes import ANSWER_OK, RAISE_RATE_LIMIT, make_case, make_llm
+from fakes import ANSWER_OK, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
 
 
 def test_run_writes_and_skips_done(tmp_path):
@@ -130,3 +130,14 @@ def test_cli_dev_success_exits_0(cli, tmp_path, monkeypatch):
     llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK])
     monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
     assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0])]) == 0
+
+
+def test_cli_b3_loads_article_store_once(cli, tmp_path, monkeypatch, store):
+    llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK], verify=[{"claims": [{"index": 0, "label": "supported", "quote": "không được vượt quá 20%/năm", "source": "BLDS2015_Dieu468"}]}])
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
+    retriever = FakeRetriever([[chunk("BLDS2015_Dieu468")]])
+    monkeypatch.setattr(run.qa_bridge, "load_retriever", lambda *a, **k: retriever)
+    loads = []
+    monkeypatch.setattr(run.ArticleStore, "from_qa", classmethod(lambda cls: loads.append(1) or store))
+    assert run.main(["--config", "b3", "--split", "dev", "--cases", str(cli[0]), "--k", "1"]) == 0
+    assert loads == [1]

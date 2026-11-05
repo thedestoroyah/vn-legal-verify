@@ -14,7 +14,8 @@ import openai
 
 from legal_verify import qa_bridge
 from legal_verify.cases import DEFAULT_FILE, frozen_violations, load_cases
-from legal_verify.pipelines import CONFIGS, build_pipeline
+from legal_verify.pipelines import CONFIGS, NEEDS_STORE, build_pipeline
+from legal_verify.store import ArticleStore
 
 
 def done_ids(path, is_current=None):
@@ -127,7 +128,8 @@ def main(argv=None):
         return 2
     llm = qa_bridge.load_llm("LLM")
     retriever = None if args.config == "b0" else qa_bridge.load_retriever()
-    pipeline = build_pipeline(args.config, llm, retriever, args.k)
+    store = ArticleStore.from_qa() if args.config in NEEDS_STORE else None
+    pipeline = build_pipeline(args.config, llm, retriever, args.k, store)
     out_dir = qa_bridge.ROOT / "results" / tag / args.config
     out_dir.mkdir(parents=True, exist_ok=True)
     stats = run_cases(pipeline, cases, out_dir / "answers.jsonl", llm, args.k)

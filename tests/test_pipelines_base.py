@@ -68,7 +68,7 @@ def test_base_rules_shared_content():
 
 
 def test_build_pipeline_registry():
-    assert set(CONFIGS) == {"b0", "b1", "b1plus"}
+    assert set(CONFIGS) == {"b0", "b1", "b1plus", "b3"}
     assert build_pipeline("b0", llm=None, retriever=object(), k=9).name == "b0"
     with pytest.raises(ValueError):
         build_pipeline("zzz", llm=None)
