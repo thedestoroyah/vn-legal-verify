@@ -96,7 +96,7 @@ Spec cần khoảng 20 case xung đột chia cho 3 luật, mỗi cặp cho 2–3
 
 ### T5. Bồi thường thiệt hại tinh thần do vi phạm hợp đồng
 
-- [X] **Chọn**
+- [ ] **Chọn** (bỏ 06/11: không có đáp án chắc chắn, LTM 302 chỉ im lặng về thiệt hại tinh thần và BLDS 419 khoản 3 chỉ ghi "có thể")
 
 - **Chiều:** Riêng, áp dụng LTM.
 - **Chuyên ngành:** `LTM2005_Dieu302_Khoan2`, trích: «Giá trị bồi thường thiệt hại bao gồm giá trị tổn thất thực tế, trực tiếp mà bên bị vi phạm phải chịu do bên vi phạm gây ra và khoản lợi trực tiếp»
