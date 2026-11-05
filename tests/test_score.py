@@ -338,3 +338,12 @@ def test_score_accepts_derived_config_directory(cli):
     (derived / "answers.jsonl").write_text((out / "answers.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
     assert run_cli(cases_file, "--configs", "b4_tau0.60") == 0
     assert json.loads((derived / "summary.json").read_text())["n"] == 2
+
+
+@pytest.mark.parametrize("current_labels, expected", [("A", 1.0), ("B", 0.0)])
+def test_summary_uses_row_matching_current_labels_after_revert(tmp_path, current_labels, expected):
+    rows = [score_row(case_id="d1", labels_fingerprint="A", reasoning_correct=True),
+            score_row(case_id="d1", labels_fingerprint="B", reasoning_correct=False)]
+    (tmp_path / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    score._write_summary(tmp_path, [], "judge", "sha", labels={"d1": current_labels})
+    assert json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))["reasoning_accuracy"] == expected
