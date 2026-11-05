@@ -19,12 +19,16 @@ LAW_TABLE = (
 )
 
 # Ví dụ ở đây chỉ minh hoạ định dạng, không lấy từ bất kỳ case benchmark nào.
-BASE_RULES = (
-    "\n" + LAW_TABLE + "\n"
-    "Quy tắc:\n"
+CITATION_RULES = (
     "1. Chỉ trích dẫn bằng mã nằm trong ngoặc vuông, dạng [<MÃ_LUẬT>_Dieu<số>] hoặc "
     "[<MÃ_LUẬT>_Dieu<số>_Khoan<số>]; mã viết ngoài ngoặc vuông hoặc ghi 'Điều ... Luật ...' trong văn xuôi không được tính là trích dẫn.\n"
     "2. Mỗi nhận định pháp lý phải đi kèm mã trích dẫn của căn cứ tương ứng.\n"
+)
+
+# Nằm trong khoá cache của B0/B1/B1+ đã chạy: không được đổi một byte nào (có test băm sha256).
+BASE_RULES = (
+    "\n" + LAW_TABLE + "\n"
+    "Quy tắc:\n" + CITATION_RULES +
     "3. Nếu thiếu căn cứ pháp lý hoặc thiếu dữ kiện để kết luận, hãy từ chối bằng abstain=true và nêu lý do trong abstain_reason; "
     "không đoán.\n"
     "4. Chỉ trả về một đối tượng JSON, không kèm giải thích, đúng schema:\n"
@@ -67,4 +71,32 @@ VERIFY_RULES = (
     "Không bịa câu trích; không có câu trích nguyên văn thì dùng not_enough với quote rỗng.\n"
     "Chỉ trả về một đối tượng JSON, đúng schema (index là số thứ tự của mệnh đề, bắt đầu từ 0):\n"
     '{"claims": [{"index": int, "label": str, "quote": str, "source": str}]}\n'
+)
+
+# B2: tranh luận nhiều tác nhân (spec §5 ②). Câu vai trò không được là tiền tố của nhau.
+ROLES["query"] = "Bạn là người viết truy vấn tìm kiếm văn bản luật cho một góc nhìn pháp lý."
+ROLES["agent_general"] = "Bạn là luật sư nhìn tình huống từ Bộ luật Dân sự (luật chung)."
+ROLES["agent_special"] = "Bạn là luật sư nhìn tình huống từ luật chuyên ngành (Thương mại, Lao động, Doanh nghiệp)."
+ROLES["agent_critic"] = "Bạn là người phản biện, tìm dữ kiện còn thiếu và lý do nên từ chối kết luận."
+ROLES["synthesize"] = "Bạn là người tổng hợp các lập luận thành một câu trả lời pháp lý cuối cùng."
+
+# Góc nhìn của từng tác nhân, nối sau ROLES["query"] để ba truy vấn khác nhau (lượt này chưa có chunk).
+QUERY_PERSPECTIVES = {
+    "general": " Góc nhìn: nguyên tắc chung của Bộ luật Dân sự (hợp đồng, nghĩa vụ, bồi thường, lãi suất, thời hiệu).",
+    "special": " Góc nhìn: quy định riêng của luật chuyên ngành (Thương mại, Lao động, Doanh nghiệp) áp dụng cho tình huống.",
+    "critic": " Góc nhìn: các quy định có thể làm đổi kết luận, ngoại lệ, điều kiện áp dụng hoặc dữ kiện cần để kết luận.",
+}
+
+QUERY_RULES = (
+    "\nViết một truy vấn tìm kiếm ngắn (một câu) cho tình huống dưới đây theo góc nhìn trên.\n"
+    'Chỉ trả về một đối tượng JSON, đúng schema:\n{"query": str}\n'
+)
+
+AGENT_RULES = (
+    "\n" + LAW_TABLE + "\n"
+    "Quy tắc:\n" + CITATION_RULES +
+    "3. Chỉ dựa vào các đoạn trích luật được cung cấp và dữ kiện của tình huống.\n"
+    "4. Liệt kê trong missing_facts các dữ kiện còn thiếu để kết luận chắc chắn (rỗng nếu đủ).\n"
+    "5. Chỉ trả về một đối tượng JSON, đúng schema:\n"
+    '{"claims": [{"text": str, "citations": [mã]}], "conclusion": str, "missing_facts": [str]}\n'
 )
