@@ -25,7 +25,9 @@ def find_conflicts(llm, retriever, case, relation, claims, k, store):
         return (), []
     law_ids = frozenset({RELATION_LAW[relation]})
     candidates = [i for i, c in enumerate(claims) if any(x.startswith(GENERAL_LAW + "_") for x in c["citations"])]
-    chunks_of = {i: search_laws(retriever, claims[i]["text"], k, case.event_date, law_ids) for i in candidates}
+    # riêng văn bản mệnh đề thường không kéo được Điều chuyên ngành nào lọt qua bộ lọc luật; kèm câu hỏi thì có
+    chunks_of = {i: search_laws(retriever, f"{case.question} {claims[i]['text']}", k, case.event_date, law_ids)
+                 for i in candidates}
     shown = list({c["chunk_id"]: c for i in candidates for c in chunks_of[i]}.values())
     if not shown:
         return (), []
