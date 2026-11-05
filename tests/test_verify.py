@@ -120,13 +120,28 @@ def test_facts_source_needs_no_citation(tmp_path, store):
     assert verify_claims(make_llm(tmp_path, verify=[reply]), make_case(), claims, store)[0].label == "supported"
 
 
-def test_issue_lines_distinguish_mismatched_quote_from_model_not_enough():
-    claims = ({"text": "a", "citations": ["BLDS2015_Dieu468"]}, {"text": "b", "citations": ["BLDS2015_Dieu468"]},
-              {"text": "c", "citations": ["BLDS2015_Dieu468"]}, {"text": "d", "citations": ["BLDS2015_Dieu468"]})
+REJECTED = "câu trích không được chấp nhận làm bằng chứng cho mệnh đề này"
+
+
+def test_issue_lines_distinguish_rejected_quote_from_model_not_enough():
+    claims = tuple({"text": t, "citations": ["BLDS2015_Dieu468"]} for t in "abcdef")
     lines = issue_lines(claims, (), (ClaimCheck(0, "not_enough", "sai", "BLDS2015_Dieu468", False),
                                      ClaimCheck(1, "not_enough", "", "", False),
                                      ClaimCheck(2, "not_enough", "đúng", "BLDS2015_Dieu468", True),
-                                     ClaimCheck(3, "not_enough", "lấy nhầm", "LTM2005_Dieu306", False)))
-    assert "câu trích không khớp nguyên văn nguồn đã nêu" in lines[0] and "nhãn not_enough" not in lines[0] and "sai" in lines[0]
+                                     ClaimCheck(3, "not_enough", "lấy nhầm", "LTM2005_Dieu306", False),
+                                     ClaimCheck(4, "not_enough", "không nguồn", "", False),
+                                     ClaimCheck(5, "not_enough", "sai", "facts", False)))
+    assert REJECTED in lines[0] and "nhãn not_enough" not in lines[0] and "sai" in lines[0]
     assert "nhãn not_enough" in lines[1] and "nhãn not_enough" in lines[2]
-    assert "LTM2005_Dieu306 không thuộc các Điều mà mệnh đề đã trích" in lines[3] and "không khớp nguyên văn" not in lines[3]
+    assert "LTM2005_Dieu306 không thuộc các Điều mà mệnh đề đã trích" in lines[3]
+    assert "thiếu nguồn" in lines[4] and "không thuộc" not in lines[4] and "không nguồn" in lines[4]
+    assert REJECTED in lines[5]
+    assert not [l for l in lines if "không khớp nguyên văn" in l]
+
+
+def test_issue_lines_do_not_call_true_quote_of_unusable_citation_a_mismatch(tmp_path, store):
+    claims = ({"text": "a", "citations": ["BLDS2015_Dieu468"]},)
+    reply = {"claims": [{"index": 0, "label": "supported", "quote": "không được vượt quá 20%/năm", "source": "BLDS2015_Dieu468"}]}
+    checks = verify_claims(make_llm(tmp_path, verify=[reply]), make_case(event_date="2016-06-01"), claims, store)
+    line = issue_lines(claims, (), checks)[0]
+    assert REJECTED in line and "không khớp nguyên văn" not in line

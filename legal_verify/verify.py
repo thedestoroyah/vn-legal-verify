@@ -135,10 +135,13 @@ def _check_line(claims, c):
     head = f"Mệnh đề {c.index} (\"{claims[c.index]['text']}\"): "
     quoted = f"câu trích: \"{c.quote}\""
     if c.quote and not c.quote_ok:
+        if not c.source:
+            return f"{head}câu trích thiếu nguồn, {quoted}."
         own = {article_key(cid) for cid in claims[c.index]["citations"]}
         if c.source != "facts" and article_key(c.source) not in own:
             return f"{head}nguồn {c.source} không thuộc các Điều mà mệnh đề đã trích, {quoted}."
-        return f"{head}câu trích không khớp nguyên văn nguồn đã nêu, {quoted}."
+        # quote_ok False gộp nhiều lý do (sai nguyên văn, quá ngắn, mã không dùng được) nên không khẳng định lý do nào
+        return f"{head}câu trích không được chấp nhận làm bằng chứng cho mệnh đề này, {quoted}."
     return f"{head}kiểm chứng ra nhãn {c.label}" + (f", {quoted}" if c.quote else "") + "."
 
 
