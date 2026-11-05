@@ -29,7 +29,11 @@ _DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 @dataclass(frozen=True)
 class Case:
-    """Một case benchmark; `split` là None cho tới khi chạy `assign_split`."""
+    """Một case benchmark; `split` là None cho tới khi chạy `assign_split`.
+
+    `acceptable_citations`: mã được phép trích nhưng không bắt buộc (ví dụ Điều BLDS bị gạt đi ở case xung đột);
+    chỉ nới Citation Precision, không tính vào Recall.
+    """
     id: str
     domain: str
     group: str
@@ -45,15 +49,17 @@ class Case:
     reviewer_checked: bool = False
     notes: str = ""
     split: str | None = None
+    acceptable_citations: tuple[str, ...] = ()
 
 
 def load_cases(path):
-    """Đọc file JSONL thành list[Case] (facts và gold_citations đổi về tuple)."""
+    """Đọc file JSONL thành list[Case] (facts, gold_citations, acceptable_citations đổi về tuple; dòng cũ thiếu trường này coi là rỗng)."""
     cases = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         if line.strip():
             d = json.loads(line)
-            cases.append(Case(**{**d, "facts": tuple(d["facts"]), "gold_citations": tuple(d["gold_citations"])}))
+            cases.append(Case(**{**d, "facts": tuple(d["facts"]), "gold_citations": tuple(d["gold_citations"]),
+                                 "acceptable_citations": tuple(d.get("acceptable_citations", ()))}))
     return cases
 
 
@@ -87,6 +93,9 @@ def _check_case(c, store, ids):
         errs.append(f"event_date '{c.event_date}' không phải YYYY-MM-DD")
     missing = [g for g in c.gold_citations if not store.exists(g)]
     errs += [f"mã gold '{g}' không tồn tại" for g in missing]
+    errs += [f"mã acceptable '{a}' không tồn tại" for a in c.acceptable_citations if not store.exists(a)]
+    gold_articles = {article_key(g) for g in c.gold_citations}
+    errs += [f"mã acceptable '{a}' trùng gold" for a in c.acceptable_citations if article_key(a) in gold_articles]
     if not c.gold_citations and c.group != "insufficient":
         errs.append("gold rỗng ở nhóm khác insufficient")
     if c.group == "multi_hop" and len({article_key(g) for g in c.gold_citations}) < 2:
@@ -193,12 +202,14 @@ def _sha(obj):
 
 def fingerprint(c):
     """Băm riêng phần nội dung (đầu vào của agent) và phần nhãn (đáp án) của case."""
+    labels = {"gold_citations": list(c.gold_citations), "acceptable_conclusion": c.acceptable_conclusion,
+              "requires_abstention": c.requires_abstention}
+    if c.acceptable_citations:  # chỉ thêm khi có, để vân tay của case cũ (và điểm đã chấm theo nó) không đổi
+        labels["acceptable_citations"] = list(c.acceptable_citations)
     return {
         "content": _sha({"question": c.question, "facts": list(c.facts), "event_date": c.event_date,
                          "domain": c.domain, "group": c.group}),
-        "labels": _sha({"gold_citations": list(c.gold_citations),
-                        "acceptable_conclusion": c.acceptable_conclusion,
-                        "requires_abstention": c.requires_abstention}),
+        "labels": _sha(labels),
     }
 
 
@@ -245,6 +256,8 @@ def render_md(cases):
     for c in cases:
         facts = "\n".join(f"{i}. {f}" for i, f in enumerate(c.facts, 1))
         gold = ", ".join(f"`{g}`" for g in c.gold_citations) or "(không có)"
+        if c.acceptable_citations:
+            gold += " · được phép trích thêm: " + ", ".join(f"`{a}`" for a in c.acceptable_citations)
         meta = f"{c.domain} · {c.group} · ngày {c.event_date or '—'} · nguồn {c.source}"
         if c.parent_id:
             meta += f" · từ {c.parent_id}"

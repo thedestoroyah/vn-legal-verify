@@ -4,13 +4,14 @@ from legal_verify.qa_bridge import article_key, cited_ids, mean, recall_at
 ERROR_TYPES = ("E1", "E2", "E3", "E4", "E5", "OTHER")
 
 
-def citation_scores(answer_text, gold, store):
+def citation_scores(answer_text, gold, store, acceptable=()):
     """Chấm trích dẫn của văn bản đã render ở cấp Điều.
 
     Args:
         answer_text: kết quả `render(answer)`; chỉ mã trong ngoặc vuông được tính là trích dẫn.
         gold: các mã gold (cấp Khoản hoặc Điều); so sánh bằng `article_key`.
         store: ArticleStore, dùng `exists` để nhận ra mã bịa.
+        acceptable: mã được phép trích thêm; tính là trích đúng cho Precision, không tính vào Recall.
 
     Returns:
         {"cited": khóa Điều không trùng (kể cả mã bịa), "fabricated": mã đúng như đã viết mà kho không có,
@@ -19,10 +20,10 @@ def citation_scores(answer_text, gold, store):
     ids = cited_ids(answer_text)
     cited = list(dict.fromkeys(article_key(i) for i in ids))
     gold_keys = {article_key(g) for g in gold}
-    hits = len(set(cited) & gold_keys)
+    allowed = gold_keys | {article_key(a) for a in acceptable}
     return {"cited": cited, "fabricated": [i for i in ids if not store.exists(i)],
-            "precision": hits / len(cited) if cited else None,
-            "recall": hits / len(gold_keys) if gold_keys else None}
+            "precision": len(set(cited) & allowed) / len(cited) if cited else None,
+            "recall": len(set(cited) & gold_keys) / len(gold_keys) if gold_keys else None}
 
 
 def retrieval_scores(first_retrieval, gold, k):
@@ -66,8 +67,8 @@ def classify_error(case, answer, cit, verdicts, reasoning_correct):
         return "OTHER"
     if cit["fabricated"]:
         return "E1"
-    gold_keys = {article_key(g) for g in case.gold_citations}
-    if any(v.label != "supported" and any(article_key(c) not in gold_keys for c in v.citations) for v in verdicts):
+    allowed = {article_key(g) for g in case.gold_citations + case.acceptable_citations}
+    if any(v.label != "supported" and any(article_key(c) not in allowed for c in v.citations) for v in verdicts):
         return "E2"
     if reasoning_correct is False:
         if case.group == "conflict":

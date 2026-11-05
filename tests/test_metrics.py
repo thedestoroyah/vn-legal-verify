@@ -131,3 +131,19 @@ def test_citation_and_fclaim_means_exclude_must_abstain_rows():
 def test_answered_must_abstain_with_none_judgement_is_wrong_in_selective():
     rows = [score_row(), score_row(requires_abstention=True, answered=True, reasoning_correct=None)]
     assert aggregate(rows)["selective_accuracy"] == 0.5
+
+
+def test_citation_precision_counts_acceptable_but_recall_does_not(store):
+    text = "[BLDS2015_Dieu468] [LTM2005_Dieu306]"
+    plain = citation_scores(text, ("BLDS2015_Dieu468",), store)
+    widened = citation_scores(text, ("BLDS2015_Dieu468",), store, acceptable=("LTM2005_Dieu306_Khoan1",))
+    assert (plain["precision"], plain["recall"]) == (0.5, 1.0)
+    assert (widened["precision"], widened["recall"]) == (1.0, 1.0)
+    assert citation_scores("[LTM2005_Dieu306]", ("BLDS2015_Dieu468",), store, acceptable=("LTM2005_Dieu306",))["recall"] == 0.0
+
+
+def test_classify_error_citing_acceptable_article_is_not_e2():
+    conflict = make_case(group="conflict", domain="thuong_mai", gold_citations=("LTM2005_Dieu306",),
+                         acceptable_citations=("BLDS2015_Dieu357",))
+    verdict = V("not_enough", ("BLDS2015_Dieu357",))
+    assert classify_error(conflict, make_answer(), OK_CIT, (verdict,), False) == "E4"

@@ -5,7 +5,7 @@ import pytest
 from fakes import make_case
 
 from legal_verify import cases as cases_mod
-from legal_verify.cases import (assign_split, distribution, freeze, frozen_violations, load_cases,
+from legal_verify.cases import (assign_split, distribution, fingerprint, freeze, frozen_violations, load_cases,
                                 render_md, save_cases, validate)
 
 
@@ -211,3 +211,26 @@ def test_validate_flags_child_split_different_from_parent(store):
                       source="fact_removal", parent_id="p", split="locked")
     assert any("case cha" in e for e in validate([parent, child], store))
     assert not any("case cha" in e for e in validate([parent, replace(child, split="dev")], store))
+
+
+def test_acceptable_citations_must_exist_and_not_repeat_gold(store):
+    assert has_error(store, "acceptable 'BLDS2015_Dieu9999' không tồn tại", make_case(acceptable_citations=("BLDS2015_Dieu9999",)))
+    assert has_error(store, "trùng gold", make_case(acceptable_citations=("BLDS2015_Dieu468_Khoan1",)))
+    assert not validate([make_case(acceptable_citations=("BLDS2015_Dieu357",))], store)
+
+
+def test_fingerprint_labels_keep_old_value_without_acceptable_and_change_with_it():
+    base = make_case()
+    assert fingerprint(base) == fingerprint(replace(base, acceptable_citations=()))
+    assert fingerprint(base)["labels"] != fingerprint(replace(base, acceptable_citations=("BLDS2015_Dieu357",)))["labels"]
+    assert fingerprint(base)["content"] == fingerprint(replace(base, acceptable_citations=("BLDS2015_Dieu357",)))["content"]
+
+
+def test_acceptable_citations_round_trip_and_old_rows_load(tmp_path):
+    path = tmp_path / "c.jsonl"
+    save_cases([make_case(acceptable_citations=("BLDS2015_Dieu357",))], path)
+    assert load_cases(path)[0].acceptable_citations == ("BLDS2015_Dieu357",)
+    row = json.loads(path.read_text(encoding="utf-8"))
+    del row["acceptable_citations"]
+    path.write_text(json.dumps(row, ensure_ascii=False) + "\n", encoding="utf-8")
+    assert load_cases(path)[0].acceptable_citations == ()
