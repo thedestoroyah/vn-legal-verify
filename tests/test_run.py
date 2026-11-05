@@ -1,5 +1,6 @@
 import json
 from dataclasses import replace
+from types import SimpleNamespace
 
 import pytest
 
@@ -153,3 +154,42 @@ def test_cli_b4_passes_tau_into_trace(cli, tmp_path, monkeypatch, store):
     assert run.main(["--config", "b4", "--split", "dev", "--cases", str(cli[0]), "--tau", "0.6"]) == 0
     row = json.loads((tmp_path / "results" / "dev" / "b4" / "answers.jsonl").read_text(encoding="utf-8"))
     assert row["trace"]["tau"] == 0.6
+
+
+def test_run_stamps_git_sha_in_trace(tmp_path):
+    out = tmp_path / "answers.jsonl"
+    llm = make_llm(tmp_path, answer=[ANSWER_OK])
+    run_cases(DirectPipeline(llm), [make_case(id="a")], out, llm, k=3, git_sha="abc1234")
+    assert json.loads(out.read_text())["trace"]["git_sha"] == "abc1234"
+
+
+def test_cli_reads_git_sha_once_and_passes_it_down(cli, tmp_path, monkeypatch):
+    reads = []
+    monkeypatch.setattr(run, "_git_sha", lambda: reads.append(1) or "abc1234")
+    llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK])
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
+    assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0])]) == 0
+    row = json.loads((tmp_path / "results" / "dev" / "b0" / "answers.jsonl").read_text(encoding="utf-8"))
+    assert row["trace"]["git_sha"] == "abc1234" and reads == [1]
+
+
+def test_git_sha_is_short_head_or_none_without_git(monkeypatch):
+    replies = [SimpleNamespace(returncode=0, stdout="abc1234\n"), SimpleNamespace(returncode=128, stdout=""), FileNotFoundError("git")]
+
+    def fake_run(cmd, **kwargs):
+        assert cmd == ["git", "rev-parse", "--short", "HEAD"] and kwargs["cwd"] == run.qa_bridge.ROOT
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    monkeypatch.setattr(run.subprocess, "run", fake_run)
+    assert [run._git_sha() for _ in range(3)] == ["abc1234", None, None]
+
+
+@pytest.mark.parametrize("tau", ["-0.1", "1.5", "nan"])
+def test_cli_rejects_tau_outside_unit_interval(cli, tau, capsys):
+    cases_file, loaded = cli
+    with pytest.raises(SystemExit) as e:
+        run.main(["--config", "b4", "--split", "dev", "--cases", str(cases_file), f"--tau={tau}"])
+    assert e.value.code == 2 and "--tau" in capsys.readouterr().err and loaded == []
