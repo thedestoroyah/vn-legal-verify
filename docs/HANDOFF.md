@@ -36,7 +36,8 @@
 | `vn-legal-verify/docs/plans/2026-10-21-plan1-foundation-benchmark-scoring.md` | Kế hoạch 1 (12 task), **đã xong toàn bộ** |
 | `vn-legal-verify/data/cases/conflict_candidates.md` | 23 ứng viên cặp xung đột (tác giả đã tick 15) kèm nguyên văn hai Điều |
 | `vn-legal-verify/docs/managements/` | Báo cáo giữa kỳ, báo cáo tuần, file kế hoạch Excel (xem mục 6) |
-| `Đề cương KLTN.md` | Đề cương, đã cập nhật mục 3, 5, 7, 9, 10, 11, 12. File `.docx` chưa sửa |
+| `Đề cương KLTN.md` | Đề cương, đã cập nhật mục 3, 5, 7, 9, 10, 11, 12. Tuỳ chọn, không cần giữ đồng bộ (xem mục 1) |
+| `vn-legal-verify/docs/thesis/chuong2_draft.md` | Bản nháp Chương 2 |
 | `Gemini-Khoá luận tốt nghiệp-20261021-1442.md` | Lịch sử chat Gemini (13k dòng): chọn đề tài, đề cương, góp ý GVHD 23/08 |
 | `legal_reasoning_benchmark/` | Demo PoC cũ, giữ làm tư liệu. **Không dùng kết quả của nó làm kết luận** (xem mục 7) |
 
@@ -185,10 +186,11 @@
   - Prompt của cổng quyết định nhắc gần nguyên văn các ca bẫy.
   - Kiểm trích dẫn chỉ theo số Điều.
   - 20 case do AI sinh và đã dùng để chỉnh prompt.
-- **Bài liên quan:** Nguyen Minh Chi, Mo El-Haj, Nguyen Ha Thanh, Dawn Knight, Paul Rayson. *Cross-Lingual Legal QA for Vietnamese Labour Law: Retrieval, Translation, and Verifier-Guided Correction*. NLLP 2026 at EMNLP 2026, arXiv:2609.27376. Phải trích dẫn và nêu khác biệt trong Chương 2. Trang tóm tắt (tra 05/11): bộ đánh giá song ngữ 231 cặp, truy xuất Anh → Việt, bước sửa tăng bảo toàn trích dẫn 0,022–0,034, các khía cạnh khác không cải thiện đáng tin cậy. Tóm tắt không nói đến tranh luận đa tác nhân hay từ chối, **nhưng chưa đọc toàn văn**: phải đọc trước khi viết rằng bài không có hai thứ đó. Các TODO trong đề cương không cần sửa.
+- **Bài liên quan:** Nguyen Minh Chi, Mo El-Haj, Nguyen Ha Thanh, Dawn Knight, Paul Rayson. *Cross-Lingual Legal QA for Vietnamese Labour Law: Retrieval, Translation, and Verifier-Guided Correction*. NLLP 2026 at EMNLP 2026, arXiv:2609.27376. Phải trích dẫn và nêu khác biệt trong Chương 2. Đã đọc 05/11: phần Method, kết quả sửa và giới hạn; quét toàn văn không thấy tranh luận đa tác nhân hay từ chối trả lời. Tóm tắt nằm ở `docs/thesis/chuong2_draft.md` mục 2.6. Các TODO trong đề cương không cần sửa.
+- **Trích dẫn sai trong đề cương:** tác giả của Self-RAG ghi sai (đúng: Asai, Wu, Wang, Sil, Hajishirzi); lỗi có từ lịch sử chat Gemini và không xuất hiện trong báo cáo đã nộp. 8 tài liệu còn lại trong mục 12 của đề cương đã đối chiếu, chỉ bài NLLP thiếu tên tác giả. **Khi làm danh mục tài liệu tham khảo, lấy từ `chuong2_draft.md`, không chép từ đề cương.**
 - **Kho luật** là bản gốc, chưa cập nhật sửa đổi (LDN 2022, 2025; LTM 2017, 2019, 2025; BLLĐ 2025), và **không có Nghị định**.
 - **API key Gemini cũ** từng ghi cứng trong code (đã gỡ). Tác giả nói sẽ thu hồi trên Google AI Studio.
-- **Chương 2** (trình bày lại phương pháp các bài báo, theo góp ý GVHD 23/08) **chưa viết**; đã dời sang tuần 14, hạn 11/11. Trong `literature review/` chỉ có 2 ảnh, nên phải đọc lại bài gốc (arXiv) khi viết.
+- **Chương 2** (trình bày lại phương pháp các bài báo, theo góp ý GVHD 23/08): **có bản nháp 05/11** ở `docs/thesis/chuong2_draft.md`, viết từ bản PDF arXiv; chờ tác giả đọc và sửa. Bảng 2.5 mô tả B2, B3 theo thiết kế: cập nhật khi cài đặt xong.
 
 ## 8. Việc tiếp theo (theo thứ tự, cập nhật 05/11)
 
