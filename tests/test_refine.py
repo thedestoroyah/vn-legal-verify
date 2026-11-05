@@ -1,0 +1,39 @@
+import json
+
+from fakes import ANSWER_ABSTAIN, ANSWER_OK, chunk, make_case, make_llm
+from legal_verify.pipelines.base import parse_final
+from legal_verify.pipelines.common import SeenArticles, TracingLLM
+from legal_verify.refine import refine
+from legal_verify.verify import Conflict
+
+QUOTE = "không được vượt quá 20%/năm"
+GOOD = {"claims": [{"index": 0, "label": "supported", "quote": QUOTE, "source": "BLDS2015_Dieu468"}]}
+GOOD_LTM = {"claims": [{"index": 0, "label": "supported", "quote": "Bên bị vi phạm có quyền yêu cầu tiền lãi", "source": "LTM2005_Dieu306"}]}
+CHUNKS = [chunk("BLDS2015_Dieu468_Khoan1")]
+
+
+def test_refine_abstained_draft_with_claims_is_not_verified(tmp_path, store):
+    fields = (parse_final(ANSWER_OK)[0], "", True, "thiếu căn cứ")
+    llm = TracingLLM(make_llm(tmp_path))
+    res = refine(llm, make_case(), fields, CHUNKS, store)
+    assert res.rounds == [] and res.revisions == 0 and res.checks == () and res.fields == fields and llm.log == []
+
+
+def test_refine_conflict_triggers_fix_and_json_rounds(tmp_path, store):
+    fix = {**ANSWER_OK, "claims": [{"text": "sửa", "citations": ["LTM2005_Dieu306"]}]}
+    llm = TracingLLM(make_llm(tmp_path, verify=[GOOD, GOOD_LTM], fix=[fix]))
+    seen = SeenArticles()
+    conflict = Conflict(0, "BLDS2015_Dieu357", "luật riêng")
+    calls = []
+
+    def hierarchy(claims):
+        calls.append(claims)
+        return ((conflict,), []) if len(calls) == 1 else ((), [])
+
+    res = refine(llm, make_case(), parse_final(ANSWER_OK), CHUNKS, store, hierarchy=hierarchy, seen=seen)
+    fix_user = llm.log[1]["messages"][1]["content"]
+    assert res.revisions == 1 and len(res.rounds) == 2 and res.fields[0][0]["text"] == "sửa"
+    assert "xung đột với BLDS2015_Dieu357" in fix_user and "Bên chậm trả tiền phải trả lãi." in fix_user
+    assert "Lãi suất tối đa là 20%/năm." in fix_user and ANSWER_OK["conclusion"] in fix_user
+    assert seen.keys() == ("BLDS2015_Dieu468", "BLDS2015_Dieu357", "LTM2005_Dieu306")
+    json.dumps(res.rounds)  # trace phải ghi được xuống JSONL
