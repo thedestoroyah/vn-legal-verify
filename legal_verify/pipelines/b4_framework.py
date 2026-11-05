@@ -50,6 +50,8 @@ def apply_gate(answer, tau):
         return answer
     f, unresolved, missing = gate["f_claim"], gate["conflicts_unresolved"], gate["missing_facts"]
     reasons = []
+    if not answer.claims and not gate["model_abstained"]:
+        reasons.append("Không có mệnh đề để kiểm chứng")  # câu trả lời trần không được qua cổng ở mọi τ
     if f is not None and f < tau:
         reasons.append(f"F_claim {f:.2f} < τ {tau:.2f}")
     if unresolved:
