@@ -323,3 +323,9 @@ def test_cli_k_falls_back_to_flag_or_default_without_record(cli, monkeypatch):
     monkeypatch.setattr(score, "score_answer", lambda case, answer, store, judge, k: seen.append(k) or score_row(case_id=case.id))
     run_cli(cases_file, "--configs", "b0")
     assert seen == [5, 5]
+
+
+def test_score_answer_handles_empty_gold_on_fact_removal_case(tmp_path, store):
+    case = make_case(group="insufficient", requires_abstention=True, gold_citations=())
+    row = score_answer(case, make_answer(), store, make_llm(tmp_path), 5)
+    assert row["error_type"] == "E5" and row["retrieval_recall"] is None and row["citation"]["recall"] is None

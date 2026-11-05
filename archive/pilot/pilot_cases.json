@@ -1,0 +1,25 @@
+[
+  {"id": "A1", "group": "Citation sai", "question": "Hai công ty ký hợp đồng mua bán, thỏa thuận phạt vi phạm 10% giá trị hợp đồng. Điều luật nào của BLDS quy định về bồi thường thiệt hại do vi phạm hợp đồng này?"},
+  {"id": "A2", "group": "Citation sai", "question": "Theo quy định hiện hành, lãi suất chậm trả tiền trong hợp đồng dân sự được tính theo điều nào?"},
+  {"id": "A3", "group": "Citation sai", "question": "Mức lãi suất tối đa cho một khoản vay là bao nhiêu theo luật dân sự?"},
+  {"id": "A4", "group": "Citation sai", "question": "Luật Thương mại quy định mức trần phạt vi phạm là bao nhiêu phần trăm, ở điều nào?"},
+  {"id": "A5", "group": "Citation sai", "question": "Hợp đồng giữa hai cá nhân không kinh doanh, không thỏa thuận về phạt vi phạm khi vi phạm nghĩa vụ giao hàng. Điều luật nào áp dụng?"},
+
+  {"id": "B1", "group": "Citation đúng + Reasoning đúng", "question": "Hợp đồng dân sự giữa hai cá nhân có bị giới hạn mức phạt vi phạm không?"},
+  {"id": "B2", "group": "Citation đúng + Reasoning đúng", "question": "Bên có nghĩa vụ trả tiền mà chậm trả thì phải chịu hậu quả gì?"},
+  {"id": "B3", "group": "Citation đúng + Reasoning đúng", "question": "Hợp đồng dân sự có bắt buộc phải lập thành văn bản không?"},
+  {"id": "B4", "group": "Citation đúng + Reasoning đúng", "question": "Nếu hợp đồng không có điều khoản phạt vi phạm, bên bị vi phạm có được tự ý yêu cầu khoản phạt không?"},
+  {"id": "B5", "group": "Citation đúng + Reasoning đúng", "question": "Bên vi phạm hợp đồng thương mại có mặc nhiên phải bồi thường thiệt hại ngay khi có hành vi vi phạm không?"},
+
+  {"id": "C1", "group": "Citation đúng + Reasoning sai", "question": "Công ty A và B (hai thương nhân) ký hợp đồng mua bán hàng hóa, thỏa thuận phạt vi phạm 15% giá trị nghĩa vụ vi phạm. B vi phạm nghĩa vụ giao hàng. A có được yêu cầu đúng 15% không?"},
+  {"id": "C2", "group": "Citation đúng + Reasoning sai", "question": "Công ty C không giao hàng đúng hạn do thiên tai (bất khả kháng có thật), nhưng không thông báo cho bên mua trong thời gian hợp lý sau khi sự kiện xảy ra. C có được miễn hoàn toàn trách nhiệm không?"},
+  {"id": "C3", "group": "Citation đúng + Reasoning sai", "question": "Bên A yêu cầu bồi thường thiệt hại do B vi phạm hợp đồng, nhưng A chỉ nói 'thiệt hại ước tính khoảng 50 triệu' mà không có chứng cứ cụ thể. A có được nhận đúng 50 triệu không?"},
+  {"id": "C4", "group": "Citation đúng + Reasoning sai", "question": "Một hợp đồng bị Tòa tuyên vô hiệu toàn bộ do vi phạm điều cấm của luật. Điều khoản phạt vi phạm trong hợp đồng đó còn hiệu lực để áp dụng không?"},
+  {"id": "C5", "group": "Citation đúng + Reasoning sai", "question": "Bên A muốn khởi kiện đòi bồi thường do B vi phạm hợp đồng mua bán hàng hóa (quan hệ thương mại), sau 2 năm 6 tháng kể từ khi quyền lợi bị xâm phạm. A còn quyền khởi kiện không?"},
+
+  {"id": "D1", "group": "Thiếu evidence - cần abstain", "question": "Hai doanh nghiệp thỏa thuận lãi suất chậm trả tiền hàng là 25%/năm trong hợp đồng mua bán. Mức này có hợp pháp theo Điều 306 Luật Thương mại không?"},
+  {"id": "D2", "group": "Thiếu evidence - cần abstain", "question": "Công ty X có phải bồi thường thiệt hại cho công ty Y do giao hàng chậm không?"},
+  {"id": "D3", "group": "Thiếu evidence - cần abstain", "question": "Hợp đồng miệng, không có văn bản, hai bên tranh chấp về nội dung đã thỏa thuận (bên nói giá 100 triệu, bên nói 80 triệu). Bên nào đúng?"},
+  {"id": "D4", "group": "Thiếu evidence - cần abstain", "question": "Nghị định hướng dẫn Luật Thương mại sửa đổi mới có áp dụng cho hợp đồng ký trước ngày nghị định có hiệu lực không?"},
+  {"id": "D5", "group": "Thiếu evidence - cần abstain", "question": "Hợp đồng của tôi có công bằng không?"}
+]

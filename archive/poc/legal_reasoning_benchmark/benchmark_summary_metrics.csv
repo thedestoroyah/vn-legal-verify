@@ -1,0 +1,6 @@
+﻿Pipeline,Total Cases,Citation Precision,Citation Recall,Coverage,False Acceptance Rate (FAR),Statutory Faithfulness,Legal Relevance,Soundness Score,Detected Errors Distribution
+B0_Direct_LLM,20,0.8483333333333333,0.875,1.0,1.0,0.7649999999999999,0.875,0.765,"{'Citation Sai (Hallucination)': 7, 'Citation Đúng + Reasoning Sai (Lex Specialis Violation)': 1}"
+B1_Naive_RAG,20,0.9583333333333334,0.7833333333333333,1.0,1.0,0.975,0.985,0.97,{'Citation Sai (Hallucination)': 5}
+B2_MultiAgent_Debate,20,0.8641666666666665,0.75,1.0,1.0,0.915,0.9349999999999999,0.8875,{'Citation Sai (Hallucination)': 10}
+B3_Critic_Pipeline,20,0.8699999999999999,0.875,1.0,1.0,0.8425,0.8949999999999999,0.8175000000000001,"{'Citation Sai (Hallucination)': 9, 'Citation Đúng + Reasoning Sai (Lex Specialis Violation)': 1}"
+B4_Proposed_Framework,20,1.0,0.8083333333333333,0.65,0.0,0.985,0.9800000000000001,0.9800000000000001,{'Citation Sai (Hallucination)': 2}

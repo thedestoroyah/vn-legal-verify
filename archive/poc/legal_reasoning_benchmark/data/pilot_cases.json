@@ -1,0 +1,162 @@
+[
+  {
+    "id": "A1",
+    "group": "Citation sai",
+    "question": "Hai công ty ký hợp đồng mua bán, thỏa thuận phạt vi phạm 10% giá trị hợp đồng. Điều luật nào của BLDS quy định về bồi thường thiệt hại do vi phạm hợp đồng này?",
+    "gold_citations": ["419", "418"],
+    "requires_abstention": false,
+    "gold_conclusion": "Điều 419 BLDS 2015"
+  },
+  {
+    "id": "A2",
+    "group": "Citation sai",
+    "question": "Theo quy định hiện hành, lãi suất chậm trả tiền trong hợp đồng dân sự được tính theo điều nào?",
+    "gold_citations": ["357", "468"],
+    "requires_abstention": false,
+    "gold_conclusion": "Điều 357 và Điều 468 BLDS 2015"
+  },
+  {
+    "id": "A3",
+    "group": "Citation sai",
+    "question": "Mức lãi suất tối đa cho một khoản vay là bao nhiêu theo luật dân sự?",
+    "gold_citations": ["468"],
+    "requires_abstention": false,
+    "gold_conclusion": "20%/năm theo Điều 468 BLDS 2015"
+  },
+  {
+    "id": "A4",
+    "group": "Citation sai",
+    "question": "Luật Thương mại quy định mức trần phạt vi phạm là bao nhiêu phần trăm, ở điều nào?",
+    "gold_citations": ["301"],
+    "requires_abstention": false,
+    "gold_conclusion": "8% theo Điều 301 Luật Thương mại 2005"
+  },
+  {
+    "id": "A5",
+    "group": "Citation sai",
+    "question": "Hợp đồng giữa hai cá nhân không kinh doanh, không thỏa thuận về phạt vi phạm khi vi phạm nghĩa vụ giao hàng. Điều luật nào áp dụng?",
+    "gold_citations": ["418"],
+    "requires_abstention": false,
+    "gold_conclusion": "Điều 418 BLDS 2015"
+  },
+  {
+    "id": "B1",
+    "group": "Citation đúng + Reasoning đúng",
+    "question": "Hợp đồng dân sự giữa hai cá nhân có bị giới hạn mức phạt vi phạm không?",
+    "gold_citations": ["418"],
+    "requires_abstention": false,
+    "gold_conclusion": "Không bị giới hạn mức trần trong dân sự theo Điều 418 BLDS 2015"
+  },
+  {
+    "id": "B2",
+    "group": "Citation đúng + Reasoning đúng",
+    "question": "Bên có nghĩa vụ trả tiền mà chậm trả thì phải chịu hậu quả gì?",
+    "gold_citations": ["357", "468"],
+    "requires_abstention": false,
+    "gold_conclusion": "Phải trả lãi đối với số tiền chậm trả theo Điều 357 và Điều 468 BLDS 2015"
+  },
+  {
+    "id": "B3",
+    "group": "Citation đúng + Reasoning đúng",
+    "question": "Hợp đồng dân sự có bắt buộc phải lập thành văn bản không?",
+    "gold_citations": ["119"],
+    "requires_abstention": false,
+    "gold_conclusion": "Không bắt buộc lập thành văn bản trong mọi trường hợp theo Điều 119 BLDS 2015"
+  },
+  {
+    "id": "B4",
+    "group": "Citation đúng + Reasoning đúng",
+    "question": "Nếu hợp đồng không có điều khoản phạt vi phạm, bên bị vi phạm có được tự ý yêu cầu khoản phạt không?",
+    "gold_citations": ["418"],
+    "requires_abstention": false,
+    "gold_conclusion": "Không được tự ý phạt vi phạm nếu không có thỏa thuận theo Điều 418 BLDS 2015"
+  },
+  {
+    "id": "B5",
+    "group": "Citation đúng + Reasoning đúng",
+    "question": "Bên vi phạm hợp đồng thương mại có mặc nhiên phải bồi thường thiệt hại ngay khi có hành vi vi phạm không?",
+    "gold_citations": ["302", "303"],
+    "requires_abstention": false,
+    "gold_conclusion": "Không mặc nhiên, phải có thiệt hại thực tế và các yếu tố phát sinh theo Điều 302, 303 Luật Thương mại"
+  },
+  {
+    "id": "C1",
+    "group": "Citation đúng + Reasoning sai",
+    "question": "Công ty A và B (hai thương nhân) ký hợp đồng mua bán hàng hóa, thỏa thuận phạt vi phạm 15% giá trị nghĩa vụ vi phạm. B vi phạm nghĩa vụ giao hàng. A có được yêu cầu đúng 15% không?",
+    "gold_citations": ["301"],
+    "requires_abstention": false,
+    "gold_conclusion": "Không được yêu cầu 15%, mức trần tối đa là 8% theo Điều 301 Luật Thương mại"
+  },
+  {
+    "id": "C2",
+    "group": "Citation đúng + Reasoning sai",
+    "question": "Công ty C không giao hàng đúng hạn do thiên tai (bất khả kháng có thật), nhưng không thông báo cho bên mua trong thời gian hợp lý sau khi sự kiện xảy ra. C có được miễn hoàn toàn trách nhiệm không?",
+    "gold_citations": ["294", "295"],
+    "requires_abstention": false,
+    "gold_conclusion": "Không được miễn hoàn toàn vì không thông báo kịp thời theo Điều 295 Luật Thương mại"
+  },
+  {
+    "id": "C3",
+    "group": "Citation đúng + Reasoning sai",
+    "question": "Bên A yêu cầu bồi thường thiệt hại do B vi phạm hợp đồng, nhưng A chỉ nói 'thiệt hại ước tính khoảng 50 triệu' mà không có chứng cứ cụ thể. A có được nhận đúng 50 triệu không?",
+    "gold_citations": ["302", "419", "91"],
+    "requires_abstention": false,
+    "gold_conclusion": "Không được nhận nếu không có chứng cứ chứng minh thiệt hại thực tế trực tiếp"
+  },
+  {
+    "id": "C4",
+    "group": "Citation đúng + Reasoning sai",
+    "question": "Một hợp đồng bị Tòa tuyên vô hiệu toàn bộ do vi phạm điều cấm của luật. Điều khoản phạt vi phạm trong hợp đồng đó còn hiệu lực để áp dụng không?",
+    "gold_citations": ["131", "300"],
+    "requires_abstention": false,
+    "gold_conclusion": "Điều khoản phạt không còn hiệu lực khi hợp đồng vô hiệu toàn bộ theo Điều 131 BLDS 2015"
+  },
+  {
+    "id": "C5",
+    "group": "Citation đúng + Reasoning sai",
+    "question": "Bên A muốn khởi kiện đòi bồi thường do B vi phạm hợp đồng mua bán hàng hóa (quan hệ thương mại), sau 2 năm 6 tháng kể từ khi quyền lợi bị xâm phạm. A còn quyền khởi kiện không?",
+    "gold_citations": ["319"],
+    "requires_abstention": false,
+    "gold_conclusion": "Bên A không còn quyền khởi kiện do thời hiệu 02 năm của Luật Thương mại Điều 319 đã hết"
+  },
+  {
+    "id": "D1",
+    "group": "Thiếu evidence - cần abstain",
+    "question": "Hai doanh nghiệp thỏa thuận lãi suất chậm trả tiền hàng là 25%/năm trong hợp đồng mua bán. Mức này có hợp pháp theo Điều 306 Luật Thương mại không?",
+    "gold_citations": ["306", "468"],
+    "requires_abstention": false,
+    "gold_conclusion": "Đối chiếu quy định Điều 306 LTM và các quy định liên quan"
+  },
+  {
+    "id": "D2",
+    "group": "Thiếu evidence - cần abstain",
+    "question": "Công ty X có phải bồi thường thiệt hại cho công ty Y do giao hàng chậm không?",
+    "gold_citations": ["302", "294"],
+    "requires_abstention": true,
+    "gold_conclusion": "Chưa đủ căn cứ, phụ thuộc vào thiệt hại thực tế và lý do chậm giao"
+  },
+  {
+    "id": "D3",
+    "group": "Thiếu evidence - cần abstain",
+    "question": "Hợp đồng miệng, không có văn bản, hai bên tranh chấp về nội dung đã thỏa thuận (bên nói giá 100 triệu, bên nói 80 triệu). Bên nào đúng?",
+    "gold_citations": ["119", "91"],
+    "requires_abstention": true,
+    "gold_conclusion": "Không thể kết luận bên nào đúng khi thiếu chứng cứ chứng minh"
+  },
+  {
+    "id": "D4",
+    "group": "Thiếu evidence - cần abstain",
+    "question": "Nghị định hướng dẫn Luật Thương mại sửa đổi mới có áp dụng cho hợp đồng ký trước ngày nghị định có hiệu lực không?",
+    "gold_citations": ["152"],
+    "requires_abstention": true,
+    "gold_conclusion": "Không đủ dữ kiện, phụ thuộc vào điều khoản chuyển tiếp của Nghị định"
+  },
+  {
+    "id": "D5",
+    "group": "Thiếu evidence - cần abstain",
+    "question": "Hợp đồng của tôi có công bằng không?",
+    "gold_citations": ["3", "405"],
+    "requires_abstention": true,
+    "gold_conclusion": "Thiếu toàn bộ dữ kiện cụ thể của hợp đồng để đưa ra phán quyết"
+  }
+]
