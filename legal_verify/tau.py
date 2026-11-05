@@ -69,7 +69,7 @@ def _derive_cmd(args, taus):
         out = tag_dir / name
         out.mkdir(parents=True, exist_ok=True)
         if (out / "scores.jsonl").exists():
-            print(f"Cảnh báo: {out}/scores.jsonl đã có; các dòng cũ sẽ được tái sử dụng nếu answers đã đổi (không tự xoá).", file=sys.stderr)
+            print(f"Cảnh báo: {out}/scores.jsonl đã có; dòng cũ LUÔN được dùng lại, không so nội dung answers; xoá scores.jsonl hoặc dùng --tag mới nếu muốn chấm lại.", file=sys.stderr)
         (out / "answers.jsonl").write_text("".join(json.dumps(a.to_dict(), ensure_ascii=False) + "\n" for a in derive(answers, t)), encoding="utf-8")
         names.append(name)
     print(shlex.join(["python", "-m", "legal_verify.score", "--split", "dev", "--tag", args.tag, "--configs", ",".join(names)]))

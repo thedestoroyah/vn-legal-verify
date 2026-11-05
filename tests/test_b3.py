@@ -88,3 +88,9 @@ def test_b3_bracketed_citation_passes_check_and_reaches_nli(tmp_path, store):
     assert a.claims[0]["citations"] == ["BLDS2015_Dieu468"] and "[[" not in render(a)
     raw = replace(a, claims=tuple(ANSWER_OK_BRACKETED["claims"]))
     assert cited_ids(render(a)) == cited_ids(render(raw)) == ["BLDS2015_Dieu468"]
+
+
+def test_b3_rate_limit_during_fix_propagates(tmp_path, store):
+    llm = make_llm(tmp_path, answer=[ANSWER_OK], verify=[BAD], fix=[RAISE_RATE_LIMIT])
+    with pytest.raises(openai.RateLimitError):
+        pipeline(llm, store).run(make_case())
