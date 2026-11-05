@@ -71,3 +71,13 @@ def test_issue_lines_cover_all_issue_kinds():
                         (ClaimCheck(0, "supported", "q", "facts", True), ClaimCheck(1, "contradicted", "q", "facts", True)),
                         (Conflict(1, "LTM2005_Dieu306", "luật riêng"),))
     assert len(lines) == 3 and "X_Dieu1" in lines[0] and "contradicted" in lines[1] and "LTM2005_Dieu306" in lines[2]
+
+
+def test_verify_claims_min_quote_chars_downgrades_short_quote(monkeypatch, tmp_path, store):
+    from legal_verify.scoring import judge
+    claims = ({"text": "a", "citations": ["BLDS2015_Dieu468"]},)
+    reply = {"claims": [{"index": 0, "label": "supported", "quote": "20%/năm", "source": "BLDS2015_Dieu468"}]}
+    assert verify_claims(make_llm(tmp_path / "a", verify=[reply]), make_case(), claims, store)[0].label == "supported"
+    monkeypatch.setattr(judge, "MIN_QUOTE_CHARS", 10)
+    got = verify_claims(make_llm(tmp_path / "b", verify=[reply]), make_case(), claims, store)[0]
+    assert (got.label, got.quote_ok) == ("not_enough", False)
