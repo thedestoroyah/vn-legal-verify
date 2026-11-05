@@ -113,6 +113,7 @@ B1+ được thêm (so với đề cương) vì H2 so sánh kiểm chứng bằn
 - *Tầng trích dẫn (code, không LLM)*: (luật, Điều, Khoản) có tồn tại không; văn bản có hiệu lực tại ngày xảy ra không. Bắt E1 (bịa) và E2 (dẫn sai).
 - *Tầng mệnh đề (LLM làm NLI, một lượt cho cả bản nháp)*: mệnh đề quy tắc đối chiếu toàn văn Điều được tra; mệnh đề dữ kiện đối chiếu đề bài. Nhãn: được hỗ trợ / mâu thuẫn / không đủ. **LLM bắt buộc trích nguyên văn câu bằng chứng; code kiểm câu trích có thật trong Điều/đề bài** (không có thì nhãn bị hạ xuống "không đủ").
 - Lý do dùng LLM-NLI thay model NLI local: model NLI đa ngôn ngữ cỡ nhỏ yếu với văn bản luật tiếng Việt và giới hạn 512 token trong khi nhiều Điều dài hơn.
+- *Cập nhật 06/11/2026 (tác giả chốt):* bản cài không có trường loại mệnh đề như ② nêu và `conclusion` không đi qua NLI. Phát lại trên 16 câu của B3 (6 sai, 10 đúng): prompt cũ thêm kết luận bắt 1/6, báo nhầm 3/10; prompt mới thêm kết luận 1/6, 1/10; prompt mới không thêm kết luận 1/6, 0/10. Cùng prompt tách mệnh đề, Gemini bắt 1/4 câu sai có chấm mệnh đề, DeepSeek 3/4 (nhãn đúng/sai cũng do DeepSeek chấm nên không độc lập hẳn). Vì vậy giữ Gemini cho ③, dùng prompt phân biệt mệnh đề nêu quy định với mệnh đề áp dụng, không đưa kết luận vào NLI; không dùng DeepSeek cho ③ vì trái §7. Phải khai giới hạn này trong khoá luận.
 
 ④ **Kiểm thứ bậc luật (lex specialis).**
 - Bảng thứ bậc ở cấp văn bản: BLDS là luật chung; LTM/LDN/BLLĐ là luật chuyên ngành cho quan hệ tương ứng (căn cứ Điều 4 BLDS 2015, Điều 4 LTM 2005).
@@ -190,6 +191,8 @@ Tuỳ chọn, không bắt buộc: đề cương đã xong vai trò trình bày 
 | 01/01 – 23/01/2027 | Viết báo cáo, biểu đồ, Turnitin, đóng gói mã, slide. |
 
 Lịch này trễ ~1 tháng so với bảng tiến độ đề cương; đổi lại không phải xây lại hạ tầng.
+
+**Cập nhật 06/11/2026:** bộ test và B2–B4 đã xong sớm, nên lịch còn lại theo báo cáo tuần 02/11–08/11: đến 25/11 chỉnh và đo trên dev, chấm tay, hoàn thiện Chương 2; tuần 17 (26/11–02/12) chạy tập khoá; tuần 18–19 chấm và phân tích; tuần 20–21 dự phòng; từ 31/12 viết như cũ.
 
 ## 11. Điểm còn mở
 
