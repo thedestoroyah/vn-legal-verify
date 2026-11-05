@@ -37,3 +37,10 @@ def test_refine_conflict_triggers_fix_and_json_rounds(tmp_path, store):
     assert "Lãi suất tối đa là 20%/năm." in fix_user and ANSWER_OK["conclusion"] in fix_user
     assert seen.keys() == ("BLDS2015_Dieu468", "BLDS2015_Dieu357", "LTM2005_Dieu306")
     json.dumps(res.rounds)  # trace phải ghi được xuống JSONL
+
+
+def test_refine_seen_skips_articles_of_law_not_in_force(tmp_path, store):
+    llm = TracingLLM(make_llm(tmp_path, verify=[{"claims": []}]))
+    seen = SeenArticles()
+    refine(llm, make_case(event_date="2016-06-01"), parse_final(ANSWER_OK), [], store, max_revisions=0, seen=seen)
+    assert seen.keys() == ()
