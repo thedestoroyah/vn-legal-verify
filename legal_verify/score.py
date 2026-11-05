@@ -292,6 +292,7 @@ def main(argv=None):
             judge_models, main_models = _write_summary(tag_dir / config, answers, judge_name, sha, labels)
             _warn_mixed("scores.jsonl của config", "phiên bản giám khảo", config, judge_models)
             _warn_mixed("answers của config", "model chính", config, main_models)
+            _warn_mixed("answers của config", "git_sha", config, sorted({a.trace.get("git_sha") or "không rõ" for a in answers}))
         write_summary_md(tag_dir, [c for c in configs if (tag_dir / c / "summary.json").exists()])
     print(f"calls={judge.calls} requests={judge.requests}")
     return 3 if stopped else 0
