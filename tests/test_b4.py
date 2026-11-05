@@ -131,3 +131,21 @@ def test_registry_has_all_configs_and_store_guard(tmp_path):
 def test_build_pipeline_sets_b4_flags_and_tau(tmp_path, store):
     p = build_pipeline("b4_no_hierarchy", make_llm(tmp_path), FakeRetriever(), 3, store, 0.6)
     assert (p.name, p.k, p.tau, p.hierarchy, p.debate, p.verify, p.gate) == ("b4_no_hierarchy", 3, 0.6, False, True, True, True)
+
+
+@pytest.mark.parametrize("f_claim", [0.0, None])
+def test_apply_gate_refuses_answer_without_claims(f_claim):
+    g = {"f_claim": f_claim, "conflicts_unresolved": 0, "missing_facts": [], "model_abstained": False}
+    a = apply_gate(make_answer(claims=(), trace={"gate": g}), 0.0)
+    assert a.abstained and a.abstain_reason == "Không có mệnh đề để kiểm chứng"
+    own = apply_gate(make_answer(claims=(), abstained=True, abstain_reason="thiếu ngày",
+                                 trace={"gate": {**g, "model_abstained": True}}), 0.0)
+    assert own.abstain_reason == "thiếu ngày"
+
+
+def test_b4_abstains_when_synthesis_returns_no_claims(tmp_path, store):
+    empty = {**ANSWER_OK, "claims": []}
+    llm = make_llm(tmp_path, analyze=[ANALYSIS_CIVIL], query=[Q, Q, Q], agent_general=[POS, POS], agent_special=[POS, POS],
+                   agent_critic=[POS, POS], synthesize=[empty])
+    a = FrameworkPipeline(llm, FakeRetriever([[], [], [], []]), store, tau=0.0).run(make_case())
+    assert a.abstained and a.abstain_reason == "Không có mệnh đề để kiểm chứng"
