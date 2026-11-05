@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 from legal_verify.pipelines.base import case_prompt, format_context, parse_final
 from legal_verify.pipelines.common import RELATION_LAW, canonical_query, search_laws
-from legal_verify.prompts import AGENT_RULES, BASE_RULES, CRITIC_RULES, QUERY_PERSPECTIVES, QUERY_RULES, ROLES
+from legal_verify.prompts import AGENT_RULES, BASE_RULES, CRITIC_RULES, QUERY_PERSPECTIVES, QUERY_RULES, ROLES, ROUND2_TASK
 
 AGENTS = ("general", "special", "critic")
 DEFAULT_LAWS = {"general": frozenset({"BLDS2015"}), "special": frozenset({"LTM2005", "LDN2020", "BLLD2019"}),
@@ -53,9 +53,12 @@ def _stance(agent, position):
     return json.dumps(shown, ensure_ascii=False)
 
 
-def _others_block(round1, agent):
+def _round2_block(round1, agent):
+    """Phần thêm vào user prompt vòng 2: lập trường vòng 1 của chính `agent` (nếu có), của hai tác nhân kia, rồi câu nhiệm vụ."""
+    own = f"Lập trường vòng 1 của bạn:\n{_stance(agent, round1[agent])}\n\n" if agent in round1 else ""
     lines = [f"- {a}: {_stance(a, round1[a])}" for a in AGENTS if a != agent and a in round1]
-    return "Lập trường vòng 1 của các tác nhân khác:\n" + ("\n".join(lines) if lines else "(không có)")
+    others = "\n".join(lines) if lines else "(không có)"
+    return f"{own}Lập trường vòng 1 của các tác nhân khác:\n{others}\n\n{ROUND2_TASK}"
 
 
 def _missing_facts(*positions):
@@ -94,7 +97,7 @@ def debate(llm, retriever, case, k, analysis=None):
         return _ask(llm, AGENT_SYSTEM[agent], context + "\n\n" + base + extra)
 
     round1 = {a: p for a in AGENTS if (p := position(a)) is not None}
-    round2 = {a: p for a in AGENTS if (p := position(a, "\n\n" + _others_block(round1, a))) is not None}
+    round2 = {a: p for a in AGENTS if (p := position(a, "\n\n" + _round2_block(round1, a))) is not None}
     latest = {a: round2.get(a, round1.get(a)) for a in AGENTS}
     stances = "\n".join(f"- {a}: {_stance(a, p)}" for a, p in latest.items() if p is not None)
     user = (format_context(chunks) if chunks else NO_CONTEXT) + "\n\n" + base + "\n\nLập trường của các tác nhân:\n" + stances

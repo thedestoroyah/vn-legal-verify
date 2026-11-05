@@ -135,3 +135,30 @@ def test_debate_stray_missing_facts_of_other_agents_never_reach_any_prompt(tmp_p
     stray = {**POS, "missing_facts": ["DỮ_KIỆN_LẠC"]}
     llm, res = _critic_debate(tmp_path, [POS, POS], general=(stray, stray))
     assert "DỮ_KIỆN_LẠC" not in json.dumps([m for _, m in llm.client.seen], ensure_ascii=False) and res.missing_facts == ()
+
+
+def _stance_of(text):
+    return {"claims": [{"text": text, "citations": []}], "conclusion": "k"}
+
+
+def test_debate_round2_prompt_has_own_stance_others_and_neutral_task(tmp_path):
+    from legal_verify.prompts import ROUND2_TASK
+    llm = make_llm(tmp_path, query=[Q, Q, Q], agent_general=[_stance_of("LẬP_TRƯỜNG_G"), POS],
+                   agent_special=[_stance_of("LẬP_TRƯỜNG_S"), POS], agent_critic=[_stance_of("LẬP_TRƯỜNG_C"), POS],
+                   synthesize=[ANSWER_OK])
+    debate(llm, FakeRetriever([[], [], []]), make_case(), 5)
+    assert llm.requests == 10
+    first, second = [m[1]["content"] for role, m in llm.client.seen if role == "agent_general"]
+    assert "LẬP_TRƯỜNG" not in first and ROUND2_TASK not in first
+    own, others = second.index("Lập trường vòng 1 của bạn"), second.index("Lập trường vòng 1 của các tác nhân khác")
+    assert own < second.index("LẬP_TRƯỜNG_G") < others < second.index("LẬP_TRƯỜNG_S") < second.index("LẬP_TRƯỜNG_C")
+    assert second.endswith(ROUND2_TASK)
+    assert "giữ hoặc sửa" in ROUND2_TASK and "chỗ thay đổi" in ROUND2_TASK and "chưa chắc nằm trong" in ROUND2_TASK
+
+
+def test_debate_round2_omits_own_block_when_own_round1_failed(tmp_path):
+    llm = make_llm(tmp_path, query=[Q, Q, Q], agent_general=["x", "y", POS], agent_special=[POS, POS], agent_critic=[POS, POS],
+                   synthesize=[ANSWER_OK])
+    debate(llm, FakeRetriever([[], [], []]), make_case(), 5)
+    user = [m[1]["content"] for role, m in llm.client.seen if role == "agent_general"][-1]
+    assert "Lập trường vòng 1 của bạn" not in user and "Lập trường vòng 1 của các tác nhân khác" in user
