@@ -183,7 +183,7 @@ const st = (t, kind) => ({ text: t, options: { bold: true, color: STATUS[kind][0
     showTitle: true, title: "Số case theo luật và nhóm", titleFontSize: 13, titleColor: C.navy, titleFontFace: FONT,
   });
   text(s, "Tập dev 28 case, tập khoá 122 case; case con luôn cùng tập với case cha.", 0.6, 6.2, 6.6, 0.4, { size: 12, italic: true, color: C.gray });
-  const tiles = [["30", "một bước"], ["40", "nhiều bước"], ["40", "xung đột (22 cặp)"], ["40", "thiếu căn cứ"]];
+  const tiles = [["30", "một bước"], ["40", "nhiều bước"], ["40", "xung đột (21 cặp)"], ["40", "thiếu căn cứ"]];
   tiles.forEach(([n, d], i) => {
     const x = 7.5 + (i % 2) * 2.6, y = 1.6 + Math.floor(i / 2) * 1.15;
     card(s, x, y, 2.45, 1.02, { fill: C.greenBg, line: C.green });
@@ -198,7 +198,7 @@ const st = (t, kind) => ({ text: t, options: { bold: true, color: STATUS[kind][0
     "Đóng băng lần 1 trước khi xem kết quả B2–B4; vân tay 82 case cũ không đổi",
     "Người học Luật kiểm sau cùng; case không đạt ghi lý do loại",
   ], 12), { x: 7.65, y: 4.42, w: 4.9, h: 2.3, fontFace: FONT, valign: "top", margin: 0.05, isTextBox: true });
-  s.addNotes("Kết quả thứ hai là bộ dữ liệu kiểm thử, hiện đủ 150 case: 30 một bước, 40 nhiều bước, 40 xung đột trên 22 cặp quy định và 40 thiếu căn cứ. Em và người học Luật đã duyệt cả 150. Em mở rộng từ 102 lên 150 case vì với 18 case thiếu căn cứ trong tập khoá, sai số 95 phần trăm của một tỉ lệ khoảng cộng trừ 21 phần trăm, quá lớn để so sánh; sau mở rộng còn khoảng cộng trừ 14. Để giữ khách quan, nháp case mới do một tác nhân AI ở ngữ cảnh riêng soạn và bị cấm đọc kết quả cũng như prompt. Tập khoá được đóng băng lần đầu trước khi em xem kết quả B2 đến B4, và khi đóng băng lại, em kiểm bằng code rằng vân tay của 82 case cũ không đổi.");
+  s.addNotes("Kết quả thứ hai là bộ dữ liệu kiểm thử, hiện đủ 150 case: 30 một bước, 40 nhiều bước, 40 xung đột trên 21 cặp quy định và 40 thiếu căn cứ. Em và người học Luật đã duyệt cả 150. Em mở rộng từ 102 lên 150 case vì với 18 case thiếu căn cứ trong tập khoá, sai số 95 phần trăm của một tỉ lệ khoảng cộng trừ 21 phần trăm, quá lớn để so sánh; sau mở rộng còn khoảng cộng trừ 14. Để giữ khách quan, nháp case mới do một tác nhân AI ở ngữ cảnh riêng soạn và bị cấm đọc kết quả cũng như prompt. Tập khoá được đóng băng lần đầu trước khi em xem kết quả B2 đến B4, và khi đóng băng lại, em kiểm bằng code rằng vân tay của 82 case cũ không đổi.");
 }
 
 // ---------- 5. Kết quả 3: Kết quả dev ----------
