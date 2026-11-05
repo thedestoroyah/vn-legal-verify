@@ -88,6 +88,8 @@ Cách KLTN gọi vào `vn-legal-qa` (cài editable, thêm vào `sys.path`, hay c
 
 Ablation: B4 bỏ lần lượt ②, ③⑤, ④, ⑥.
 
+Cột "~lượt LLM/case" là ước lượng ban đầu. Đo thực tế trên 20 case dev (tag `dev-v2`, commit `b1f77f4`, tính cả lượt trúng cache): B0 1,05; B1 1; B1+ 3; B2 10 (3 viết truy vấn + 6 tác nhân + 1 tổng hợp); B3 1,8 (1–2, không case nào cần sửa); B4 13 (11–19).
+
 B1+ được thêm (so với đề cương) vì H2 so sánh kiểm chứng bằng tool với "tự phản chiếu nội tại" mà ma trận cũ không có cấu hình nào đại diện, và để đáp ứng góp ý GVHD 23/8/2026 ("chạy từng baseline Self-RAG, CRAG, CRITIC, Multi-Agent").
 
 **Ràng buộc chung cho mọi cấu hình**
@@ -123,6 +125,7 @@ B1+ được thêm (so với đề cương) vì H2 so sánh kiểm chứng bằn
 - F_claim = tỉ lệ mệnh đề được hỗ trợ.
 - **Trả lời** khi F_claim ≥ τ, không còn xung đột thứ bậc chưa giải quyết, và Agent Phản biện không còn chỉ ra dữ kiện quyết định bị thiếu. Ngược lại → **từ chối** kèm lý do và hướng dẫn có điều kiện ("nếu … thì …").
 - τ chọn trên tập dev; báo cáo đường cong độ phủ–độ chính xác theo τ.
+- **τ = 0,7** (tác giả chốt trên tập dev `dev-v2`). Quy tắc chọn: `overall` cao nhất, hoà thì lấy τ nhỏ hơn, với `overall` = (số ca trả lời được đã trả lời đúng + số ca phải từ chối đã từ chối) / n. Trên dev, τ từ 0,7 đến 1,0 cho kết quả như nhau (`overall` 0,75) và đường cong chỉ đổi ở một case, nên giá trị này ít tín hiệu; khi báo cáo phải nêu rõ.
 
 Chi tiết prompt, schema JSON, cách gộp nhãn NLI, giá trị k để builder quyết định trong khuôn khổ trên.
 
