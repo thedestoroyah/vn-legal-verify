@@ -1,5 +1,5 @@
 """B4: khung kiểm chứng đa tác nhân đầy đủ (① phân tích, ② tranh luận, ③④⑤ kiểm chứng + sửa, ⑥ cổng quyết định)."""
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 from legal_verify import debate as debate_engine
 from legal_verify.hierarchy import find_conflicts
@@ -109,6 +109,7 @@ class FrameworkPipeline:
             conflicts, shown = hierarchy(fields[0])
             seen.add_chunks(shown)
             seen.add_ids([c.special_citation for c in conflicts], self.store)
+            trace["conflicts"] = [asdict(c) for c in conflicts]
         claims, conclusion, abstained, reason = fields
         trace["gate"] = {"f_claim": f_claim, "conflicts_unresolved": len(conflicts), "missing_facts": list(missing),
                          "model_abstained": abstained}

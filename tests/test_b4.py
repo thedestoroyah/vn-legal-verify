@@ -182,3 +182,39 @@ def test_b4_passes_gate_when_critic_resolves_missing_facts_in_round2(tmp_path, s
                    agent_critic=[CRIT, POS], synthesize=[ANSWER_OK], verify=[GOOD])
     a = FrameworkPipeline(llm, FakeRetriever([[], [], [], []]), store).run(make_case())
     assert not a.abstained and a.trace["gate"]["missing_facts"] == []
+
+
+def _commercial_llm(tmp_path, synth, **extra):
+    return make_llm(tmp_path, analyze=[{**ANALYSIS_CIVIL, "relation": "thuong_mai"}], query=[Q, Q, Q], agent_general=[POS, POS],
+                    agent_special=[POS, POS], agent_critic=[POS, POS], synthesize=[synth], **extra)
+
+
+BLDS_ANSWER = {**ANSWER_OK, "claims": [{"text": "lãi chậm trả 10%/năm", "citations": ["BLDS2015_Dieu357"]}]}
+OK_357 = {"claims": [{"index": 0, "label": "supported", "quote": "Bên chậm trả tiền phải trả lãi", "source": "BLDS2015_Dieu357"}]}
+
+
+def test_b4_no_verify_records_filtered_conflicts_in_trace(tmp_path, store):
+    reply = {"conflicts": [{"claim_index": 0, "special_citation": "LTM2005_Dieu306", "reason": "riêng"},
+                           {"claim_index": 0, "special_citation": "LTM2005_Dieu999", "reason": "mã bịa"}]}
+    r = FakeRetriever([[], [], [], [], [chunk("LTM2005_Dieu306")]])
+    a = FrameworkPipeline(_commercial_llm(tmp_path, BLDS_ANSWER, hierarchy=[reply]), r, store, verify=False, name="b4_no_verify").run(make_case())
+    assert a.trace["conflicts"] == [{"claim_index": 0, "special_citation": "LTM2005_Dieu306", "reason": "riêng"}]
+
+
+def test_b4_no_hierarchy_makes_no_hierarchy_call_and_no_extra_search(tmp_path, store):
+    r = FakeRetriever([[], [], [], []])
+    a = FrameworkPipeline(_commercial_llm(tmp_path, BLDS_ANSWER, verify=[OK_357]), r, store, hierarchy=False, name="b4_no_hierarchy").run(make_case())
+    assert a.llm_requests == 12 and len(r.searches) == 4 and a.trace["gate"]["conflicts_unresolved"] == 0
+
+
+def test_b4_no_verify_skips_hierarchy_when_draft_abstained(tmp_path, store):
+    abstained = {**BLDS_ANSWER, "abstain": True, "abstain_reason": "thiếu căn cứ"}
+    r = FakeRetriever([[], [], [], []])
+    a = FrameworkPipeline(_commercial_llm(tmp_path, abstained), r, store, verify=False, name="b4_no_verify").run(make_case())
+    assert a.abstained and a.llm_requests == 11 and len(r.searches) == 4 and a.abstain_reason == "thiếu căn cứ"
+
+
+def test_b4_first_retrieval_does_not_enter_seen_articles(tmp_path, store):
+    r = FakeRetriever([[chunk("BLDS2015_Dieu357")], [], [], []])
+    a = FrameworkPipeline(_full_llm(tmp_path), r, store, tau=0.5).run(make_case())
+    assert a.first_retrieval == ("BLDS2015_Dieu357",) and a.seen_articles == ("BLDS2015_Dieu468",)

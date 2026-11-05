@@ -57,7 +57,9 @@ def test_derive_cli_warns_when_scores_exist(results, capsys):
     d.mkdir()
     (d / "scores.jsonl").write_text("", encoding="utf-8")
     tau_mod.main(["derive", "--tag", "dev", "--config", "b4", "--taus", "0.5"])
-    assert "scores.jsonl" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "scores.jsonl" in err and "dòng cũ LUÔN được dùng lại, không so nội dung answers" in err
+    assert "xoá scores.jsonl hoặc dùng --tag mới nếu muốn chấm lại" in err
 
 
 def write_scored(d, rows, summary):
