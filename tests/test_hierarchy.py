@@ -96,3 +96,9 @@ def test_find_conflicts_queries_with_case_question_and_claim_text(tmp_path, stor
     r = FakeRetriever([[]])
     find_conflicts(make_llm(tmp_path), r, make_case(question="Câu hỏi X?"), "thuong_mai", (BLDS_CLAIM,), 5, store)
     assert r.searches[0][0] == "Câu hỏi X? lãi chậm trả 10%"
+
+
+def test_hierarchy_rules_exclude_inapplicable_and_referring_provisions():
+    from legal_verify.prompts import HIERARCHY_RULES
+    for phrase in ("không áp dụng cho chủ thể hoặc sự việc", "không nói về đúng điểm", "dẫn chiếu sang pháp luật dân sự"):
+        assert phrase in HIERARCHY_RULES
