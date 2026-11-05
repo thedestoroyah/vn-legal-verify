@@ -64,28 +64,32 @@ def check_citations(claims, store, date):
     return tuple(issues)
 
 
-def _quote_ok(quote, source, facts, sent):
-    """Câu trích đủ dài (>= judge.MIN_QUOTE_CHARS, đọc lúc gọi) và là chuỗi con (sau chuẩn hoá) của dữ kiện hoặc của Điều đã gửi."""
-    haystack = facts if source == "facts" else sent.get(article_key(source))
+def _quote_ok(quote, source, facts, own):
+    """Câu trích đủ dài (>= judge.MIN_QUOTE_CHARS, đọc lúc gọi) và là chuỗi con (sau chuẩn hoá) của dữ kiện hoặc của Điều trong `own`."""
+    haystack = facts if source == "facts" else own.get(article_key(source))
     q = normalize(quote)
     return bool(q) and len(q) >= judge.MIN_QUOTE_CHARS and haystack is not None and q in normalize(haystack)
 
 
-def _check(index, raw, facts, sent):
-    """ClaimCheck từ mục phản hồi (None hoặc hỏng thì not_enough rỗng); nhãn hạ về not_enough nếu câu trích sai."""
+def _check(index, raw, facts, own):
+    """ClaimCheck từ mục phản hồi (None hoặc hỏng thì not_enough rỗng); nhãn hạ về not_enough nếu câu trích sai.
+
+    `own`: {mã Điều: toàn văn} của các Điều dùng được mà chính claim trích.
+    """
     if not isinstance(raw, dict):
         return ClaimCheck(index, "not_enough", "", "", False)
     quote = raw["quote"] if isinstance(raw.get("quote"), str) else ""
     source = clean_citation(raw["source"]) if isinstance(raw.get("source"), str) else ""
     label = raw.get("label") if raw.get("label") in LABELS else "not_enough"
-    ok = _quote_ok(quote, source, facts, sent)
+    ok = _quote_ok(quote, source, facts, own)
     return ClaimCheck(index, label if ok else "not_enough", quote, source, ok)
 
 
 def verify_claims(llm, case, claims, store):
     """Một lượt LLM-NLI cho mọi claim; câu trích được kiểm bằng code.
 
-    Chỉ gửi toàn văn Điều tồn tại và còn hiệu lực tại case.event_date trong citations của claims.
+    Chỉ gửi toàn văn Điều tồn tại và còn hiệu lực tại case.event_date trong citations của claims. Câu trích từ Điều
+    chỉ hợp lệ nếu Điều đó thuộc các mã dùng được của chính claim, để mã bịa không qua được nhờ Điều của claim khác.
 
     Returns:
         Tuple ClaimCheck dài bằng len(claims); claim thiếu/hỏng trong phản hồi, hoặc JSON hỏng, thành not_enough.
@@ -115,7 +119,10 @@ def verify_claims(llm, case, claims, store):
         idx = item.get("index") if isinstance(item, dict) else None
         if type(idx) is int and 0 <= idx < len(claims):
             by_index.setdefault(idx, item)  # trùng index: lấy mục đầu
-    return tuple(_check(i, by_index.get(i), facts, sent) for i in range(len(claims)))
+    return tuple(_check(i, by_index.get(i), facts,
+                        {article_key(cid): sent[article_key(cid)] for cid in claims[i]["citations"]
+                         if _usable(cid, store, case.event_date)})
+                 for i in range(len(claims)))
 
 
 def internal_f_claim(checks):
@@ -123,11 +130,21 @@ def internal_f_claim(checks):
     return sum(c.label == "supported" for c in checks) / len(checks) if checks else 0.0
 
 
+def _check_line(claims, c):
+    """Dòng lỗi của một ClaimCheck chưa supported; lỗi câu trích do code phát hiện tách khỏi nhãn mô hình tự gán."""
+    head = f"Mệnh đề {c.index} (\"{claims[c.index]['text']}\"): "
+    quoted = f"câu trích: \"{c.quote}\""
+    if c.quote and not c.quote_ok:
+        own = {article_key(cid) for cid in claims[c.index]["citations"]}
+        if c.source != "facts" and article_key(c.source) not in own:
+            return f"{head}nguồn {c.source} không thuộc các Điều mà mệnh đề đã trích, {quoted}."
+        return f"{head}câu trích không khớp nguyên văn nguồn đã nêu, {quoted}."
+    return f"{head}kiểm chứng ra nhãn {c.label}" + (f", {quoted}" if c.quote else "") + "."
+
+
 def issue_lines(claims, citation_issues, checks, conflicts=()):
     """Mỗi lỗi một dòng tiếng Việt (chỉ số claim, mã, nhãn hoặc lý do) để đưa vào prompt sửa."""
     lines = [f"Mệnh đề {i.claim_index}: trích dẫn {i.citation}: {i.problem}." for i in citation_issues]
-    lines += [f"Mệnh đề {c.index} (\"{claims[c.index]['text']}\"): kiểm chứng ra nhãn {c.label}"
-              + (f", câu trích: \"{c.quote}\"" if c.quote else "") + "."
-              for c in checks if c.label != "supported"]
+    lines += [_check_line(claims, c) for c in checks if c.label != "supported"]
     lines += [f"Mệnh đề {c.claim_index}: xung đột với {c.special_citation}: {c.reason}." for c in conflicts]
     return lines

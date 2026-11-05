@@ -90,3 +90,43 @@ def test_verify_claims_normalizes_bracketed_source(tmp_path, store):
                         {"index": 1, "label": "supported", "quote": "A vay B 100 triệu đồng", "source": "[facts]"}]}
     checks = verify_claims(make_llm(tmp_path, verify=[reply]), case, claims, store)
     assert [(c.label, c.source) for c in checks] == [("supported", "BLDS2015_Dieu468"), ("supported", "facts")]
+
+
+def test_quote_only_counts_when_source_is_a_usable_citation_of_the_same_claim(tmp_path, store):
+    claims = ({"text": "A", "citations": ["BLDS2015_Dieu9999"]}, {"text": "B", "citations": ["BLDS2015_Dieu468"]})
+    quote = "không được vượt quá 20%/năm"
+    reply = {"claims": [{"index": i, "label": "supported", "quote": quote, "source": "BLDS2015_Dieu468"} for i in (0, 1)]}
+    checks = verify_claims(make_llm(tmp_path, verify=[reply]), make_case(), claims, store)
+    assert [(c.label, c.quote_ok) for c in checks] == [("not_enough", False), ("supported", True)]
+
+
+def test_quote_bad_clause_code_does_not_make_sibling_article_usable(tmp_path, store):
+    # mã Khoản không tồn tại của Điều 468 không biến Điều đó thành căn cứ dùng được của mệnh đề A
+    claims = ({"text": "A", "citations": ["BLDS2015_Dieu468_Khoan99"]}, {"text": "B", "citations": ["BLDS2015_Dieu468"]})
+    reply = {"claims": [{"index": 0, "label": "supported", "quote": "không được vượt quá 20%/năm", "source": "BLDS2015_Dieu468"}]}
+    checks = verify_claims(make_llm(tmp_path, verify=[reply]), make_case(), claims, store)
+    assert checks[0].label == "not_enough"
+
+
+def test_claim_with_clause_citation_accepts_quote_from_article_source(tmp_path, store):
+    claims = ({"text": "A", "citations": ["BLDS2015_Dieu468_Khoan1"]},)
+    reply = {"claims": [{"index": 0, "label": "supported", "quote": "phần vượt không có hiệu lực", "source": "BLDS2015_Dieu468_Khoan2"}]}
+    assert verify_claims(make_llm(tmp_path, verify=[reply]), make_case(), claims, store)[0].label == "supported"
+
+
+def test_facts_source_needs_no_citation(tmp_path, store):
+    reply = {"claims": [{"index": 0, "label": "supported", "quote": "A vay B 100 triệu đồng", "source": "facts"}]}
+    claims = ({"text": "A", "citations": ["BLDS2015_Dieu9999"]},)
+    assert verify_claims(make_llm(tmp_path, verify=[reply]), make_case(), claims, store)[0].label == "supported"
+
+
+def test_issue_lines_distinguish_mismatched_quote_from_model_not_enough():
+    claims = ({"text": "a", "citations": ["BLDS2015_Dieu468"]}, {"text": "b", "citations": ["BLDS2015_Dieu468"]},
+              {"text": "c", "citations": ["BLDS2015_Dieu468"]}, {"text": "d", "citations": ["BLDS2015_Dieu468"]})
+    lines = issue_lines(claims, (), (ClaimCheck(0, "not_enough", "sai", "BLDS2015_Dieu468", False),
+                                     ClaimCheck(1, "not_enough", "", "", False),
+                                     ClaimCheck(2, "not_enough", "đúng", "BLDS2015_Dieu468", True),
+                                     ClaimCheck(3, "not_enough", "lấy nhầm", "LTM2005_Dieu306", False)))
+    assert "câu trích không khớp nguyên văn nguồn đã nêu" in lines[0] and "nhãn not_enough" not in lines[0] and "sai" in lines[0]
+    assert "nhãn not_enough" in lines[1] and "nhãn not_enough" in lines[2]
+    assert "LTM2005_Dieu306 không thuộc các Điều mà mệnh đề đã trích" in lines[3] and "không khớp nguyên văn" not in lines[3]

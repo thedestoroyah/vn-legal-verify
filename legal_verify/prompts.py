@@ -8,6 +8,10 @@ ROLES["answer"] = "Bạn là trợ lý pháp lý giải quyết tình huống ph
 ROLES["reflect"] = "Bạn là người tự rà soát bản nháp trả lời pháp lý dựa trên các đoạn trích luật đã truy xuất."
 ROLES["revise"] = "Bạn là trợ lý pháp lý sửa lại bản nháp trả lời sau khi đã tự rà soát."
 ROLES["fix"] = "Bạn là trợ lý pháp lý sửa bản nháp theo danh sách lỗi đã kiểm chứng."
+FIX_RULES = (
+    "Nhãn not_enough nghĩa là chưa tìm thấy câu nguyên văn trong Điều đã trích xác nhận mệnh đề; "
+    "khi đó hãy sửa mệnh đề cho khớp văn bản hoặc trích đúng Điều. Chỉ từ chối khi thật sự thiếu căn cứ hoặc dữ kiện."
+)
 
 # Bảng mã luật và luật chung dưới đây dùng NGUYÊN VĂN cho mọi cấu hình (B0..B4) để so sánh công bằng.
 LAW_TABLE = (

@@ -42,3 +42,17 @@ def test_refine_seen_skips_articles_of_law_not_in_force(tmp_path, store):
     seen = SeenArticles()
     refine(llm, make_case(event_date="2016-06-01"), parse_final(ANSWER_OK), [], store, max_revisions=0, seen=seen)
     assert seen.keys() == ()
+
+
+def test_fix_system_explains_not_enough_label():
+    from legal_verify.refine import FIX_SYSTEM
+    for phrase in ("not_enough nghĩa là chưa tìm thấy câu nguyên văn trong Điều đã trích", "sửa mệnh đề cho khớp văn bản",
+                   "trích đúng Điều", "Chỉ từ chối khi thật sự thiếu căn cứ hoặc dữ kiện"):
+        assert phrase in FIX_SYSTEM
+
+
+def test_fix_prompt_reports_mismatched_quote(tmp_path, store):
+    bad = {"claims": [{"index": 0, "label": "supported", "quote": "câu không có trong Điều", "source": "BLDS2015_Dieu468"}]}
+    llm = TracingLLM(make_llm(tmp_path, verify=[bad, GOOD], fix=[ANSWER_OK]))
+    refine(llm, make_case(), parse_final(ANSWER_OK), CHUNKS, store)
+    assert "câu trích không khớp nguyên văn nguồn đã nêu" in llm.log[1]["messages"][1]["content"]
