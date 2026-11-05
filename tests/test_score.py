@@ -329,3 +329,12 @@ def test_score_answer_handles_empty_gold_on_fact_removal_case(tmp_path, store):
     case = make_case(group="insufficient", requires_abstention=True, gold_citations=())
     row = score_answer(case, make_answer(), store, make_llm(tmp_path), 5)
     assert row["error_type"] == "E5" and row["retrieval_recall"] is None and row["citation"]["recall"] is None
+
+
+def test_score_accepts_derived_config_directory(cli):
+    cases_file, out, _, tmp = cli
+    derived = tmp / "results" / "dev" / "b4_tau0.60"
+    derived.mkdir()
+    (derived / "answers.jsonl").write_text((out / "answers.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+    assert run_cli(cases_file, "--configs", "b4_tau0.60") == 0
+    assert json.loads((derived / "summary.json").read_text())["n"] == 2
