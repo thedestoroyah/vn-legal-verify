@@ -88,3 +88,34 @@ def test_base_rules_bytes_are_frozen_for_cache_keys():
 def test_no_role_sentence_is_prefix_of_another():
     roles = list(ROLES.values())
     assert not [(a, b) for a in roles for b in roles if a != b and b.startswith(a)]
+
+
+EXCERPTS_SENTENCE = "Chỉ dựa vào các đoạn trích luật được cung cấp."
+
+
+def test_b1_and_b1plus_system_prompts_stay_byte_identical():
+    from legal_verify.pipelines.b1_rag import SYSTEM
+    from legal_verify.pipelines.b1plus_reflect import REVISE_SYSTEM
+    assert SYSTEM == ROLES["answer"] + BASE_RULES + EXCERPTS_SENTENCE
+    assert REVISE_SYSTEM == ROLES["revise"] + BASE_RULES + EXCERPTS_SENTENCE
+
+
+def test_agent_rules_share_the_excerpts_sentence():
+    from legal_verify.prompts import AGENT_RULES, CRITIC_RULES
+    assert EXCERPTS_SENTENCE in AGENT_RULES and EXCERPTS_SENTENCE in CRITIC_RULES
+
+
+def _prompt_constants():
+    from legal_verify import prompts
+    return [v for name, v in vars(prompts).items() if name.isupper() and isinstance(v, str)] + [
+        *prompts.ROLES.values(), *prompts.QUERY_PERSPECTIVES.values()]
+
+
+@pytest.mark.parametrize("word", ["thời hiệu", "phạt vi phạm", "lãi chậm", "bồi thường"])
+def test_prompt_constants_have_no_topic_hints(word):
+    assert not [p for p in _prompt_constants() if word in p]
+
+
+def test_query_perspectives_list_no_topics_in_parentheses():
+    from legal_verify.prompts import QUERY_PERSPECTIVES
+    assert not [p for p in QUERY_PERSPECTIVES.values() if "(" in p]

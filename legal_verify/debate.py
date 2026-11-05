@@ -4,7 +4,8 @@ from dataclasses import dataclass
 
 from legal_verify.pipelines.base import case_prompt, format_context, parse_final
 from legal_verify.pipelines.common import RELATION_LAW, canonical_query, search_laws
-from legal_verify.prompts import AGENT_RULES, BASE_RULES, CRITIC_RULES, QUERY_PERSPECTIVES, QUERY_RULES, ROLES, ROUND2_TASK
+from legal_verify.prompts import (AGENT_RULES, BASE_RULES, CRITIC_RULES, EXCERPTS_ONLY, QUERY_PERSPECTIVES, QUERY_RULES, ROLES,
+                                  ROUND2_TASK)
 
 AGENTS = ("general", "special", "critic")
 DEFAULT_LAWS = {"general": frozenset({"BLDS2015"}), "special": frozenset({"LTM2005", "LDN2020", "BLLD2019"}),
@@ -101,7 +102,7 @@ def debate(llm, retriever, case, k, analysis=None):
     latest = {a: round2.get(a, round1.get(a)) for a in AGENTS}
     stances = "\n".join(f"- {a}: {_stance(a, p)}" for a, p in latest.items() if p is not None)
     user = (format_context(chunks) if chunks else NO_CONTEXT) + "\n\n" + base + "\n\nLập trường của các tác nhân:\n" + stances
-    final = _ask(llm, ROLES["synthesize"] + BASE_RULES, user)
+    final = _ask(llm, ROLES["synthesize"] + BASE_RULES + EXCERPTS_ONLY, user)
     return DebateResult(parse_final(final) if final is not None else None,
                         _missing_facts(round2.get("critic"), round1.get("critic")), chunks,
                         {"queries": queries, "round1": round1, "round2": round2})

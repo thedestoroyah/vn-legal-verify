@@ -35,6 +35,9 @@ BASE_RULES = (
     '{"claims": [{"text": str, "citations": [mã]}], "conclusion": str, "abstain": bool, "abstain_reason": str}\n'
 )
 
+# Câu nền của mọi lượt có đoạn trích (B1, B1+, B2-B4), nối sau BASE_RULES; đổi câu này là đổi khoá cache của B1, B1+.
+EXCERPTS_ONLY = "Chỉ dựa vào các đoạn trích luật được cung cấp."
+
 # Giám khảo chấm mù: prompt không nêu cấu hình nào sinh ra câu trả lời.
 ROLES["judge_claims"] = "Bạn là giám khảo kiểm chứng từng mệnh đề của một câu trả lời pháp lý dựa trên văn bản luật được cung cấp."
 ROLES["judge_reasoning"] = "Bạn là giám khảo chấm lập luận pháp lý của một câu trả lời so với kết luận chấp nhận được."
@@ -82,8 +85,8 @@ ROLES["synthesize"] = "Bạn là người tổng hợp các lập luận thành 
 
 # Góc nhìn của từng tác nhân, nối sau ROLES["query"] để ba truy vấn khác nhau (lượt này chưa có chunk).
 QUERY_PERSPECTIVES = {
-    "general": " Góc nhìn: nguyên tắc chung của Bộ luật Dân sự (hợp đồng, nghĩa vụ, bồi thường, lãi suất, thời hiệu).",
-    "special": " Góc nhìn: quy định riêng của luật chuyên ngành (Thương mại, Lao động, Doanh nghiệp) áp dụng cho tình huống.",
+    "general": " Góc nhìn: quy định chung của Bộ luật Dân sự áp dụng cho tình huống.",
+    "special": " Góc nhìn: quy định riêng của luật chuyên ngành áp dụng cho tình huống.",
     "critic": " Góc nhìn: các quy định có thể làm đổi kết luận, ngoại lệ, điều kiện áp dụng hoặc dữ kiện cần để kết luận.",
 }
 
@@ -95,7 +98,7 @@ QUERY_RULES = (
 _AGENT_BASE = (
     "\n" + LAW_TABLE + "\n"
     "Quy tắc:\n" + CITATION_RULES +
-    "3. Chỉ dựa vào các đoạn trích luật được cung cấp và dữ kiện của tình huống.\n"
+    "3. " + EXCERPTS_ONLY + " Về dữ kiện, chỉ dùng dữ kiện của tình huống.\n"
 )
 
 AGENT_RULES = (

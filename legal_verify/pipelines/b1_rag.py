@@ -1,11 +1,11 @@
 """B1: truy xuất một lần (naive RAG) rồi trả lời một lượt."""
 from legal_verify.pipelines.base import Answer, case_prompt, format_context, parse_final
 from legal_verify.pipelines.common import canonical_query
-from legal_verify.prompts import BASE_RULES, ROLES
+from legal_verify.prompts import BASE_RULES, EXCERPTS_ONLY, ROLES
 from legal_verify.qa_bridge import article_ranking
 
 # Cùng prompt với B0 trừ câu "không có văn bản tham chiếu"; B1+ dùng lại nguyên văn.
-SYSTEM = ROLES["answer"] + BASE_RULES + "Chỉ dựa vào các đoạn trích luật được cung cấp."
+SYSTEM = ROLES["answer"] + BASE_RULES + EXCERPTS_ONLY
 
 
 def draft_answer(llm, retriever, case, k):
