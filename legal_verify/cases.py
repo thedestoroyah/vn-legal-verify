@@ -108,6 +108,7 @@ def _check_case(c, store, ids):
 def validate(cases, store):
     """Kiểm hợp lệ toàn bộ tập case; trả list lỗi dạng "<id>: <mô tả>" (rỗng nếu hợp lệ)."""
     ids = {c.id for c in cases}
+    split_of = {c.id: c.split for c in cases}
     errors = []
     seen = set()
     for c in cases:
@@ -115,6 +116,8 @@ def validate(cases, store):
             errors.append(f"{c.id}: id trùng")
         seen.add(c.id)
         errors += [f"{c.id}: {e}" for e in _check_case(c, store, ids)]
+        if c.parent_id in split_of and c.split != split_of[c.parent_id]:
+            errors.append(f"{c.id}: split '{c.split}' khác case cha {c.parent_id}")
     return errors
 
 
@@ -129,8 +132,35 @@ def _quotas(sizes, n_dev):
     return quota
 
 
+def _pick_dev(strata, quota, parent, rng):
+    """Bốc id vào dev theo hạn mức từng tầng; bốc case con trước vì mỗi case con kéo theo case cha vào dev."""
+    stratum_of = {i: k for k, ids in strata.items() for i in ids}
+    left, dev = dict(quota), set()
+    for k in sorted(strata):
+        children = [i for i in strata[k] if i in parent]
+        for i in rng.sample(children, len(children)):
+            parent_stratum = stratum_of.get(parent[i])
+            if left[k] <= 0:
+                break
+            if parent[i] in dev or (parent_stratum and left[parent_stratum] <= 0):
+                continue
+            dev.add(i)
+            left[k] -= 1
+            if parent_stratum:
+                dev.add(parent[i])
+                left[parent_stratum] -= 1
+    has_child = set(parent.values())
+    for k in sorted(strata):
+        free = [i for i in strata[k] if i not in dev and i not in parent and i not in has_child]
+        dev.update(rng.sample(free, max(0, min(left[k], len(free)))))
+    # case cha có nhiều case con: các case con còn lại đi theo cha, chấp nhận dev vượt n_dev một chút
+    return dev | {i for i, p in parent.items() if p in dev and i in stratum_of}
+
+
 def assign_split(cases, n_dev=20, seed=2026):
     """Gán split cho các case chưa có (split None) sao cho tổng số case dev đạt n_dev, phần còn lại là locked.
+
+    Case xoá dữ kiện luôn cùng split với case cha, để tình huống đã thấy khi chỉnh ở dev không xuất hiện lại ở tập khoá.
 
     Args:
         cases: list[Case]; case đã có split được giữ nguyên và tính vào n_dev.
@@ -140,18 +170,21 @@ def assign_split(cases, n_dev=20, seed=2026):
     Returns:
         list[Case] mới, cùng thứ tự đầu vào; chạy lại sau khi thêm case không làm dev vượt n_dev.
     """
+    by_id = {c.id: c for c in cases}
+    parent = {c.id: c.parent_id for c in cases if c.parent_id in by_id}
+    inherited = {i: by_id[p].split for i, p in parent.items() if by_id[i].split is None and by_id[p].split}
     strata = defaultdict(list)
     for c in cases:
-        if c.split is None:
+        if c.split is None and c.id not in inherited:
             strata[(c.domain, c.group)].append(c.id)
     pool = sum(map(len, strata.values()))
-    shortfall = min(max(0, n_dev - sum(c.split == "dev" for c in cases)), pool)
-    if not pool:
-        return list(cases)
-    rng = random.Random(seed)
-    quota = _quotas({k: len(v) for k, v in strata.items()}, shortfall)
-    dev = {i for k in sorted(strata) for i in rng.sample(strata[k], quota[k])}
-    return [c if c.split else replace(c, split="dev" if c.id in dev else "locked") for c in cases]
+    already_dev = sum(c.split == "dev" for c in cases) + sum(s == "dev" for s in inherited.values())
+    shortfall = min(max(0, n_dev - already_dev), pool)
+    dev = set()
+    if pool:
+        quota = _quotas({k: len(v) for k, v in strata.items()}, shortfall)
+        dev = _pick_dev(strata, quota, parent, random.Random(seed))
+    return [c if c.split else replace(c, split=inherited.get(c.id) or ("dev" if c.id in dev else "locked")) for c in cases]
 
 
 def _sha(obj):
