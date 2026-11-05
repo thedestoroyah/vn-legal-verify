@@ -7,7 +7,7 @@ from legal_verify import run
 from legal_verify.cases import freeze, load_cases, save_cases
 from legal_verify.pipelines.b0_direct import DirectPipeline
 from legal_verify.run import done_ids, run_cases
-from fakes import ANSWER_OK, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
+from fakes import ANSWER_OK, GOOD, POS, Q, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
 
 
 def test_run_writes_and_skips_done(tmp_path):
@@ -141,3 +141,15 @@ def test_cli_b3_loads_article_store_once(cli, tmp_path, monkeypatch, store):
     monkeypatch.setattr(run.ArticleStore, "from_qa", classmethod(lambda cls: loads.append(1) or store))
     assert run.main(["--config", "b3", "--split", "dev", "--cases", str(cli[0]), "--k", "1"]) == 0
     assert loads == [1]
+
+
+def test_cli_b4_passes_tau_into_trace(cli, tmp_path, monkeypatch, store):
+    llm = make_llm(tmp_path / "cache", analyze=[{"facts": [], "relation": "dan_su", "event_date": None}],
+                   query=[Q] * 3, agent_general=[POS] * 2, agent_special=[POS] * 2, agent_critic=[POS] * 2,
+                   synthesize=[ANSWER_OK], verify=[GOOD])
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
+    monkeypatch.setattr(run.qa_bridge, "load_retriever", lambda *a, **k: FakeRetriever())
+    monkeypatch.setattr(run.ArticleStore, "from_qa", classmethod(lambda cls: store))
+    assert run.main(["--config", "b4", "--split", "dev", "--cases", str(cli[0]), "--tau", "0.6"]) == 0
+    row = json.loads((tmp_path / "results" / "dev" / "b4" / "answers.jsonl").read_text(encoding="utf-8"))
+    assert row["trace"]["tau"] == 0.6

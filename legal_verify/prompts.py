@@ -115,3 +115,16 @@ HIERARCHY_RULES = (
     "Chỉ trả về một đối tượng JSON, đúng schema (claim_index bắt đầu từ 0):\n"
     '{"conflicts": [{"claim_index": int, "special_citation": str, "reason": str}]}\n'
 )
+
+# B4 ①: phân tích tình huống trước khi giải quyết (chỉ `relation` được dùng ở các bước sau).
+ROLES["analyze"] = "Bạn là người phân tích tình huống pháp lý trước khi giải quyết."
+
+ANALYZE_RULES = (
+    "\nNhiệm vụ: đọc tình huống và xác định:\n"
+    "- facts: các dữ kiện pháp lý chính (mỗi dữ kiện một câu ngắn);\n"
+    "- relation: quan hệ pháp luật chủ đạo, một trong dan_su (dân sự), thuong_mai (thương mại), "
+    "lao_dong (lao động), doanh_nghiep (doanh nghiệp);\n"
+    "- event_date: ngày xảy ra sự việc dạng YYYY-MM-DD, hoặc null nếu không rõ.\n"
+    "Chỉ trả về một đối tượng JSON, đúng schema:\n"
+    '{"facts": [str], "relation": "dan_su|thuong_mai|lao_dong|doanh_nghiep", "event_date": str|null}\n'
+)

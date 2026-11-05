@@ -1,7 +1,7 @@
 import openai
 import pytest
 
-from fakes import ANSWER_ABSTAIN, ANSWER_OK, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
+from fakes import ANSWER_ABSTAIN, ANSWER_OK, GOOD, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
 from legal_verify.pipelines import build_pipeline
 from legal_verify.pipelines.b3_tools import ToolVerifyPipeline
 
@@ -17,7 +17,7 @@ def revision(text):
             "abstain": False, "abstain_reason": ""}
 
 
-GOOD, BAD = verdict("supported"), verdict("contradicted")
+BAD = verdict("contradicted")
 REV1, REV2 = revision("Lãi suất vay tối đa 20%/năm (sửa 1)."), revision("Lãi suất vay tối đa 20%/năm (sửa 2).")
 
 

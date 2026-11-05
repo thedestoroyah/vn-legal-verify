@@ -3,15 +3,10 @@ import json
 import openai
 import pytest
 
-from fakes import ANSWER_OK, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
+from fakes import ANSWER_OK, CRIT, POS, Q, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
 from legal_verify.debate import debate
 from legal_verify.pipelines import build_pipeline
 from legal_verify.pipelines.b2_debate import DebatePipeline
-
-Q = {"query": "lãi suất"}
-POS = {"claims": [{"text": "Lãi tối đa 20%/năm.", "citations": ["BLDS2015_Dieu468"]}], "conclusion": "Không quá 20%/năm.",
-       "missing_facts": []}
-CRIT = {**POS, "missing_facts": ["ngày vay"]}
 
 
 def test_debate_makes_ten_calls_filters_by_role_and_unions_context(tmp_path):
