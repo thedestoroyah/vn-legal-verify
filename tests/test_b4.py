@@ -175,3 +175,10 @@ def test_b4_bracketed_blds_claim_still_reaches_hierarchy_check(tmp_path, store):
     r = FakeRetriever([[], [], [], [], [chunk("LTM2005_Dieu306")]])
     a = FrameworkPipeline(llm, r, store, verify=False, name="b4_no_verify").run(make_case())
     assert a.trace["gate"]["conflicts_unresolved"] == 1 and "LTM2005_Dieu306" in a.seen_articles
+
+
+def test_b4_passes_gate_when_critic_resolves_missing_facts_in_round2(tmp_path, store):
+    llm = make_llm(tmp_path, analyze=[ANALYSIS_CIVIL], query=[Q, Q, Q], agent_general=[POS, POS], agent_special=[POS, POS],
+                   agent_critic=[CRIT, POS], synthesize=[ANSWER_OK], verify=[GOOD])
+    a = FrameworkPipeline(llm, FakeRetriever([[], [], [], []]), store).run(make_case())
+    assert not a.abstained and a.trace["gate"]["missing_facts"] == []

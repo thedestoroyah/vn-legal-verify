@@ -7,6 +7,7 @@ from fakes import ANSWER_OK, CRIT, POS, Q, RAISE_RATE_LIMIT, FakeRetriever, chun
 from legal_verify.debate import debate
 from legal_verify.pipelines import build_pipeline
 from legal_verify.pipelines.b2_debate import DebatePipeline
+from legal_verify.prompts import AGENT_RULES, ROLES
 
 
 def test_debate_makes_ten_calls_filters_by_role_and_unions_context(tmp_path):
@@ -48,7 +49,7 @@ def test_debate_wrong_typed_fields_do_not_raise(tmp_path):
     llm = make_llm(tmp_path, query=[Q, Q, Q], agent_general=[POS, POS], agent_special=[POS, POS],
                    agent_critic=[bad, {"missing_facts": "x"}], synthesize=[ANSWER_OK])
     res = debate(llm, FakeRetriever([[], [], []]), make_case(), 5)
-    assert res.missing_facts == () and res.fields is not None
+    assert res.missing_facts == ("ngày vay",) and res.fields is not None  # vòng 2 sai kiểu: lùi về vòng 1
 
 
 def test_debate_critic_missing_facts_filtered_to_nonempty_strings(tmp_path):
@@ -92,3 +93,45 @@ def test_b2_invalid_synthesis_sets_error(tmp_path):
 
 def test_build_pipeline_b2(tmp_path):
     assert build_pipeline("b2", make_llm(tmp_path), FakeRetriever(), 5).name == "b2"
+
+
+def _critic_debate(tmp_path, critic, general=(POS, POS)):
+    llm = make_llm(tmp_path, query=[Q, Q, Q], agent_general=list(general), agent_special=[POS, POS], agent_critic=critic,
+                   synthesize=[ANSWER_OK])
+    return llm, debate(llm, FakeRetriever([[], [], []]), make_case(), 5)
+
+
+def test_debate_critic_round2_empty_list_means_resolved(tmp_path):
+    assert _critic_debate(tmp_path, [CRIT, POS])[1].missing_facts == ()
+
+
+def test_debate_critic_round2_list_replaces_round1(tmp_path):
+    assert _critic_debate(tmp_path, [CRIT, {**POS, "missing_facts": ["giá trị khác"]}])[1].missing_facts == ("giá trị khác",)
+
+
+@pytest.mark.parametrize("round2", [["x", "y"], [{"conclusion": "k"}], [{"missing_facts": "ngày"}], [{"missing_facts": None}]],
+                         ids=["dropped", "no_key", "wrong_type", "null"])
+def test_debate_critic_round2_unusable_falls_back_to_round1(tmp_path, round2):
+    assert _critic_debate(tmp_path, [CRIT, *round2])[1].missing_facts == ("ngày vay",)
+
+
+def test_debate_only_critic_gets_missing_facts_schema(tmp_path):
+    llm, _ = _critic_debate(tmp_path, [POS, POS])
+    systems = {role: m[0]["content"] for role, m in llm.client.seen}
+    assert "missing_facts" not in AGENT_RULES
+    assert systems["agent_general"] == ROLES["agent_general"] + AGENT_RULES
+    assert systems["agent_special"] == ROLES["agent_special"] + AGENT_RULES
+    assert '"missing_facts": [str]' in systems["agent_critic"]
+
+
+def test_critic_rules_ask_only_for_decisive_facts():
+    from legal_verify.prompts import CRITIC_RULES
+    for phrase in ("tình huống không nêu", "quy định mặc định của luật", "kết luận đổi", "chi tiết phụ", "nên biết thêm", "[]"):
+        assert phrase in CRITIC_RULES
+    assert "từ chối" not in ROLES["agent_critic"] and "dữ kiện còn thiếu" not in ROLES["agent_critic"]
+
+
+def test_debate_stray_missing_facts_of_other_agents_never_reach_any_prompt(tmp_path):
+    stray = {**POS, "missing_facts": ["DỮ_KIỆN_LẠC"]}
+    llm, res = _critic_debate(tmp_path, [POS, POS], general=(stray, stray))
+    assert "DỮ_KIỆN_LẠC" not in json.dumps([m for _, m in llm.client.seen], ensure_ascii=False) and res.missing_facts == ()
