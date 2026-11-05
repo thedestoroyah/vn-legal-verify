@@ -12,6 +12,8 @@
 
 ## Global Constraints
 
+- Mọi lệnh chạy từ `Graduation_Thesis/vn-legal-verify/` với `PY="/home/thedestoroyah/0. Ton_Duc_Thang_University/HK7/IT_Project/vn-legal-qa/.venv/bin/python"` (venv của DACNTT; kiểm tra bằng `$PY -m pytest -q`, hiện 162 test đạt). Khoá API nằm trong `.env` (gitignore), không đọc, in hay chép khoá.
+- Không checkout commit cũ hơn `ac5ea30`: các commit đó còn theo dõi `docs/HANDOFF.md`, git sẽ ghi đè bản HANDOFF ở máy (file bị ignore).
 - Model chính `gemini-3.1-flash-lite`, temperature 0 (mặc định của `LLM.chat`); giám khảo DeepSeek qua `load_llm("JUDGE")`. Không đổi model giữa các cấu hình.
 - Mọi đầu ra cuối theo schema của `BASE_RULES`: `{"claims": [{"text", "citations"}], "conclusion", "abstain", "abstain_reason"}`; mọi prompt có trích dẫn dùng nguyên văn `LAW_TABLE` và quy tắc trích dẫn 1–2 của `BASE_RULES`.
 - Prompt chỉ nhận dữ liệu case qua `case_prompt(case)` (câu hỏi, dữ kiện, ngày). Không dùng `case.domain`, `case.group`, `notes`, nhãn, hay bất kỳ ví dụ nào lấy từ bộ test.
