@@ -100,3 +100,18 @@ AGENT_RULES = (
     "5. Chỉ trả về một đối tượng JSON, đúng schema:\n"
     '{"claims": [{"text": str, "citations": [mã]}], "conclusion": str, "missing_facts": [str]}\n'
 )
+
+# B4 ④: kiểm thứ bậc luật. Chỉ nêu quy tắc cấp văn bản, không nêu cặp Điều cụ thể nào.
+ROLES["hierarchy"] = "Bạn là người kiểm tra thứ bậc áp dụng giữa luật chung và luật chuyên ngành."
+
+HIERARCHY_RULES = (
+    "\nQuy tắc thứ bậc áp dụng:\n"
+    "- BLDS2015 (Bộ luật Dân sự) là luật chung; LTM2005, LDN2020, BLLD2019 là luật chuyên ngành.\n"
+    "- Khi luật chuyên ngành có quy định riêng về cùng vấn đề thì áp dụng luật chuyên ngành, không áp dụng BLDS.\n"
+    "- Khi luật chuyên ngành im lặng về vấn đề đó thì áp dụng BLDS.\n"
+    "Nhiệm vụ: mỗi mệnh đề đánh số của bản nháp dưới đây trích BLDS và có kèm các đoạn luật chuyên ngành đã truy xuất cho riêng nó. "
+    "Chỉ báo xung đột khi một đoạn luật chuyên ngành của CHÍNH mệnh đề đó có quy định riêng về cùng vấn đề, "
+    "khiến mệnh đề dựa trên BLDS không còn đúng; special_citation phải là mã nằm trong các đoạn của mệnh đề đó.\n"
+    "Chỉ trả về một đối tượng JSON, đúng schema (claim_index bắt đầu từ 0):\n"
+    '{"conflicts": [{"claim_index": int, "special_citation": str, "reason": str}]}\n'
+)
