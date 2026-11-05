@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from legal_verify.pipelines.base import case_prompt
 from legal_verify.prompts import ROLES, VERIFY_RULES
 from legal_verify.qa_bridge import article_key
+from legal_verify.scoring import judge
 from legal_verify.scoring.judge import LABELS, normalize
 
 
@@ -64,10 +65,10 @@ def check_citations(claims, store, date):
 
 
 def _quote_ok(quote, source, facts, sent):
-    """Câu trích khác rỗng và là chuỗi con (sau chuẩn hoá) của dữ kiện hoặc của Điều đã gửi."""
+    """Câu trích đủ dài (>= judge.MIN_QUOTE_CHARS, đọc lúc gọi) và là chuỗi con (sau chuẩn hoá) của dữ kiện hoặc của Điều đã gửi."""
     haystack = facts if source == "facts" else sent.get(article_key(source))
     q = normalize(quote)
-    return bool(q) and haystack is not None and q in normalize(haystack)
+    return bool(q) and len(q) >= judge.MIN_QUOTE_CHARS and haystack is not None and q in normalize(haystack)
 
 
 def _check(index, raw, facts, sent):
