@@ -90,3 +90,9 @@ def test_find_conflicts_normalizes_bracketed_special_citation(tmp_path, store):
     conflicts, _ = find_conflicts(make_llm(tmp_path, hierarchy=[reply]), FakeRetriever([[chunk("LTM2005_Dieu306")]]),
                                   make_case(), "thuong_mai", (BLDS_CLAIM,), 5, store)
     assert [c.special_citation for c in conflicts] == ["LTM2005_Dieu306"]
+
+
+def test_find_conflicts_queries_with_case_question_and_claim_text(tmp_path, store):
+    r = FakeRetriever([[]])
+    find_conflicts(make_llm(tmp_path), r, make_case(question="Câu hỏi X?"), "thuong_mai", (BLDS_CLAIM,), 5, store)
+    assert r.searches[0][0] == "Câu hỏi X? lãi chậm trả 10%"
