@@ -4,6 +4,10 @@ Chạy:
   python -m legal_verify.agreement export --tag <tag> [--configs b0,b1,...] [--out data/agreement] [--cases ...] [--force]
   python -m legal_verify.agreement report --file data/agreement/claims.csv   (hoặc answers.csv)
 Người chấm điền cột human_label / human_correct; nên ẩn các cột từ cột judge_* trở đi để chấm mù.
+Cách chấm (xem case_context = tình huống, cited_text = toàn văn các Điều đã trích):
+  human_label: supported (văn bản luật trong cited_text hoặc dữ kiện trong case_context xác nhận mệnh đề),
+               contradicted (mâu thuẫn với chúng), not_enough (không đủ căn cứ).
+  human_correct: true khi kết luận phù hợp acceptable_conclusion VÀ lập luận dựa đúng các Điều; không phạt khác biệt cách diễn đạt.
 """
 import argparse
 import csv
@@ -15,15 +19,19 @@ from pathlib import Path
 
 from legal_verify import qa_bridge
 from legal_verify.cases import DEFAULT_FILE, load_cases
-from legal_verify.pipelines.base import render
+from legal_verify.pipelines.base import case_prompt, render
+from legal_verify.qa_bridge import article_key
 from legal_verify.score import _read_answers
 from legal_verify.scoring.judge import LABELS, normalize
+from legal_verify.store import ArticleStore
 
-CLAIM_COLUMNS = ("case_id", "text", "citations", "human_label", "judge_label", "config", "quote", "source", "quote_len", "quote_ok")
-ANSWER_COLUMNS = ("case_id", "answer_text", "acceptable_conclusion", "human_correct", "judge_correct", "config")
+CLAIM_COLUMNS = ("case_id", "text", "citations", "case_context", "cited_text", "human_label", "judge_label", "config", "quote", "source", "quote_len", "quote_ok")
+ANSWER_COLUMNS = ("case_id", "answer_text", "acceptable_conclusion", "case_context", "cited_text", "human_correct", "judge_correct", "config")
 BOOLS = {"true": True, "đúng": True, "false": False, "sai": False}
 # (nhãn nhóm, điều kiện theo quote_len) cho báo cáo claims
 LENGTH_BUCKETS = (("<10", lambda n: n < 10), ("10–29", lambda n: 10 <= n < 30), ("≥30", lambda n: n >= 30))
+MAX_CELL_CHARS = 30000  # Excel giới hạn 32767 ký tự mỗi ô và cắt im lặng
+TRUNCATED_MARK = "\n[... đã cắt bớt ...]"
 DEFAULT_CONFIGS = "b0,b1,b1plus,b2,b3,b4"
 
 
@@ -91,6 +99,20 @@ def _latest_rows(path):
     return list(latest.values())
 
 
+def _cited_text(ids, store):
+    """Toàn văn các Điều được trích (không trùng theo article_key), mỗi Điều mở đầu bằng "[mã]".
+
+    Mã không có trong kho ghi "[mã] (không có trong kho)"; không lọc hiệu lực. Dài quá MAX_CELL_CHARS thì cắt và thêm TRUNCATED_MARK.
+    """
+    seen, parts = set(), []
+    for cid in ids:
+        if article_key(cid) not in seen:
+            seen.add(article_key(cid))
+            parts.append(f"[{cid}] {store.article_text(cid)}" if store.exists(cid) else f"[{cid}] (không có trong kho)")
+    text = "\n\n".join(parts)
+    return text if len(text) <= MAX_CELL_CHARS else text[:MAX_CELL_CHARS - len(TRUNCATED_MARK)] + TRUNCATED_MARK
+
+
 def _write_csv(path, columns, rows):
     """Ghi CSV utf-8-sig (mở được bằng Excel); citations nối bằng ", ", bool ghi true/false."""
     def cell(v):
@@ -121,10 +143,21 @@ def _export(args):
     if not rows:
         print("Lỗi: không có dòng điểm nào để lấy mẫu.", file=sys.stderr)
         return 1
+    store = ArticleStore.from_qa()
+    by_key = {(a.config, a.case_id): a for a in answers}
+
+    def with_context(row, ids):
+        return {**row, "case_context": case_prompt(cases_by_id[row["case_id"]]), "cited_text": _cited_text(ids, store)}
+
+    claim_rows = [with_context(r, r["citations"]) for r in sample_claims(rows)]
+    answer_rows = [with_context(r, [c for claim in by_key[(r["config"], r["case_id"])].claims for c in claim["citations"]])
+                   for r in sample_answers(rows, answers, cases_by_id)]
     args.out.mkdir(parents=True, exist_ok=True)
-    _write_csv(targets[0], CLAIM_COLUMNS, sample_claims(rows))
-    _write_csv(targets[1], ANSWER_COLUMNS, sample_answers(rows, answers, cases_by_id))
+    _write_csv(targets[0], CLAIM_COLUMNS, claim_rows)
+    _write_csv(targets[1], ANSWER_COLUMNS, answer_rows)
     print(f"Đã ghi {targets[0]} và {targets[1]}. Chấm tay cột human_*; ẩn các cột từ judge_* trở đi để chấm mù.")
+    print("human_label: supported (cited_text hoặc case_context xác nhận mệnh đề) | contradicted (mâu thuẫn) | not_enough (không đủ căn cứ).\n"
+          "human_correct: true khi kết luận phù hợp acceptable_conclusion VÀ lập luận dựa đúng các Điều, không phạt khác biệt diễn đạt; false nếu không.")
     return 0
 
 

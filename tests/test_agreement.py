@@ -5,6 +5,7 @@ import pytest
 from fakes import make_answer, make_case, score_row
 from legal_verify import agreement as ag, qa_bridge
 from legal_verify.cases import save_cases
+from legal_verify.store import ArticleStore
 
 
 def claim(text="t", **kw):
@@ -47,8 +48,9 @@ def test_sample_answers_only_answered_with_verdict_and_known_answer():
 
 
 @pytest.fixture
-def env(tmp_path, monkeypatch):
+def env(tmp_path, monkeypatch, store):
     monkeypatch.setattr(qa_bridge, "ROOT", tmp_path)
+    monkeypatch.setattr(ArticleStore, "from_qa", staticmethod(lambda: store))
     cases = [make_case(id=f"c{i}") for i in range(3)]
     save_cases(cases, tmp_path / "cases.jsonl")
     d = tmp_path / "results" / "t" / "b0"
@@ -70,10 +72,10 @@ def test_export_writes_csvs_latest_rows_blind_order_and_warns(env, capsys):
     captured = capsys.readouterr()
     assert "b1" in captured.err and "ẩn" in captured.out
     text = (env / "out" / "claims.csv").read_text(encoding="utf-8-sig")
-    assert text.splitlines()[0] == "case_id,text,citations,human_label,judge_label,config,quote,source,quote_len,quote_ok"
+    assert text.splitlines()[0] == "case_id,text,citations,case_context,cited_text,human_label,judge_label,config,quote,source,quote_len,quote_ok"
     assert "cũ" not in text and "mới" in text
     assert (env / "out" / "answers.csv").read_text(encoding="utf-8-sig").splitlines()[0] == \
-        "case_id,answer_text,acceptable_conclusion,human_correct,judge_correct,config"
+        "case_id,answer_text,acceptable_conclusion,case_context,cited_text,human_correct,judge_correct,config"
 
 
 def test_export_refuses_to_overwrite_unless_forced(env, capsys):
@@ -123,3 +125,28 @@ def test_report_answers_accepts_vietnamese_and_rejects_bad_values(env, capsys):
 def test_report_with_no_labels_fails(env, capsys):
     export(env)
     assert ag.main(["report", "--file", str(env / "out" / "claims.csv")]) == 1 and capsys.readouterr().err
+
+
+def read_rows(env, name):
+    import csv
+    with (env / "out" / name).open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def test_export_adds_case_context_and_cited_text(env, store):
+    export(env)
+    row = read_rows(env, "claims.csv")[0]
+    assert "Câu hỏi: Lãi suất vay tối đa là bao nhiêu?" in row["case_context"]
+    assert row["cited_text"] == f"[BLDS2015_Dieu468] {store.article_text('BLDS2015_Dieu468')}"
+    assert read_rows(env, "answers.csv")[0]["cited_text"] == row["cited_text"]
+
+
+def test_cited_text_dedups_articles_and_marks_missing(store):
+    got = ag._cited_text(["BLDS2015_Dieu468_Khoan1", "BLDS2015_Dieu468", "XYZ2000_Dieu1"], store)
+    assert got.count("[BLDS2015_Dieu468") == 1 and got.endswith("[XYZ2000_Dieu1] (không có trong kho)")
+
+
+def test_cited_text_is_truncated_with_marker(monkeypatch, store):
+    monkeypatch.setattr(ag, "MAX_CELL_CHARS", 40)
+    got = ag._cited_text(["BLDS2015_Dieu468"], store)
+    assert len(got) <= 40 and got.endswith(ag.TRUNCATED_MARK)
