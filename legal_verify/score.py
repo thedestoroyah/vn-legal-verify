@@ -131,12 +131,17 @@ def _read_answers(path, cases_by_id):
     return answers
 
 
+def _labels_by_id(cases_by_id):
+    """{case_id: vân tay nhãn hiện tại}, dùng để loại dòng chấm theo nhãn cũ."""
+    return {i: fingerprint(c)["labels"] for i, c in cases_by_id.items()}
+
+
 def _score_config(answers, cases_by_id, scores_path, store, judge, k, judge_name):
     """Chấm các câu trả lời chưa có trong scores_path, ghi nối tiếp từng dòng kèm `judge_model`; trả None hoặc "<tên lỗi>: <thông điệp>".
 
     Dòng cũ chấm theo nhãn khác nhãn hiện tại của case (sửa gold/kết luận/requires_abstention) coi như chưa chấm.
     """
-    labels = {i: fingerprint(c)["labels"] for i, c in cases_by_id.items()}
+    labels = _labels_by_id(cases_by_id)
     seen = done_ids(scores_path, lambda row: row.get("labels_fingerprint") == labels.get(row["case_id"]))
     with scores_path.open("a", encoding="utf-8") as f:
         for answer in answers:
@@ -151,16 +156,18 @@ def _score_config(answers, cases_by_id, scores_path, store, judge, k, judge_name
     return None
 
 
-def _write_summary(config_dir, answers, judge_name, cases_sha):
+def _write_summary(config_dir, answers, judge_name, cases_sha, labels):
     """Ghi summary.json của một config; `judge_models` là các phiên bản giám khảo thật sự đã chấm các dòng.
 
-    Mỗi case lấy dòng chấm mới nhất. `main_models` là các model chính ghi trong answers (thiếu thì lấy $LLM_MODEL).
+    Chỉ giữ dòng có vân tay nhãn khớp `labels[case_id]` (dòng thiếu vân tay hoặc case đã bị loại thì bỏ), rồi mỗi case lấy
+    dòng mới nhất; nhờ vậy đổi nhãn rồi đổi về vẫn dùng đúng dòng cũ. `main_models` là các model chính ghi trong answers (thiếu thì lấy $LLM_MODEL).
 
     Returns:
         (judge_models, main_models), mỗi cái là list giá trị khác nhau đã sắp xếp, để người gọi cảnh báo khi lẫn nhiều giá trị.
     """
     lines = (config_dir / "scores.jsonl").read_text(encoding="utf-8").splitlines()
-    rows = list({r["case_id"]: r for r in map(json.loads, filter(str.strip, lines))}.values())
+    current = [r for r in map(json.loads, filter(str.strip, lines)) if r.get("labels_fingerprint") == labels.get(r["case_id"])]
+    rows = list({r["case_id"]: r for r in current}.values())
     models = sorted({r["judge_model"] for r in rows if r.get("judge_model")})
     main_models = sorted({a.trace["model"] for a in answers if a.trace.get("model")}) or [m for m in [os.environ.get("LLM_MODEL")] if m]
     summary = {**aggregate(rows), "judge_model": judge_name, "judge_models": models,
@@ -280,10 +287,12 @@ def main(argv=None):
         print(_stop_message(args, tag, stopped))
     else:
         sha = hashlib.sha256(args.cases.read_bytes()).hexdigest()
+        labels = _labels_by_id(cases_by_id)
         for config, answers in todo.items():
-            judge_models, main_models = _write_summary(tag_dir / config, answers, judge_name, sha)
+            judge_models, main_models = _write_summary(tag_dir / config, answers, judge_name, sha, labels)
             _warn_mixed("scores.jsonl của config", "phiên bản giám khảo", config, judge_models)
             _warn_mixed("answers của config", "model chính", config, main_models)
+            _warn_mixed("answers của config", "git_sha", config, sorted({a.trace.get("git_sha") or "không rõ" for a in answers}))
         write_summary_md(tag_dir, [c for c in configs if (tag_dir / c / "summary.json").exists()])
     print(f"calls={judge.calls} requests={judge.requests}")
     return 3 if stopped else 0

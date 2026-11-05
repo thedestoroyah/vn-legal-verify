@@ -97,6 +97,15 @@ class FakeRetriever:
 ANSWER_OK = {"claims": [{"text": "Lãi suất tối đa là 20%/năm.", "citations": ["BLDS2015_Dieu468"]}],
              "conclusion": "Không quá 20%/năm.", "abstain": False, "abstain_reason": ""}
 ANSWER_ABSTAIN = {"claims": [], "conclusion": "", "abstain": True, "abstain_reason": "thiếu ngày vay"}
+# Dạng Gemini thật trả: mã nằm trong ngoặc vuông ngay trong mảng citations
+ANSWER_OK_BRACKETED = {**ANSWER_OK, "claims": [{**ANSWER_OK["claims"][0], "citations": ["[BLDS2015_Dieu468]"]}]}
+
+# Phản hồi giả dùng chung cho B2-B4: truy vấn, lập trường tác nhân (POS/CRIT), kết quả kiểm chứng đạt (GOOD)
+Q = {"query": "lãi suất"}
+POS = {"claims": [{"text": "Lãi tối đa 20%/năm.", "citations": ["BLDS2015_Dieu468"]}], "conclusion": "Không quá 20%/năm.",
+       "missing_facts": []}
+CRIT = {**POS, "missing_facts": ["ngày vay"]}
+GOOD = {"claims": [{"index": 0, "label": "supported", "quote": "không được vượt quá 20%/năm", "source": "BLDS2015_Dieu468"}]}
 
 
 # --- Dữ liệu giả cho bộ chấm (Task 8) ---

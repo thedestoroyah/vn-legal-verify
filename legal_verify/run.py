@@ -1,12 +1,13 @@
 """Chạy một cấu hình trên một split, ghi answers.jsonl và nối tiếp được.
 
-Chạy: python -m legal_verify.run --config b1 --split dev [--cases data/cases/cases.jsonl] [--k 5] [--tag <tên>] [--allow-locked]
-Đổi --k hoặc file cases giữa chừng thì phải dùng --tag mới, nếu không các dòng cũ (chạy với thiết lập khác) bị tái sử dụng.
+Chạy: python -m legal_verify.run --config b1 --split dev [--cases data/cases/cases.jsonl] [--k 5] [--tau 0.0] [--tag <tên>] [--allow-locked]
+Đổi --k, --tau, file cases, prompt hoặc mã pipeline giữa chừng thì phải dùng --tag mới, nếu không các dòng cũ (chạy với thiết lập khác) bị tái sử dụng.
 """
 import argparse
 import dataclasses
 import json
 import shlex
+import subprocess
 import sys
 from pathlib import Path
 
@@ -14,7 +15,8 @@ import openai
 
 from legal_verify import qa_bridge
 from legal_verify.cases import DEFAULT_FILE, frozen_violations, load_cases
-from legal_verify.pipelines import CONFIGS, build_pipeline
+from legal_verify.pipelines import CONFIGS, NEEDS_STORE, build_pipeline
+from legal_verify.store import ArticleStore
 
 
 def done_ids(path, is_current=None):
@@ -54,7 +56,16 @@ def done_ids(path, is_current=None):
 DEFAULT_K = 5
 
 
-def run_cases(pipeline, cases, out_path, llm, k=None):
+def _git_sha():
+    """Sha ngắn của HEAD repo này; không có git hoặc không phải repo thì None."""
+    try:
+        done = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=qa_bridge.ROOT, capture_output=True, text=True)
+    except OSError:
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def run_cases(pipeline, cases, out_path, llm, k=None, git_sha=None):
     """Chạy pipeline trên từng case, nối mỗi câu trả lời vào out_path (JSONL) và flush ngay.
 
     Args:
@@ -63,6 +74,7 @@ def run_cases(pipeline, cases, out_path, llm, k=None):
         out_path: Path của answers.jsonl (tạo mới nếu chưa có).
         llm: LLM dùng bởi pipeline; `llm_requests` ghi ra là chênh lệch `llm.requests` quanh case.
         k: số kết quả mỗi lượt truy xuất; ghi cùng tên model chính vào trace["k"], trace["model"] để bộ chấm đọc lại.
+        git_sha: sha của mã đang chạy (None nếu không rõ); ghi vào trace["git_sha"] để bộ chấm phát hiện answers lẫn phiên bản.
 
     Returns:
         {"done": số case mới chạy, "skipped": số case bỏ qua, "stopped": None hoặc "<tên lỗi>: <thông điệp>"}.
@@ -83,7 +95,7 @@ def run_cases(pipeline, cases, out_path, llm, k=None):
             except openai.APIError as e:
                 return {"done": done, "skipped": skipped, "stopped": f"{type(e).__name__}: {e}"}
             answer = dataclasses.replace(answer, llm_requests=llm.requests - before,
-                                         trace={**answer.trace, "model": llm.model, "k": k})
+                                         trace={**answer.trace, "model": llm.model, "k": k, "git_sha": git_sha})
             f.write(json.dumps(answer.to_dict(), ensure_ascii=False) + "\n")
             f.flush()
             done += 1
@@ -116,9 +128,12 @@ def main(argv=None):
     p.add_argument("--split", required=True, choices=["dev", "locked"])
     p.add_argument("--cases", type=Path, default=Path(DEFAULT_FILE))
     p.add_argument("--k", type=int, default=DEFAULT_K, help="đổi --k hoặc --cases thì phải dùng --tag mới")
+    p.add_argument("--tau", type=float, default=0.0, help="ngưỡng F_claim của cổng ⑥ (B4); đổi --tau thì dùng --tag mới")
     p.add_argument("--tag")
     p.add_argument("--allow-locked", action="store_true")
     args = p.parse_args(argv)
+    if not 0 <= args.tau <= 1:  # nan cũng rơi vào đây
+        p.error(f"--tau phải nằm trong [0, 1], nhận {args.tau}")
     tag = args.tag or args.split
 
     cases, violations = _select_cases(args)
@@ -127,14 +142,15 @@ def main(argv=None):
         return 2
     llm = qa_bridge.load_llm("LLM")
     retriever = None if args.config == "b0" else qa_bridge.load_retriever()
-    pipeline = build_pipeline(args.config, llm, retriever, args.k)
+    store = ArticleStore.from_qa() if args.config in NEEDS_STORE else None
+    pipeline = build_pipeline(args.config, llm, retriever, args.k, store, args.tau)
     out_dir = qa_bridge.ROOT / "results" / tag / args.config
     out_dir.mkdir(parents=True, exist_ok=True)
-    stats = run_cases(pipeline, cases, out_dir / "answers.jsonl", llm, args.k)
+    stats = run_cases(pipeline, cases, out_dir / "answers.jsonl", llm, args.k, _git_sha())
     print(f"done={stats['done']} skipped={stats['skipped']}")
     if stats["stopped"]:
         resume = ["python", "-m", "legal_verify.run", "--config", args.config, "--split", args.split,
-                  "--cases", str(args.cases), "--k", str(args.k), "--tag", tag]
+                  "--cases", str(args.cases), "--k", str(args.k), "--tau", str(args.tau), "--tag", tag]
         print(f"Dừng do lỗi API ({stats['stopped']}). Chạy lại sau khi quota phục hồi để tiếp tục từ case kế tiếp:\n"
               f"  {shlex.join(resume + ['--allow-locked'] * args.allow_locked)}\n"
               "Nếu lỗi không phải hết quota (vd 400) thì cần kiểm tra thủ công trước khi chạy lại.")

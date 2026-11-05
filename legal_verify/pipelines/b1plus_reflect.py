@@ -3,7 +3,7 @@ import json
 
 from legal_verify.pipelines.b1_rag import draft_answer
 from legal_verify.pipelines.base import Answer, case_prompt, format_context, parse_final
-from legal_verify.prompts import BASE_RULES, ROLES
+from legal_verify.prompts import BASE_RULES, EXCERPTS_ONLY, ROLES
 from legal_verify.qa_bridge import article_ranking
 
 REFLECT_SYSTEM = (
@@ -14,7 +14,7 @@ REFLECT_SYSTEM = (
     '{"irrelevant": [mã đoạn trích không liên quan], "unsupported_claims": [chỉ số claim thiếu căn cứ], '
     '"should_abstain": bool, "notes": str}\n'
 )
-REVISE_SYSTEM = ROLES["revise"] + BASE_RULES + "Chỉ dựa vào các đoạn trích luật được cung cấp."
+REVISE_SYSTEM = ROLES["revise"] + BASE_RULES + EXCERPTS_ONLY
 
 
 def parse_reflection(raw, retrieved_ids, n_claims):

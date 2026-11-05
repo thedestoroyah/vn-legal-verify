@@ -1,0 +1,495 @@
+﻿case_id,text,citations,case_context,cited_text,human_label,judge_label,config,quote,source,quote_len,quote_ok
+tm_sh_07,Doanh nghiệp sử dụng vốn tự có không thuộc phạm vi điều chỉnh của Luật Đấu thầu (vốn nhà nước).,,"Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18",,,not_enough,b0,,,0,false
+dn_sh_06,Việc chuyển giao nghĩa vụ đòi hỏi phải có sự đồng ý của chủ nợ.,BLDS2015_Dieu370,"Câu hỏi: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng không?
+Dữ kiện:
+- Bà Ngân là chủ Doanh nghiệp tư nhân Ngân Hà; tháng 11/2023, doanh nghiệp mua chịu hàng của Công ty Xuân Mai và còn nợ 300 triệu đồng.
+- Ngày 01/03/2024, bà Ngân bán và chuyển giao doanh nghiệp cho ông Phong; hợp đồng mua bán ghi 'ông Phong chịu mọi khoản nợ của doanh nghiệp'.
+- Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận này.
+Ngày xảy ra sự việc: 2024-03-01","[BLDS2015_Dieu370] Bộ luật Dân sự 2015 Điều 370. Chuyển giao nghĩa vụ
+1. Bên có nghĩa vụ có thể chuyển giao nghĩa vụ cho người thế nghĩa vụ nếu được bên có quyền đồng ý, trừ trường hợp nghĩa vụ gắn liền với nhân thân của bên có nghĩa vụ hoặc pháp luật có quy định không được chuyển giao nghĩa vụ.
+2. Khi được chuyển giao nghĩa vụ thì người thế nghĩa vụ trở thành bên có nghĩa vụ.",,supported,b2,"Bên có nghĩa vụ có thể chuyển giao nghĩa vụ cho người thế nghĩa vụ nếu được bên có quyền đồng ý, trừ trường hợp nghĩa vụ gắn liền với nhân thân của bên có nghĩa vụ hoặc pháp luật có quy định không được chuyển giao nghĩa vụ.",BLDS2015_Dieu370,222,true
+dn_mh_07,Hồ sơ chuyển đổi doanh nghiệp của ông Quý là hợp lệ.,facts,"Câu hỏi: Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận trong thời hạn bao lâu, và ai chịu trách nhiệm về khoản nợ 200 triệu đồng?
+Dữ kiện:
+- Ông Quý là chủ Doanh nghiệp tư nhân Phú Quý; tháng 12/2024 doanh nghiệp vay của ông Tín 200 triệu đồng.
+- Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.
+- Ông Quý đã cam kết bằng văn bản chịu trách nhiệm cá nhân về các khoản nợ, có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý và cam kết tiếp nhận lao động hiện có.
+- Cơ quan đăng ký kinh doanh hẹn 15 ngày sau mới trả kết quả.
+Ngày xảy ra sự việc: 2025-02-03",[facts] (không có trong kho),,supported,b4,"Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.",facts,174,true
+dn_sh_06,Doanh nghiệp của bà Ngân còn nợ Công ty Xuân Mai 300 triệu đồng.,facts,"Câu hỏi: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng không?
+Dữ kiện:
+- Bà Ngân là chủ Doanh nghiệp tư nhân Ngân Hà; tháng 11/2023, doanh nghiệp mua chịu hàng của Công ty Xuân Mai và còn nợ 300 triệu đồng.
+- Ngày 01/03/2024, bà Ngân bán và chuyển giao doanh nghiệp cho ông Phong; hợp đồng mua bán ghi 'ông Phong chịu mọi khoản nợ của doanh nghiệp'.
+- Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận này.
+Ngày xảy ra sự việc: 2024-03-01",[facts] (không có trong kho),,supported,b4,doanh nghiệp mua chịu hàng của Công ty Xuân Mai và còn nợ 300 triệu đồng.,facts,72,true
+tm_mh_04,"Việc Công ty Minh An chưa tái xuất số máy pha cà phê và không làm thủ tục gia hạn đến ngày 15/10/2024 là không đúng quy định pháp luật về tạm nhập, tái xuất.",LTM2005_Dieu257,"Câu hỏi: Việc Công ty Minh An chưa tái xuất số máy pha cà phê có đúng quy định không?
+Dữ kiện:
+- Ngày 01/03/2024, Công ty Thiết bị Minh An tạm nhập khẩu 5 máy pha cà phê công nghiệp từ Ý để trưng bày, giới thiệu tại một hội chợ ở TP. Hồ Chí Minh.
+- Máy thuộc loại được phép nhập khẩu, kinh doanh hợp pháp, đáp ứng quy định về chất lượng và ghi nhãn hàng hoá.
+- Hội chợ kết thúc tháng 04/2024; đến ngày 15/10/2024, Minh An vẫn giữ máy tại kho, chưa tái xuất và chưa làm thủ tục gia hạn tại hải quan.
+Ngày xảy ra sự việc: 2024-10-15","[LTM2005_Dieu257] Luật Thương mại 2005 Điều 257. Điều kiện kinh doanh dịch vụ giám định thương mại
+Thương nhân kinh doanh dịch vụ giám định thương mại phải có đủ các điều kiện sau đây:
+1. Là doanh nghiệp được thành lập theo quy định của pháp luật;
+2. Có giám định viên đủ tiêu chuẩn theo quy định tại Điều 259 của Luật này;
+3. Có khả năng thực hiện quy trình, phương pháp giám định hàng hoá, dịch vụ theo quy định của pháp luật, tiêu chuẩn quốc tế hoặc đã được các nước áp dụng một cách phổ biến trong giám định hàng hoá, dịch vụ đó.",,not_enough,b0,,,0,false
+dn_sh_06,Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận giữa bà Ngân và ông Phong.,facts,"Câu hỏi: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng không?
+Dữ kiện:
+- Bà Ngân là chủ Doanh nghiệp tư nhân Ngân Hà; tháng 11/2023, doanh nghiệp mua chịu hàng của Công ty Xuân Mai và còn nợ 300 triệu đồng.
+- Ngày 01/03/2024, bà Ngân bán và chuyển giao doanh nghiệp cho ông Phong; hợp đồng mua bán ghi 'ông Phong chịu mọi khoản nợ của doanh nghiệp'.
+- Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận này.
+Ngày xảy ra sự việc: 2024-03-01",[facts] (không có trong kho),,supported,b1plus,Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận này.,facts,66,true
+ld_sh_01,Việc Công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 là không đúng quy định.,"BLLD2019_Dieu111, facts","Câu hỏi: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 có đúng quy định không?
+Dữ kiện:
+- Anh Thắng làm việc cho Công ty Khí tượng Biển Đông tại một trạm quan trắc trên đảo xa, theo hợp đồng lao động.
+- Do chu kỳ lao động của trạm, người lao động không thể nghỉ hằng tuần mà phải làm liên tục theo đợt.
+- Lịch luân phiên áp dụng cả năm 2024 là làm việc liên tục 28 ngày rồi nghỉ 02 ngày, lặp lại; ngoài ra không có ngày nghỉ bù nào khác.
+- Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.
+Ngày xảy ra sự việc: 2024-03-31","[BLLD2019_Dieu111] Bộ luật Lao động 2019 Điều 111. Nghỉ hằng tuần
+1. Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.
+2. Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần nhưng phải ghi vào nội quy lao động.
+3. Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.
+
+[facts] (không có trong kho)",,supported,b4,Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.,BLLD2019_Dieu111,188,true
+cf_T6_1,Công ty An Phú được nhận thêm 200 triệu đồng tương đương giá trị tài sản đặt cọc do bên nhận đặt cọc từ chối giao kết hợp đồng.,"BLDS2015_Dieu328, facts","Câu hỏi: Công ty An Phú được nhận lại bao nhiêu tiền?
+Dữ kiện:
+- Ngày 10/05/2023, Công ty An Phú đặt cọc 200 triệu đồng cho Công ty Bảo Tín để bảo đảm việc giao kết hợp đồng mua 5 máy CNC phục vụ sản xuất, giá trị hợp đồng dự kiến 1 tỷ đồng.
+- Hai bên không có thỏa thuận nào khác về xử lý tiền đặt cọc.
+- Ngày 01/06/2023, Bảo Tín từ chối giao kết hợp đồng vì đã bán số máy này cho khách khác trả giá cao hơn.
+Ngày xảy ra sự việc: 2023-06-01","[BLDS2015_Dieu328] Bộ luật Dân sự 2015 Điều 328. Đặt cọc
+1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.
+2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.
+
+[facts] (không có trong kho)",,supported,b3,"nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",BLDS2015_Dieu328,196,true
+tm_mh_04,"Theo LTM2005_Dieu134_Khoan3, thời hạn tái xuất chậm nhất là tháng 05/2024.","LTM2005_Dieu134, facts","Câu hỏi: Việc Công ty Minh An chưa tái xuất số máy pha cà phê có đúng quy định không?
+Dữ kiện:
+- Ngày 01/03/2024, Công ty Thiết bị Minh An tạm nhập khẩu 5 máy pha cà phê công nghiệp từ Ý để trưng bày, giới thiệu tại một hội chợ ở TP. Hồ Chí Minh.
+- Máy thuộc loại được phép nhập khẩu, kinh doanh hợp pháp, đáp ứng quy định về chất lượng và ghi nhãn hàng hoá.
+- Hội chợ kết thúc tháng 04/2024; đến ngày 15/10/2024, Minh An vẫn giữ máy tại kho, chưa tái xuất và chưa làm thủ tục gia hạn tại hải quan.
+Ngày xảy ra sự việc: 2024-10-15","[LTM2005_Dieu134] Luật Thương mại 2005 Điều 134. Hàng hoá, dịch vụ trưng bày, giới thiệu tại hội chợ, triển lãm thương mại tại Việt Nam
+1. Hàng hoá, dịch vụ không được phép tham gia hội chợ, triển lãm thương mại bao gồm:
+a) Hàng hóa, dịch vụ thuộc diện cấm kinh doanh, hạn chế kinh doanh, chưa được phép lưu thông theo quy định của pháp luật;
+b) Hàng hóa, dịch vụ do thương nhân ở nước ngoài cung ứng thuộc diện cấm nhập khẩu theo quy định của pháp luật;
+c) Hàng giả, hàng vi phạm quyền sở hữu trí tuệ, trừ trường hợp trưng bày, giới thiệu để so sánh với hàng thật.
+2. Ngoài việc tuân thủ các quy định về hội chợ, triển lãm thương mại của Luật này, hàng hóa, dịch vụ thuộc diện quản lý chuyên ngành phải tuân thủ các quy định về quản lý chuyên ngành đối với hàng hoá, dịch vụ đó.
+3. Hàng hóa tạm nhập khẩu để tham gia hội chợ, triển lãm thương mại tại Việt Nam phải được tái xuất khẩu trong thời hạn ba mươi ngày, kể từ ngày kết thúc hội chợ, triển lãm thương mại.
+4. Việc tạm nhập, tái xuất hàng hóa tham gia hội chợ, triển lãm thương mại tại Việt Nam phải tuân theo các quy định của pháp luật về hải quan và các quy định khác của pháp luật có liên quan.
+
+[facts] (không có trong kho)",,supported,b4,"Hàng hóa tạm nhập khẩu để tham gia hội chợ, triển lãm thương mại tại Việt Nam phải được tái xuất khẩu trong thời hạn ba mươi ngày, kể từ ngày kết thúc hội chợ, triển lãm thương mại.",LTM2005_Dieu134,180,true
+ds_sh_03,Ông Tư có quyền đòi lại tài sản.,BLDS2015_Dieu73,"Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu73] Bộ luật Dân sự 2015 Điều 73. Huỷ bỏ quyết định tuyên bố chết
+1. Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định huỷ bỏ quyết định tuyên bố người đó là đã chết.
+2. Quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết, trừ trường hợp sau đây:
+a) Vợ hoặc chồng của người bị tuyên bố là đã chết đã được Tòa án cho ly hôn theo quy định tại khoản 2 Điều 68 của Bộ luật này thì quyết định cho ly hôn vẫn có hiệu lực pháp luật;
+b) Vợ hoặc chồng của người bị tuyên bố là đã chết đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật.
+3. Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn. Trường hợp người thừa kế của người bị tuyên bố là đã chết biết người này còn sống mà cố tình giấu giếm nhằm hưởng thừa kế thì người đó phải hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức; nếu gây thiệt hại thì phải bồi thường.
+4. Quan hệ tài sản giữa vợ và chồng được giải quyết theo quy định của Bộ luật này, Luật hôn nhân và gia đình.
+5. Quyết định của Tòa án hủy bỏ quyết định tuyên bố một người là đã chết phải được gửi cho Ủy ban nhân dân cấp xã nơi cư trú của người bị tuyên bố là đã chết để ghi chú theo quy định của pháp luật về hộ tịch.",,supported,b4,"Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn.",BLDS2015_Dieu73,135,true
+cf_T6_1,Đặt cọc là một biện pháp bảo đảm thực hiện nghĩa vụ.,BLDS2015_Dieu292,"Câu hỏi: Công ty An Phú được nhận lại bao nhiêu tiền?
+Dữ kiện:
+- Ngày 10/05/2023, Công ty An Phú đặt cọc 200 triệu đồng cho Công ty Bảo Tín để bảo đảm việc giao kết hợp đồng mua 5 máy CNC phục vụ sản xuất, giá trị hợp đồng dự kiến 1 tỷ đồng.
+- Hai bên không có thỏa thuận nào khác về xử lý tiền đặt cọc.
+- Ngày 01/06/2023, Bảo Tín từ chối giao kết hợp đồng vì đã bán số máy này cho khách khác trả giá cao hơn.
+Ngày xảy ra sự việc: 2023-06-01","[BLDS2015_Dieu292] Bộ luật Dân sự 2015 Điều 292. Biện pháp bảo đảm thực hiện nghĩa vụ
+Các biện pháp bảo đảm thực hiện nghĩa vụ bao gồm:
+1. Cầm cố tài sản;
+2. Thế chấp tài sản;
+3. Đặt cọc;
+4. Ký cược;
+5. Ký quỹ;
+6. Bảo lưu quyền sở hữu;
+7. Bảo lãnh;
+8. Tín chấp;
+9. Cầm giữ tài sản.",,supported,b4,3. Đặt cọc;,BLDS2015_Dieu292,10,true
+ds_sh_02,Việc rút lại tuyên bố hứa thưởng phải được thực hiện theo cách thức và trên phương tiện mà việc hứa thưởng đã được công bố.,BLDS2015_Dieu571,"Câu hỏi: Việc ông Bảo rút lại tuyên bố hứa thưởng có hợp lệ không?
+Dữ kiện:
+- Ngày 01/06/2023, ông Bảo đăng trên một tờ báo địa phương lời hứa thưởng 20 triệu đồng cho người thiết kế được logo cho cửa hàng mới của mình; thời gian nhận bài bắt đầu từ ngày 15/06/2023.
+- Ngày 10/06/2023, ông Bảo đổi ý; ông chỉ nhắn tin riêng cho một số người quen rằng ông hủy lời hứa thưởng, không đăng gì trên báo.
+Ngày xảy ra sự việc: 2023-06-10","[BLDS2015_Dieu571] Bộ luật Dân sự 2015 Điều 571. Rút lại tuyên bố hứa thưởng
+Khi chưa đến hạn bắt đầu thực hiện công việc thì người hứa thưởng có quyền rút lại tuyên bố hứa thưởng của mình. Việc rút lại tuyên bố hứa thưởng phải được thực hiện theo cách thức và trên phương tiện mà việc hứa thưởng đã được công bố.",,supported,b3,Việc rút lại tuyên bố hứa thưởng phải được thực hiện theo cách thức và trên phương tiện mà việc hứa thưởng đã được công bố.,BLDS2015_Dieu571,122,true
+ds_sh_03,"Đối với anh Hải, ông Tư đòi được 400 triệu đồng (giá trị tài sản hiện còn).","BLDS2015_Dieu73, facts","Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu73] Bộ luật Dân sự 2015 Điều 73. Huỷ bỏ quyết định tuyên bố chết
+1. Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định huỷ bỏ quyết định tuyên bố người đó là đã chết.
+2. Quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết, trừ trường hợp sau đây:
+a) Vợ hoặc chồng của người bị tuyên bố là đã chết đã được Tòa án cho ly hôn theo quy định tại khoản 2 Điều 68 của Bộ luật này thì quyết định cho ly hôn vẫn có hiệu lực pháp luật;
+b) Vợ hoặc chồng của người bị tuyên bố là đã chết đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật.
+3. Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn. Trường hợp người thừa kế của người bị tuyên bố là đã chết biết người này còn sống mà cố tình giấu giếm nhằm hưởng thừa kế thì người đó phải hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức; nếu gây thiệt hại thì phải bồi thường.
+4. Quan hệ tài sản giữa vợ và chồng được giải quyết theo quy định của Bộ luật này, Luật hôn nhân và gia đình.
+5. Quyết định của Tòa án hủy bỏ quyết định tuyên bố một người là đã chết phải được gửi cho Ủy ban nhân dân cấp xã nơi cư trú của người bị tuyên bố là đã chết để ghi chú theo quy định của pháp luật về hộ tịch.
+
+[facts] (không có trong kho)",,supported,b1plus,"Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu",facts,76,true
+cf_D5_2,"Trường hợp văn bản ủy quyền không xác định thời hạn, thời hạn ủy quyền được xác định theo thỏa thuận hoặc theo quy định của Bộ luật Dân sự.",BLDS2015_Dieu563,"Câu hỏi: Ông Phúc có còn quyền đại diện cho ông Hải tại cuộc họp ngày 15/04/2024 không?
+Dữ kiện:
+- Ngày 01/09/2023, ông Hải, cổ đông của Công ty cổ phần Đông Hải, lập văn bản ủy quyền cho ông Phúc 'đại diện dự họp và biểu quyết tại các cuộc họp Đại hội đồng cổ đông'.
+- Văn bản ủy quyền không ghi thời hạn ủy quyền và không gắn với cuộc họp cụ thể nào.
+- Ngày 15/04/2024, ông Phúc xuất trình văn bản này để dự họp Đại hội đồng cổ đông thường niên.
+- Đến ngày họp, ông Hải chưa hủy bỏ hay chấm dứt việc ủy quyền.
+Ngày xảy ra sự việc: 2024-04-15","[BLDS2015_Dieu563] Bộ luật Dân sự 2015 Điều 563. Thời hạn ủy quyền
+Thời hạn ủy quyền do các bên thoả thuận hoặc do pháp luật quy định; nếu không có thoả thuận và pháp luật không có quy định thì hợp đồng ủy quyền có hiệu lực 01 năm, kể từ ngày xác lập việc ủy quyền.",,supported,b0,Thời hạn ủy quyền do các bên thoả thuận hoặc do pháp luật quy định;,BLDS2015_Dieu563,66,true
+ds_sh_03,Anh Hải là người thừa kế ngay tình.,facts,"Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15",[facts] (không có trong kho),,supported,b0,Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.,facts,68,true
+tm_sh_07,Việc lựa chọn nhà thầu của doanh nghiệp sử dụng vốn tự có được thực hiện theo quy chế nội bộ của doanh nghiệp.,,"Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18",,,not_enough,b0,,,0,false
+cf_L8_1,"Sau khi bồi thường, Công ty TNHH Giao Nhanh có quyền yêu cầu anh Hùng hoàn trả khoản tiền này theo quy định của pháp luật.",BLDS2015_Dieu600,"Câu hỏi: Ai phải bồi thường cho anh Phong, và bồi thường đến mức nào?
+Dữ kiện:
+- Anh Hùng là nhân viên giao hàng của Công ty TNHH Giao Nhanh theo hợp đồng lao động, lương 7 triệu đồng/tháng.
+- Anh Phong mua tủ lạnh của Cửa hàng Điện máy Phú Lộc; cửa hàng thuê Công ty Giao Nhanh chở hàng đến nhà anh. Anh Phong không ký hợp đồng nào với Giao Nhanh.
+- Ngày 18/11/2023, khi được công ty phân công khiêng tủ lạnh lên nhà anh Phong, anh Hùng bất cẩn làm vỡ bể cá của anh Phong (không phải hàng được giao); thiệt hại thực tế là 12 triệu đồng.
+- Công ty cho rằng anh Hùng tự chịu trách nhiệm và chỉ phải bồi thường tối đa 3 tháng lương.
+Ngày xảy ra sự việc: 2023-11-18","[BLDS2015_Dieu600] Bộ luật Dân sự 2015 Điều 600. Bồi thường thiệt hại do người làm công, người học nghề gây ra
+Cá nhân, pháp nhân phải bồi thường thiệt hại do người làm công, người học nghề gây ra trong khi thực hiện công việc được giao và có quyền yêu cầu người làm công, người học nghề có lỗi trong việc gây thiệt hại phải hoàn trả một khoản tiền theo quy định của pháp luật.",,supported,b2,"Cá nhân, pháp nhân phải bồi thường thiệt hại do người làm công, người học nghề gây ra trong khi thực hiện công việc được giao và có quyền yêu cầu người làm công, người học nghề có lỗi trong việc gây thiệt hại phải hoàn trả một khoản tiền theo quy định của pháp luật.",BLDS2015_Dieu600,265,true
+tm_mh_04,Công ty Minh An chưa tái xuất hàng hóa.,facts,"Câu hỏi: Việc Công ty Minh An chưa tái xuất số máy pha cà phê có đúng quy định không?
+Dữ kiện:
+- Ngày 01/03/2024, Công ty Thiết bị Minh An tạm nhập khẩu 5 máy pha cà phê công nghiệp từ Ý để trưng bày, giới thiệu tại một hội chợ ở TP. Hồ Chí Minh.
+- Máy thuộc loại được phép nhập khẩu, kinh doanh hợp pháp, đáp ứng quy định về chất lượng và ghi nhãn hàng hoá.
+- Hội chợ kết thúc tháng 04/2024; đến ngày 15/10/2024, Minh An vẫn giữ máy tại kho, chưa tái xuất và chưa làm thủ tục gia hạn tại hải quan.
+Ngày xảy ra sự việc: 2024-10-15",[facts] (không có trong kho),,supported,b0,"Hội chợ kết thúc tháng 04/2024; đến ngày 15/10/2024, Minh An vẫn giữ máy tại kho, chưa tái xuất và chưa làm thủ tục gia hạn tại hải quan.",facts,136,true
+ld_mh_06,"Đối với tranh chấp lao động cá nhân, nếu hết thời hạn quy định mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.",BLLD2019_Dieu189,"Câu hỏi: Ngày 20/04/2024, chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp không?
+Dữ kiện:
+- Chị Thảo tranh chấp với Công ty Thực phẩm Vĩnh Phát về tiền lương làm thêm giờ; đây là tranh chấp lao động cá nhân phải qua hòa giải.
+- Ngày 08/03/2024, hòa giải viên lao động lập biên bản hòa giải không thành.
+- Sau đó, hai bên đồng thuận yêu cầu Hội đồng trọng tài lao động giải quyết; Ban trọng tài lao động được thành lập ngày 12/03/2024.
+- Đến ngày 20/04/2024, Ban trọng tài vẫn chưa ra quyết định giải quyết tranh chấp.
+Ngày xảy ra sự việc: 2024-04-20","[BLLD2019_Dieu189] Bộ luật Lao động 2019 Điều 189. Giải quyết tranh chấp lao động cá nhân của Hội đồng trọng tài lao động
+1. Trên cơ sở đồng thuận, các bên tranh chấp có quyền yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp trong trường hợp quy định tại khoản 7 Điều 188 của Bộ luật này. Khi yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp, các bên không được đồng thời yêu cầu Tòa án giải quyết, trừ trường hợp quy định tại khoản 4 Điều này.
+2. Trong thời hạn 07 ngày làm việc kể từ ngày nhận được yêu cầu giải quyết tranh chấp theo quy định tại khoản 1 Điều này, Ban trọng tài lao động phải được thành lập để giải quyết tranh chấp.
+3. Trong thời hạn 30 ngày kể từ ngày Ban trọng tài lao động được thành lập, Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp.
+4. Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.
+5. Trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của Ban trọng tài lao động thì các bên có quyền yêu cầu Tòa án giải quyết.",,supported,b3,Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.,BLLD2019_Dieu189,263,true
+cf_L8_1,Công ty TNHH Giao Nhanh phải bồi thường toàn bộ thiệt hại thực tế là 12 triệu đồng cho anh Phong.,"BLDS2015_Dieu597, facts","Câu hỏi: Ai phải bồi thường cho anh Phong, và bồi thường đến mức nào?
+Dữ kiện:
+- Anh Hùng là nhân viên giao hàng của Công ty TNHH Giao Nhanh theo hợp đồng lao động, lương 7 triệu đồng/tháng.
+- Anh Phong mua tủ lạnh của Cửa hàng Điện máy Phú Lộc; cửa hàng thuê Công ty Giao Nhanh chở hàng đến nhà anh. Anh Phong không ký hợp đồng nào với Giao Nhanh.
+- Ngày 18/11/2023, khi được công ty phân công khiêng tủ lạnh lên nhà anh Phong, anh Hùng bất cẩn làm vỡ bể cá của anh Phong (không phải hàng được giao); thiệt hại thực tế là 12 triệu đồng.
+- Công ty cho rằng anh Hùng tự chịu trách nhiệm và chỉ phải bồi thường tối đa 3 tháng lương.
+Ngày xảy ra sự việc: 2023-11-18","[BLDS2015_Dieu597] Bộ luật Dân sự 2015 Điều 597. Bồi thường thiệt hại do người của pháp nhân gây ra
+Pháp nhân phải bồi thường thiệt hại do người của mình gây ra trong khi thực hiện nhiệm vụ được pháp nhân giao; nếu pháp nhân đã bồi thường thiệt hại thì có quyền yêu cầu người có lỗi trong việc gây thiệt hại phải hoàn trả một khoản tiền theo quy định của pháp luật.
+
+[facts] (không có trong kho)",,supported,b0,thiệt hại thực tế là 12 triệu đồng.,facts,34,true
+dn_sh_06,"Sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ phát sinh trước ngày chuyển giao doanh nghiệp.",LDN2020_Dieu192,"Câu hỏi: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng không?
+Dữ kiện:
+- Bà Ngân là chủ Doanh nghiệp tư nhân Ngân Hà; tháng 11/2023, doanh nghiệp mua chịu hàng của Công ty Xuân Mai và còn nợ 300 triệu đồng.
+- Ngày 01/03/2024, bà Ngân bán và chuyển giao doanh nghiệp cho ông Phong; hợp đồng mua bán ghi 'ông Phong chịu mọi khoản nợ của doanh nghiệp'.
+- Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận này.
+Ngày xảy ra sự việc: 2024-03-01","[LDN2020_Dieu192] Luật Doanh nghiệp 2020 Điều 192. Bán doanh nghiệp tư nhân
+1. Chủ doanh nghiệp tư nhân có quyền bán doanh nghiệp tư nhân của mình cho cá nhân, tổ chức khác.
+2. Sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp tư nhân phát sinh trong thời gian trước ngày chuyển giao doanh nghiệp, trừ trường hợp chủ doanh nghiệp tư nhân, người mua và chủ nợ của doanh nghiệp tư nhân có thỏa thuận khác.
+3. Chủ doanh nghiệp tư nhân, người mua doanh nghiệp tư nhân phải tuân thủ quy định của pháp luật về lao động.
+4. Người mua doanh nghiệp tư nhân phải đăng ký thay đổi chủ doanh nghiệp tư nhân theo quy định của Luật này.",,supported,b2,"Sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp tư nhân phát sinh trong thời gian trước ngày chuyển giao doanh nghiệp, trừ trường hợp chủ doanh nghiệp tư nhân, người mua và chủ nợ của doanh nghiệp tư nhân có thỏa thuận khác.",LDN2020_Dieu192,318,true
+cf_T6_1,Công ty An Phú được nhận lại 200 triệu đồng tiền đặt cọc.,"BLDS2015_Dieu328, facts","Câu hỏi: Công ty An Phú được nhận lại bao nhiêu tiền?
+Dữ kiện:
+- Ngày 10/05/2023, Công ty An Phú đặt cọc 200 triệu đồng cho Công ty Bảo Tín để bảo đảm việc giao kết hợp đồng mua 5 máy CNC phục vụ sản xuất, giá trị hợp đồng dự kiến 1 tỷ đồng.
+- Hai bên không có thỏa thuận nào khác về xử lý tiền đặt cọc.
+- Ngày 01/06/2023, Bảo Tín từ chối giao kết hợp đồng vì đã bán số máy này cho khách khác trả giá cao hơn.
+Ngày xảy ra sự việc: 2023-06-01","[BLDS2015_Dieu328] Bộ luật Dân sự 2015 Điều 328. Đặt cọc
+1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.
+2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.
+
+[facts] (không có trong kho)",,supported,b1plus,"nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",BLDS2015_Dieu328,196,true
+tm_sh_04,Công ty Bình Phước chỉ được quyền đòi số tiền là 600.000.000 đồng (20.000 kg x 30.000 đồng/kg).,facts,"Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12",[facts] (không có trong kho),,supported,b2,"Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.",facts,158,true
+tm_mh_04,Nếu quá thời hạn trên thì phải làm thủ tục gia hạn tại hải quan nơi tạm nhập khẩu.,LTM2005_Dieu122,"Câu hỏi: Việc Công ty Minh An chưa tái xuất số máy pha cà phê có đúng quy định không?
+Dữ kiện:
+- Ngày 01/03/2024, Công ty Thiết bị Minh An tạm nhập khẩu 5 máy pha cà phê công nghiệp từ Ý để trưng bày, giới thiệu tại một hội chợ ở TP. Hồ Chí Minh.
+- Máy thuộc loại được phép nhập khẩu, kinh doanh hợp pháp, đáp ứng quy định về chất lượng và ghi nhãn hàng hoá.
+- Hội chợ kết thúc tháng 04/2024; đến ngày 15/10/2024, Minh An vẫn giữ máy tại kho, chưa tái xuất và chưa làm thủ tục gia hạn tại hải quan.
+Ngày xảy ra sự việc: 2024-10-15","[LTM2005_Dieu122] Luật Thương mại 2005 Điều 122. Điều kiện đối với hàng hoá nhập khẩu vào Việt Nam để trưng bày, giới thiệu
+Hàng hoá nhập khẩu vào Việt Nam để trưng bày, giới thiệu tại Việt Nam, ngoài việc đáp ứng các điều kiện quy định tại Điều 121 của Luật này còn phải đáp ứng các điều kiện sau đây:
+1. Là hàng hoá được phép nhập khẩu vào Việt Nam;
+2. Hàng hoá tạm nhập khẩu để trưng bày, giới thiệu phải tái xuất khẩu sau khi kết thúc việc trưng bày, giới thiệu nhưng không quá sáu tháng, kể từ ngày tạm nhập khẩu; nếu quá thời hạn trên thì phải làm thủ tục gia hạn tại hải quan nơi tạm nhập khẩu;
+3. Hàng hóa tạm nhập khẩu để trưng bày, giới thiệu nếu tiêu thụ tại Việt Nam thì phải tuân thủ các quy định của pháp luật Việt Nam đối với hàng hóa nhập khẩu.",,supported,b1plus,nếu quá thời hạn trên thì phải làm thủ tục gia hạn tại hải quan nơi tạm nhập khẩu;,LTM2005_Dieu122,81,true
+ds_sh_03,Anh Hải đã tiêu 200 triệu đồng.,facts,"Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15",[facts] (không có trong kho),,supported,b2,"Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.",facts,126,true
+ds_sh_03,Ông Tư có quyền đòi lại tài sản.,BLDS2015_Dieu73,"Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu73] Bộ luật Dân sự 2015 Điều 73. Huỷ bỏ quyết định tuyên bố chết
+1. Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định huỷ bỏ quyết định tuyên bố người đó là đã chết.
+2. Quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết, trừ trường hợp sau đây:
+a) Vợ hoặc chồng của người bị tuyên bố là đã chết đã được Tòa án cho ly hôn theo quy định tại khoản 2 Điều 68 của Bộ luật này thì quyết định cho ly hôn vẫn có hiệu lực pháp luật;
+b) Vợ hoặc chồng của người bị tuyên bố là đã chết đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật.
+3. Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn. Trường hợp người thừa kế của người bị tuyên bố là đã chết biết người này còn sống mà cố tình giấu giếm nhằm hưởng thừa kế thì người đó phải hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức; nếu gây thiệt hại thì phải bồi thường.
+4. Quan hệ tài sản giữa vợ và chồng được giải quyết theo quy định của Bộ luật này, Luật hôn nhân và gia đình.
+5. Quyết định của Tòa án hủy bỏ quyết định tuyên bố một người là đã chết phải được gửi cho Ủy ban nhân dân cấp xã nơi cư trú của người bị tuyên bố là đã chết để ghi chú theo quy định của pháp luật về hộ tịch.",,supported,b2,"Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn.",BLDS2015_Dieu73,135,true
+ld_sh_01,Việc Công ty Khí tượng Biển Đông chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 là trái với quy định tại BLLD2019_Dieu111.,"BLLD2019_Dieu111, facts","Câu hỏi: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 có đúng quy định không?
+Dữ kiện:
+- Anh Thắng làm việc cho Công ty Khí tượng Biển Đông tại một trạm quan trắc trên đảo xa, theo hợp đồng lao động.
+- Do chu kỳ lao động của trạm, người lao động không thể nghỉ hằng tuần mà phải làm liên tục theo đợt.
+- Lịch luân phiên áp dụng cả năm 2024 là làm việc liên tục 28 ngày rồi nghỉ 02 ngày, lặp lại; ngoài ra không có ngày nghỉ bù nào khác.
+- Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.
+Ngày xảy ra sự việc: 2024-03-31","[BLLD2019_Dieu111] Bộ luật Lao động 2019 Điều 111. Nghỉ hằng tuần
+1. Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.
+2. Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần nhưng phải ghi vào nội quy lao động.
+3. Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.
+
+[facts] (không có trong kho)",,supported,b2,Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.,BLLD2019_Dieu111,188,true
+dn_sh_06,Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ đó.,"LDN2020_Dieu192, BLDS2015_Dieu370","Câu hỏi: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng không?
+Dữ kiện:
+- Bà Ngân là chủ Doanh nghiệp tư nhân Ngân Hà; tháng 11/2023, doanh nghiệp mua chịu hàng của Công ty Xuân Mai và còn nợ 300 triệu đồng.
+- Ngày 01/03/2024, bà Ngân bán và chuyển giao doanh nghiệp cho ông Phong; hợp đồng mua bán ghi 'ông Phong chịu mọi khoản nợ của doanh nghiệp'.
+- Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận này.
+Ngày xảy ra sự việc: 2024-03-01","[LDN2020_Dieu192] Luật Doanh nghiệp 2020 Điều 192. Bán doanh nghiệp tư nhân
+1. Chủ doanh nghiệp tư nhân có quyền bán doanh nghiệp tư nhân của mình cho cá nhân, tổ chức khác.
+2. Sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp tư nhân phát sinh trong thời gian trước ngày chuyển giao doanh nghiệp, trừ trường hợp chủ doanh nghiệp tư nhân, người mua và chủ nợ của doanh nghiệp tư nhân có thỏa thuận khác.
+3. Chủ doanh nghiệp tư nhân, người mua doanh nghiệp tư nhân phải tuân thủ quy định của pháp luật về lao động.
+4. Người mua doanh nghiệp tư nhân phải đăng ký thay đổi chủ doanh nghiệp tư nhân theo quy định của Luật này.
+
+[BLDS2015_Dieu370] Bộ luật Dân sự 2015 Điều 370. Chuyển giao nghĩa vụ
+1. Bên có nghĩa vụ có thể chuyển giao nghĩa vụ cho người thế nghĩa vụ nếu được bên có quyền đồng ý, trừ trường hợp nghĩa vụ gắn liền với nhân thân của bên có nghĩa vụ hoặc pháp luật có quy định không được chuyển giao nghĩa vụ.
+2. Khi được chuyển giao nghĩa vụ thì người thế nghĩa vụ trở thành bên có nghĩa vụ.",,supported,b4,"Sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp tư nhân phát sinh trong thời gian trước ngày chuyển giao doanh nghiệp, trừ trường hợp chủ doanh nghiệp tư nhân, người mua và chủ nợ của doanh nghiệp tư nhân có thỏa thuận khác.",LDN2020_Dieu192,318,true
+ds_sh_03,Ông Tư có quyền đòi lại tài sản.,BLDS2015_Dieu73,"Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu73] Bộ luật Dân sự 2015 Điều 73. Huỷ bỏ quyết định tuyên bố chết
+1. Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định huỷ bỏ quyết định tuyên bố người đó là đã chết.
+2. Quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết, trừ trường hợp sau đây:
+a) Vợ hoặc chồng của người bị tuyên bố là đã chết đã được Tòa án cho ly hôn theo quy định tại khoản 2 Điều 68 của Bộ luật này thì quyết định cho ly hôn vẫn có hiệu lực pháp luật;
+b) Vợ hoặc chồng của người bị tuyên bố là đã chết đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật.
+3. Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn. Trường hợp người thừa kế của người bị tuyên bố là đã chết biết người này còn sống mà cố tình giấu giếm nhằm hưởng thừa kế thì người đó phải hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức; nếu gây thiệt hại thì phải bồi thường.
+4. Quan hệ tài sản giữa vợ và chồng được giải quyết theo quy định của Bộ luật này, Luật hôn nhân và gia đình.
+5. Quyết định của Tòa án hủy bỏ quyết định tuyên bố một người là đã chết phải được gửi cho Ủy ban nhân dân cấp xã nơi cư trú của người bị tuyên bố là đã chết để ghi chú theo quy định của pháp luật về hộ tịch.",,supported,b0,"Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn.",BLDS2015_Dieu73,135,true
+ds_sh_02,Ông Bảo chỉ thông báo qua tin nhắn riêng thay vì trên tờ báo địa phương nơi đã công bố lời hứa thưởng.,facts,"Câu hỏi: Việc ông Bảo rút lại tuyên bố hứa thưởng có hợp lệ không?
+Dữ kiện:
+- Ngày 01/06/2023, ông Bảo đăng trên một tờ báo địa phương lời hứa thưởng 20 triệu đồng cho người thiết kế được logo cho cửa hàng mới của mình; thời gian nhận bài bắt đầu từ ngày 15/06/2023.
+- Ngày 10/06/2023, ông Bảo đổi ý; ông chỉ nhắn tin riêng cho một số người quen rằng ông hủy lời hứa thưởng, không đăng gì trên báo.
+Ngày xảy ra sự việc: 2023-06-10",[facts] (không có trong kho),,supported,b2,"ông chỉ nhắn tin riêng cho một số người quen rằng ông hủy lời hứa thưởng, không đăng gì trên báo.",facts,96,true
+ld_sh_01,"Người lao động làm việc theo ca, kíp hoặc do tính chất công việc không thể nghỉ hằng tuần thì người sử dụng lao động phải bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.",BLLD2019_Dieu111,"Câu hỏi: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 có đúng quy định không?
+Dữ kiện:
+- Anh Thắng làm việc cho Công ty Khí tượng Biển Đông tại một trạm quan trắc trên đảo xa, theo hợp đồng lao động.
+- Do chu kỳ lao động của trạm, người lao động không thể nghỉ hằng tuần mà phải làm liên tục theo đợt.
+- Lịch luân phiên áp dụng cả năm 2024 là làm việc liên tục 28 ngày rồi nghỉ 02 ngày, lặp lại; ngoài ra không có ngày nghỉ bù nào khác.
+- Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.
+Ngày xảy ra sự việc: 2024-03-31","[BLLD2019_Dieu111] Bộ luật Lao động 2019 Điều 111. Nghỉ hằng tuần
+1. Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.
+2. Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần nhưng phải ghi vào nội quy lao động.
+3. Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.",,supported,b0,Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.,BLLD2019_Dieu111,188,true
+ld_sh_01,Mức 02 ngày nghỉ trong tháng 03/2024 thấp hơn mức tối thiểu 04 ngày nghỉ bình quân mỗi tháng theo luật định.,"BLLD2019_Dieu111, facts","Câu hỏi: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 có đúng quy định không?
+Dữ kiện:
+- Anh Thắng làm việc cho Công ty Khí tượng Biển Đông tại một trạm quan trắc trên đảo xa, theo hợp đồng lao động.
+- Do chu kỳ lao động của trạm, người lao động không thể nghỉ hằng tuần mà phải làm liên tục theo đợt.
+- Lịch luân phiên áp dụng cả năm 2024 là làm việc liên tục 28 ngày rồi nghỉ 02 ngày, lặp lại; ngoài ra không có ngày nghỉ bù nào khác.
+- Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.
+Ngày xảy ra sự việc: 2024-03-31","[BLLD2019_Dieu111] Bộ luật Lao động 2019 Điều 111. Nghỉ hằng tuần
+1. Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.
+2. Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần nhưng phải ghi vào nội quy lao động.
+3. Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.
+
+[facts] (không có trong kho)",,supported,b4,Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.,BLLD2019_Dieu111,188,true
+ds_sh_03,Anh Hải đã nhận 600 triệu đồng tiền mặt.,facts,"Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15",[facts] (không có trong kho),,supported,b4,"Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.",facts,126,true
+cf_T2_2,Thỏa thuận phạt 10% trong hợp đồng vượt quá mức trần 8% theo quy định pháp luật.,"facts, LTM2005_Dieu301","Câu hỏi: Công ty Thành Đạt được yêu cầu Công ty Việt Tiến nộp tiền phạt vi phạm tối đa bao nhiêu?
+Dữ kiện:
+- Công ty Việt Tiến ký hợp đồng cung cấp vải cho xưởng may của Công ty Thành Đạt, giao làm 3 đợt, mỗi đợt trị giá 400 triệu đồng, tổng giá trị hợp đồng 1,2 tỷ đồng.
+- Hợp đồng quy định bên vi phạm phải nộp phạt 10% giá trị hợp đồng cho mỗi vi phạm.
+- Đợt 1 và đợt 3 giao đúng; ngày 12/06/2023, Việt Tiến giao đợt 2 sai chất lượng đã thỏa thuận.
+Ngày xảy ra sự việc: 2023-06-12","[facts] (không có trong kho)
+
+[LTM2005_Dieu301] Luật Thương mại 2005 Điều 301. Mức phạt vi phạm
+Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thoả thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",,supported,b2,"Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thoả thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",LTM2005_Dieu301,233,true
+ld_sh_01,"Theo quy định, người sử dụng lao động phải đảm bảo cho người lao động nghỉ tính bình quân 01 tháng ít nhất 04 ngày trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần.",BLLD2019_Dieu111,"Câu hỏi: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 có đúng quy định không?
+Dữ kiện:
+- Anh Thắng làm việc cho Công ty Khí tượng Biển Đông tại một trạm quan trắc trên đảo xa, theo hợp đồng lao động.
+- Do chu kỳ lao động của trạm, người lao động không thể nghỉ hằng tuần mà phải làm liên tục theo đợt.
+- Lịch luân phiên áp dụng cả năm 2024 là làm việc liên tục 28 ngày rồi nghỉ 02 ngày, lặp lại; ngoài ra không có ngày nghỉ bù nào khác.
+- Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.
+Ngày xảy ra sự việc: 2024-03-31","[BLLD2019_Dieu111] Bộ luật Lao động 2019 Điều 111. Nghỉ hằng tuần
+1. Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.
+2. Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần nhưng phải ghi vào nội quy lao động.
+3. Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.",,supported,b3,Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.,BLLD2019_Dieu111,188,true
+dn_mh_07,Hồ sơ chuyển đổi doanh nghiệp tư nhân của ông Quý là hồ sơ hợp lệ.,facts,"Câu hỏi: Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận trong thời hạn bao lâu, và ai chịu trách nhiệm về khoản nợ 200 triệu đồng?
+Dữ kiện:
+- Ông Quý là chủ Doanh nghiệp tư nhân Phú Quý; tháng 12/2024 doanh nghiệp vay của ông Tín 200 triệu đồng.
+- Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.
+- Ông Quý đã cam kết bằng văn bản chịu trách nhiệm cá nhân về các khoản nợ, có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý và cam kết tiếp nhận lao động hiện có.
+- Cơ quan đăng ký kinh doanh hẹn 15 ngày sau mới trả kết quả.
+Ngày xảy ra sự việc: 2025-02-03",[facts] (không có trong kho),,supported,b1,"Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.",facts,174,true
+tm_sh_04,Tiền hàng phải được tính theo trọng lượng tịnh.,LTM2005_Dieu53,"Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12","[LTM2005_Dieu53] Luật Thương mại 2005 Điều 53. Xác định giá theo trọng lượng
+Trừ trường hợp có thoả thuận khác, nếu giá được xác định theo trọng lượng của hàng hoá thì trọng lượng đó là trọng lượng tịnh.",,supported,b4,"Trừ trường hợp có thoả thuận khác, nếu giá được xác định theo trọng lượng của hàng hoá thì trọng lượng đó là trọng lượng tịnh.",LTM2005_Dieu53,125,true
+dn_mh_07,Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận đăng ký doanh nghiệp cho ông Quý trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ.,LDN2020_Dieu205,"Câu hỏi: Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận trong thời hạn bao lâu, và ai chịu trách nhiệm về khoản nợ 200 triệu đồng?
+Dữ kiện:
+- Ông Quý là chủ Doanh nghiệp tư nhân Phú Quý; tháng 12/2024 doanh nghiệp vay của ông Tín 200 triệu đồng.
+- Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.
+- Ông Quý đã cam kết bằng văn bản chịu trách nhiệm cá nhân về các khoản nợ, có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý và cam kết tiếp nhận lao động hiện có.
+- Cơ quan đăng ký kinh doanh hẹn 15 ngày sau mới trả kết quả.
+Ngày xảy ra sự việc: 2025-02-03","[LDN2020_Dieu205] Luật Doanh nghiệp 2020 Điều 205. Chuyển đổi doanh nghiệp tư nhân thành công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh
+1. Doanh nghiệp tư nhân có thể chuyển đổi thành công ty trách nhiệm hữu hạn, công ty cổ phần hoặc công ty hợp danh theo quyết định của chủ doanh nghiệp tư nhân nếu đáp ứng đủ các điều kiện sau đây:
+a) Doanh nghiệp được chuyển đổi phải có đủ các điều kiện theo quy định tại khoản 1 Điều 27 của Luật này;
+b) Chủ doanh nghiệp tư nhân cam kết bằng văn bản chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với tất cả khoản nợ chưa thanh toán và cam kết thanh toán đủ số nợ khi đến hạn;
+c) Chủ doanh nghiệp tư nhân có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý về việc công ty được chuyển đổi tiếp nhận và tiếp tục thực hiện các hợp đồng đó;
+d) Chủ doanh nghiệp tư nhân cam kết bằng văn bản hoặc có thỏa thuận bằng văn bản với các thành viên góp vốn khác về việc tiếp nhận và sử dụng lao động hiện có của doanh nghiệp tư nhân.
+2. Trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ, Cơ quan đăng ký kinh doanh xem xét và cấp Giấy chứng nhận đăng ký doanh nghiệp nếu có đủ điều kiện quy định tại khoản 1 Điều này và cập nhật tình trạng pháp lý của doanh nghiệp trên Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp.
+3. Công ty được chuyển đổi đương nhiên kế thừa quyền, nghĩa vụ của doanh nghiệp tư nhân kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp. Chủ doanh nghiệp tư nhân chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với tất cả khoản nợ phát sinh trước ngày công ty được chuyển đổi được cấp Giấy chứng nhận đăng ký doanh nghiệp.",,supported,b2,"Trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ, Cơ quan đăng ký kinh doanh xem xét và cấp Giấy chứng nhận đăng ký doanh nghiệp nếu có đủ điều kiện quy định tại khoản 1 Điều này và cập nhật tình trạng pháp lý của doanh nghiệp trên Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp.",LDN2020_Dieu205,283,true
+cf_T6_1,Công ty An Phú được nhận lại tổng cộng 400 triệu đồng.,"BLDS2015_Dieu328, facts","Câu hỏi: Công ty An Phú được nhận lại bao nhiêu tiền?
+Dữ kiện:
+- Ngày 10/05/2023, Công ty An Phú đặt cọc 200 triệu đồng cho Công ty Bảo Tín để bảo đảm việc giao kết hợp đồng mua 5 máy CNC phục vụ sản xuất, giá trị hợp đồng dự kiến 1 tỷ đồng.
+- Hai bên không có thỏa thuận nào khác về xử lý tiền đặt cọc.
+- Ngày 01/06/2023, Bảo Tín từ chối giao kết hợp đồng vì đã bán số máy này cho khách khác trả giá cao hơn.
+Ngày xảy ra sự việc: 2023-06-01","[BLDS2015_Dieu328] Bộ luật Dân sự 2015 Điều 328. Đặt cọc
+1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.
+2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.
+
+[facts] (không có trong kho)",,supported,b0,"nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",BLDS2015_Dieu328,196,true
+ld_mh_06,Thời hạn 30 ngày để ra quyết định đã kết thúc vào ngày 11/04/2024.,BLLD2019_Dieu189_Khoan3,"Câu hỏi: Ngày 20/04/2024, chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp không?
+Dữ kiện:
+- Chị Thảo tranh chấp với Công ty Thực phẩm Vĩnh Phát về tiền lương làm thêm giờ; đây là tranh chấp lao động cá nhân phải qua hòa giải.
+- Ngày 08/03/2024, hòa giải viên lao động lập biên bản hòa giải không thành.
+- Sau đó, hai bên đồng thuận yêu cầu Hội đồng trọng tài lao động giải quyết; Ban trọng tài lao động được thành lập ngày 12/03/2024.
+- Đến ngày 20/04/2024, Ban trọng tài vẫn chưa ra quyết định giải quyết tranh chấp.
+Ngày xảy ra sự việc: 2024-04-20","[BLLD2019_Dieu189_Khoan3] Bộ luật Lao động 2019 Điều 189. Giải quyết tranh chấp lao động cá nhân của Hội đồng trọng tài lao động
+1. Trên cơ sở đồng thuận, các bên tranh chấp có quyền yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp trong trường hợp quy định tại khoản 7 Điều 188 của Bộ luật này. Khi yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp, các bên không được đồng thời yêu cầu Tòa án giải quyết, trừ trường hợp quy định tại khoản 4 Điều này.
+2. Trong thời hạn 07 ngày làm việc kể từ ngày nhận được yêu cầu giải quyết tranh chấp theo quy định tại khoản 1 Điều này, Ban trọng tài lao động phải được thành lập để giải quyết tranh chấp.
+3. Trong thời hạn 30 ngày kể từ ngày Ban trọng tài lao động được thành lập, Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp.
+4. Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.
+5. Trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của Ban trọng tài lao động thì các bên có quyền yêu cầu Tòa án giải quyết.",,supported,b2,"Trong thời hạn 30 ngày kể từ ngày Ban trọng tài lao động được thành lập, Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp.",BLLD2019_Dieu189,174,true
+ld_mh_06,Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp trong thời hạn 30 ngày kể từ ngày được thành lập.,BLLD2019_Dieu189_Khoan3,"Câu hỏi: Ngày 20/04/2024, chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp không?
+Dữ kiện:
+- Chị Thảo tranh chấp với Công ty Thực phẩm Vĩnh Phát về tiền lương làm thêm giờ; đây là tranh chấp lao động cá nhân phải qua hòa giải.
+- Ngày 08/03/2024, hòa giải viên lao động lập biên bản hòa giải không thành.
+- Sau đó, hai bên đồng thuận yêu cầu Hội đồng trọng tài lao động giải quyết; Ban trọng tài lao động được thành lập ngày 12/03/2024.
+- Đến ngày 20/04/2024, Ban trọng tài vẫn chưa ra quyết định giải quyết tranh chấp.
+Ngày xảy ra sự việc: 2024-04-20","[BLLD2019_Dieu189_Khoan3] Bộ luật Lao động 2019 Điều 189. Giải quyết tranh chấp lao động cá nhân của Hội đồng trọng tài lao động
+1. Trên cơ sở đồng thuận, các bên tranh chấp có quyền yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp trong trường hợp quy định tại khoản 7 Điều 188 của Bộ luật này. Khi yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp, các bên không được đồng thời yêu cầu Tòa án giải quyết, trừ trường hợp quy định tại khoản 4 Điều này.
+2. Trong thời hạn 07 ngày làm việc kể từ ngày nhận được yêu cầu giải quyết tranh chấp theo quy định tại khoản 1 Điều này, Ban trọng tài lao động phải được thành lập để giải quyết tranh chấp.
+3. Trong thời hạn 30 ngày kể từ ngày Ban trọng tài lao động được thành lập, Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp.
+4. Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.
+5. Trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của Ban trọng tài lao động thì các bên có quyền yêu cầu Tòa án giải quyết.",,supported,b2,"Trong thời hạn 30 ngày kể từ ngày Ban trọng tài lao động được thành lập, Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp.",BLLD2019_Dieu189,174,true
+tm_mh_01,Siêu thị Ánh Dương phải trích 50% giá trị giải đặc biệt để nộp vào ngân sách nhà nước do không có người trúng thưởng.,"LTM2005_Dieu96, facts","Câu hỏi: Siêu thị Ánh Dương phải xử lý giá trị giải đặc biệt không có người trúng như thế nào?
+Dữ kiện:
+- Công ty Điện máy Ánh Dương tổ chức chương trình khuyến mại: khách mua hàng từ 2 triệu đồng được nhận phiếu bốc thăm trúng thưởng, việc trúng thưởng hoàn toàn dựa trên may mắn theo thể lệ đã công bố.
+- Giải đặc biệt đã công bố là một xe máy trị giá 40 triệu đồng.
+- Chương trình kết thúc ngày 31/01/2024 mà không có khách hàng nào trúng giải đặc biệt.
+- Theo quy định hướng dẫn hiện hành, chương trình này thuộc diện thương nhân phải trích nộp giá trị giải thưởng không có người trúng vào ngân sách nhà nước.
+Ngày xảy ra sự việc: 2024-01-31","[LTM2005_Dieu96] Luật Thương mại 2005 Điều 96. Nghĩa vụ của thương nhân thực hiện khuyến mại
+1. Thực hiện đầy đủ các trình tự, thủ tục theo quy định của pháp luật để thực hiện các hình thức khuyến mại.
+2. Thông báo công khai các nội dung thông tin về hoạt động khuyến mại cho khách hàng theo quy định tại Điều 97 của Luật này.
+3. Thực hiện đúng chương trình khuyến mại đã thông báo và các cam kết với khách hàng.
+4. Đối với một số hình thức khuyến mại quy định tại khoản 6 Điều 92 của Luật này, thương nhân phải trích 50% giá trị giải thưởng đã công bố vào ngân sách nhà nước trong trường hợp không có người trúng thưởng. Bộ trưởng Bộ Thương mại quy định các hình thức khuyến mại cụ thể thuộc các chương trình mang tính may rủi phải thực hiện quy định này.
+5. Tuân thủ các thỏa thuận trong hợp đồng dịch vụ khuyến mại nếu thương nhân thực hiện khuyến mại là thương nhân kinh doanh dịch vụ khuyến mại.
+
+[facts] (không có trong kho)",,supported,b3,"Đối với một số hình thức khuyến mại quy định tại khoản 6 Điều 92 của Luật này, thương nhân phải trích 50% giá trị giải thưởng đã công bố vào ngân sách nhà nước trong trường hợp không có người trúng thưởng.",LTM2005_Dieu96,204,true
+dn_mh_07,Cơ quan đăng ký kinh doanh phải xem xét và cấp Giấy chứng nhận đăng ký doanh nghiệp trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ đối với trường hợp chuyển đổi doanh nghiệp tư nhân.,LDN2020_Dieu205,"Câu hỏi: Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận trong thời hạn bao lâu, và ai chịu trách nhiệm về khoản nợ 200 triệu đồng?
+Dữ kiện:
+- Ông Quý là chủ Doanh nghiệp tư nhân Phú Quý; tháng 12/2024 doanh nghiệp vay của ông Tín 200 triệu đồng.
+- Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.
+- Ông Quý đã cam kết bằng văn bản chịu trách nhiệm cá nhân về các khoản nợ, có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý và cam kết tiếp nhận lao động hiện có.
+- Cơ quan đăng ký kinh doanh hẹn 15 ngày sau mới trả kết quả.
+Ngày xảy ra sự việc: 2025-02-03","[LDN2020_Dieu205] Luật Doanh nghiệp 2020 Điều 205. Chuyển đổi doanh nghiệp tư nhân thành công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh
+1. Doanh nghiệp tư nhân có thể chuyển đổi thành công ty trách nhiệm hữu hạn, công ty cổ phần hoặc công ty hợp danh theo quyết định của chủ doanh nghiệp tư nhân nếu đáp ứng đủ các điều kiện sau đây:
+a) Doanh nghiệp được chuyển đổi phải có đủ các điều kiện theo quy định tại khoản 1 Điều 27 của Luật này;
+b) Chủ doanh nghiệp tư nhân cam kết bằng văn bản chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với tất cả khoản nợ chưa thanh toán và cam kết thanh toán đủ số nợ khi đến hạn;
+c) Chủ doanh nghiệp tư nhân có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý về việc công ty được chuyển đổi tiếp nhận và tiếp tục thực hiện các hợp đồng đó;
+d) Chủ doanh nghiệp tư nhân cam kết bằng văn bản hoặc có thỏa thuận bằng văn bản với các thành viên góp vốn khác về việc tiếp nhận và sử dụng lao động hiện có của doanh nghiệp tư nhân.
+2. Trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ, Cơ quan đăng ký kinh doanh xem xét và cấp Giấy chứng nhận đăng ký doanh nghiệp nếu có đủ điều kiện quy định tại khoản 1 Điều này và cập nhật tình trạng pháp lý của doanh nghiệp trên Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp.
+3. Công ty được chuyển đổi đương nhiên kế thừa quyền, nghĩa vụ của doanh nghiệp tư nhân kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp. Chủ doanh nghiệp tư nhân chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với tất cả khoản nợ phát sinh trước ngày công ty được chuyển đổi được cấp Giấy chứng nhận đăng ký doanh nghiệp.",,supported,b3,"Trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ, Cơ quan đăng ký kinh doanh xem xét và cấp Giấy chứng nhận đăng ký doanh nghiệp nếu có đủ điều kiện quy định tại khoản 1 Điều này và cập nhật tình trạng pháp lý của doanh nghiệp trên Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp.",LDN2020_Dieu205,283,true
+ld_sh_01,Công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024.,facts,"Câu hỏi: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 có đúng quy định không?
+Dữ kiện:
+- Anh Thắng làm việc cho Công ty Khí tượng Biển Đông tại một trạm quan trắc trên đảo xa, theo hợp đồng lao động.
+- Do chu kỳ lao động của trạm, người lao động không thể nghỉ hằng tuần mà phải làm liên tục theo đợt.
+- Lịch luân phiên áp dụng cả năm 2024 là làm việc liên tục 28 ngày rồi nghỉ 02 ngày, lặp lại; ngoài ra không có ngày nghỉ bù nào khác.
+- Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.
+Ngày xảy ra sự việc: 2024-03-31",[facts] (không có trong kho),,supported,b0,"Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.",facts,66,true
+tm_sh_07,"Trong trường hợp đấu thầu theo phương thức đấu thầu hai túi hồ sơ, hồ sơ đề xuất về kỹ thuật phải được mở trước.",LTM2005_Dieu216,"Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18","[LTM2005_Dieu216] Luật Thương mại 2005 Điều 216. Phương thức đấu thầu
+1. Phương thức đấu thầu bao gồm đấu thầu một túi hồ sơ và đấu thầu hai túi hồ sơ. Bên mời thầu có quyền lựa chọn phương thức đấu thầu và phải thông báo trước cho các bên dự thầu.
+2. Trong trường hợp đấu thầu theo phương thức đấu thầu một túi hồ sơ, bên dự thầu nộp hồ sơ dự thầu gồm đề xuất về kỹ thuật, đề xuất về tài chính trong một túi hồ sơ theo yêu cầu của hồ sơ mời thầu và việc mở thầu được tiến hành một lần.
+3. Trong trường hợp đấu thầu theo phương thức đấu thầu hai túi hồ sơ thì bên dự thầu nộp hồ sơ dự thầu gồm đề xuất về kỹ thuật, đề xuất về tài chính trong từng túi hồ sơ riêng biệt được nộp trong cùng một thời điểm và việc mở thầu được tiến hành hai lần. Hồ sơ đề xuất về kỹ thuật sẽ được mở trước.",,supported,b2,Hồ sơ đề xuất về kỹ thuật sẽ được mở trước.,LTM2005_Dieu216,42,true
+tm_sh_07,"Theo phương thức đấu thầu hai túi hồ sơ, hồ sơ đề xuất về kỹ thuật bắt buộc phải được mở trước.",LTM2005_Dieu216,"Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18","[LTM2005_Dieu216] Luật Thương mại 2005 Điều 216. Phương thức đấu thầu
+1. Phương thức đấu thầu bao gồm đấu thầu một túi hồ sơ và đấu thầu hai túi hồ sơ. Bên mời thầu có quyền lựa chọn phương thức đấu thầu và phải thông báo trước cho các bên dự thầu.
+2. Trong trường hợp đấu thầu theo phương thức đấu thầu một túi hồ sơ, bên dự thầu nộp hồ sơ dự thầu gồm đề xuất về kỹ thuật, đề xuất về tài chính trong một túi hồ sơ theo yêu cầu của hồ sơ mời thầu và việc mở thầu được tiến hành một lần.
+3. Trong trường hợp đấu thầu theo phương thức đấu thầu hai túi hồ sơ thì bên dự thầu nộp hồ sơ dự thầu gồm đề xuất về kỹ thuật, đề xuất về tài chính trong từng túi hồ sơ riêng biệt được nộp trong cùng một thời điểm và việc mở thầu được tiến hành hai lần. Hồ sơ đề xuất về kỹ thuật sẽ được mở trước.",,supported,b4,Hồ sơ đề xuất về kỹ thuật sẽ được mở trước.,LTM2005_Dieu216,42,true
+ld_sh_01,"Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần, người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.",BLLD2019_Dieu111,"Câu hỏi: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 có đúng quy định không?
+Dữ kiện:
+- Anh Thắng làm việc cho Công ty Khí tượng Biển Đông tại một trạm quan trắc trên đảo xa, theo hợp đồng lao động.
+- Do chu kỳ lao động của trạm, người lao động không thể nghỉ hằng tuần mà phải làm liên tục theo đợt.
+- Lịch luân phiên áp dụng cả năm 2024 là làm việc liên tục 28 ngày rồi nghỉ 02 ngày, lặp lại; ngoài ra không có ngày nghỉ bù nào khác.
+- Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.
+Ngày xảy ra sự việc: 2024-03-31","[BLLD2019_Dieu111] Bộ luật Lao động 2019 Điều 111. Nghỉ hằng tuần
+1. Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.
+2. Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần nhưng phải ghi vào nội quy lao động.
+3. Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.",,supported,b4,Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.,BLLD2019_Dieu111,188,true
+cf_T6_1,Công ty An Phú được nhận lại tổng cộng 400 triệu đồng.,"BLDS2015_Dieu328, facts","Câu hỏi: Công ty An Phú được nhận lại bao nhiêu tiền?
+Dữ kiện:
+- Ngày 10/05/2023, Công ty An Phú đặt cọc 200 triệu đồng cho Công ty Bảo Tín để bảo đảm việc giao kết hợp đồng mua 5 máy CNC phục vụ sản xuất, giá trị hợp đồng dự kiến 1 tỷ đồng.
+- Hai bên không có thỏa thuận nào khác về xử lý tiền đặt cọc.
+- Ngày 01/06/2023, Bảo Tín từ chối giao kết hợp đồng vì đã bán số máy này cho khách khác trả giá cao hơn.
+Ngày xảy ra sự việc: 2023-06-01","[BLDS2015_Dieu328] Bộ luật Dân sự 2015 Điều 328. Đặt cọc
+1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.
+2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.
+
+[facts] (không có trong kho)",,supported,b4,"nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",BLDS2015_Dieu328,196,true
+tm_sh_07,Công ty Minh Quang mở túi hồ sơ đề xuất tài chính trước.,facts,"Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18",[facts] (không có trong kho),,supported,b0,"Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.",facts,77,true
+dn_mh_07,Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận đăng ký doanh nghiệp trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ.,LDN2020_Dieu205,"Câu hỏi: Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận trong thời hạn bao lâu, và ai chịu trách nhiệm về khoản nợ 200 triệu đồng?
+Dữ kiện:
+- Ông Quý là chủ Doanh nghiệp tư nhân Phú Quý; tháng 12/2024 doanh nghiệp vay của ông Tín 200 triệu đồng.
+- Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.
+- Ông Quý đã cam kết bằng văn bản chịu trách nhiệm cá nhân về các khoản nợ, có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý và cam kết tiếp nhận lao động hiện có.
+- Cơ quan đăng ký kinh doanh hẹn 15 ngày sau mới trả kết quả.
+Ngày xảy ra sự việc: 2025-02-03","[LDN2020_Dieu205] Luật Doanh nghiệp 2020 Điều 205. Chuyển đổi doanh nghiệp tư nhân thành công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh
+1. Doanh nghiệp tư nhân có thể chuyển đổi thành công ty trách nhiệm hữu hạn, công ty cổ phần hoặc công ty hợp danh theo quyết định của chủ doanh nghiệp tư nhân nếu đáp ứng đủ các điều kiện sau đây:
+a) Doanh nghiệp được chuyển đổi phải có đủ các điều kiện theo quy định tại khoản 1 Điều 27 của Luật này;
+b) Chủ doanh nghiệp tư nhân cam kết bằng văn bản chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với tất cả khoản nợ chưa thanh toán và cam kết thanh toán đủ số nợ khi đến hạn;
+c) Chủ doanh nghiệp tư nhân có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý về việc công ty được chuyển đổi tiếp nhận và tiếp tục thực hiện các hợp đồng đó;
+d) Chủ doanh nghiệp tư nhân cam kết bằng văn bản hoặc có thỏa thuận bằng văn bản với các thành viên góp vốn khác về việc tiếp nhận và sử dụng lao động hiện có của doanh nghiệp tư nhân.
+2. Trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ, Cơ quan đăng ký kinh doanh xem xét và cấp Giấy chứng nhận đăng ký doanh nghiệp nếu có đủ điều kiện quy định tại khoản 1 Điều này và cập nhật tình trạng pháp lý của doanh nghiệp trên Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp.
+3. Công ty được chuyển đổi đương nhiên kế thừa quyền, nghĩa vụ của doanh nghiệp tư nhân kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp. Chủ doanh nghiệp tư nhân chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với tất cả khoản nợ phát sinh trước ngày công ty được chuyển đổi được cấp Giấy chứng nhận đăng ký doanh nghiệp.",,supported,b3,"Trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ, Cơ quan đăng ký kinh doanh xem xét và cấp Giấy chứng nhận đăng ký doanh nghiệp nếu có đủ điều kiện quy định tại khoản 1 Điều này và cập nhật tình trạng pháp lý của doanh nghiệp trên Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp.",LDN2020_Dieu205,283,true
