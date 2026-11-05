@@ -17,7 +17,7 @@ Demo `legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến độ. Nó 
 - Kiểm trích dẫn chỉ theo số Điều, không theo luật.
 - 20 case pilot do Gemini sinh và đã bị dùng để chỉnh prompt.
 
-**Thành công** với tác giả = làm đủ những gì đề cương hứa, với thực nghiệm công bằng. **Một kết quả trung thực trong đó B4 chỉ thắng ở vài chiều (ví dụ từ chối, xung đột luật) và ngang/thua B1 ở chiều khác vẫn là thành công.** GVHD đã đồng ý (29/10/2026): B4 có thể thua ở một số chiều; GVHD cũng đồng ý cách ánh xạ baseline.
+**Thành công** với tác giả = trả lời được câu hỏi nghiên cứu với thực nghiệm công bằng. Đề cương là tài liệu do tác giả tự lập (không phải yêu cầu bắt buộc), dùng để định hướng và trình bày hướng đi với GVHD; nó không phải cam kết từng hạng mục, và cách làm cụ thể do tác giả quyết (cập nhật 05/11/2026). **Một kết quả trung thực trong đó B4 chỉ thắng ở vài chiều (ví dụ từ chối, xung đột luật) và ngang/thua B1 ở chiều khác vẫn là thành công.** Việc B4 có thể thua ở một số chiều và cách ánh xạ baseline là quyết định của tác giả.
 
 ## 2. Mục tiêu, phi mục tiêu, phản mục tiêu
 
@@ -143,9 +143,9 @@ Chi tiết prompt, schema JSON, cách gộp nhãn NLI, giá trị k để builde
 - LTM sẽ có tỉ lệ case tự soạn cao nhất; ghi vào phần giới hạn.
 - Văn bản luật trích trong ALQAC phải đối chiếu với kho `vn-legal-qa` (cùng số hiệu, còn hiệu lực).
 
-**Quy trình kiểm định**: AI hỗ trợ soạn nháp → tác giả đối chiếu từng case với văn bản gốc qua `get_article` → gán căn cứ và kết luận → một người học/làm Luật (người quen của tác giả) kiểm độc lập mẫu ngẫu nhiên 20–30 case → báo cáo tỉ lệ đồng ý, ca lệch giải quyết bằng đối chiếu văn bản. Tác giả chịu trách nhiệm về bộ test; người kiểm được ghi là "kiểm tra độc lập một mẫu", ẩn danh hoặc nêu tên trong lời cảm ơn nếu họ đồng ý.
+**Quy trình kiểm định**: AI hỗ trợ soạn nháp → tác giả đối chiếu từng case với văn bản gốc qua `get_article` → gán căn cứ và kết luận → một người học/làm Luật (người quen của tác giả) kiểm độc lập mẫu ngẫu nhiên 20–30 case → báo cáo tỉ lệ đồng ý, ca lệch giải quyết bằng đối chiếu văn bản. Cập nhật 05/11/2026: tác giả báo người học Luật đã kiểm và đồng ý 80 case đầu; 22 case thiếu căn cứ sẽ kiểm sau khi tác giả duyệt. Tác giả chịu trách nhiệm về bộ test; người kiểm được ghi là "kiểm tra độc lập một mẫu", ẩn danh hoặc nêu tên trong lời cảm ơn nếu họ đồng ý.
 
-**Chia tập**: 20 case dev (dùng để chỉnh prompt, k, τ), ~80 case khoá — chỉ chạy một lần khi ra kết quả cuối. Đóng băng tập khoá trước khi chỉnh B4. 20 case pilot cũ không dùng.
+**Chia tập**: 20 case dev (dùng để chỉnh prompt, k, τ), ~80 case khoá — chỉ chạy một lần khi ra kết quả cuối. Đóng băng tập khoá trước khi chỉnh B4. 20 case pilot cũ không dùng. Case xoá dữ kiện luôn cùng tập với case cha, để tình huống đã thấy ở dev không xuất hiện lại ở tập khoá (`assign_split`, `validate`).
 
 **Người kiểm và thời điểm đóng băng** **[quyết định của Claude]**: bước kiểm mẫu của người học Luật là điều kiện trước khi đóng băng. Nếu phát hiện sai nhãn sau khi đóng băng: chỉ sửa nhãn (không sửa câu hỏi), ghi vào nhật ký thay đổi kèm lý do, chấm lại mọi cấu hình trên case đó; không chỉnh B4 theo case đó.
 
@@ -169,6 +169,8 @@ Bài *Cross-Lingual Legal QA for Vietnamese Labour Law: Retrieval, Translation, 
 
 ## 9. Sửa đề cương (để khớp thiết kế)
 
+Tuỳ chọn, không bắt buộc: đề cương đã xong vai trò trình bày hướng đi với GVHD (xem §1). Tài liệu này mới là nguồn sự thật khi hai bên lệch nhau.
+
 - Mục 7: thêm bài NLLP 2026; sửa cột "Tiếng Việt" trong bảng khoảng trống.
 - Mục 9: thêm cấu hình B1+; nêu rõ mô phỏng bằng prompt.
 - Mục 11: đổi "chứng minh hiệu năng vượt trội" / "kiểm chứng thành công 4 giả thuyết" thành "đánh giá mức độ dữ liệu ủng hộ hoặc bác bỏ"; lùi lịch theo §10.
@@ -185,7 +187,7 @@ Lịch này trễ ~1 tháng so với bảng tiến độ đề cương; đổi l
 
 ## 11. Điểm còn mở
 
-- **Nghị định / Thông tư**: đề cương hứa đưa vào "có giới hạn, liên quan trực tiếp" nhưng kho hiện chưa có. **[quyết định của Claude]**: chỉ bổ sung những văn bản mà case trong bộ test thực sự cần, sau khi bộ test có bản nháp; nếu không kịp, ghi vào giới hạn.
+- **Nghị định / Thông tư**: đề cương từng nêu đưa vào "có giới hạn, liên quan trực tiếp" nhưng kho hiện chưa có; đây không phải cam kết bắt buộc (xem §1). **[quyết định của Claude]**: chỉ bổ sung những văn bản mà case trong bộ test thực sự cần, sau khi bộ test có bản nháp; nếu không kịp, ghi vào giới hạn.
 
 ## 12. Để builder quyết
 

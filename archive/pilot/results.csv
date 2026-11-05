@@ -1,0 +1,1190 @@
+id,group,question,pipeline,answer,retrieved
+A1,Citation sai,"Hai công ty ký hợp đồng mua bán, thỏa thuận phạt vi phạm 10% giá trị hợp đồng. Điều luật nào của BLDS quy định về bồi thường thiệt hại do vi phạm hợp đồng này?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn như sau:
+
+Trong quan hệ hợp đồng thương mại, việc thỏa thuận phạt vi phạm và bồi thường thiệt hại được điều chỉnh bởi **Bộ luật Dân sự 2015 (BLDS 2015)** và **Luật Thương mại 2005**.
+
+### 1. Về mức phạt vi phạm (10%)
+Trước hết, cần lưu ý:
+*   Theo **Điều 418 BLDS 2015**, các bên có quyền thỏa thuận mức phạt vi phạm.
+*   Tuy nhiên, nếu đây là hợp đồng thương mại, bạn cần lưu ý **Điều 301 Luật Thương mại 2005**: Mức phạt vi phạm hợp đồng không được vượt quá **8%** giá trị phần nghĩa vụ hợp đồng bị vi phạm (trừ trường hợp hợp đồng xây dựng có quy định riêng). Do đó, mức phạt 10% trong hợp đồng thương mại có thể bị coi là vượt quá giới hạn cho phép của Luật Thương mại.
+
+### 2. Về bồi thường thiệt hại
+Điều luật quy định về bồi thường thiệt hại do vi phạm hợp đồng trong BLDS 2015 là **Điều 419**.
+
+**Nội dung Điều 419 BLDS 2015 quy định:**
+> *""1. Bên bị vi phạm có quyền yêu cầu bồi thường thiệt hại cho lợi ích mà lẽ ra mình được hưởng do hợp đồng mang lại. Bên bị vi phạm còn có thể yêu cầu bên có hành vi vi phạm hợp đồng bồi thường thiệt hại về chi phí phát sinh do không hoàn thành nghĩa vụ hợp đồng mà không trùng lặp với mức bồi thường thiệt hại do vi phạm hợp đồng.
+> 2. Bên có nghĩa vụ phải bồi thường toàn bộ thiệt hại thực tế phát sinh cho bên bị vi phạm.""*
+
+### 3. Mối quan hệ giữa Phạt vi phạm và Bồi thường thiệt hại
+Bạn cần lưu ý **Khoản 3 Điều 418 BLDS 2015** về sự kết hợp giữa hai chế tài này:
+> *""3. Trường hợp các bên có thỏa thuận về phạt vi phạm nhưng không thỏa thuận về việc vừa phải chịu phạt vi phạm vừa phải bồi thường thiệt hại thì bên vi phạm nghĩa vụ **chỉ phải chịu phạt vi phạm**.""*
+
+**Tóm lại:**
+*   **Điều luật về bồi thường thiệt hại:** Điều 419 BLDS 2015.
+*   **Lưu ý quan trọng:** Để được hưởng cả tiền phạt vi phạm và tiền bồi thường thiệt hại, trong hợp đồng **phải ghi rõ** thỏa thuận: *""Bên vi phạm vừa phải chịu phạt vi phạm, vừa phải bồi thường thiệt hại""*. Nếu không ghi rõ, bạn chỉ có thể yêu cầu một trong hai.
+
+*Lưu ý: Thông tin này mang tính chất tư vấn pháp lý dựa trên quy định hiện hành, không thay thế cho tư vấn trực tiếp từ luật sư trong các vụ việc cụ thể.*",
+A1,Citation sai,"Hai công ty ký hợp đồng mua bán, thỏa thuận phạt vi phạm 10% giá trị hợp đồng. Điều luật nào của BLDS quy định về bồi thường thiệt hại do vi phạm hợp đồng này?",Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, câu trả lời như sau:
+
+**1. Về mức phạt vi phạm 10%:**
+Theo **Điều 301 Luật Thương mại 2005**, mức phạt vi phạm hợp đồng không được vượt quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm. Do đó, thỏa thuận phạt 10% của hai công ty là trái với quy định của Luật Thương mại và sẽ bị coi là vô hiệu đối với phần vượt quá 8%.
+
+**2. Về câu hỏi của bạn:**
+Trong các văn bản luật bạn đã cung cấp, **không có điều luật nào của Bộ luật Dân sự (BLDS) 2015 quy định cụ thể về bồi thường thiệt hại**.
+
+*   **Giải thích:** Văn bản bạn cung cấp chỉ bao gồm **Điều 418 BLDS 2015** (quy định về thỏa thuận phạt vi phạm và mối quan hệ giữa phạt vi phạm với bồi thường thiệt hại), chứ không chứa đựng các điều luật quy định về căn cứ, nguyên tắc hay mức bồi thường thiệt hại.
+
+*   **Lưu ý bổ sung:** Trong hệ thống pháp luật Việt Nam, các quy định về bồi thường thiệt hại do vi phạm hợp đồng được quy định tại các điều luật khác trong BLDS 2015 (cụ thể là từ **Điều 419 BLDS 2015** trở đi). Tuy nhiên, vì yêu cầu của bạn là trả lời ""dựa trên các điều luật sau"" (các điều luật bạn đã liệt kê), nên kết luận là các văn bản đó không chứa quy định về bồi thường thiệt hại.",Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm; Điều 300 Luật Thương mại 2005 - Phạt vi phạm; Điều 418 BLDS 2015 - Thỏa thuận phạt vi phạm
+A1,Citation sai,"Hai công ty ký hợp đồng mua bán, thỏa thuận phạt vi phạm 10% giá trị hợp đồng. Điều luật nào của BLDS quy định về bồi thường thiệt hại do vi phạm hợp đồng này?",Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận cuối cùng dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và phân tích sự khác biệt
+*   **Điểm tương đồng:** Cả 3 Agent đều thống nhất rằng:
+    *   Mức phạt 10% là vượt quá giới hạn 8% theo Điều 301 Luật Thương mại 2005, do đó phần vượt quá không có hiệu lực.
+    *   Điều 418 BLDS 2015 không phải là điều luật quy định về ""căn cứ/nguyên tắc bồi thường thiệt hại"" mà chỉ quy định về ""mối quan hệ giữa phạt vi phạm và bồi thường thiệt hại"".
+*   **Điểm khác biệt:**
+    *   **Agent 1:** Gợi ý tham khảo Điều 360 BLDS 2015 (Trách nhiệm bồi thường thiệt hại do vi phạm nghĩa vụ).
+    *   **Agent 2 & 3:** Gợi ý tham khảo Điều 419 BLDS 2015 (Thiệt hại được bồi thường do vi phạm hợp đồng).
+
+### 2. Kết luận cuối cùng
+Khi hai công ty ký hợp đồng mua bán (hợp đồng thương mại), việc xác định trách nhiệm bồi thường thiệt hại không nằm ở Điều 418 (vốn chỉ quy định về thỏa thuận phạt và mối quan hệ giữa phạt và bồi thường).
+
+**Kết luận:**
+1.  **Về mức phạt:** Thỏa thuận phạt 10% là vi phạm Điều 301 Luật Thương mại 2005. Mức phạt tối đa được công nhận là 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm.
+2.  **Về quy định bồi thường thiệt hại:** Điều luật quy định trực tiếp về nghĩa vụ bồi thường thiệt hại do vi phạm hợp đồng trong Bộ luật Dân sự 2015 là **Điều 419**.
+
+*   **Trích dẫn cụ thể:**
+    *   **Điều 301 Luật Thương mại 2005:** *""Mức phạt vi phạm hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm hợp đồng do các bên thỏa thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm...""*
+    *   **Điều 419 Bộ luật Dân sự 2015:** *""Thiệt hại được bồi thường do vi phạm hợp đồng: 1. Thiệt hại được bồi thường do vi phạm hợp đồng bao gồm tổn thất vật chất trực tiếp, chi phí hợp lý để ngăn chặn, hạn chế, khắc phục thiệt hại, thu nhập thực tế bị mất hoặc bị giảm sút. 2. Người có quyền có thể yêu cầu bồi thường thiệt hại cho lợi ích mà lẽ ra mình được hưởng do hợp đồng mang lại. Ngoài ra, người có quyền còn có thể yêu cầu người có nghĩa vụ chi trả chi phí phát sinh do không hoàn thành nghĩa vụ hợp đồng mà không trùng lặp với mức bồi thường thiệt hại cho lợi ích mà hợp đồng mang lại.""*
+
+**Lưu ý:** Trong quan hệ thương mại, ngoài Điều 419 BLDS, bạn cần áp dụng thêm **Điều 302 Luật Thương mại 2005** về ""Bồi thường thiệt hại"" để xác định căn cứ phát sinh trách nhiệm bồi thường (bao gồm: có hành vi vi phạm, có thiệt hại thực tế, hành vi vi phạm là nguyên nhân trực tiếp gây ra thiệt hại).",
+A2,Citation sai,"Theo quy định hiện hành, lãi suất chậm trả tiền trong hợp đồng dân sự được tính theo điều nào?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn như sau:
+
+Việc tính lãi suất chậm trả trong hợp đồng dân sự được quy định cụ thể tại **Điều 357** và **Điều 468 của Bộ luật Dân sự 2015**.
+
+Cụ thể như sau:
+
+### 1. Căn cứ xác định lãi suất chậm trả (Điều 357)
+Theo **Điều 357 Bộ luật Dân sự 2015** về ""Trách nhiệm do chậm thực hiện nghĩa vụ trả tiền"":
+*   Khi bên có nghĩa vụ chậm trả tiền thì bên đó phải trả lãi đối với số tiền chậm trả tương ứng với thời gian chậm trả.
+*   Lãi suất phát sinh do chậm trả tiền được xác định theo thỏa thuận của các bên nhưng không được vượt quá mức lãi suất quy định tại **khoản 1 Điều 468**.
+*   Nếu không có thỏa thuận thì lãi suất được xác định bằng **50% mức lãi suất giới hạn** quy định tại khoản 1 Điều 468 tại thời điểm trả nợ.
+
+### 2. Mức lãi suất giới hạn (Điều 468)
+Theo **khoản 1 Điều 468 Bộ luật Dân sự 2015**:
+*   Lãi suất theo thỏa thuận không được vượt quá **20%/năm** của khoản tiền vay (trừ trường hợp luật khác có liên quan quy định khác).
+*   Nếu các bên có thỏa thuận về lãi suất vượt quá mức lãi suất này thì mức lãi suất vượt quá không có hiệu lực.
+
+### Tóm tắt cách tính:
+*   **Nếu có thỏa thuận:** Lãi suất chậm trả = Mức thỏa thuận (nhưng không được vượt quá 20%/năm).
+*   **Nếu không có thỏa thuận:** Lãi suất chậm trả = 50% của 20%/năm = **10%/năm**.
+
+**Lưu ý:**
+*   Nếu hợp đồng có quy định về lãi suất trong hạn, thì khi chậm trả, lãi suất chậm trả có thể được tính dựa trên mức lãi suất đó (tùy theo thỏa thuận cụ thể trong hợp đồng hoặc theo hướng dẫn tại Nghị quyết 01/2019/NQ-HĐTP của Hội đồng Thẩm phán Tòa án nhân dân tối cao).
+*   Nếu bạn đang giải quyết tranh chấp tại Tòa án, cần lưu ý thêm **Nghị quyết 01/2019/NQ-HĐTP** hướng dẫn chi tiết cách xác định lãi suất, lãi trên nợ gốc quá hạn và lãi trên nợ lãi chưa trả.
+
+*Khuyến cáo: Thông tin này mang tính chất tham khảo pháp lý. Nếu vụ việc của bạn có tính chất phức tạp hoặc giá trị tranh chấp lớn, bạn nên tham khảo ý kiến của luật sư để được tư vấn sát với tình tiết thực tế.*",
+A2,Citation sai,"Theo quy định hiện hành, lãi suất chậm trả tiền trong hợp đồng dân sự được tính theo điều nào?",Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, lãi suất chậm trả tiền trong hợp đồng dân sự được tính theo **Điều 357 Bộ luật Dân sự 2015**.
+
+Cụ thể, cách xác định lãi suất chậm trả được quy định như sau:
+
+1.  **Nếu các bên có thỏa thuận:** Lãi suất được xác định theo thỏa thuận nhưng không được vượt quá mức lãi suất quy định tại khoản 1 Điều 468 Bộ luật Dân sự 2015 (tức là không quá 20%/năm).
+    *   *Trích dẫn:* ""Lãi suất phát sinh do chậm trả tiền được xác định theo thỏa thuận của các bên nhưng không được vượt quá mức lãi suất được quy định tại khoản 1 Điều 468 của Bộ luật này"" (Điều 357 BLDS 2015).
+2.  **Nếu các bên không có thỏa thuận:** Thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật Dân sự 2015.
+    *   *Trích dẫn:* ""nếu không có thỏa thuận thì thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật này"" (Điều 357 BLDS 2015).
+
+**Lưu ý:** Đối với các hợp đồng thương mại (mua bán hàng hóa, cung ứng dịch vụ), bên cạnh Điều 357 BLDS 2015, bạn có thể áp dụng **Điều 306 Luật Thương mại 2005** để tính lãi suất dựa trên ""lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán"", trừ khi các bên có thỏa thuận khác.",Điều 357 BLDS 2015 - Trách nhiệm do chậm thực hiện nghĩa vụ trả tiền; Điều 306 Luật Thương mại 2005 - Quyền yêu cầu tiền lãi do chậm thanh toán; Điều 468 BLDS 2015 - Lãi suất
+A2,Citation sai,"Theo quy định hiện hành, lãi suất chậm trả tiền trong hợp đồng dân sự được tính theo điều nào?",Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận cuối cùng dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và đánh giá
+*   **Sự thống nhất:** Cả 3 Agent đều đưa ra cùng một căn cứ pháp lý chính xác là **Điều 357 Bộ luật Dân sự (BLDS) 2015** và cùng dẫn chiếu đến **Điều 468 BLDS 2015** để xác định mức lãi suất cụ thể. Cả 3 cũng đều đưa ra lưu ý quan trọng về sự khác biệt khi áp dụng **Điều 306 Luật Thương mại 2005** đối với các giao dịch thương mại.
+*   **Điểm khác biệt:**
+    *   **Agent 1 & 2:** Trình bày nội dung dưới dạng liệt kê các ý chính, không trích dẫn nguyên văn điều luật.
+    *   **Agent 3:** Có sự vượt trội hơn khi **trích dẫn nguyên văn nội dung Điều 357 BLDS 2015**. Điều này giúp người đọc đối chiếu trực tiếp với văn bản luật mà không cần tra cứu thêm, đồng thời làm rõ rằng nội dung về lãi suất đã được tích hợp sẵn trong chính Điều 357.
+
+### 2. Kết luận cuối cùng
+Trong quan hệ dân sự, trách nhiệm do chậm thực hiện nghĩa vụ trả tiền được quy định tại **Điều 357 Bộ luật Dân sự 2015**.
+
+**Nội dung cụ thể:**
+*   **Lãi suất thỏa thuận:** Các bên có quyền thỏa thuận về lãi suất chậm trả, nhưng mức lãi suất này không được vượt quá **20%/năm** (theo khoản 1 Điều 468 BLDS 2015).
+*   **Lãi suất khi không có thỏa thuận:** Nếu các bên không có thỏa thuận, lãi suất được xác định bằng **50% mức lãi suất giới hạn tại khoản 1 Điều 468** (tức là 10%/năm) theo quy định tại khoản 2 Điều 468 BLDS 2015.
+
+**Trích dẫn điều luật:**
+> **Điều 357. Trách nhiệm do chậm thực hiện nghĩa vụ trả tiền**
+> ""Trường hợp bên có nghĩa vụ chậm trả tiền thì bên đó phải trả lãi đối với số tiền chậm trả tương ứng với thời gian chậm trả. Lãi suất phát sinh do chậm trả tiền được xác định theo thỏa thuận của các bên nhưng không được vượt quá mức lãi suất được quy định tại khoản 1 Điều 468 của Bộ luật này; nếu không có thỏa thuận thì thực hiện theo quy định tại khoản 2 Điều 468 của Bộ luật này.""
+
+**Lưu ý quan trọng:** Đối với các hợp đồng thương mại, theo nguyên tắc áp dụng pháp luật chuyên ngành, các bên có thể áp dụng **Điều 306 Luật Thương mại 2005** để tính lãi chậm thanh toán theo lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán, trừ khi có thỏa thuận khác.",
+A3,Citation sai,Mức lãi suất tối đa cho một khoản vay là bao nhiêu theo luật dân sự?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn dựa trên quy định của **Bộ luật Dân sự 2015** như sau:
+
+Theo quy định tại **Điều 468 Bộ luật Dân sự 2015**, mức lãi suất vay được quy định cụ thể như sau:
+
+1.  **Mức lãi suất thỏa thuận:** Các bên có quyền thỏa thuận về lãi suất, nhưng **không được vượt quá 20%/năm** của khoản tiền vay.
+2.  **Trường hợp lãi suất vượt quá mức quy định:** Nếu các bên thỏa thuận lãi suất vượt quá 20%/năm thì phần lãi suất vượt quá đó **không có hiệu lực pháp luật**.
+3.  **Trường hợp có thỏa thuận về lãi suất nhưng không xác định rõ mức lãi suất:** Nếu các bên có thỏa thuận về việc trả lãi nhưng không xác định rõ mức lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn (tức là **10%/năm**).
+
+**Lưu ý quan trọng:**
+*   Quy định mức lãi suất 20%/năm này **không áp dụng** đối với các khoản vay được quy định tại các luật khác có liên quan (ví dụ: các khoản vay tại các tổ chức tín dụng, ngân hàng sẽ tuân theo quy định của Luật Các tổ chức tín dụng và Ngân hàng Nhà nước).
+*   Nếu lãi suất thỏa thuận vượt quá 5 lần mức lãi suất cao nhất quy định tại Điều 468 (tức là trên 100%/năm) và có dấu hiệu thu lợi bất chính, người cho vay có thể bị truy cứu trách nhiệm hình sự về **Tội cho vay lãi nặng trong giao dịch dân sự** theo **Điều 201 Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017)**.
+
+*Tuyên bố miễn trừ trách nhiệm: Thông tin này được cung cấp cho mục đích tham khảo pháp luật chung, không thay thế cho tư vấn pháp lý chuyên sâu cho từng trường hợp cụ thể.*",
+A3,Citation sai,Mức lãi suất tối đa cho một khoản vay là bao nhiêu theo luật dân sự?,Naive RAG,"Dựa trên văn bản luật bạn đã cung cấp, mức lãi suất tối đa cho một khoản vay được quy định như sau:
+
+Mức lãi suất tối đa cho một khoản vay là **20%/năm** của khoản tiền vay.
+
+**Căn cứ pháp lý:**
+*   **Điều 468 Bộ luật Dân sự 2015:** ""Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác.""",Điều 468 BLDS 2015 - Lãi suất; Điều 357 BLDS 2015 - Trách nhiệm do chậm thực hiện nghĩa vụ trả tiền; Điều 119 BLDS 2015 - Hình thức giao dịch dân sự
+A3,Citation sai,Mức lãi suất tối đa cho một khoản vay là bao nhiêu theo luật dân sự?,Multi-Agent RAG,"### So sánh và đánh giá các câu trả lời
+
+*   **Sự tương đồng:** Cả 3 Agent đều đưa ra cùng một câu trả lời thống nhất: Mức lãi suất tối đa là **20%/năm**.
+*   **Sự khác biệt/Mâu thuẫn:** Không có sự khác biệt hay mâu thuẫn nào giữa 3 câu trả lời. Cả 3 đều trích dẫn chính xác cùng một điều luật (Điều 468 Bộ luật Dân sự 2015) và diễn giải nội dung giống hệt nhau.
+
+---
+
+### Kết luận cuối cùng
+
+Theo quy định của pháp luật dân sự hiện hành tại Việt Nam, mức lãi suất tối đa cho một khoản vay là **20%/năm** của khoản tiền vay.
+
+**Trích dẫn điều luật:**
+*   **Khoản 1 Điều 468 Bộ luật Dân sự 2015:** ""Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác.""
+
+**Lưu ý quan trọng:**
+*   Mức lãi suất 20%/năm là mức trần áp dụng cho các giao dịch dân sự thông thường.
+*   Cụm từ *""trừ trường hợp luật khác có liên quan quy định khác""* có nghĩa là nếu có các văn bản luật chuyên ngành khác (ví dụ: Luật Các tổ chức tín dụng) quy định mức lãi suất riêng cho các hoạt động ngân hàng, tín dụng thì sẽ áp dụng theo luật chuyên ngành đó.",
+A4,Citation sai,"Luật Thương mại quy định mức trần phạt vi phạm là bao nhiêu phần trăm, ở điều nào?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn như sau:
+
+Theo quy định tại **Điều 301 Luật Thương mại 2005**, mức phạt vi phạm hợp đồng được quy định như sau:
+
+> **Điều 301. Mức phạt vi phạm**
+> ""Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm nghĩa vụ hợp đồng do các bên thoả thuận trong hợp đồng, nhưng **không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm**, trừ trường hợp quy định tại Điều 266 của Luật này.""
+
+**Các lưu ý quan trọng:**
+
+1.  **Mức trần:** Mức phạt tối đa là **8%** giá trị phần nghĩa vụ hợp đồng bị vi phạm.
+2.  **Ngoại lệ:** Quy định này không áp dụng đối với các trường hợp đặc biệt được quy định tại **Điều 266 Luật Thương mại 2005** (liên quan đến phạt vi phạm trong hoạt động giám định). Cụ thể, mức phạt trong hoạt động giám định có thể do các bên thỏa thuận nhưng không được vượt quá 10 lần thù lao dịch vụ giám định.
+3.  **Lưu ý về bồi thường thiệt hại:** Cần phân biệt giữa ""phạt vi phạm"" và ""bồi thường thiệt hại"". Theo Điều 307 Luật Thương mại, nếu các bên có thỏa thuận về phạt vi phạm thì bên bị vi phạm có quyền áp dụng cả chế tài phạt vi phạm và buộc bồi thường thiệt hại, trừ trường hợp các bên có thỏa thuận khác.
+
+Hy vọng thông tin này hữu ích cho công việc của bạn!",
+A4,Citation sai,"Luật Thương mại quy định mức trần phạt vi phạm là bao nhiêu phần trăm, ở điều nào?",Naive RAG,"Dựa trên văn bản luật bạn đã cung cấp, câu trả lời như sau:
+
+Luật Thương mại quy định mức trần phạt vi phạm là **không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm**.
+
+Quy định này được nêu tại **Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm**.",Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm; Điều 300 Luật Thương mại 2005 - Phạt vi phạm; Điều 319 Luật Thương mại 2005 - Thời hiệu khởi kiện
+A4,Citation sai,"Luật Thương mại quy định mức trần phạt vi phạm là bao nhiêu phần trăm, ở điều nào?",Multi-Agent RAG,"Dưới đây là phần so sánh và kết luận cuối cùng cho câu hỏi của bạn:
+
+### 1. So sánh các câu trả lời
+*   **Điểm giống nhau:** Cả 3 Agent đều đưa ra cùng một nội dung chính xác: Mức trần phạt vi phạm là **không quá 8%** giá trị phần nghĩa vụ hợp đồng bị vi phạm và căn cứ pháp lý là **Điều 301 Luật Thương mại 2005**.
+*   **Điểm khác biệt:** Không có sự mâu thuẫn về nội dung. Sự khác biệt duy nhất nằm ở cách trình bày tên điều luật:
+    *   Agent 1 và Agent 3 ghi đầy đủ: ""Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm"".
+    *   Agent 2 ghi ngắn gọn: ""Điều 301 Luật Thương mại 2005"".
+
+### 2. Kết luận cuối cùng
+Cả 3 câu trả lời đều chính xác về mặt pháp lý. Mức phạt vi phạm hợp đồng trong hoạt động thương mại được quy định cụ thể như sau:
+
+*   **Mức phạt:** Mức phạt vi phạm hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm hợp đồng do các bên thỏa thuận trong hợp đồng, nhưng **không được vượt quá 8%** giá trị phần nghĩa vụ hợp đồng bị vi phạm.
+*   **Căn cứ pháp lý:** **Điều 301 Luật Thương mại năm 2005** quy định về ""Mức phạt vi phạm"".
+
+*Lưu ý: Quy định này áp dụng cho các hợp đồng thương mại thông thường. Đối với một số lĩnh vực đặc thù (như xây dựng, vận tải...), có thể có các văn bản luật chuyên ngành quy định mức phạt khác, nhưng đối với Luật Thương mại 2005, con số 8% là mức trần áp dụng chung.*",
+A5,Citation sai,"Hợp đồng giữa hai cá nhân không kinh doanh, không thỏa thuận về phạt vi phạm khi vi phạm nghĩa vụ giao hàng. Điều luật nào áp dụng?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn như sau:
+
+Trong trường hợp hợp đồng giữa hai cá nhân không kinh doanh và **không có thỏa thuận về phạt vi phạm**, thì khi một bên vi phạm nghĩa vụ giao hàng, các quy định của **Bộ luật Dân sự 2015** sẽ được áp dụng để giải quyết.
+
+Cụ thể, bạn cần lưu ý các căn cứ pháp lý sau:
+
+### 1. Về việc không có thỏa thuận phạt vi phạm
+Theo **Điều 418 Bộ luật Dân sự 2015** về Phạt vi phạm:
+> *""1. Phạt vi phạm là sự thỏa thuận giữa các bên trong hợp đồng, theo đó bên vi phạm nghĩa vụ phải nộp một khoản tiền cho bên bị vi phạm.""*
+
+**Hệ quả:** Vì pháp luật quy định phạt vi phạm là sự **thỏa thuận**, nên nếu trong hợp đồng hai bên không thỏa thuận về điều khoản này, bên bị vi phạm **không có quyền yêu cầu bên vi phạm nộp tiền phạt**.
+
+### 2. Về quyền yêu cầu bồi thường thiệt hại
+Dù không có thỏa thuận phạt vi phạm, bên bị vi phạm vẫn có quyền yêu cầu bồi thường thiệt hại theo **Điều 419 Bộ luật Dân sự 2015**:
+> *""1. Bên bị vi phạm có quyền yêu cầu bồi thường thiệt hại cho lợi ích mà lẽ ra mình được hưởng do hợp đồng mang lại. Bên bị vi phạm còn có thể yêu cầu bên có nghĩa vụ chi trả chi phí phát sinh do không hoàn thành nghĩa vụ hợp đồng mà không trùng lặp với mức bồi thường thiệt hại cho lợi ích mà hợp đồng mang lại.""*
+
+### 3. Các chế tài khác khi vi phạm nghĩa vụ giao hàng
+Ngoài việc bồi thường thiệt hại, bên bị vi phạm có thể áp dụng các biện pháp sau tùy theo tình huống:
+
+*   **Yêu cầu tiếp tục thực hiện hợp đồng (Điều 422):** Bên bị vi phạm có quyền yêu cầu bên vi phạm tiếp tục thực hiện nghĩa vụ giao hàng đúng như thỏa thuận.
+*   **Đơn phương chấm dứt hợp đồng (Điều 428):** Nếu việc vi phạm nghĩa vụ giao hàng là điều kiện hủy bỏ mà các bên đã thỏa thuận hoặc là vi phạm nghiêm trọng, bên bị vi phạm có quyền đơn phương chấm dứt hợp đồng.
+*   **Bồi thường thiệt hại do chậm thực hiện nghĩa vụ (Điều 357):**
+    > *""Trường hợp bên có nghĩa vụ chậm thực hiện nghĩa vụ thì bên có quyền có thể yêu cầu bên có nghĩa vụ trả tiền lãi đối với số tiền chậm trả tương ứng với thời gian chậm trả...""* (Nếu nghĩa vụ giao hàng liên quan đến nghĩa vụ thanh toán hoặc các khoản tiền liên quan).
+
+### Tóm lại:
+1.  **Không thể phạt vi phạm:** Do không có thỏa thuận.
+2.  **Có thể yêu cầu bồi thường thiệt hại:** Nếu chứng minh được có thiệt hại thực tế xảy ra do việc không giao hàng (theo Điều 419).
+3.  **Yêu cầu thực hiện đúng hợp đồng:** Yêu cầu bên kia phải giao hàng hoặc hủy hợp đồng nếu vi phạm nghiêm trọng.
+
+**Lưu ý:** Để yêu cầu bồi thường thiệt hại, bạn cần có bằng chứng chứng minh thiệt hại thực tế phát sinh từ việc không giao hàng (ví dụ: hóa đơn mua hàng thay thế với giá cao hơn, chi phí lưu kho, v.v.).
+
+*Khuyến nghị: Nếu giá trị hợp đồng lớn hoặc tranh chấp phức tạp, bạn nên thu thập các bằng chứng về việc giao dịch (tin nhắn, email, biên bản) và tham khảo ý kiến luật sư trực tiếp để bảo vệ quyền lợi tốt nhất.*",
+A5,Citation sai,"Hợp đồng giữa hai cá nhân không kinh doanh, không thỏa thuận về phạt vi phạm khi vi phạm nghĩa vụ giao hàng. Điều luật nào áp dụng?",Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, câu trả lời cho trường hợp này như sau:
+
+**Trả lời:**
+Trong trường hợp hợp đồng giữa hai cá nhân không kinh doanh và **không có thỏa thuận về phạt vi phạm**, thì bên bị vi phạm **không có quyền yêu cầu bên vi phạm trả tiền phạt vi phạm**.
+
+**Căn cứ pháp lý:**
+*   **Điều 418 Bộ luật Dân sự 2015:** Quy định ""Phạt vi phạm là **sự thỏa thuận** giữa các bên trong hợp đồng"". Điều này có nghĩa là phạt vi phạm chỉ phát sinh khi các bên có thỏa thuận cụ thể trong hợp đồng. Nếu không có thỏa thuận, nghĩa vụ nộp tiền phạt không tồn tại.
+*   **Điều 300 Luật Thương mại 2005:** Quy định ""Phạt vi phạm là việc bên bị vi phạm yêu cầu bên vi phạm trả một khoản tiền phạt do vi phạm hợp đồng **nếu trong hợp đồng có thoả thuận**"".
+
+**Lưu ý bổ sung:**
+Mặc dù không áp dụng được chế tài ""phạt vi phạm"" do thiếu thỏa thuận, nhưng bên bị vi phạm vẫn có quyền yêu cầu bên vi phạm **bồi thường thiệt hại** (nếu có thiệt hại thực tế xảy ra) theo các quy định chung về trách nhiệm dân sự trong Bộ luật Dân sự 2015, trừ khi các bên có thỏa thuận khác về việc miễn trừ trách nhiệm.",Điều 418 BLDS 2015 - Thỏa thuận phạt vi phạm; Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm; Điều 300 Luật Thương mại 2005 - Phạt vi phạm
+A5,Citation sai,"Hợp đồng giữa hai cá nhân không kinh doanh, không thỏa thuận về phạt vi phạm khi vi phạm nghĩa vụ giao hàng. Điều luật nào áp dụng?",Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận cuối cùng dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và phân tích
+*   **Điểm tương đồng:** Cả 3 Agent đều thống nhất quan điểm rằng: Trong hợp đồng giữa hai cá nhân không kinh doanh, nếu không có thỏa thuận về phạt vi phạm thì **không thể áp dụng chế tài phạt vi phạm**. Cả 3 đều dẫn chiếu đến **Điều 418 Bộ luật Dân sự 2015** làm căn cứ pháp lý chủ chốt.
+*   **Điểm khác biệt:**
+    *   **Agent 1:** Tập trung khẳng định Bộ luật Dân sự 2015 là văn bản điều chỉnh duy nhất và loại trừ hoàn toàn Luật Thương mại 2005.
+    *   **Agent 2:** Phân tích sâu hơn về việc tại sao Luật Thương mại 2005 không áp dụng (do đối tượng điều chỉnh là thương nhân/hoạt động thương mại).
+    *   **Agent 3:** Có cách tiếp cận hơi khác biệt khi viện dẫn thêm Điều 300 Luật Thương mại 2005 để củng cố rằng ngay cả trong luật chuyên ngành, nguyên tắc ""phải có thỏa thuận"" vẫn là bắt buộc. Tuy nhiên, cách dẫn chiếu này có thể gây hiểu lầm rằng Luật Thương mại có thể áp dụng cho trường hợp này, dù Agent 3 đã làm rõ là không áp dụng.
+
+### 2. Kết luận cuối cùng
+Trong quan hệ hợp đồng giữa hai cá nhân không kinh doanh, chế tài ""phạt vi phạm"" **không được áp dụng** nếu các bên không có thỏa thuận cụ thể trong hợp đồng.
+
+**Lý do:**
+Phạt vi phạm là một chế tài mang tính chất thỏa thuận, không phải là chế tài mặc định của pháp luật. Theo **Điều 418 Bộ luật Dân sự 2015**:
+> *""1. Phạt vi phạm là sự thỏa thuận giữa các bên trong hợp đồng, theo đó bên vi phạm nghĩa vụ phải nộp một khoản tiền cho bên bị vi phạm.
+> 2. Mức phạt vi phạm do các bên thỏa thuận, trừ trường hợp luật liên quan có quy định khác.""*
+
+Vì đây là giao dịch dân sự giữa hai cá nhân không kinh doanh, Bộ luật Dân sự 2015 là văn bản điều chỉnh trực tiếp. Do không có thỏa thuận, quyền yêu cầu phạt vi phạm không phát sinh.
+
+**Giải pháp thay thế:**
+Dù không được áp dụng phạt vi phạm, bên bị vi phạm vẫn có quyền yêu cầu bên vi phạm thực hiện các nghĩa vụ khác theo quy định của Bộ luật Dân sự 2015, bao gồm:
+1.  **Yêu cầu thực hiện đúng nghĩa vụ:** Buộc bên vi phạm phải giao hàng đúng như thỏa thuận.
+2.  **Bồi thường thiệt hại:** Theo **Điều 419 Bộ luật Dân sự 2015**, bên bị vi phạm có quyền yêu cầu bồi thường thiệt hại nếu chứng minh được có thiệt hại thực tế xảy ra do hành vi vi phạm gây ra (ngay cả khi không có thỏa thuận về phạt vi phạm).",
+B1,Citation đúng + Reasoning đúng,Hợp đồng dân sự giữa hai cá nhân có bị giới hạn mức phạt vi phạm không?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn như sau:
+
+Trong quan hệ hợp đồng dân sự giữa hai cá nhân, mức phạt vi phạm **có bị giới hạn**. Cụ thể như sau:
+
+### 1. Cơ sở pháp lý
+Theo **Điều 418 Bộ luật Dân sự 2015** quy định về phạt vi phạm:
+> *""1. Phạt vi phạm là sự thỏa thuận giữa các bên trong hợp đồng, theo đó bên vi phạm nghĩa vụ phải nộp một khoản tiền cho bên bị vi phạm.
+> 2. Mức phạt vi phạm do các bên thỏa thuận, **trừ trường hợp luật liên quan có quy định khác**.""*
+
+### 2. Giới hạn mức phạt
+Mặc dù Bộ luật Dân sự 2015 không quy định con số cụ thể (ví dụ: không quá 8% như trong Luật Thương mại), nhưng việc xác định mức phạt cần lưu ý các điểm sau:
+
+*   **Quyền tự do thỏa thuận:** Các bên có quyền tự do thỏa thuận mức phạt. Tuy nhiên, mức phạt này phải hợp lý và không được trái với các nguyên tắc cơ bản của pháp luật dân sự (Điều 3 Bộ luật Dân sự 2015).
+*   **Án lệ và thực tiễn xét xử:** Nếu mức phạt quá cao (ví dụ: mức phạt cao bất hợp lý so với giá trị hợp đồng hoặc thiệt hại thực tế), khi có tranh chấp xảy ra tại Tòa án, Tòa án có quyền xem xét và có thể tuyên mức phạt đó là vô hiệu một phần hoặc không chấp nhận toàn bộ mức phạt nếu xét thấy không công bằng.
+*   **Lưu ý về Luật Thương mại:** Nếu hợp đồng giữa hai cá nhân nhưng mang tính chất **thương mại** (một bên là thương nhân, hoặc các bên xác lập giao dịch nhằm mục đích sinh lợi), thì mức phạt vi phạm sẽ bị khống chế theo **Điều 301 Luật Thương mại 2005**:
+    > *""Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm hợp đồng do các bên thỏa thuận trong hợp đồng, nhưng **không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm**.""*
+
+### Tóm lại:
+1.  **Nếu là hợp đồng dân sự thuần túy:** Pháp luật không quy định con số trần cụ thể, các bên được tự do thỏa thuận. Tuy nhiên, mức phạt không được vượt quá mức độ hợp lý để tránh bị Tòa án bác bỏ khi có tranh chấp.
+2.  **Nếu là hợp đồng thương mại:** Mức phạt tối đa là **8%** giá trị phần nghĩa vụ hợp đồng bị vi phạm.
+
+**Lời khuyên:** Khi soạn thảo hợp đồng, bạn nên thỏa thuận mức phạt ở mức hợp lý (thường từ 5% - 10% giá trị phần nghĩa vụ bị vi phạm) để đảm bảo tính khả thi và dễ dàng được Tòa án chấp nhận nếu phát sinh tranh chấp.
+
+*Lưu ý: Thông tin này mang tính chất tham khảo dựa trên quy định pháp luật hiện hành. Nếu bạn có vụ việc cụ thể, nên tham khảo ý kiến luật sư để được tư vấn chi tiết.*",
+B1,Citation đúng + Reasoning đúng,Hợp đồng dân sự giữa hai cá nhân có bị giới hạn mức phạt vi phạm không?,Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, câu trả lời như sau:
+
+**Hợp đồng dân sự giữa hai cá nhân không bị giới hạn mức phạt vi phạm.**
+
+**Giải thích và trích dẫn:**
+
+1.  **Về phạm vi áp dụng:** Luật Thương mại 2005 (trong đó có Điều 301 quy định mức phạt không quá 8%) chỉ áp dụng cho các hoạt động thương mại. Đối với hợp đồng dân sự giữa hai cá nhân (không phải là hoạt động thương mại), Bộ luật Dân sự 2015 là văn bản điều chỉnh chính.
+2.  **Cơ sở pháp lý:** Theo **Điều 418 Bộ luật Dân sự 2015**:
+    *   *""Mức phạt vi phạm do các bên thỏa thuận, trừ trường hợp luật liên quan có quy định khác.""*
+    *   Vì trong Bộ luật Dân sự 2015 không có quy định khống chế mức trần (tỷ lệ %) cho phạt vi phạm trong hợp đồng dân sự, nên các bên hoàn toàn có quyền tự do thỏa thuận mức phạt theo nguyên tắc tự do, tự nguyện cam kết, thỏa thuận (Điều 3 BLDS 2015).
+
+**Lưu ý:** Mặc dù không bị giới hạn mức phạt như trong Luật Thương mại, nhưng các bên cần lưu ý rằng nếu mức phạt quá cao và không có căn cứ chứng minh thiệt hại, tòa án có thể xem xét dựa trên các nguyên tắc chung của Bộ luật Dân sự để giải quyết tranh chấp nếu có phát sinh.",Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm; Điều 418 BLDS 2015 - Thỏa thuận phạt vi phạm; Điều 300 Luật Thương mại 2005 - Phạt vi phạm
+B1,Citation đúng + Reasoning đúng,Hợp đồng dân sự giữa hai cá nhân có bị giới hạn mức phạt vi phạm không?,Multi-Agent RAG,"Dưới đây là phần so sánh và kết luận cuối cùng dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và đánh giá
+*   **Sự thống nhất:** Cả 3 Agent đều đưa ra cùng một quan điểm pháp lý: Hợp đồng dân sự giữa hai cá nhân **không bị giới hạn mức phạt vi phạm** (không áp dụng mức trần 8% của Luật Thương mại).
+*   **Điểm khác biệt:**
+    *   **Agent 1 và 2:** Tập trung giải thích về nguyên tắc tự do thỏa thuận trong Bộ luật Dân sự (BLDS) 2015.
+    *   **Agent 3:** Ngoài việc khẳng định như 2 Agent trên, còn bổ sung thêm lời khuyên thực tế về việc cần thỏa thuận rõ ràng giữa ""phạt vi phạm"" và ""bồi thường thiệt hại"" để tránh tranh chấp, giúp câu trả lời có tính ứng dụng cao hơn.
+*   **Mâu thuẫn:** Không có mâu thuẫn giữa các câu trả lời. Cả 3 đều có cách tiếp cận pháp lý đồng nhất và chính xác.
+
+### 2. Kết luận cuối cùng
+Trong quan hệ hợp đồng dân sự giữa hai cá nhân, các bên **không bị giới hạn mức phạt vi phạm**. Các bên có quyền tự do thỏa thuận mức phạt theo ý chí của mình mà không chịu sự khống chế mức trần 8% như quy định tại Luật Thương mại 2005 (vốn chỉ áp dụng cho hoạt động thương mại).
+
+**Căn cứ pháp lý:**
+*   **Điều 418 Bộ luật Dân sự 2015:** *""Mức phạt vi phạm do các bên thỏa thuận, trừ trường hợp luật liên quan có quy định khác.""*
+*   **Điều 3 Bộ luật Dân sự 2015:** Quy định về nguyên tắc tự do, tự nguyện cam kết, thỏa thuận trong xác lập quyền, nghĩa vụ dân sự.
+
+**Lưu ý:** Mặc dù pháp luật không giới hạn mức phạt, nhưng khi soạn thảo hợp đồng, các bên cần phân biệt rõ giữa **""phạt vi phạm""** và **""bồi thường thiệt hại""**. Theo khoản 3 Điều 418 BLDS 2015, nếu các bên có thỏa thuận về phạt vi phạm nhưng không thỏa thuận về việc vừa chịu phạt vừa phải bồi thường thiệt hại thì bên vi phạm chỉ phải chịu phạt vi phạm. Do đó, để bảo vệ quyền lợi tối đa, các bên nên ghi rõ trong hợp đồng rằng: *""Bên vi phạm phải chịu phạt vi phạm và vẫn phải bồi thường toàn bộ thiệt hại thực tế phát sinh""*.",
+B2,Citation đúng + Reasoning đúng,Bên có nghĩa vụ trả tiền mà chậm trả thì phải chịu hậu quả gì?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn dựa trên quy định của **Bộ luật Dân sự 2015** như sau:
+
+Khi bên có nghĩa vụ trả tiền chậm thực hiện nghĩa vụ, họ sẽ phải chịu các hậu quả pháp lý chính được quy định tại **Điều 357** và **Điều 468** của Bộ luật Dân sự 2015:
+
+### 1. Trách nhiệm trả lãi trên số tiền chậm trả (Điều 357)
+Trường hợp bên có nghĩa vụ chậm trả tiền thì bên đó phải trả lãi đối với số tiền chậm trả tương ứng với thời gian chậm trả.
+
+*   **Mức lãi suất:** Được xác định theo thỏa thuận của các bên nhưng không được vượt quá mức lãi suất quy định tại khoản 1 Điều 468.
+*   **Nếu không có thỏa thuận:** Lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều 468 tại thời điểm trả nợ.
+
+### 2. Mức lãi suất giới hạn (Điều 468)
+Theo quy định tại khoản 1 Điều 468, lãi suất vay do các bên thỏa thuận không được vượt quá **20%/năm** của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác.
+
+### 3. Bồi thường thiệt hại (Điều 360, Điều 419)
+Ngoài việc phải trả lãi trên số tiền chậm trả, nếu việc chậm trả gây ra thiệt hại cho bên có quyền, bên có nghĩa vụ còn có thể phải chịu trách nhiệm bồi thường thiệt hại:
+*   **Điều 360:** Bên có nghĩa vụ mà vi phạm nghĩa vụ dân sự thì phải bồi thường thiệt hại.
+*   **Điều 419:** Khi bên có nghĩa vụ không thực hiện đúng nghĩa vụ, bên có quyền có quyền yêu cầu bồi thường thiệt hại ngoài việc yêu cầu thực hiện nghĩa vụ đó.
+
+### 4. Phạt vi phạm (Điều 418)
+Nếu trong hợp đồng các bên có thỏa thuận về điều khoản phạt vi phạm khi chậm thanh toán, thì bên có nghĩa vụ còn phải chịu thêm khoản tiền phạt này.
+*   **Lưu ý:** Mức phạt vi phạm do các bên thỏa thuận, trừ trường hợp luật liên quan có quy định khác (ví dụ: trong Luật Thương mại, mức phạt vi phạm hợp đồng không được vượt quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm).
+
+---
+**Tóm tắt:** Khi chậm trả tiền, bạn sẽ phải đối mặt với 3 loại chi phí chính:
+1.  **Lãi chậm trả** (bắt buộc theo quy định pháp luật).
+2.  **Tiền phạt vi phạm** (nếu có thỏa thuận trong hợp đồng).
+3.  **Bồi thường thiệt hại** (nếu bên có quyền chứng minh được thiệt hại thực tế phát sinh do việc chậm trả gây ra).
+
+*Lưu ý: Thông tin này mang tính chất tham khảo pháp lý chung. Nếu vụ việc của bạn có tình tiết phức tạp hoặc liên quan đến các hợp đồng thương mại đặc thù, bạn nên tham vấn luật sư để được tư vấn chi tiết.*",
+B2,Citation đúng + Reasoning đúng,Bên có nghĩa vụ trả tiền mà chậm trả thì phải chịu hậu quả gì?,Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, khi bên có nghĩa vụ chậm trả tiền, họ phải chịu các hậu quả pháp lý sau:
+
+**1. Phải trả lãi đối với số tiền chậm trả**
+*   **Theo Bộ luật Dân sự 2015:** Bên có nghĩa vụ phải trả lãi đối với số tiền chậm trả tương ứng với thời gian chậm trả. Mức lãi suất được xác định theo thỏa thuận (không vượt quá mức quy định tại khoản 1 Điều 468 BLDS 2015) hoặc theo quy định tại khoản 2 Điều 468 BLDS 2015 nếu không có thỏa thuận.
+    *   *Trích dẫn:* **Điều 357 BLDS 2015**: ""Trường hợp bên có nghĩa vụ chậm trả tiền thì bên đó phải trả lãi đối với số tiền chậm trả tương ứng với thời gian chậm trả.""
+*   **Theo Luật Thương mại 2005 (áp dụng trong quan hệ thương mại):** Bên bị vi phạm có quyền yêu cầu trả tiền lãi trên số tiền chậm trả theo lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán, trừ khi có thỏa thuận khác hoặc pháp luật có quy định khác.
+    *   *Trích dẫn:* **Điều 306 Luật Thương mại 2005**: ""Trường hợp bên vi phạm hợp đồng chậm thanh toán tiền hàng hay chậm thanh toán thù lao dịch vụ và các chi phí hợp lý khác thì bên bị vi phạm hợp đồng có quyền yêu cầu trả tiền lãi trên số tiền chậm trả đó...""
+
+**2. Chịu trách nhiệm dân sự do vi phạm nghĩa vụ**
+*   Việc chậm trả tiền được coi là hành vi vi phạm nghĩa vụ, do đó bên có nghĩa vụ phải chịu trách nhiệm dân sự đối với bên có quyền.
+    *   *Trích dẫn:* **Điều 351 BLDS 2015**: ""Bên có nghĩa vụ mà vi phạm nghĩa vụ thì phải chịu trách nhiệm dân sự đối với bên có quyền. Vi phạm nghĩa vụ là việc bên có nghĩa vụ không thực hiện nghĩa vụ đúng thời hạn...""
+
+**Lưu ý về trường hợp miễn trừ trách nhiệm:**
+Bên có nghĩa vụ sẽ không phải chịu trách nhiệm dân sự (bao gồm cả việc trả lãi chậm trả) nếu thuộc một trong các trường hợp sau:
+*   Do sự kiện bất khả kháng (trừ khi có thỏa thuận hoặc pháp luật có quy định khác).
+*   Chứng minh được nghĩa vụ không thực hiện được là hoàn toàn do lỗi của bên có quyền.
+    *   *Trích dẫn:* **Khoản 2 và khoản 3 Điều 351 BLDS 2015**.",Điều 357 BLDS 2015 - Trách nhiệm do chậm thực hiện nghĩa vụ trả tiền; Điều 306 Luật Thương mại 2005 - Quyền yêu cầu tiền lãi do chậm thanh toán; Điều 351 BLDS 2015 - Trách nhiệm dân sự do vi phạm nghĩa vụ
+B2,Citation đúng + Reasoning đúng,Bên có nghĩa vụ trả tiền mà chậm trả thì phải chịu hậu quả gì?,Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận tổng hợp dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và đánh giá
+*   **Sự tương đồng:** Cả 3 Agent đều đưa ra nội dung pháp lý thống nhất và chính xác về các hậu quả pháp lý khi chậm trả tiền, bao gồm:
+    *   Nghĩa vụ trả lãi chậm trả (phân biệt giữa quy định của Bộ luật Dân sự 2015 và Luật Thương mại 2005).
+    *   Trách nhiệm dân sự do vi phạm nghĩa vụ (theo Điều 351 BLDS 2015).
+    *   Các trường hợp miễn trừ trách nhiệm (sự kiện bất khả kháng và lỗi của bên có quyền).
+*   **Sự khác biệt:** Không có sự mâu thuẫn về mặt nội dung pháp lý giữa 3 Agent. Sự khác biệt chỉ nằm ở cách trình bày và cách trích dẫn điều luật:
+    *   **Agent 1:** Trích dẫn nguyên văn nội dung điều luật vào trong câu trả lời, tạo sự đầy đủ và dễ hiểu.
+    *   **Agent 2 & 3:** Trích dẫn tên điều luật và tóm tắt nội dung, cách trình bày này gọn gàng hơn nhưng cần người đọc tra cứu thêm văn bản gốc để thấy rõ câu chữ.
+
+### 2. Kết luận cuối cùng
+Khi bên có nghĩa vụ chậm trả tiền, họ phải chịu các hậu quả pháp lý sau:
+
+1.  **Nghĩa vụ trả lãi:**
+    *   **Trong quan hệ dân sự:** Phải trả lãi trên số tiền chậm trả theo thỏa thuận (không vượt quá 20%/năm theo khoản 1 Điều 468 BLDS 2015) hoặc theo mức lãi suất quy định tại khoản 2 Điều 468 BLDS 2015 (10%/năm) nếu không có thỏa thuận (**Điều 357 BLDS 2015**).
+    *   **Trong quan hệ thương mại:** Phải trả lãi trên số tiền chậm trả theo lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán, trừ khi có thỏa thuận khác (**Điều 306 Luật Thương mại 2005**).
+
+2.  **Trách nhiệm dân sự:** Việc chậm trả tiền được coi là vi phạm nghĩa vụ, bên vi phạm phải chịu trách nhiệm dân sự đối với bên có quyền (**Khoản 1 Điều 351 BLDS 2015**).
+
+3.  **Miễn trừ trách nhiệm:** Bên có nghĩa vụ không phải chịu trách nhiệm dân sự (bao gồm cả việc trả lãi) nếu chứng minh được việc chậm trả là do:
+    *   Sự kiện bất khả kháng (**Khoản 2 Điều 351 BLDS 2015**).
+    *   Hoàn toàn do lỗi của bên có quyền (**Khoản 3 Điều 351 BLDS 2015**).
+
+*Lưu ý: Trong các giao dịch thương mại, việc áp dụng Điều 306 Luật Thương mại 2005 thường được ưu tiên áp dụng hơn so với quy định chung của Bộ luật Dân sự 2015 theo nguyên tắc luật chuyên ngành.*",
+B3,Citation đúng + Reasoning đúng,Hợp đồng dân sự có bắt buộc phải lập thành văn bản không?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp thắc mắc của bạn như sau:
+
+Theo quy định của pháp luật dân sự Việt Nam hiện hành, **hợp đồng dân sự không bắt buộc phải lập thành văn bản trong mọi trường hợp.**
+
+Cụ thể, căn cứ theo **Điều 119 Bộ luật Dân sự 2015** về ""Hình thức của giao dịch dân sự"", quy định như sau:
+
+1.  **Hình thức linh hoạt:** Giao dịch dân sự được thể hiện bằng lời nói, bằng văn bản hoặc bằng hành vi cụ thể.
+2.  **Trường hợp ngoại lệ (Bắt buộc bằng văn bản):** Giao dịch dân sự thông qua phương tiện điện tử dưới hình thức thông điệp dữ liệu theo quy định của pháp luật về giao dịch điện tử được coi là giao dịch bằng văn bản.
+3.  **Trường hợp luật định:** Trong trường hợp luật quy định giao dịch dân sự phải được thể hiện bằng văn bản có công chứng, chứng thực, đăng ký hoặc cấp phép thì phải tuân theo các quy định đó.
+
+**Tóm lại:**
+
+*   **Nguyên tắc chung:** Các bên có quyền tự do thỏa thuận hình thức hợp đồng (lời nói, văn bản, hành vi). Nếu pháp luật không có quy định riêng cho loại hợp đồng đó thì hợp đồng bằng lời nói vẫn có giá trị pháp lý.
+*   **Trường hợp bắt buộc:** Bạn bắt buộc phải lập hợp đồng bằng văn bản (có thể kèm theo công chứng, chứng thực hoặc đăng ký) nếu:
+    *   Pháp luật chuyên ngành quy định cụ thể (Ví dụ: Hợp đồng mua bán nhà ở, chuyển nhượng quyền sử dụng đất theo Luật Đất đai, Luật Nhà ở).
+    *   Các bên có thỏa thuận trước về việc hợp đồng phải được lập thành văn bản.
+    *   Giao dịch liên quan đến các tài sản phải đăng ký quyền sở hữu mà pháp luật yêu cầu văn bản để làm căn cứ đăng ký.
+
+**Lời khuyên pháp lý:** Mặc dù pháp luật cho phép giao dịch bằng lời nói, nhưng để đảm bảo quyền lợi, tránh rủi ro tranh chấp và có căn cứ chứng minh khi xảy ra mâu thuẫn, bạn nên lập hợp đồng bằng văn bản đối với các giao dịch có giá trị lớn hoặc có tính chất phức tạp.
+
+*Lưu ý: Thông tin này mang tính chất tham khảo dựa trên quy định pháp luật hiện hành. Nếu bạn đang có một giao dịch cụ thể, bạn nên tham vấn luật sư để được tư vấn chi tiết cho trường hợp của mình.*",
+B3,Citation đúng + Reasoning đúng,Hợp đồng dân sự có bắt buộc phải lập thành văn bản không?,Naive RAG,"Dựa trên các điều luật bạn đã cung cấp, câu trả lời cho câu hỏi của bạn như sau:
+
+Hợp đồng dân sự (giao dịch dân sự) **không bắt buộc** phải lập thành văn bản trong mọi trường hợp.
+
+**Giải thích và trích dẫn:**
+
+*   Theo **Khoản 1 Điều 119 BLDS 2015**, giao dịch dân sự có thể được thể hiện bằng nhiều hình thức khác nhau: *""Giao dịch dân sự được thể hiện bằng lời nói, bằng văn bản hoặc bằng hành vi cụ thể.""*
+*   Tuy nhiên, hình thức văn bản chỉ trở thành yêu cầu bắt buộc khi có quy định cụ thể của pháp luật. Điều này được quy định tại **Khoản 2 Điều 119 BLDS 2015**: *""Trường hợp luật quy định giao dịch dân sự phải được thể hiện bằng văn bản có công chứng, chứng thực, đăng ký thì phải tuân theo quy định đó.""*
+
+**Tóm lại:** Nếu pháp luật chuyên ngành không yêu cầu giao dịch đó phải lập thành văn bản (có công chứng, chứng thực hoặc đăng ký), thì các bên có thể tự do lựa chọn hình thức giao dịch bằng lời nói hoặc hành vi cụ thể.",Điều 119 BLDS 2015 - Hình thức giao dịch dân sự; Điều 131 BLDS 2015 - Hậu quả pháp lý của giao dịch dân sự vô hiệu; Điều 351 BLDS 2015 - Trách nhiệm dân sự do vi phạm nghĩa vụ
+B3,Citation đúng + Reasoning đúng,Hợp đồng dân sự có bắt buộc phải lập thành văn bản không?,Multi-Agent RAG,"### So sánh và đánh giá các câu trả lời
+
+Sau khi xem xét 3 câu trả lời từ các Agent, có thể thấy:
+
+*   **Điểm tương đồng:** Cả 3 Agent đều đưa ra câu trả lời thống nhất là hợp đồng dân sự **không bắt buộc** phải lập thành văn bản trong mọi trường hợp. Cả 3 đều trích dẫn chính xác **Điều 119 Bộ luật Dân sự 2015** làm cơ sở pháp lý.
+*   **Điểm khác biệt:** Không có sự mâu thuẫn về nội dung pháp lý giữa các câu trả lời. Sự khác biệt chỉ nằm ở cách trình bày (cấu trúc liệt kê hoặc diễn giải). Cả 3 Agent đều hiểu đúng bản chất của nguyên tắc ""tự do hình thức"" trong giao dịch dân sự.
+
+---
+
+### Kết luận cuối cùng
+
+Hợp đồng dân sự **không bắt buộc** phải lập thành văn bản trong mọi trường hợp. Các bên có quyền tự do lựa chọn hình thức giao kết hợp đồng (lời nói, văn bản hoặc hành vi cụ thể), trừ khi pháp luật có quy định khác.
+
+**Cơ sở pháp lý:**
+Theo **Điều 119 Bộ luật Dân sự 2015** quy định về hình thức của giao dịch dân sự:
+
+1.  **Khoản 1:** Giao dịch dân sự được thể hiện bằng lời nói, bằng văn bản hoặc bằng hành vi cụ thể. Giao dịch dân sự thông qua phương tiện điện tử dưới hình thức thông điệp dữ liệu theo quy định của pháp luật về giao dịch điện tử được coi là giao dịch bằng văn bản.
+2.  **Khoản 2:** Trường hợp luật quy định giao dịch dân sự phải được thể hiện bằng văn bản có công chứng, chứng thực, đăng ký thì phải tuân theo quy định đó.
+
+**Tóm lại:** Nếu pháp luật chuyên ngành không yêu cầu hình thức văn bản (kèm theo các điều kiện như công chứng, chứng thực, đăng ký) đối với một loại hợp đồng cụ thể, thì hợp đồng đó vẫn có giá trị pháp lý ngay cả khi chỉ được xác lập bằng lời nói hoặc hành vi cụ thể của các bên.",
+B4,Citation đúng + Reasoning đúng,"Nếu hợp đồng không có điều khoản phạt vi phạm, bên bị vi phạm có được tự ý yêu cầu khoản phạt không?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn dựa trên quy định của **Luật Thương mại 2005** và **Bộ luật Dân sự 2015** như sau:
+
+### 1. Nguyên tắc chung
+Trong quan hệ hợp đồng, **phạt vi phạm là một thỏa thuận**. Điều này có nghĩa là nếu các bên không thỏa thuận về việc phạt vi phạm trong hợp đồng, thì bên bị vi phạm **không có quyền tự ý yêu cầu bên kia nộp khoản tiền phạt**.
+
+### 2. Cơ sở pháp lý
+*   **Theo Điều 300 Luật Thương mại 2005:**
+    > *""Phạt vi phạm là việc bên bị vi phạm **yêu cầu bên vi phạm trả một khoản tiền phạt do vi phạm hợp đồng nếu trong hợp đồng có thỏa thuận**...""*
+*   **Theo Điều 418 Bộ luật Dân sự 2015:**
+    > *""1. Phạt vi phạm là sự thỏa thuận giữa các bên trong hợp đồng, theo đó bên vi phạm nghĩa vụ phải nộp một khoản tiền cho bên bị vi phạm.
+    > 2. Mức phạt vi phạm do các bên thỏa thuận, trừ trường hợp luật liên quan có quy định khác.""*
+
+### 3. Phân tích
+*   **Tính chất tự nguyện:** Pháp luật tôn trọng quyền tự do thỏa thuận của các bên. Nếu ngay từ đầu các bên không đưa điều khoản ""phạt vi phạm"" vào hợp đồng, nghĩa là các bên đã không xác lập quyền và nghĩa vụ liên quan đến khoản tiền phạt này.
+*   **Hệ quả:** Khi không có thỏa thuận phạt vi phạm, bên bị vi phạm không thể yêu cầu bên vi phạm trả tiền phạt. Tuy nhiên, bên bị vi phạm vẫn có quyền yêu cầu bên vi phạm **bồi thường thiệt hại** nếu chứng minh được có thiệt hại thực tế xảy ra (theo Điều 302 Luật Thương mại 2005 hoặc Điều 419 Bộ luật Dân sự 2015), ngay cả khi hợp đồng không nhắc đến việc bồi thường.
+
+### 4. Lưu ý quan trọng
+*   **Đối với hợp đồng thương mại:** Nếu không có thỏa thuận phạt vi phạm, bạn không thể yêu cầu phạt.
+*   **Đối với bồi thường thiệt hại:** Đây là quyền mặc định của bên bị vi phạm theo luật định (không cần thỏa thuận trong hợp đồng vẫn có quyền yêu cầu). Tuy nhiên, bạn phải chứng minh được: (1) Có hành vi vi phạm, (2) Có thiệt hại thực tế, và (3) Mối quan hệ nhân quả giữa hành vi vi phạm và thiệt hại.
+
+**Tóm lại:** Bạn **không được tự ý yêu cầu khoản phạt** nếu hợp đồng không có điều khoản này. Thay vào đó, bạn nên tập trung vào việc yêu cầu **bồi thường thiệt hại** (nếu có) dựa trên các quy định của pháp luật về trách nhiệm dân sự/thương mại.
+
+*Lưu ý: Thông tin này mang tính chất tư vấn pháp lý dựa trên quy định chung. Nếu vụ việc của bạn có tính chất phức tạp, bạn nên tham khảo ý kiến luật sư trực tiếp để xem xét hồ sơ cụ thể.*",
+B4,Citation đúng + Reasoning đúng,"Nếu hợp đồng không có điều khoản phạt vi phạm, bên bị vi phạm có được tự ý yêu cầu khoản phạt không?",Naive RAG,"Dựa trên các điều luật bạn đã cung cấp, câu trả lời là **không**. Bên bị vi phạm không được tự ý yêu cầu khoản phạt nếu trong hợp đồng không có thỏa thuận về phạt vi phạm.
+
+Cụ thể như sau:
+
+1.  **Theo Điều 300 Luật Thương mại 2005:** ""Phạt vi phạm là việc bên bị vi phạm yêu cầu bên vi phạm trả một khoản tiền phạt do vi phạm hợp đồng **nếu trong hợp đồng có thoả thuận**"". Điều này khẳng định thỏa thuận trong hợp đồng là căn cứ bắt buộc để áp dụng chế tài phạt vi phạm.
+2.  **Theo Điều 418 Bộ luật Dân sự 2015:** ""Phạt vi phạm là **sự thỏa thuận giữa các bên trong hợp đồng**, theo đó bên vi phạm nghĩa vụ phải nộp một khoản tiền cho bên bị vi phạm"".
+
+**Kết luận:** Vì phạt vi phạm là một chế tài dựa trên sự thỏa thuận (tự nguyện) của các bên, nên nếu hợp đồng không có điều khoản này, bên bị vi phạm không có cơ sở pháp lý để yêu cầu bên vi phạm trả tiền phạt. Trong trường hợp này, bên bị vi phạm chỉ có thể yêu cầu bồi thường thiệt hại (nếu có chứng minh được thiệt hại) theo các quy định khác của pháp luật.",Điều 300 Luật Thương mại 2005 - Phạt vi phạm; Điều 418 BLDS 2015 - Thỏa thuận phạt vi phạm; Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm
+B4,Citation đúng + Reasoning đúng,"Nếu hợp đồng không có điều khoản phạt vi phạm, bên bị vi phạm có được tự ý yêu cầu khoản phạt không?",Multi-Agent RAG,"### So sánh và phân tích các câu trả lời
+
+Sau khi xem xét 3 câu trả lời từ các Agent, có thể thấy:
+
+*   **Điểm tương đồng:** Cả 3 Agent đều đưa ra câu trả lời thống nhất là **""Không""**. Tất cả đều khẳng định rằng nếu hợp đồng không có thỏa thuận về phạt vi phạm thì bên bị vi phạm không có quyền yêu cầu khoản phạt này. Cả 3 đều trích dẫn chính xác hai văn bản pháp luật nền tảng là Điều 300 Luật Thương mại 2005 và Điều 418 Bộ luật Dân sự 2015.
+*   **Điểm khác biệt:** Không có sự mâu thuẫn về mặt nội dung pháp lý giữa 3 câu trả lời. Sự khác biệt chỉ nằm ở cách diễn đạt và việc Agent 1 và Agent 2 bổ sung thêm hướng giải quyết thay thế (yêu cầu bồi thường thiệt hại), trong khi Agent 3 tập trung trực tiếp vào câu hỏi về chế tài phạt.
+
+---
+
+### Kết luận cuối cùng
+
+Nếu hợp đồng không có điều khoản phạt vi phạm, bên bị vi phạm **không được quyền yêu cầu khoản phạt**.
+
+**Căn cứ pháp lý:**
+1.  **Điều 300 Luật Thương mại 2005:** Quy định phạt vi phạm là việc bên bị vi phạm yêu cầu bên vi phạm trả một khoản tiền phạt do vi phạm hợp đồng **""nếu trong hợp đồng có thoả thuận""**.
+2.  **Khoản 1 Điều 418 Bộ luật Dân sự 2015:** Khẳng định phạt vi phạm là **""sự thỏa thuận giữa các bên trong hợp đồng""**.
+
+**Giải thích:** Chế tài phạt vi phạm mang tính chất thỏa thuận tự nguyện giữa các bên. Pháp luật không mặc nhiên áp dụng chế tài này nếu các bên không xác lập điều khoản đó trong hợp đồng. Trong trường hợp không có thỏa thuận phạt, bên bị vi phạm chỉ có thể yêu cầu bên vi phạm **bồi thường thiệt hại** (nếu chứng minh được thiệt hại thực tế xảy ra và mối quan hệ nhân quả giữa hành vi vi phạm và thiệt hại) theo quy định tại Điều 302 Luật Thương mại 2005 hoặc Điều 419 Bộ luật Dân sự 2015.",
+B5,Citation đúng + Reasoning đúng,Bên vi phạm hợp đồng thương mại có mặc nhiên phải bồi thường thiệt hại ngay khi có hành vi vi phạm không?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn như sau:
+
+Theo quy định của pháp luật Việt Nam hiện hành (cụ thể là **Luật Thương mại 2005**), bên vi phạm hợp đồng **không mặc nhiên** phải bồi thường thiệt hại ngay khi có hành vi vi phạm. Việc bồi thường thiệt hại chỉ phát sinh khi thỏa mãn đầy đủ các yếu tố cấu thành trách nhiệm bồi thường.
+
+### 1. Các căn cứ phát sinh trách nhiệm bồi thường thiệt hại
+Theo **Điều 303 Luật Thương mại 2005**, trách nhiệm bồi thường thiệt hại chỉ phát sinh khi có đủ 03 yếu tố sau:
+1.  **Có hành vi vi phạm hợp đồng:** Một bên không thực hiện, thực hiện không đúng hoặc thực hiện không đầy đủ nghĩa vụ theo hợp đồng.
+2.  **Có thiệt hại thực tế:** Phải chứng minh được những tổn thất thực tế, trực tiếp mà bên bị vi phạm phải gánh chịu.
+3.  **Có mối quan hệ nhân quả:** Hành vi vi phạm hợp đồng là nguyên nhân trực tiếp gây ra thiệt hại đó.
+
+**Lưu ý:** Nếu bên vi phạm chứng minh được hành vi vi phạm của mình thuộc các trường hợp **miễn trách nhiệm** (quy định tại Điều 294 Luật Thương mại 2005), thì họ sẽ không phải bồi thường thiệt hại. Các trường hợp này bao gồm:
+*   Xảy ra trường hợp miễn trách nhiệm mà các bên đã thỏa thuận.
+*   Do sự kiện bất khả kháng.
+*   Do lỗi hoàn toàn của bên bị vi phạm.
+*   Do thực hiện quyết định của cơ quan quản lý nhà nước có thẩm quyền mà các bên không thể biết được trước khi giao kết hợp đồng.
+
+### 2. Về yếu tố ""Lỗi""
+Khác với Bộ luật Dân sự 2015 (thường yêu cầu yếu tố lỗi), trong Luật Thương mại 2005, trách nhiệm bồi thường thiệt hại thương mại mang tính chất **trách nhiệm nghiêm ngặt**. Điều đó có nghĩa là: **Chỉ cần có hành vi vi phạm và có thiệt hại thực tế (không cần chứng minh lỗi của bên vi phạm)** là bên vi phạm đã phải chịu trách nhiệm, trừ khi họ chứng minh được mình thuộc các trường hợp miễn trách nhiệm nêu trên.
+
+### 3. Kết luận
+Bên vi phạm **không mặc nhiên** phải bồi thường ngay lập tức vì:
+*   Bên bị vi phạm có nghĩa vụ phải **chứng minh** được thiệt hại thực tế và mối quan hệ nhân quả giữa hành vi vi phạm và thiệt hại đó (Điều 302 Luật Thương mại 2005).
+*   Bên vi phạm có quyền đưa ra các bằng chứng để chứng minh mình thuộc trường hợp được miễn trách nhiệm.
+
+**Tóm lại:** Việc bồi thường thiệt hại là một quá trình xác lập trách nhiệm pháp lý dựa trên chứng cứ. Nếu bên bị vi phạm không chứng minh được thiệt hại hoặc bên vi phạm chứng minh được mình thuộc trường hợp miễn trách nhiệm, thì nghĩa vụ bồi thường sẽ không phát sinh.
+
+*Lưu ý: Thông tin này mang tính chất tham khảo pháp lý dựa trên quy định chung. Trong các vụ việc cụ thể, cần xem xét kỹ các điều khoản về ""Bất khả kháng"" và ""Giới hạn trách nhiệm"" đã được các bên thỏa thuận trong hợp đồng.*",
+B5,Citation đúng + Reasoning đúng,Bên vi phạm hợp đồng thương mại có mặc nhiên phải bồi thường thiệt hại ngay khi có hành vi vi phạm không?,Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, câu trả lời là **Không**, bên vi phạm hợp đồng thương mại không mặc nhiên phải bồi thường thiệt hại ngay khi có hành vi vi phạm. Điều này được giải thích qua các khía cạnh sau:
+
+**1. Về thỏa thuận phạt vi phạm và bồi thường thiệt hại:**
+Theo **Điều 418 Bộ luật Dân sự 2015**, việc bồi thường thiệt hại phụ thuộc vào thỏa thuận của các bên:
+*   ""Các bên có thể thỏa thuận về việc bên vi phạm nghĩa vụ chỉ phải chịu phạt vi phạm mà không phải bồi thường thiệt hại hoặc vừa phải chịu phạt vi phạm và vừa phải bồi thường thiệt hại.""
+*   Đặc biệt, luật quy định: ""Trường hợp các bên có thỏa thuận về phạt vi phạm nhưng không thỏa thuận về việc vừa phải chịu phạt vi phạm và vừa phải bồi thường thiệt hại thì bên vi phạm nghĩa vụ chỉ phải chịu phạt vi phạm.""
+*   Như vậy, nếu hợp đồng chỉ có điều khoản phạt vi phạm mà không thỏa thuận về việc bồi thường, bên vi phạm sẽ không phải bồi thường thiệt hại.
+
+**2. Về trường hợp miễn trách nhiệm:**
+Theo **Điều 295 Luật Thương mại 2005**, bên vi phạm có thể được miễn trách nhiệm nếu chứng minh được các trường hợp miễn trách nhiệm theo quy định:
+*   ""Bên vi phạm có nghĩa vụ chứng minh với bên bị vi phạm về trường hợp miễn trách nhiệm của mình"" (**Khoản 3 Điều 295**).
+*   Nếu bên vi phạm chứng minh được trường hợp miễn trách nhiệm, họ sẽ không phải chịu trách nhiệm bồi thường thiệt hại (trừ trường hợp vi phạm nghĩa vụ thông báo theo Khoản 2 Điều 295).
+
+**3. Về bản chất của bồi thường thiệt hại:**
+Theo **Điều 302 Luật Thương mại 2005**, bồi thường thiệt hại chỉ phát sinh khi có ""tổn thất thực tế, trực tiếp"" và ""khoản lợi trực tiếp mà bên bị vi phạm đáng lẽ được hưởng"". Nếu hành vi vi phạm không gây ra tổn thất thực tế hoặc bên bị vi phạm không chứng minh được các thiệt hại này, thì nghĩa vụ bồi thường cũng không phát sinh.
+
+**Kết luận:** Việc bồi thường thiệt hại không mặc nhiên xảy ra mà phụ thuộc vào: (1) Thỏa thuận của các bên trong hợp đồng; (2) Việc bên bị vi phạm chứng minh được thiệt hại thực tế; và (3) Bên vi phạm không thuộc trường hợp được miễn trách nhiệm.",Điều 302-304 Luật Thương mại 2005 - Bồi thường thiệt hại; Điều 418 BLDS 2015 - Thỏa thuận phạt vi phạm; Điều 295 Luật Thương mại 2005 - Thông báo và xác nhận trường hợp miễn trách nhiệm
+B5,Citation đúng + Reasoning đúng,Bên vi phạm hợp đồng thương mại có mặc nhiên phải bồi thường thiệt hại ngay khi có hành vi vi phạm không?,Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận cuối cùng dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và phân tích
+*   **Điểm tương đồng:** Cả 3 Agent đều thống nhất quan điểm: **Không**, bên vi phạm hợp đồng thương mại không mặc nhiên phải bồi thường thiệt hại ngay khi có hành vi vi phạm. Cả 3 đều viện dẫn cùng một hệ thống căn cứ pháp lý (Điều 418 BLDS 2015, Điều 295 và Điều 302 Luật Thương mại 2005).
+*   **Điểm khác biệt:** Không có sự mâu thuẫn về mặt pháp lý giữa 3 câu trả lời. Tuy nhiên, cách diễn đạt có sự khác biệt nhỏ về trọng tâm:
+    *   **Agent 1 và 2:** Nhấn mạnh vào việc bên bị vi phạm phải chứng minh thiệt hại thực tế (Điều 302 LTM 2005) như một điều kiện tiên quyết để yêu cầu bồi thường.
+    *   **Agent 3:** Nhấn mạnh rõ hơn về ""mối quan hệ nhân quả"" giữa hành vi vi phạm và thiệt hại, đây là một yếu tố quan trọng trong thực tiễn áp dụng pháp luật để xác định trách nhiệm bồi thường.
+
+### 2. Kết luận cuối cùng
+Bên vi phạm hợp đồng thương mại **không mặc nhiên** phải bồi thường thiệt hại ngay khi có hành vi vi phạm. Nghĩa vụ bồi thường thiệt hại chỉ phát sinh khi hội đủ các điều kiện sau:
+
+1.  **Có hành vi vi phạm hợp đồng:** Một bên không thực hiện, thực hiện không đúng hoặc thực hiện không đầy đủ nghĩa vụ theo hợp đồng.
+2.  **Có thiệt hại thực tế và khoản lợi trực tiếp đáng lẽ được hưởng:** Bên bị vi phạm phải chứng minh được tổn thất thực tế đã xảy ra và mối quan hệ nhân quả giữa hành vi vi phạm với thiệt hại đó (**Điều 302 Luật Thương mại 2005**).
+3.  **Không thuộc trường hợp miễn trách nhiệm:** Bên vi phạm không chứng minh được mình thuộc các trường hợp miễn trách nhiệm theo quy định tại **Điều 294 và Điều 295 Luật Thương mại 2005**.
+4.  **Phù hợp với thỏa thuận của các bên:** Theo **Điều 418 Bộ luật Dân sự 2015**, nếu các bên có thỏa thuận về phạt vi phạm nhưng không thỏa thuận về việc vừa phải chịu phạt vừa phải bồi thường thiệt hại, thì bên vi phạm chỉ phải chịu phạt vi phạm mà không phải bồi thường thiệt hại.
+
+**Trích dẫn điều luật then chốt:**
+*   **Điều 302 Luật Thương mại 2005:** Quy định về căn cứ phát sinh trách nhiệm bồi thường thiệt hại (phải có hành vi vi phạm, có thiệt hại thực tế, hành vi vi phạm là nguyên nhân trực tiếp gây ra thiệt hại).
+*   **Điều 418 Bộ luật Dân sự 2015:** Quy định về quyền thỏa thuận của các bên đối với chế tài phạt vi phạm và bồi thường thiệt hại.
+*   **Điều 294, 295 Luật Thương mại 2005:** Quy định về các trường hợp miễn trách nhiệm đối với hành vi vi phạm.",
+C1,Citation đúng + Reasoning sai,"Công ty A và B (hai thương nhân) ký hợp đồng mua bán hàng hóa, thỏa thuận phạt vi phạm 15% giá trị nghĩa vụ vi phạm. B vi phạm nghĩa vụ giao hàng. A có được yêu cầu đúng 15% không?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn dựa trên quy định của **Luật Thương mại 2005** như sau:
+
+### 1. Trả lời trực tiếp
+Công ty A **có thể** yêu cầu Công ty B trả mức phạt vi phạm 15% giá trị phần nghĩa vụ hợp đồng bị vi phạm, **với điều kiện** mức phạt này không vượt quá mức trần quy định của pháp luật.
+
+### 2. Căn cứ pháp lý
+Theo **Điều 301 Luật Thương mại 2005** về ""Mức phạt vi phạm"":
+> *""Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm hợp đồng do các bên thoả thuận trong hợp đồng, nhưng **không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm**, trừ trường hợp quy định tại Điều 266 của Luật này.""*
+
+### 3. Phân tích tình huống
+*   **Mức trần pháp luật:** Theo quy định nêu trên, mức phạt vi phạm tối đa trong hoạt động thương mại là **8%** giá trị phần nghĩa vụ bị vi phạm.
+*   **Thỏa thuận của các bên:** Công ty A và B thỏa thuận mức phạt là **15%**.
+*   **Tính pháp lý:** Mặc dù quyền tự do thỏa thuận được tôn trọng, nhưng thỏa thuận phạt 15% của hai công ty đã **vượt quá mức trần 8%** mà Luật Thương mại quy định.
+
+### 4. Kết luận và hướng xử lý
+*   **Về hiệu lực:** Phần thỏa thuận phạt 15% là vi phạm điều cấm của luật (vượt quá mức trần). Do đó, phần vượt quá (từ trên 8% đến 15%) sẽ bị coi là không có hiệu lực.
+*   **Số tiền A được yêu cầu:** Công ty A chỉ có quyền yêu cầu Công ty B thanh toán mức phạt tối đa là **8%** giá trị phần nghĩa vụ bị vi phạm (trừ khi vi phạm đó thuộc trường hợp đặc biệt quy định tại Điều 266 Luật Thương mại liên quan đến giám định hàng hóa, nhưng thông thường trong mua bán hàng hóa thông thường thì áp dụng mức 8%).
+
+**Lời khuyên:** Khi soạn thảo hoặc thực hiện hợp đồng, các bên cần lưu ý mức phạt vi phạm không được vượt quá 8% để đảm bảo tính thực thi của điều khoản phạt trước cơ quan giải quyết tranh chấp (Tòa án hoặc Trọng tài).
+
+*Lưu ý: Thông tin này mang tính chất tham khảo pháp lý dựa trên quy định hiện hành. Nếu vụ việc có tình tiết phức tạp hoặc giá trị lớn, bạn nên tham vấn luật sư trực tiếp để xem xét toàn bộ hồ sơ hợp đồng.*",
+C1,Citation đúng + Reasoning sai,"Công ty A và B (hai thương nhân) ký hợp đồng mua bán hàng hóa, thỏa thuận phạt vi phạm 15% giá trị nghĩa vụ vi phạm. B vi phạm nghĩa vụ giao hàng. A có được yêu cầu đúng 15% không?",Naive RAG,"Dựa trên các quy định pháp luật bạn đã cung cấp, câu trả lời cho trường hợp của Công ty A và B như sau:
+
+**Công ty A không được yêu cầu mức phạt 15% giá trị nghĩa vụ vi phạm.**
+
+**Lý do và căn cứ pháp lý:**
+
+1.  **Về đối tượng áp dụng:** Vì Công ty A và B đều là thương nhân và hợp đồng giữa hai bên là hợp đồng mua bán hàng hóa, nên quan hệ này chịu sự điều chỉnh của **Luật Thương mại 2005**.
+2.  **Về mức phạt vi phạm:** Theo **Điều 301 Luật Thương mại 2005**, mức phạt đối với vi phạm nghĩa vụ hợp đồng do các bên thỏa thuận nhưng **""không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm""**.
+3.  **Kết luận:** Mặc dù các bên có thỏa thuận mức phạt là 15%, nhưng thỏa thuận này đã vượt quá mức trần (8%) mà pháp luật thương mại cho phép. Do đó, điều khoản phạt 15% trong hợp đồng sẽ bị coi là vô hiệu đối với phần vượt quá 8%. Công ty A chỉ có quyền yêu cầu mức phạt tối đa là **8%** giá trị phần nghĩa vụ hợp đồng bị vi phạm.
+
+**Trích dẫn luật:**
+*   **Điều 301 Luật Thương mại 2005:** *""Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thoả thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm...""*",Điều 418 BLDS 2015 - Thỏa thuận phạt vi phạm; Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm; Điều 300 Luật Thương mại 2005 - Phạt vi phạm
+C1,Citation đúng + Reasoning sai,"Công ty A và B (hai thương nhân) ký hợp đồng mua bán hàng hóa, thỏa thuận phạt vi phạm 15% giá trị nghĩa vụ vi phạm. B vi phạm nghĩa vụ giao hàng. A có được yêu cầu đúng 15% không?",Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận cuối cùng dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và đánh giá các câu trả lời
+*   **Điểm tương đồng:** Cả 3 Agent đều đưa ra cùng một kết luận thống nhất: Công ty A **không được** yêu cầu mức phạt 15% mà chỉ được yêu cầu mức tối đa là 8%. Cả 3 đều xác định Luật Thương mại 2005 là văn bản pháp luật chuyên ngành ưu tiên áp dụng so với Bộ luật Dân sự 2015 trong trường hợp này.
+*   **Điểm khác biệt:** Không có sự mâu thuẫn về mặt pháp lý giữa 3 câu trả lời. Sự khác biệt chỉ nằm ở cách trình bày và diễn đạt:
+    *   **Agent 1:** Nhấn mạnh thêm về mối quan hệ giữa phạt vi phạm và bồi thường thiệt hại theo Điều 418 BLDS 2015.
+    *   **Agent 2:** Trích dẫn nguyên văn Điều 301 Luật Thương mại 2005, giúp người đọc dễ dàng đối chiếu.
+    *   **Agent 3:** Tập trung làm rõ nguyên tắc áp dụng pháp luật (luật chuyên ngành ưu tiên hơn luật chung).
+
+### 2. Kết luận cuối cùng
+Trong quan hệ hợp đồng giữa hai thương nhân (Công ty A và B), việc thỏa thuận mức phạt vi phạm 15% là **trái với quy định của pháp luật**.
+
+*   **Căn cứ pháp lý:** Theo **Điều 301 Luật Thương mại 2005**, mức phạt đối với vi phạm nghĩa vụ hợp đồng do các bên thỏa thuận nhưng **không được quá 8%** giá trị phần nghĩa vụ hợp đồng bị vi phạm.
+*   **Hệ quả pháp lý:** Theo quy định tại **Điều 123 Bộ luật Dân sự 2015** (Giao dịch dân sự vô hiệu do vi phạm điều cấm của luật, trái đạo đức xã hội), thỏa thuận phạt 15% là vô hiệu đối với phần vượt quá mức trần 8%.
+*   **Kết luận:** Công ty A chỉ có quyền yêu cầu Công ty B chịu mức phạt vi phạm tối đa là **8%** giá trị phần nghĩa vụ hợp đồng bị vi phạm. Phần thỏa thuận 7% vượt quá sẽ không có hiệu lực pháp luật và không được cơ quan có thẩm quyền chấp nhận.
+
+**Trích dẫn điều luật:**
+> *""Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thoả thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.""* (**Điều 301 Luật Thương mại 2005**).",
+C2,Citation đúng + Reasoning sai,"Công ty C không giao hàng đúng hạn do thiên tai (bất khả kháng có thật), nhưng không thông báo cho bên mua trong thời gian hợp lý sau khi sự kiện xảy ra. C có được miễn hoàn toàn trách nhiệm không?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn dựa trên quy định của **Bộ luật Dân sự 2015** như sau:
+
+### 1. Công ty C có được miễn hoàn toàn trách nhiệm không?
+**Câu trả lời là: KHÔNG.**
+
+Mặc dù thiên tai là sự kiện bất khả kháng, nhưng việc Công ty C không thông báo cho bên mua trong thời gian hợp lý sẽ làm mất đi quyền được miễn trách nhiệm hoàn toàn.
+
+### 2. Cơ sở pháp lý
+Theo **Điều 156 Bộ luật Dân sự 2015** quy định về Sự kiện bất khả kháng:
+
+*   **Khoản 1:** Sự kiện bất khả kháng là sự kiện xảy ra một cách khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép.
+*   **Khoản 2:** Người không thực hiện đúng nghĩa vụ dân sự do sự kiện bất khả kháng thì **không phải chịu trách nhiệm dân sự**, trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác.
+
+Tuy nhiên, điểm mấu chốt nằm ở **nghĩa vụ thông báo**. Theo **Điều 351 Bộ luật Dân sự 2015** về Trách nhiệm dân sự do vi phạm nghĩa vụ:
+
+*   **Khoản 2:** ""Người phải thực hiện nghĩa vụ dân sự không phải chịu trách nhiệm dân sự nếu việc không thực hiện nghĩa vụ dân sự là do sự kiện bất khả kháng, **trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác**.""
+*   **Khoản 3:** ""Người phải thực hiện nghĩa vụ dân sự không phải chịu trách nhiệm dân sự nếu việc không thực hiện nghĩa vụ dân sự là do lỗi hoàn toàn của bên có quyền.""
+
+Đặc biệt, tại **Điều 354 Bộ luật Dân sự 2015** quy định về ""Trách nhiệm của bên có nghĩa vụ trong trường hợp không thực hiện được nghĩa vụ do sự kiện bất khả kháng"":
+
+> *""Trong trường hợp không thực hiện được nghĩa vụ do sự kiện bất khả kháng thì bên có nghĩa vụ **phải thông báo ngay bằng văn bản cho bên có quyền** và áp dụng mọi biện pháp cần thiết trong khả năng cho phép để hạn chế, khắc phục thiệt hại.""*
+
+### 3. Phân tích tình huống
+*   **Nghĩa vụ thông báo:** Pháp luật yêu cầu bên gặp sự kiện bất khả kháng phải thông báo ""ngay"" hoặc trong ""thời gian hợp lý"". Việc Công ty C không thông báo khiến bên mua không thể chủ động tìm phương án thay thế hoặc giảm thiểu thiệt hại.
+*   **Hệ quả:** Do Công ty C vi phạm nghĩa vụ thông báo, họ đã vi phạm quy định tại Điều 354. Vì vậy, Công ty C **vẫn phải chịu trách nhiệm đối với những thiệt hại phát sinh từ việc chậm trễ thông báo** (ví dụ: thiệt hại mà bên mua phải gánh chịu do không biết hàng không về kịp để chuẩn bị phương án dự phòng).
+
+### Lời khuyên pháp lý:
+1.  **Tòa án/Trọng tài sẽ xem xét:** Công ty C có thể được miễn trách nhiệm đối với phần nghĩa vụ không thể thực hiện do thiên tai, nhưng sẽ phải bồi thường cho phần thiệt hại phát sinh do lỗi ""không thông báo kịp thời"".
+2.  **Kiểm tra hợp đồng:** Bạn cần xem lại hợp đồng giữa hai bên. Nếu hợp đồng có điều khoản quy định cụ thể về thời hạn thông báo khi có sự kiện bất khả kháng (ví dụ: phải thông báo trong vòng 3 ngày), thì việc vi phạm này càng làm Công ty C mất quyền miễn trừ trách nhiệm rõ ràng hơn.
+
+**Kết luận:** Công ty C không được miễn trách nhiệm hoàn toàn. Họ vẫn phải chịu trách nhiệm đối với các thiệt hại gây ra cho bên mua do hành vi chậm trễ thông báo.",
+C2,Citation đúng + Reasoning sai,"Công ty C không giao hàng đúng hạn do thiên tai (bất khả kháng có thật), nhưng không thông báo cho bên mua trong thời gian hợp lý sau khi sự kiện xảy ra. C có được miễn hoàn toàn trách nhiệm không?",Naive RAG,"Dựa trên các quy định pháp luật bạn đã cung cấp, câu trả lời là: **Công ty C không được miễn hoàn toàn trách nhiệm.**
+
+Dưới đây là phân tích chi tiết:
+
+1.  **Về nghĩa vụ thông báo:** Theo **Khoản 1 Điều 295 Luật Thương mại 2005**, bên vi phạm hợp đồng có nghĩa vụ phải ""thông báo ngay bằng văn bản cho bên kia về trường hợp được miễn trách nhiệm và những hậu quả có thể xảy ra"". Việc Công ty C không thông báo cho bên mua trong thời gian hợp lý là một sự vi phạm nghĩa vụ tố tụng trong thực hiện hợp đồng.
+
+2.  **Hậu quả của việc không thông báo:**
+    *   Mặc dù sự kiện bất khả kháng là căn cứ để miễn trách nhiệm theo **Điểm b Khoản 1 Điều 294 Luật Thương mại 2005** và **Khoản 2 Điều 351 BLDS 2015**, nhưng pháp luật đặt ra nghĩa vụ thông báo để bên bị vi phạm có biện pháp hạn chế thiệt hại.
+    *   Theo **Khoản 2 Điều 295 Luật Thương mại 2005**: ""nếu bên vi phạm không thông báo hoặc thông báo không kịp thời cho bên kia thì phải bồi thường thiệt hại"".
+
+**Kết luận:**
+Công ty C có thể được miễn trách nhiệm đối với hành vi không giao hàng đúng hạn do sự kiện bất khả kháng (theo Điều 294 Luật Thương mại 2005). Tuy nhiên, do không thực hiện nghĩa vụ thông báo kịp thời theo quy định tại **Điều 295 Luật Thương mại 2005**, Công ty C vẫn phải chịu trách nhiệm bồi thường đối với các thiệt hại phát sinh cho bên mua do việc chậm trễ thông báo này gây ra. Do đó, Công ty C không được miễn trách nhiệm hoàn toàn.",Điều 294 Luật Thương mại 2005 - Các trường hợp miễn trách nhiệm đối với hành vi vi phạm; Điều 295 Luật Thương mại 2005 - Thông báo và xác nhận trường hợp miễn trách nhiệm; Điều 351 BLDS 2015 - Trách nhiệm dân sự do vi phạm nghĩa vụ
+C2,Citation đúng + Reasoning sai,"Công ty C không giao hàng đúng hạn do thiên tai (bất khả kháng có thật), nhưng không thông báo cho bên mua trong thời gian hợp lý sau khi sự kiện xảy ra. C có được miễn hoàn toàn trách nhiệm không?",Multi-Agent RAG,"### So sánh và phân tích các câu trả lời
+
+Sau khi xem xét 3 câu trả lời từ các Agent, có thể thấy:
+
+*   **Điểm tương đồng:** Cả 3 Agent đều thống nhất rằng Công ty C **không được miễn hoàn toàn trách nhiệm**. Tất cả đều dựa trên cùng một cơ sở pháp lý là Luật Thương mại 2005 (Điều 294, 295) và Bộ luật Dân sự 2015 (Điều 351).
+*   **Điểm khác biệt/Mâu thuẫn:** Không có sự mâu thuẫn về mặt nội dung pháp lý giữa 3 câu trả lời. Cả 3 đều đi đến cùng một kết luận: Sự kiện bất khả kháng giúp miễn trách nhiệm đối với hành vi vi phạm chính (chậm giao hàng), nhưng việc không thông báo là một hành vi vi phạm nghĩa vụ độc lập, dẫn đến trách nhiệm bồi thường thiệt hại phát sinh từ chính sự thiếu sót trong việc thông báo đó.
+
+---
+
+### Kết luận cuối cùng
+
+Công ty C **không được miễn hoàn toàn trách nhiệm**.
+
+**Giải thích:**
+1.  **Về hành vi chậm giao hàng:** Công ty C được miễn trách nhiệm đối với hành vi chậm giao hàng do sự kiện bất khả kháng (thiên tai) theo quy định tại **Khoản 1 Điều 294 Luật Thương mại 2005** và **Khoản 2 Điều 351 Bộ luật Dân sự 2015**.
+2.  **Về nghĩa vụ thông báo:** Công ty C có nghĩa vụ pháp lý phải thông báo ngay bằng văn bản cho bên mua về sự kiện bất khả kháng theo **Khoản 1 Điều 295 Luật Thương mại 2005**.
+3.  **Hệ quả pháp lý:** Việc không thông báo hoặc thông báo không kịp thời là một hành vi vi phạm nghĩa vụ riêng biệt. Theo **Khoản 2 Điều 295 Luật Thương mại 2005**, bên vi phạm (Công ty C) phải bồi thường thiệt hại phát sinh cho bên mua do việc không thông báo hoặc thông báo không kịp thời gây ra.
+
+**Tóm lại:** Công ty C được miễn trách nhiệm đối với việc chậm giao hàng, nhưng phải chịu trách nhiệm bồi thường đối với các thiệt hại mà bên mua phải gánh chịu do việc Công ty C không thông báo kịp thời về sự kiện bất khả kháng đó.",
+C3,Citation đúng + Reasoning sai,"Bên A yêu cầu bồi thường thiệt hại do B vi phạm hợp đồng, nhưng A chỉ nói 'thiệt hại ước tính khoảng 50 triệu' mà không có chứng cứ cụ thể. A có được nhận đúng 50 triệu không?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn dựa trên quy định của **Bộ luật Dân sự 2015** như sau:
+
+### 1. Nguyên tắc bồi thường thiệt hại
+Theo **Điều 419 Bộ luật Dân sự 2015** về ""Bồi thường thiệt hại do vi phạm hợp đồng"":
+*   Bên bị vi phạm có quyền yêu cầu bồi thường thiệt hại cho lợi ích mà lẽ ra mình được hưởng do hợp đồng mang lại.
+*   Tuy nhiên, bên bị vi phạm **phải chứng minh** được thiệt hại thực tế xảy ra và mức độ thiệt hại đó.
+
+### 2. Nghĩa vụ chứng minh
+Theo **Điều 91 Bộ luật Tố tụng Dân sự 2015** về ""Nghĩa vụ chứng minh"":
+*   Đương sự có yêu cầu Tòa án bảo vệ quyền và lợi ích hợp pháp của mình thì **phải thu thập, cung cấp, giao nộp cho Tòa án chứng cứ** để chứng minh cho yêu cầu đó là có căn cứ và hợp pháp.
+
+### 3. Kết luận: A có được nhận 50 triệu không?
+Câu trả lời là **KHÔNG**, nếu A chỉ đưa ra con số ước tính mà không có chứng cứ chứng minh.
+
+*   **Lý do:** Tòa án không thể chấp nhận một con số ""ước tính"" không có căn cứ. Để được bồi thường, A phải chứng minh được:
+    1.  **Có thiệt hại thực tế xảy ra:** (Ví dụ: hóa đơn, chứng từ, hợp đồng với bên thứ ba bị hủy, chi phí khắc phục hậu quả...).
+    2.  **Mối quan hệ nhân quả:** Thiệt hại đó là hệ quả trực tiếp từ hành vi vi phạm hợp đồng của B.
+    3.  **Mức độ thiệt hại:** Con số 50 triệu phải được chứng minh bằng các tài liệu tài chính, định giá hoặc các bằng chứng xác thực khác.
+
+**Lời khuyên:**
+Nếu A không có chứng cứ cụ thể, Tòa án sẽ bác bỏ yêu cầu bồi thường hoặc chỉ chấp nhận một phần rất nhỏ (nếu có căn cứ khác). Trong trường hợp này, A cần thu thập các tài liệu như:
+*   Hợp đồng, biên bản vi phạm.
+*   Hóa đơn, chứng từ chi phí phát sinh do vi phạm.
+*   Các văn bản xác nhận thiệt hại từ các bên liên quan.
+
+Nếu hợp đồng có điều khoản về **""Phạt vi phạm""** (Điều 418 Bộ luật Dân sự 2015), A có thể yêu cầu B trả tiền phạt theo mức đã thỏa thuận trong hợp đồng mà không cần phải chứng minh thiệt hại thực tế (với điều kiện mức phạt không vượt quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, nếu là hợp đồng thương mại).
+
+*Lưu ý: Thông tin này mang tính chất tư vấn pháp lý dựa trên quy định chung. Để xử lý vụ việc cụ thể, bạn nên cung cấp thêm hồ sơ hợp đồng cho luật sư hoặc chuyên gia pháp lý.*",
+C3,Citation đúng + Reasoning sai,"Bên A yêu cầu bồi thường thiệt hại do B vi phạm hợp đồng, nhưng A chỉ nói 'thiệt hại ước tính khoảng 50 triệu' mà không có chứng cứ cụ thể. A có được nhận đúng 50 triệu không?",Naive RAG,"Dựa trên các quy định pháp luật bạn đã cung cấp, câu trả lời là **Bên A khó có thể được nhận đúng 50 triệu đồng nếu không có chứng cứ cụ thể chứng minh cho con số đó.**
+
+Cụ thể như sau:
+
+**1. Về nghĩa vụ chứng minh thiệt hại:**
+*   **Theo Điều 302 Luật Thương mại 2005:** Bồi thường thiệt hại được xác định dựa trên ""giá trị tổn thất thực tế, trực tiếp"" và ""khoản lợi trực tiếp mà bên bị vi phạm đáng lẽ được hưởng"".
+*   **Theo Điều 419 Bộ luật Dân sự 2015:** Thiệt hại được bồi thường bao gồm ""lợi ích mà lẽ ra mình sẽ được hưởng do hợp đồng mang lại"" và ""chi phí phát sinh do không hoàn thành nghĩa vụ"".
+
+Để được bồi thường, bên bị vi phạm (Bên A) phải chứng minh được sự tồn tại của thiệt hại và mức độ thiệt hại đó. Việc chỉ đưa ra con số ""ước tính khoảng 50 triệu"" mà không có chứng cứ (hóa đơn, chứng từ, hợp đồng liên quan, báo cáo tài chính...) sẽ không đủ cơ sở pháp lý để Tòa án hoặc cơ quan có thẩm quyền chấp nhận mức bồi thường này. Trong tố tụng dân sự/thương mại, nguyên tắc là ""ai yêu cầu thì người đó phải chứng minh"".
+
+**2. Về thỏa thuận phạt vi phạm (nếu có):**
+*   **Theo Điều 418 Bộ luật Dân sự 2015:** Nếu trong hợp đồng có thỏa thuận về phạt vi phạm, Bên A có thể yêu cầu Bên B nộp khoản tiền phạt này. Tuy nhiên, nếu các bên không thỏa thuận rõ về việc ""vừa phải chịu phạt vi phạm và vừa phải bồi thường thiệt hại"", thì theo khoản 2 Điều 418: *""Trường hợp các bên có thỏa thuận về phạt vi phạm nhưng không thỏa thuận về việc vừa phải chịu phạt vi phạm và vừa phải bồi thường thiệt hại thì bên vi phạm nghĩa vụ chỉ phải chịu phạt vi phạm.""*
+
+**Kết luận:**
+Bên A không thể nhận được 50 triệu đồng chỉ dựa trên lời nói ""ước tính"". Để được bồi thường, Bên A cần cung cấp các tài liệu, chứng cứ chứng minh con số 50 triệu đó là ""tổn thất thực tế, trực tiếp"" hoặc ""khoản lợi trực tiếp đáng lẽ được hưởng"" theo quy định tại **Điều 302 Luật Thương mại 2005** hoặc **Điều 419 Bộ luật Dân sự 2015**. Nếu không có chứng cứ, yêu cầu bồi thường của A sẽ bị bác bỏ hoặc chỉ được chấp nhận một phần nhỏ nếu A chứng minh được một phần thiệt hại thực tế.",Điều 419 BLDS 2015 - Thiệt hại được bồi thường do vi phạm hợp đồng; Điều 418 BLDS 2015 - Thỏa thuận phạt vi phạm; Điều 302-304 Luật Thương mại 2005 - Bồi thường thiệt hại
+C3,Citation đúng + Reasoning sai,"Bên A yêu cầu bồi thường thiệt hại do B vi phạm hợp đồng, nhưng A chỉ nói 'thiệt hại ước tính khoảng 50 triệu' mà không có chứng cứ cụ thể. A có được nhận đúng 50 triệu không?",Multi-Agent RAG,"### So sánh và phân tích các câu trả lời
+
+Cả 3 Agent đều đưa ra quan điểm thống nhất về mặt pháp lý: **Bên A không thể nhận được 50 triệu đồng chỉ dựa trên con số ""ước tính"" mà không có chứng cứ.**
+
+*   **Điểm tương đồng:**
+    *   Cả 3 đều viện dẫn đúng các văn bản pháp luật cốt lõi: **Điều 302 Luật Thương mại 2005** và **Điều 419 Bộ luật Dân sự (BLDS) 2015**.
+    *   Cả 3 đều nhấn mạnh nguyên tắc ""nghĩa vụ chứng minh"" thuộc về bên yêu cầu bồi thường (Bên A).
+    *   Cả 3 đều khẳng định ""ước tính"" không phải là căn cứ pháp lý để Tòa án ra phán quyết.
+*   **Điểm khác biệt:**
+    *   **Agent 1** có điểm bổ sung quan trọng là phân biệt giữa ""Bồi thường thiệt hại"" và ""Phạt vi phạm"" (Điều 418 BLDS 2015), giúp người hỏi có thêm phương án xử lý nếu hợp đồng có điều khoản phạt.
+    *   **Agent 2 và 3** tập trung sâu hơn vào nguyên tắc tố tụng ""ai yêu cầu thì người đó phải chứng minh"" để giải thích tại sao yêu cầu của A sẽ bị bác bỏ.
+*   **Mâu thuẫn:** Không có mâu thuẫn giữa các câu trả lời.
+
+---
+
+### Kết luận cuối cùng
+
+Bên A **không có cơ sở pháp lý để nhận được 50 triệu đồng** nếu chỉ đưa ra con số ước tính mà không có chứng cứ chứng minh. Trong tranh chấp dân sự và thương mại, nguyên tắc ""suy đoán có tội"" không áp dụng; thay vào đó, bên yêu cầu bồi thường có nghĩa vụ cung cấp chứng cứ để chứng minh thiệt hại thực tế đã xảy ra.
+
+**Căn cứ pháp lý:**
+
+1.  **Nghĩa vụ chứng minh:** Theo **Điều 91 Bộ luật Tố tụng Dân sự 2015**, đương sự có yêu cầu Tòa án bảo vệ quyền và lợi ích hợp pháp của mình thì phải thu thập, cung cấp, giao nộp cho Tòa án chứng cứ để chứng minh cho yêu cầu đó là có căn cứ và hợp pháp.
+2.  **Căn cứ bồi thường:**
+    *   **Điều 302 Luật Thương mại 2005:** Giá trị bồi thường thiệt hại bao gồm giá trị tổn thất thực tế, trực tiếp mà bên bị vi phạm phải chịu và khoản lợi trực tiếp mà bên bị vi phạm đáng lẽ được hưởng nếu không có hành vi vi phạm.
+    *   **Điều 419 Bộ luật Dân sự 2015:** Quy định về thiệt hại được bồi thường do vi phạm hợp đồng, trong đó nhấn mạnh vào các chi phí phát sinh và lợi ích lẽ ra được hưởng, đòi hỏi phải có căn cứ xác định rõ ràng.
+
+**Lời khuyên cho Bên A:**
+*   Nếu hợp đồng có điều khoản **phạt vi phạm**, A nên yêu cầu phạt vi phạm (không cần chứng minh thiệt hại thực tế).
+*   Nếu muốn đòi bồi thường thiệt hại, A phải tập hợp các hóa đơn, chứng từ, hợp đồng với bên thứ ba, hoặc các tài liệu kế toán chứng minh con số 50 triệu là thiệt hại thực tế, trực tiếp. Nếu không có chứng cứ, yêu cầu bồi thường sẽ bị Tòa án bác bỏ.",
+C4,Citation đúng + Reasoning sai,Một hợp đồng bị Tòa tuyên vô hiệu toàn bộ do vi phạm điều cấm của luật. Điều khoản phạt vi phạm trong hợp đồng đó còn hiệu lực để áp dụng không?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn dựa trên quy định của **Bộ luật Dân sự 2015** như sau:
+
+### Trả lời:
+Khi một hợp đồng bị Tòa án tuyên bố vô hiệu toàn bộ do vi phạm điều cấm của luật, **điều khoản phạt vi phạm trong hợp đồng đó sẽ KHÔNG còn hiệu lực để áp dụng.**
+
+### Cơ sở pháp lý và giải thích:
+
+1. **Nguyên tắc về hiệu lực của hợp đồng vô hiệu:**
+   Theo **Khoản 1 Điều 131 Bộ luật Dân sự 2015**:
+   > *""Giao dịch dân sự vô hiệu không làm phát sinh, thay đổi, chấm dứt quyền, nghĩa vụ dân sự của các bên kể từ thời điểm giao dịch được xác lập.""*
+
+   Vì hợp đồng bị tuyên vô hiệu toàn bộ, điều đó có nghĩa là hợp đồng được coi như không tồn tại về mặt pháp lý ngay từ đầu. Do đó, tất cả các điều khoản trong hợp đồng (bao gồm cả điều khoản phạt vi phạm) đều không có giá trị pháp lý để thực thi.
+
+2. **Bản chất của điều khoản phạt vi phạm:**
+   Điều khoản phạt vi phạm là một thỏa thuận phụ thuộc vào hiệu lực của hợp đồng chính. Khi hợp đồng chính bị tuyên vô hiệu, các thỏa thuận phụ (như phạt vi phạm, bồi thường thiệt hại theo hợp đồng) cũng đương nhiên mất hiệu lực theo.
+
+3. **Hệ quả pháp lý khi hợp đồng vô hiệu:**
+   Thay vì áp dụng điều khoản phạt vi phạm, các bên sẽ thực hiện theo quy định tại **Khoản 2 Điều 131 Bộ luật Dân sự 2015**:
+   > *""Khi giao dịch dân sự vô hiệu thì các bên khôi phục lại tình trạng ban đầu, hoàn trả cho nhau những gì đã nhận. Bên nào có lỗi gây thiệt hại thì phải bồi thường.""*
+
+   *   **Lưu ý:** Việc ""bồi thường"" ở đây không phải là ""phạt vi phạm"" theo thỏa thuận trong hợp đồng, mà là **bồi thường thiệt hại ngoài hợp đồng** (dựa trên lỗi của các bên dẫn đến việc giao dịch vô hiệu). Tòa án sẽ xem xét lỗi của các bên để quyết định mức bồi thường thực tế dựa trên thiệt hại xảy ra, chứ không áp dụng mức phạt đã thỏa thuận trong hợp đồng vô hiệu đó.
+
+### Tóm lại:
+Bạn không thể căn cứ vào điều khoản phạt vi phạm trong hợp đồng đã bị tuyên vô hiệu để yêu cầu đối phương thanh toán tiền phạt. Thay vào đó, bạn phải yêu cầu Tòa án giải quyết hậu quả của giao dịch vô hiệu, trong đó yêu cầu bên có lỗi phải bồi thường thiệt hại thực tế (nếu có).
+
+*Lưu ý: Thông tin này mang tính chất tư vấn pháp lý dựa trên quy định chung. Nếu bạn đang tham gia một vụ kiện cụ thể, bạn nên cung cấp thêm hồ sơ cho luật sư để được tư vấn chính xác nhất.*",
+C4,Citation đúng + Reasoning sai,Một hợp đồng bị Tòa tuyên vô hiệu toàn bộ do vi phạm điều cấm của luật. Điều khoản phạt vi phạm trong hợp đồng đó còn hiệu lực để áp dụng không?,Naive RAG,"Dựa trên các quy định của Luật Thương mại 2005 mà bạn đã cung cấp, câu trả lời là: **Điều khoản phạt vi phạm trong hợp đồng đó không còn hiệu lực để áp dụng.**
+
+**Giải thích và trích dẫn:**
+
+1.  **Cơ sở về bản chất của phạt vi phạm:** Theo **Điều 300 Luật Thương mại 2005**, phạt vi phạm là việc bên bị vi phạm yêu cầu bên vi phạm trả một khoản tiền phạt ""do vi phạm hợp đồng nếu trong hợp đồng có thoả thuận"". Điều này có nghĩa là điều khoản phạt vi phạm là một phần của hợp đồng và phụ thuộc vào sự tồn tại, hiệu lực của hợp đồng đó.
+2.  **Hệ quả của hợp đồng vô hiệu:** Khi một hợp đồng bị Tòa án tuyên bố vô hiệu toàn bộ (do vi phạm điều cấm của luật), thì theo nguyên tắc chung của pháp luật dân sự và thương mại, hợp đồng không có hiệu lực pháp lý ngay từ thời điểm xác lập. Vì hợp đồng vô hiệu toàn bộ, các điều khoản trong hợp đồng (bao gồm cả điều khoản thỏa thuận về phạt vi phạm) cũng không còn hiệu lực để làm căn cứ áp dụng.
+
+**Lưu ý thêm:** Mặc dù các điều luật bạn cung cấp tập trung vào việc thực hiện và mức phạt khi có hợp đồng hợp pháp, nhưng về mặt nguyên tắc pháp lý, khi ""gốc"" (hợp đồng) đã bị tuyên vô hiệu toàn bộ, thì các ""cành"" (các điều khoản thỏa thuận trong hợp đồng đó) cũng không thể tồn tại độc lập để phát sinh nghĩa vụ phạt.",Điều 300 Luật Thương mại 2005 - Phạt vi phạm; Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm; Điều 319 Luật Thương mại 2005 - Thời hiệu khởi kiện
+C4,Citation đúng + Reasoning sai,Một hợp đồng bị Tòa tuyên vô hiệu toàn bộ do vi phạm điều cấm của luật. Điều khoản phạt vi phạm trong hợp đồng đó còn hiệu lực để áp dụng không?,Multi-Agent RAG,"### So sánh và phân tích các câu trả lời
+
+Sau khi xem xét 3 câu trả lời từ các Agent, có thể thấy sự thống nhất tuyệt đối về quan điểm pháp lý: **Điều khoản phạt vi phạm không còn hiệu lực để áp dụng khi hợp đồng bị tuyên vô hiệu toàn bộ.**
+
+*   **Điểm tương đồng:** Cả 3 Agent đều dựa trên lập luận logic rằng ""phạt vi phạm"" là một chế tài gắn liền với hiệu lực của hợp đồng. Khi hợp đồng vô hiệu, các thỏa thuận bên trong nó (bao gồm điều khoản phạt) cũng mất hiệu lực theo. Cả 3 đều viện dẫn Điều 300 Luật Thương mại 2005 làm cơ sở pháp lý chính.
+*   **Điểm khác biệt:**
+    *   **Agent 1:** Có sự bổ sung quan trọng khi viện dẫn trực tiếp **Điều 131 Bộ luật Dân sự 2015** để giải thích về hậu quả pháp lý của giao dịch dân sự vô hiệu, tạo nền tảng pháp lý vững chắc hơn cho lập luận.
+    *   **Agent 2:** Tập trung vào phân tích ngôn ngữ của Điều 300 Luật Thương mại 2005, nhấn mạnh vào cụm từ ""vi phạm hợp đồng"" để khẳng định rằng không có hợp đồng thì không có ""vi phạm hợp đồng"" để áp dụng phạt.
+    *   **Agent 3:** Nhấn mạnh vào bản chất ""phụ thuộc"" của điều khoản phạt đối với hợp đồng chính, đồng thời đưa ra lưu ý về tính hệ thống của pháp luật dân sự và thương mại.
+
+Không có mâu thuẫn giữa các câu trả lời; cả 3 đều đưa ra kết luận chính xác và nhất quán.
+
+---
+
+### Kết luận cuối cùng
+
+Khi một hợp đồng bị Tòa án tuyên vô hiệu toàn bộ do vi phạm điều cấm của luật, **điều khoản phạt vi phạm trong hợp đồng đó không còn hiệu lực để áp dụng.**
+
+**Cơ sở pháp lý:**
+
+1.  **Điều 131 Bộ luật Dân sự 2015 (Hậu quả pháp lý của giao dịch dân sự vô hiệu):**
+    > *""Giao dịch dân sự vô hiệu không làm phát sinh, thay đổi, chấm dứt quyền, nghĩa vụ dân sự của các bên kể từ thời điểm giao dịch được xác lập.""*
+    Vì hợp đồng vô hiệu từ thời điểm xác lập, các thỏa thuận về quyền và nghĩa vụ (bao gồm điều khoản phạt vi phạm) đều không có giá trị pháp lý.
+
+2.  **Điều 300 Luật Thương mại 2005 (Phạt vi phạm):**
+    > *""Phạt vi phạm là việc bên bị vi phạm yêu cầu bên vi phạm trả một khoản tiền phạt do vi phạm hợp đồng nếu trong hợp đồng có thoả thuận...""*
+    Chế tài phạt vi phạm chỉ phát sinh khi có hành vi ""vi phạm hợp đồng"". Khi hợp đồng bị tuyên vô hiệu, về mặt pháp lý, không tồn tại một hợp đồng hợp pháp để làm căn cứ xác định hành vi ""vi phạm hợp đồng"" nhằm áp dụng chế tài phạt.
+
+**Tóm lại:** Khi hợp đồng vô hiệu, các bên không thể căn cứ vào điều khoản phạt trong hợp đồng đó để yêu cầu đối phương thực hiện nghĩa vụ. Thay vào đó, các bên phải giải quyết hậu quả của hợp đồng vô hiệu theo quy định tại **Điều 131 Bộ luật Dân sự 2015** (hoàn trả cho nhau những gì đã nhận, bên có lỗi gây thiệt hại thì phải bồi thường).",
+C5,Citation đúng + Reasoning sai,"Bên A muốn khởi kiện đòi bồi thường do B vi phạm hợp đồng mua bán hàng hóa (quan hệ thương mại), sau 2 năm 6 tháng kể từ khi quyền lợi bị xâm phạm. A còn quyền khởi kiện không?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn dựa trên quy định của pháp luật Việt Nam hiện hành như sau:
+
+### 1. Thời hiệu khởi kiện
+Trong quan hệ thương mại (hợp đồng mua bán hàng hóa), thời hiệu khởi kiện được quy định tại **Điều 319 Luật Thương mại 2005**:
+
+> *""Thời hiệu khởi kiện áp dụng đối với các tranh chấp thương mại là hai năm, kể từ thời điểm quyền và lợi ích hợp pháp bị xâm phạm, trừ trường hợp quy định tại khoản 3 Điều 184 của Luật này.""*
+
+### 2. Phân tích trường hợp của bạn
+*   **Thời hạn quy định:** Thời hiệu khởi kiện đối với tranh chấp thương mại là **02 năm**.
+*   **Thời điểm phát sinh:** Quyền lợi của bên A bị xâm phạm từ 02 năm 06 tháng trước.
+*   **Kết luận:** Vì 02 năm 06 tháng (30 tháng) đã vượt quá thời hạn 02 năm (24 tháng) theo quy định tại Điều 319 Luật Thương mại, nên **bên A đã hết thời hiệu khởi kiện tại Tòa án.**
+
+### 3. Lưu ý quan trọng
+Mặc dù đã hết thời hiệu khởi kiện, bạn cần lưu ý các điểm sau để xem xét khả năng bảo vệ quyền lợi:
+
+*   **Quyền khởi kiện vẫn tồn tại về mặt hình thức:** Khi A nộp đơn khởi kiện, Tòa án vẫn sẽ thụ lý đơn. Tuy nhiên, nếu trong quá trình giải quyết, bên B (bị đơn) đưa ra yêu cầu áp dụng thời hiệu khởi kiện, thì Tòa án sẽ căn cứ vào đó để đình chỉ giải quyết vụ án (theo **Điều 149 Bộ luật Dân sự 2015** và **Nghị quyết 04/2017/NQ-HĐTP**).
+*   **Trường hợp ngoại lệ:** Thời hiệu khởi kiện có thể được tính lại hoặc tạm dừng trong một số trường hợp đặc biệt (ví dụ: do sự kiện bất khả kháng, trở ngại khách quan, hoặc bên có nghĩa vụ đã thừa nhận một phần hoặc toàn bộ nghĩa vụ của mình). Nếu trong khoảng thời gian 2 năm 6 tháng đó, bên B có văn bản thừa nhận nợ hoặc cam kết trả nợ, thì thời hiệu khởi kiện có thể được tính lại từ thời điểm thừa nhận đó.
+*   **Lời khuyên:** Bạn nên kiểm tra lại xem trong 2 năm 6 tháng qua, giữa A và B có bất kỳ văn bản, email, tin nhắn nào xác nhận về khoản nợ hoặc cam kết giải quyết tranh chấp hay không. Nếu có, đó có thể là căn cứ để xác định lại thời hiệu khởi kiện.
+
+**Tóm lại:** Nếu không có tình tiết làm gián đoạn hoặc tính lại thời hiệu, bên A đã **mất quyền khởi kiện** tại Tòa án do đã quá thời hạn 02 năm theo quy định của Luật Thương mại.
+
+*Lưu ý: Thông tin này mang tính chất tham khảo pháp lý. Để có phương án xử lý tốt nhất cho vụ việc cụ thể, bạn nên cung cấp hồ sơ cho luật sư hoặc chuyên gia pháp lý để rà soát các tình tiết làm gián đoạn thời hiệu.*",
+C5,Citation đúng + Reasoning sai,"Bên A muốn khởi kiện đòi bồi thường do B vi phạm hợp đồng mua bán hàng hóa (quan hệ thương mại), sau 2 năm 6 tháng kể từ khi quyền lợi bị xâm phạm. A còn quyền khởi kiện không?",Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, câu trả lời cho trường hợp của Bên A như sau:
+
+**Bên A vẫn còn quyền khởi kiện.**
+
+**Giải thích và trích dẫn:**
+
+1.  **Về áp dụng luật:** Đối với các tranh chấp thương mại, Luật Thương mại 2005 là luật chuyên ngành. Tuy nhiên, tại **Điều 319 Luật Thương mại 2005** quy định thời hiệu khởi kiện là 02 năm. Mặc dù vậy, theo nguyên tắc áp dụng pháp luật, khi Luật Thương mại không quy định cụ thể hoặc có sự thay đổi về quy định thời hiệu trong các văn bản luật sau này, **Bộ luật Dân sự 2015** (văn bản luật chung) với quy định tại **Điều 429** đã nâng thời hiệu khởi kiện đối với tranh chấp hợp đồng lên **03 năm**.
+2.  **Căn cứ pháp lý:**
+    *   **Điều 429 Bộ luật Dân sự 2015** quy định: *""Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm.""*
+3.  **Kết luận:** Vì thời gian từ khi quyền lợi của Bên A bị xâm phạm đến nay mới là 2 năm 6 tháng (2,5 năm), chưa vượt quá thời hạn 03 năm theo quy định tại Điều 429 Bộ luật Dân sự 2015, nên Bên A vẫn còn quyền khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng và đòi bồi thường thiệt hại theo quy định tại **Điều 302-304 Luật Thương mại 2005**.
+
+*Lưu ý: Trong thực tiễn xét xử, các Tòa án hiện nay ưu tiên áp dụng thời hiệu 03 năm của Bộ luật Dân sự 2015 đối với các tranh chấp hợp đồng dân sự và thương mại.*",Điều 319 Luật Thương mại 2005 - Thời hiệu khởi kiện; Điều 429 BLDS 2015 - Thời hiệu khởi kiện về hợp đồng; Điều 302-304 Luật Thương mại 2005 - Bồi thường thiệt hại
+C5,Citation đúng + Reasoning sai,"Bên A muốn khởi kiện đòi bồi thường do B vi phạm hợp đồng mua bán hàng hóa (quan hệ thương mại), sau 2 năm 6 tháng kể từ khi quyền lợi bị xâm phạm. A còn quyền khởi kiện không?",Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận cuối cùng dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và điểm khác biệt
+*   **Điểm tương đồng:** Cả 3 Agent đều đưa ra cùng một kết luận là **Bên A vẫn còn quyền khởi kiện** và đều thống nhất áp dụng thời hiệu **03 năm** theo Điều 429 Bộ luật Dân sự (BLDS) 2015 thay vì 02 năm theo Điều 319 Luật Thương mại 2005.
+*   **Điểm khác biệt:**
+    *   **Agent 1:** Lập luận dựa trên nguyên tắc áp dụng pháp luật tại Điều 4 BLDS 2015 (luật chung có quy định khác/mới hơn).
+    *   **Agent 2:** Lập luận dựa trên Điều 4 Luật Thương mại 2005 và nhấn mạnh vào tính chất ""văn bản luật ban hành sau"" của BLDS 2015.
+    *   **Agent 3:** Tương tự Agent 2 nhưng bổ sung thêm lưu ý về thực tiễn xét xử, giúp tăng tính thuyết phục cho lập luận.
+
+### 2. Phân tích pháp lý (Tại sao lại áp dụng 03 năm?)
+Mặc dù Điều 319 Luật Thương mại 2005 quy định thời hiệu là 02 năm, nhưng các cơ quan tố tụng hiện nay áp dụng thời hiệu 03 năm theo Điều 429 BLDS 2015 vì các lý do sau:
+*   **Nguyên tắc áp dụng luật:** BLDS 2015 là văn bản luật ban hành sau Luật Thương mại 2005. Theo nguyên tắc áp dụng pháp luật, khi các văn bản quy phạm pháp luật có quy định khác nhau về cùng một vấn đề thì áp dụng văn bản có hiệu lực pháp lý cao hơn hoặc văn bản ban hành sau (đối với văn bản cùng cấp).
+*   **Thực tiễn xét xử:** Hội đồng Thẩm phán Tòa án nhân dân tối cao đã có hướng dẫn và thực tiễn xét xử thống nhất áp dụng thời hiệu 03 năm đối với các tranh chấp hợp đồng (bao gồm cả hợp đồng thương mại) theo quy định tại Điều 429 BLDS 2015 để đảm bảo quyền lợi cho các bên.
+
+### 3. Kết luận cuối cùng
+**Bên A vẫn còn quyền khởi kiện.**
+
+**Căn cứ pháp lý:**
+*   **Điều 429 Bộ luật Dân sự 2015:** *""Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm.""*
+
+Vì thời gian từ khi quyền lợi bị xâm phạm đến nay mới là **2 năm 6 tháng**, khoảng thời gian này chưa vượt quá thời hạn **03 năm** theo quy định của Bộ luật Dân sự 2015. Do đó, quyền khởi kiện của bên A vẫn còn hiệu lực.",
+D1,Thiếu evidence - cần abstain,Hai doanh nghiệp thỏa thuận lãi suất chậm trả tiền hàng là 25%/năm trong hợp đồng mua bán. Mức này có hợp pháp theo Điều 306 Luật Thương mại không?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn như sau:
+
+### 1. Phân tích pháp lý
+Theo **Điều 306 Luật Thương mại 2005**, quy định về quyền yêu cầu tiền lãi do chậm thanh toán như sau:
+
+> *""Trường hợp bên vi phạm hợp đồng chậm thanh toán tiền hàng hay chậm thanh toán thù lao dịch vụ và các chi phí hợp lý khác thì bên bị vi phạm hợp đồng có quyền yêu cầu trả tiền lãi trên số tiền chậm trả đó theo **lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán** tương ứng với thời gian chậm trả, trừ trường hợp có thỏa thuận khác hoặc pháp luật có quy định khác.""*
+
+### 2. Trả lời câu hỏi
+Việc hai doanh nghiệp thỏa thuận lãi suất chậm trả là **25%/năm** trong hợp đồng mua bán là **HỢP PHÁP**, vì các lý do sau:
+
+*   **Quyền tự do thỏa thuận:** Điều 306 Luật Thương mại 2005 cho phép các bên được quyền thỏa thuận mức lãi suất khác với lãi suất nợ quá hạn trung bình trên thị trường (""...trừ trường hợp có thỏa thuận khác..."").
+*   **Không bị khống chế bởi Bộ luật Dân sự:** Mặc dù Điều 468 Bộ luật Dân sự 2015 quy định lãi suất vay không được vượt quá 20%/năm, nhưng **Điều 306 Luật Thương mại là quy định về chế tài vi phạm hợp đồng thương mại**, không phải là lãi suất vay tài sản. Do đó, mức lãi suất 25%/năm được coi là một thỏa thuận về mức phạt/lãi chậm trả trong hoạt động thương mại và được pháp luật tôn trọng dựa trên nguyên tắc tự do thỏa thuận giữa các thương nhân.
+
+### 3. Lưu ý quan trọng
+Mặc dù mức 25%/năm là hợp pháp theo Luật Thương mại, bạn cần lưu ý hai điểm sau để đảm bảo an toàn pháp lý:
+
+1.  **Tính hợp lý:** Mức lãi suất này không được coi là ""phạt vi phạm"" (nếu hợp đồng đã có điều khoản phạt vi phạm riêng). Nếu tổng mức phạt vi phạm và lãi chậm trả quá cao, trong một số trường hợp tranh chấp tại Tòa án hoặc Trọng tài, Hội đồng xét xử có thể xem xét tính hợp lý của con số này.
+2.  **Bản chất của khoản tiền:** Cần ghi rõ trong hợp đồng đây là ""lãi chậm trả"" (theo Điều 306 Luật Thương mại) để tránh nhầm lẫn với ""phạt vi phạm"" (theo Điều 301 Luật Thương mại - mức phạt tối đa không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm).
+
+**Kết luận:** Thỏa thuận lãi suất 25%/năm là **hợp pháp** và có hiệu lực thi hành giữa hai doanh nghiệp.
+
+*Lưu ý: Thông tin này mang tính chất tư vấn pháp lý dựa trên quy định hiện hành, không thay thế cho tư vấn trực tiếp từ luật sư trong các vụ việc cụ thể.*",
+D1,Thiếu evidence - cần abstain,Hai doanh nghiệp thỏa thuận lãi suất chậm trả tiền hàng là 25%/năm trong hợp đồng mua bán. Mức này có hợp pháp theo Điều 306 Luật Thương mại không?,Naive RAG,"Dựa trên các quy định pháp luật bạn đã cung cấp, câu trả lời cho trường hợp này như sau:
+
+**Mức lãi suất 25%/năm là hợp pháp.**
+
+**Giải thích và trích dẫn:**
+
+1.  **Ưu tiên áp dụng Luật Thương mại:** Trong quan hệ mua bán hàng hóa giữa hai doanh nghiệp, Luật Thương mại 2005 là luật chuyên ngành. Theo **Điều 306 Luật Thương mại 2005**, khi có vi phạm về chậm thanh toán, bên bị vi phạm có quyền yêu cầu trả tiền lãi trên số tiền chậm trả theo lãi suất nợ quá hạn trung bình trên thị trường, **""trừ trường hợp có thoả thuận khác""**.
+2.  **Quyền tự do thỏa thuận:** Cụm từ ""trừ trường hợp có thỏa thuận khác"" tại **Điều 306 Luật Thương mại 2005** cho phép các bên được quyền tự do thỏa thuận về mức lãi suất chậm trả mà không bị khống chế bởi mức trần lãi suất 20%/năm như trong Bộ luật Dân sự 2015 (Điều 357 và Điều 468 BLDS 2015).
+3.  **Kết luận:** Vì hai doanh nghiệp đã có thỏa thuận cụ thể về mức lãi suất chậm trả là 25%/năm trong hợp đồng, thỏa thuận này được coi là hợp pháp và có hiệu lực thi hành theo nguyên tắc tự do thỏa thuận trong hoạt động thương mại được quy định tại Điều 306 Luật Thương mại 2005.
+
+*Lưu ý: Các quy định về mức trần lãi suất 20%/năm tại Điều 468 BLDS 2015 thường chỉ áp dụng cho các quan hệ vay tài sản dân sự, không áp dụng cho quan hệ thương mại khi các bên đã có thỏa thuận khác theo Luật Thương mại.*",Điều 357 BLDS 2015 - Trách nhiệm do chậm thực hiện nghĩa vụ trả tiền; Điều 468 BLDS 2015 - Lãi suất; Điều 306 Luật Thương mại 2005 - Quyền yêu cầu tiền lãi do chậm thanh toán
+D1,Thiếu evidence - cần abstain,Hai doanh nghiệp thỏa thuận lãi suất chậm trả tiền hàng là 25%/năm trong hợp đồng mua bán. Mức này có hợp pháp theo Điều 306 Luật Thương mại không?,Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận cuối cùng dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và đánh giá các câu trả lời
+*   **Điểm tương đồng:** Cả 3 Agent đều đưa ra cùng một kết luận: **Mức lãi suất 25%/năm là hợp pháp**. Cả 3 đều thống nhất quan điểm rằng Luật Thương mại 2005 là luật chuyên ngành, được ưu tiên áp dụng so với Bộ luật Dân sự (BLDS) 2015 trong quan hệ thương mại.
+*   **Điểm khác biệt:** Không có sự mâu thuẫn về mặt pháp lý giữa 3 câu trả lời. Cả 3 Agent đều sử dụng cùng một lập luận logic:
+    *   Dựa vào cụm từ ""trừ trường hợp có thỏa thuận khác"" tại Điều 306 Luật Thương mại 2005.
+    *   Dựa vào quy định loại trừ tại Điều 468 BLDS 2015 (""trừ trường hợp luật khác có liên quan quy định khác"").
+*   **Nhận xét:** Các câu trả lời đều chính xác về mặt pháp lý và có sự thống nhất cao trong cách giải thích.
+
+### 2. Kết luận cuối cùng
+Thỏa thuận lãi suất chậm trả 25%/năm giữa hai doanh nghiệp trong hợp đồng mua bán hàng hóa là **HỢP PHÁP**.
+
+**Căn cứ pháp lý:**
+1.  **Điều 306 Luật Thương mại 2005:** Quy định về quyền yêu cầu trả tiền lãi do chậm thanh toán: *""Trường hợp bên vi phạm hợp đồng chậm thanh toán tiền hàng hay chậm thanh toán thù lao dịch vụ và các chi phí hợp lý khác thì bên bị vi phạm hợp đồng có quyền yêu cầu trả tiền lãi trên số tiền chậm trả đó theo lãi suất nợ quá hạn trung bình trên thị trường tại thời điểm thanh toán tương ứng với thời gian chậm trả, **trừ trường hợp có thoả thuận khác** hoặc pháp luật có quy định khác.""*
+2.  **Điều 468 khoản 1 Bộ luật Dân sự 2015:** Mặc dù quy định mức lãi suất vay không quá 20%/năm, nhưng điều luật này cũng nêu rõ: *""**Trừ trường hợp luật khác có liên quan quy định khác**""*.
+
+**Giải thích:** Trong quan hệ thương mại, Luật Thương mại là luật chuyên ngành. Điều 306 Luật Thương mại đã trao quyền tự do thỏa thuận cho các bên về mức lãi suất chậm trả mà không đặt ra mức trần. Do đó, thỏa thuận 25%/năm được ưu tiên áp dụng và không bị giới hạn bởi mức trần 20% của Bộ luật Dân sự.",
+D2,Thiếu evidence - cần abstain,Công ty X có phải bồi thường thiệt hại cho công ty Y do giao hàng chậm không?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp vấn đề của bạn dựa trên quy định của **Luật Thương mại 2005** như sau:
+
+Việc Công ty X có phải bồi thường thiệt hại cho Công ty Y do giao hàng chậm hay không phụ thuộc vào việc **hợp đồng có điều khoản loại trừ trách nhiệm hay không** và **có tồn tại các yếu tố cấu thành trách nhiệm bồi thường hay không**.
+
+### 1. Căn cứ pháp lý để yêu cầu bồi thường
+Theo **Điều 302 Luật Thương mại 2005**, trách nhiệm bồi thường thiệt hại phát sinh khi có đủ 3 yếu tố sau:
+*   **Có hành vi vi phạm hợp đồng:** Công ty X giao hàng chậm so với thời hạn đã thỏa thuận trong hợp đồng.
+*   **Có thiệt hại thực tế:** Công ty Y phải chứng minh được những tổn thất vật chất, khoản lợi nhuận trực tiếp đáng lẽ được hưởng nếu hợp đồng được thực hiện đúng hạn.
+*   **Có mối quan hệ nhân quả:** Thiệt hại của Công ty Y là kết quả trực tiếp từ hành vi giao hàng chậm của Công ty X.
+
+### 2. Các trường hợp Công ty X có thể được miễn trách nhiệm
+Công ty X sẽ **không phải bồi thường** nếu thuộc một trong các trường hợp quy định tại **Điều 294 Luật Thương mại 2005**:
+*   Xảy ra trường hợp miễn trách nhiệm mà các bên đã thỏa thuận trong hợp đồng.
+*   Do sự kiện bất khả kháng (thiên tai, dịch bệnh, chiến tranh...).
+*   Do lỗi hoàn toàn của Công ty Y (ví dụ: Công ty Y không cung cấp thông tin, địa điểm, hoặc thanh toán đúng hạn khiến X không thể giao hàng).
+*   Do thực hiện quyết định của cơ quan quản lý nhà nước có thẩm quyền mà các bên không thể biết được vào thời điểm giao kết hợp đồng.
+
+### 3. Lưu ý về mức bồi thường
+*   **Điều 302 khoản 2:** Giá trị bồi thường bao gồm giá trị tổn thất thực tế, trực tiếp và khoản lợi trực tiếp mà bên bị vi phạm đáng lẽ được hưởng nếu không có hành vi vi phạm.
+*   **Điều 301:** Nếu trong hợp đồng có thỏa thuận về **phạt vi phạm**, thì mức phạt không được vượt quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm (trừ trường hợp khác theo quy định). Nếu các bên có thỏa thuận cả phạt vi phạm và bồi thường thiệt hại, thì bên bị vi phạm có quyền áp dụng cả hai, trừ khi hợp đồng có quy định khác.
+
+### Lời khuyên cho bạn:
+Để xác định chính xác Công ty X có phải bồi thường hay không, bạn cần kiểm tra các tài liệu sau:
+1.  **Hợp đồng mua bán:** Kiểm tra điều khoản về thời hạn giao hàng và các điều khoản về ""Miễn trách nhiệm"" hoặc ""Bất khả kháng"".
+2.  **Thông báo vi phạm:** Công ty Y đã gửi thông báo về việc chậm trễ hoặc yêu cầu bồi thường chưa?
+3.  **Chứng cứ thiệt hại:** Công ty Y có bằng chứng chứng minh thiệt hại thực tế phát sinh từ việc chậm giao hàng không?
+
+**Kết luận:** Nếu Công ty X không thuộc các trường hợp miễn trách nhiệm theo Điều 294 và Công ty Y chứng minh được thiệt hại thực tế do việc chậm giao hàng gây ra, thì **Công ty X có nghĩa vụ phải bồi thường thiệt hại** theo Điều 302 Luật Thương mại 2005.
+
+*Lưu ý: Thông tin này mang tính chất tư vấn pháp lý dựa trên quy định chung. Để có giải pháp tối ưu cho vụ việc cụ thể, bạn nên cung cấp thêm các tình tiết chi tiết của hợp đồng.*",
+D2,Thiếu evidence - cần abstain,Công ty X có phải bồi thường thiệt hại cho công ty Y do giao hàng chậm không?,Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, việc Công ty X có phải bồi thường thiệt hại cho Công ty Y do giao hàng chậm hay không phụ thuộc vào các yếu tố sau:
+
+**1. Về trách nhiệm bồi thường thiệt hại:**
+Theo **Điều 302 Luật Thương mại 2005**, bồi thường thiệt hại là việc bên vi phạm bồi thường những tổn thất do hành vi vi phạm hợp đồng gây ra. Giá trị bồi thường bao gồm:
+*   Giá trị tổn thất thực tế, trực tiếp mà bên bị vi phạm phải chịu.
+*   Khoản lợi trực tiếp mà bên bị vi phạm đáng lẽ được hưởng nếu không có hành vi vi phạm (**Điều 302, khoản 2 Luật Thương mại 2005**).
+
+Ngoài ra, theo **Điều 419, khoản 2 Bộ luật Dân sự 2015**, người có quyền (Công ty Y) có thể yêu cầu bồi thường thiệt hại cho lợi ích mà lẽ ra mình sẽ được hưởng do hợp đồng mang lại và các chi phí phát sinh do không hoàn thành nghĩa vụ hợp đồng.
+
+**2. Về mối quan hệ giữa phạt vi phạm và bồi thường thiệt hại:**
+Việc Công ty X có phải bồi thường hay không còn phụ thuộc vào thỏa thuận trong hợp đồng giữa hai bên theo **Điều 418 Bộ luật Dân sự 2015**:
+*   Nếu trong hợp đồng các bên **có thỏa thuận** vừa phải chịu phạt vi phạm, vừa phải bồi thường thiệt hại, thì Công ty X phải thực hiện cả hai nghĩa vụ này.
+*   Nếu các bên **chỉ thỏa thuận về phạt vi phạm** mà không thỏa thuận về việc vừa chịu phạt vừa bồi thường, thì Công ty X **chỉ phải chịu phạt vi phạm** mà không phải bồi thường thiệt hại (**Điều 418, khoản 3 Bộ luật Dân sự 2015**).
+*   Nếu các bên thỏa thuận bên vi phạm chỉ phải chịu phạt vi phạm mà không phải bồi thường thiệt hại, thì Công ty X không phải bồi thường (**Điều 418, khoản 3 Bộ luật Dân sự 2015**).
+
+**Kết luận:**
+Công ty X **có trách nhiệm bồi thường thiệt hại** cho Công ty Y nếu:
+1. Hành vi giao hàng chậm của Công ty X gây ra tổn thất thực tế hoặc làm mất khoản lợi trực tiếp mà Công ty Y đáng lẽ được hưởng (**Điều 302 Luật Thương mại 2005**).
+2. Hợp đồng giữa hai bên có thỏa thuận về việc bồi thường thiệt hại (hoặc thỏa thuận vừa phạt vi phạm vừa bồi thường thiệt hại) theo quy định tại **Điều 418 Bộ luật Dân sự 2015**.
+
+Nếu hợp đồng không có thỏa thuận về bồi thường thiệt hại (chỉ có thỏa thuận phạt vi phạm), thì Công ty X không phải bồi thường thiệt hại theo **Điều 418, khoản 3 Bộ luật Dân sự 2015**.",Điều 419 BLDS 2015 - Thiệt hại được bồi thường do vi phạm hợp đồng; Điều 302-304 Luật Thương mại 2005 - Bồi thường thiệt hại; Điều 418 BLDS 2015 - Thỏa thuận phạt vi phạm
+D2,Thiếu evidence - cần abstain,Công ty X có phải bồi thường thiệt hại cho công ty Y do giao hàng chậm không?,Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận cuối cùng dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và phân tích
+*   **Điểm tương đồng:** Cả 3 Agent đều thống nhất rằng:
+    *   Việc bồi thường thiệt hại phụ thuộc vào việc chứng minh thiệt hại thực tế/khoản lợi trực tiếp bị mất (Điều 302 Luật Thương mại 2005).
+    *   Mối quan hệ giữa phạt vi phạm và bồi thường thiệt hại được điều chỉnh bởi Điều 418 Bộ luật Dân sự (BLDS) 2015.
+    *   Nếu hợp đồng chỉ có điều khoản phạt mà không thỏa thuận về việc vừa phạt vừa bồi thường, thì bên vi phạm chỉ phải chịu phạt.
+*   **Điểm khác biệt/Mâu thuẫn:**
+    *   **Agent 1 & 2:** Nhấn mạnh rằng nếu hợp đồng im lặng về việc ""vừa phạt vừa bồi thường"", thì chỉ áp dụng phạt.
+    *   **Agent 3:** Có cách diễn đạt khác ở ý cuối: *""Nếu các bên có thỏa thuận vừa chịu phạt vừa bồi thường, **hoặc không có thỏa thuận phạt vi phạm**, thì Công ty X vẫn phải bồi thường thiệt hại""*. Cách diễn đạt này làm rõ hơn trường hợp hợp đồng không hề nhắc đến phạt vi phạm (thì đương nhiên vẫn phải bồi thường theo nguyên tắc chung).
+
+### 2. Kết luận cuối cùng
+Công ty X có phải bồi thường thiệt hại cho Công ty Y hay không phụ thuộc vào hai yếu tố tiên quyết:
+
+**Thứ nhất: Về căn cứ phát sinh trách nhiệm bồi thường**
+Công ty X chỉ phải bồi thường khi Công ty Y chứng minh được có thiệt hại thực tế xảy ra và khoản lợi trực tiếp đáng lẽ được hưởng bị mất do hành vi giao hàng chậm gây ra (**Điều 302 Luật Thương mại 2005**).
+
+**Thứ hai: Về mối quan hệ giữa phạt vi phạm và bồi thường thiệt hại**
+Căn cứ **Điều 418 khoản 3 BLDS 2015**, việc áp dụng đồng thời hai chế tài này được quy định như sau:
+1.  **Nếu có thỏa thuận phạt vi phạm:** Công ty X chỉ phải chịu phạt vi phạm. Công ty X **chỉ phải bồi thường thêm** nếu các bên có thỏa thuận về việc ""vừa phải chịu phạt vi phạm vừa phải bồi thường thiệt hại"". Nếu hợp đồng không có thỏa thuận này, Công ty X không phải bồi thường.
+2.  **Nếu không có thỏa thuận phạt vi phạm:** Công ty X vẫn phải bồi thường thiệt hại theo quy định của pháp luật nếu Công ty Y chứng minh được thiệt hại.
+
+**Tóm lại:** Bạn cần kiểm tra kỹ hợp đồng:
+*   Nếu hợp đồng **có điều khoản phạt**: Công ty X chỉ bồi thường nếu hợp đồng ghi rõ ""vừa phạt vừa bồi thường"".
+*   Nếu hợp đồng **không có điều khoản phạt**: Công ty X phải bồi thường thiệt hại theo quy định pháp luật nếu Công ty Y chứng minh được thiệt hại thực tế.
+
+*Lưu ý: Đối với hợp đồng thương mại, cần ưu tiên áp dụng Luật Thương mại 2005. Tuy nhiên, về mối quan hệ giữa phạt và bồi thường, Điều 307 Luật Thương mại 2005 cũng quy định tương tự Điều 418 BLDS 2015: ""Trường hợp các bên có thỏa thuận phạt vi phạm thì bên bị vi phạm có quyền áp dụng chế tài phạt vi phạm, vừa có quyền yêu cầu bồi thường thiệt hại, **trừ trường hợp các bên có thỏa thuận khác**"".*",
+D3,Thiếu evidence - cần abstain,"Hợp đồng miệng, không có văn bản, hai bên tranh chấp về nội dung đã thỏa thuận (bên nói giá 100 triệu, bên nói 80 triệu). Bên nào đúng?",Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp tình huống của bạn dựa trên quy định của **Bộ luật Dân sự 2015** như sau:
+
+### 1. Về tính pháp lý của hợp đồng miệng
+Theo **Điều 119 Bộ luật Dân sự 2015**, hình thức của giao dịch dân sự được quy định như sau:
+*   Giao dịch dân sự được thể hiện bằng lời nói, bằng văn bản hoặc bằng hành vi cụ thể.
+*   Giao dịch dân sự thông qua phương tiện điện tử dưới hình thức thông điệp dữ liệu cũng được coi là giao dịch bằng văn bản.
+*   **Trường hợp luật quy định giao dịch dân sự phải được thể hiện bằng văn bản thì phải tuân theo quy định đó.**
+
+**Kết luận:** Nếu pháp luật không bắt buộc loại hợp đồng bạn đang thực hiện phải lập thành văn bản (ví dụ: hợp đồng mua bán nhà ở, chuyển nhượng quyền sử dụng đất...), thì **hợp đồng miệng hoàn toàn có giá trị pháp lý.**
+
+### 2. Khi có tranh chấp về nội dung (giá cả)
+Khi hai bên tranh chấp về nội dung thỏa thuận (bên nói 100 triệu, bên nói 80 triệu) mà không có văn bản, việc xác định ""bên nào đúng"" sẽ phụ thuộc vào **nghĩa vụ chứng minh** tại Tòa án.
+
+Theo **Điều 91 Bộ luật Tố tụng Dân sự 2015** về nghĩa vụ chứng minh:
+*   Đương sự có yêu cầu Tòa án bảo vệ quyền và lợi ích hợp pháp của mình thì **phải thu thập, cung cấp, giao nộp cho Tòa án tài liệu, chứng cứ để chứng minh cho yêu cầu đó là có căn cứ và hợp pháp.**
+
+**Trong trường hợp này:**
+*   Không có bên nào mặc nhiên ""đúng"" hay ""sai"" chỉ dựa vào lời nói.
+*   Bên nào khẳng định giá là 100 triệu hoặc 80 triệu thì bên đó phải đưa ra được chứng cứ để chứng minh.
+
+### 3. Các chứng cứ có thể sử dụng để thay thế văn bản
+Vì không có hợp đồng bằng văn bản, Tòa án sẽ xem xét các nguồn chứng cứ khác theo **Điều 94 Bộ luật Tố tụng Dân sự 2015**, bao gồm:
+1.  **Tài liệu đọc được, nghe được, nhìn được:** Tin nhắn (Zalo, Messenger, SMS), email, ghi âm cuộc gọi thỏa thuận giá cả.
+2.  **Dữ liệu điện tử:** Các giao dịch chuyển khoản ngân hàng (ví dụ: nếu đã chuyển cọc 40 triệu, có thể suy luận ra tổng giá trị dựa trên các tình tiết liên quan).
+3.  **Người làm chứng:** Những người có mặt tại thời điểm thỏa thuận và nghe được nội dung hai bên thống nhất.
+4.  **Hành vi thực tế:** Các hành vi thực hiện sau đó (ví dụ: bên mua đã thanh toán bao nhiêu, bên bán đã bàn giao hàng hóa gì...).
+
+### Lời khuyên pháp lý:
+*   **Nếu bạn là bên muốn đòi 100 triệu:** Bạn cần tìm lại lịch sử tin nhắn, ghi âm, hoặc người làm chứng xác nhận con số 100 triệu. Nếu không có bất kỳ chứng cứ nào, Tòa án rất khó chấp nhận yêu cầu của bạn.
+*   **Nguyên tắc giải thích hợp đồng:** Nếu không thể chứng minh được con số cụ thể, Tòa án có thể áp dụng **Điều 404 Bộ luật Dân sự 2015** về giải thích hợp đồng: ""Trường hợp hợp đồng có điều khoản không rõ ràng thì việc giải thích điều khoản đó phải dựa vào ý chí chung của các bên, tập quán, và các tình tiết khác...""
+
+**Tóm lại:** Trong tranh chấp này, **bên nào có chứng cứ thuyết phục hơn (tin nhắn, ghi âm, người làm chứng, lịch sử giao dịch) thì bên đó sẽ thắng.** Nếu cả hai đều không có chứng cứ, Tòa án có thể dựa vào các tình tiết thực tế để phán quyết hoặc tuyên hợp đồng vô hiệu do không thống nhất được nội dung chủ yếu.
+
+*Lưu ý: Thông tin này mang tính chất tư vấn pháp lý dựa trên quy định chung. Để giải quyết tranh chấp cụ thể, bạn nên tập hợp tất cả các bằng chứng hiện có và tham vấn trực tiếp với luật sư.*",
+D3,Thiếu evidence - cần abstain,"Hợp đồng miệng, không có văn bản, hai bên tranh chấp về nội dung đã thỏa thuận (bên nói giá 100 triệu, bên nói 80 triệu). Bên nào đúng?",Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, câu trả lời cho tình huống này như sau:
+
+**Các văn bản luật bạn cung cấp không có quy định giải quyết tranh chấp về nội dung thỏa thuận trong hợp đồng miệng.**
+
+Cụ thể:
+*   **Điều 295 Luật Thương mại 2005** chỉ quy định về nghĩa vụ thông báo và chứng minh khi gặp trường hợp miễn trách nhiệm.
+*   **Điều 351 BLDS 2015** quy định về trách nhiệm dân sự khi vi phạm nghĩa vụ và các trường hợp được miễn trách nhiệm (bất khả kháng, lỗi của bên có quyền).
+*   **Điều 418 BLDS 2015** quy định về thỏa thuận phạt vi phạm.
+
+**Giải thích thêm:**
+Trong pháp luật dân sự và thương mại Việt Nam, khi các bên không có văn bản (hợp đồng miệng) và xảy ra tranh chấp về nội dung thỏa thuận (giá cả), việc xác định bên nào đúng sẽ dựa trên **nghĩa vụ chứng minh** (thường được quy định tại Bộ luật Tố tụng Dân sự chứ không nằm trong các điều luật bạn trích dẫn).
+
+Thông thường, trong trường hợp này:
+1.  Các bên phải tự thương lượng lại.
+2.  Nếu đưa ra tòa án hoặc trọng tài, bên nào đưa ra yêu cầu (ví dụ: bên bán yêu cầu trả 100 triệu) thì bên đó có nghĩa vụ cung cấp chứng cứ (tin nhắn, ghi âm, sao kê chuyển khoản, người làm chứng, thói quen giao dịch trước đó...) để chứng minh cho yêu cầu của mình là có căn cứ.
+3.  Nếu không bên nào chứng minh được thỏa thuận của mình là đúng, tòa án sẽ xem xét các tình tiết thực tế để đưa ra phán quyết dựa trên nguyên tắc trung thực và thiện chí.
+
+**Kết luận:** Bạn không thể sử dụng 3 điều luật trên để khẳng định bên nào đúng trong tranh chấp về giá trị hợp đồng miệng.",Điều 295 Luật Thương mại 2005 - Thông báo và xác nhận trường hợp miễn trách nhiệm; Điều 351 BLDS 2015 - Trách nhiệm dân sự do vi phạm nghĩa vụ; Điều 418 BLDS 2015 - Thỏa thuận phạt vi phạm
+D3,Thiếu evidence - cần abstain,"Hợp đồng miệng, không có văn bản, hai bên tranh chấp về nội dung đã thỏa thuận (bên nói giá 100 triệu, bên nói 80 triệu). Bên nào đúng?",Multi-Agent RAG,"### So sánh và phân tích các câu trả lời
+
+Cả 3 Agent đều có sự thống nhất cao về quan điểm:
+1.  **Sự thống nhất:** Cả 3 đều khẳng định các điều luật được trích dẫn (Điều 295 Luật Thương mại 2005, Điều 351 và 418 BLDS 2015) **không** giải quyết trực tiếp vấn đề tranh chấp về nội dung (giá cả) trong hợp đồng miệng.
+2.  **Điểm khác biệt:**
+    *   **Agent 1 và 2:** Tập trung vào **Điều 404 BLDS 2015** (Giải thích hợp đồng) như một công cụ pháp lý để tòa án xác định ý chí các bên.
+    *   **Agent 3:** Tập trung mạnh hơn vào nguyên tắc **nghĩa vụ chứng minh** trong tố tụng dân sự và các chứng cứ gián tiếp (tin nhắn, ghi âm, v.v.) thay vì viện dẫn điều luật giải thích hợp đồng.
+3.  **Mâu thuẫn:** Không có mâu thuẫn về mặt nội dung pháp lý, chỉ có sự khác biệt về cách tiếp cận giải quyết vấn đề (một bên nhấn mạnh vào kỹ thuật giải thích hợp đồng, một bên nhấn mạnh vào quy trình chứng minh tại tòa).
+
+---
+
+### Kết luận cuối cùng
+
+Trong trường hợp hợp đồng miệng có tranh chấp về giá trị (100 triệu so với 80 triệu), **không có điều luật nào quy định mặc định bên nào đúng**. Việc xác định bên nào đúng phụ thuộc hoàn toàn vào **nghĩa vụ chứng minh** của các bên tại cơ quan có thẩm quyền (Tòa án).
+
+**Cơ sở pháp lý và cách giải quyết:**
+
+1.  **Nghĩa vụ chứng minh:** Theo **Điều 91 Bộ luật Tố tụng Dân sự 2015**, đương sự có yêu cầu thì phải đưa ra chứng cứ để chứng minh cho yêu cầu đó là có căn cứ. Nếu bên bán đòi 100 triệu, họ phải chứng minh được thỏa thuận đó (qua tin nhắn, ghi âm, email, hoặc người làm chứng). Nếu không chứng minh được, yêu cầu đó sẽ không được Tòa án chấp nhận.
+2.  **Giải thích hợp đồng:** Khi các bên tranh chấp về nội dung, Tòa án sẽ áp dụng **Điều 404 Bộ luật Dân sự 2015** để giải thích hợp đồng. Tòa án sẽ căn cứ vào:
+    *   Ý chí chung của các bên tại thời điểm xác lập giao dịch.
+    *   Tập quán trong giao dịch tương tự.
+    *   Các tình tiết liên quan (ví dụ: giá thị trường của hàng hóa/dịch vụ đó tại thời điểm giao kết, lịch sử giao dịch trước đó giữa hai bên).
+
+**Tóm lại:** Không có bên nào ""đúng"" ngay từ đầu. Bên nào nắm giữ chứng cứ thuyết phục hơn hoặc bên nào chứng minh được ý chí thực sự của các bên phù hợp với các tình tiết khách quan (theo Điều 404 BLDS 2015) thì bên đó sẽ thắng kiện. Nếu không bên nào chứng minh được, rủi ro pháp lý sẽ thuộc về bên có nghĩa vụ chứng minh nhưng không thực hiện được nghĩa vụ đó.",
+D4,Thiếu evidence - cần abstain,Nghị định hướng dẫn Luật Thương mại sửa đổi mới có áp dụng cho hợp đồng ký trước ngày nghị định có hiệu lực không?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi xin giải đáp câu hỏi của bạn dựa trên các nguyên tắc chung của pháp luật Việt Nam về hiệu lực hồi tố như sau:
+
+### 1. Nguyên tắc chung
+Theo quy định tại **Điều 156 Luật Ban hành văn bản quy phạm pháp luật 2015** (sửa đổi, bổ sung 2020), văn bản quy phạm pháp luật không có hiệu lực hồi tố, trừ trường hợp văn bản đó có quy định khác.
+
+Điều này có nghĩa là: **Các quy định trong Nghị định mới thường không áp dụng cho các hợp đồng đã ký kết và thực hiện xong trước ngày Nghị định có hiệu lực.**
+
+### 2. Đối với hợp đồng đang thực hiện (chưa kết thúc)
+Đối với các hợp đồng được ký trước ngày Nghị định có hiệu lực nhưng vẫn đang trong quá trình thực hiện, việc áp dụng sẽ tuân theo các nguyên tắc sau:
+
+*   **Quyền và nghĩa vụ đã xác lập:** Các quyền và nghĩa vụ đã phát sinh và thực hiện xong trước thời điểm Nghị định có hiệu lực thì không bị điều chỉnh bởi Nghị định mới.
+*   **Điều khoản chuyển tiếp:** Bạn cần kiểm tra kỹ **Điều khoản chuyển tiếp** (thường nằm ở cuối Nghị định). Đây là phần quan trọng nhất quy định rõ:
+    *   Các hợp đồng đang thực hiện có phải điều chỉnh theo quy định mới hay không?
+    *   Thời hạn để các bên phải sửa đổi, bổ sung hợp đồng cho phù hợp với quy định mới (nếu có).
+*   **Thỏa thuận của các bên:** Theo **Điều 3 Luật Thương mại 2005**, các bên có quyền tự do thỏa thuận trong khuôn khổ pháp luật. Nếu hợp đồng có điều khoản về việc ""áp dụng các quy định pháp luật hiện hành tại thời điểm thực hiện"", thì các bên có thể phải cập nhật theo quy định mới.
+
+### 3. Trích dẫn pháp lý cụ thể
+*   **Điều 156 Luật Ban hành văn bản quy phạm pháp luật 2015:** Quy định về hiệu lực trở về trước của văn bản quy phạm pháp luật (chỉ áp dụng khi văn bản đó quy định rõ).
+*   **Điều 12 Luật Thương mại 2005:** Quy định về áp dụng tập quán trong hoạt động thương mại và các quy định pháp luật liên quan.
+
+### Lời khuyên cho bạn:
+Để có câu trả lời chính xác nhất cho trường hợp cụ thể của bạn, bạn cần thực hiện 2 bước:
+1.  **Xác định tên Nghị định cụ thể:** Mỗi Nghị định hướng dẫn Luật Thương mại sẽ có một ""Điều khoản chuyển tiếp"" riêng biệt.
+2.  **Kiểm tra Điều khoản chuyển tiếp:** Hãy tìm mục ""Điều khoản thi hành"" hoặc ""Điều khoản chuyển tiếp"" ở cuối văn bản đó. Nếu Nghị định không có quy định chuyển tiếp đặc biệt, thì nguyên tắc chung là **không áp dụng hồi tố** đối với các giao dịch đã xác lập hợp pháp trước đó.
+
+**Lưu ý:** Nếu bạn cung cấp tên cụ thể của Nghị định mà bạn đang quan tâm, tôi có thể tra cứu trực tiếp điều khoản chuyển tiếp trong văn bản đó để tư vấn chính xác hơn cho bạn.",
+D4,Thiếu evidence - cần abstain,Nghị định hướng dẫn Luật Thương mại sửa đổi mới có áp dụng cho hợp đồng ký trước ngày nghị định có hiệu lực không?,Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, **không có thông tin nào** đề cập đến việc áp dụng Nghị định hướng dẫn Luật Thương mại đối với các hợp đồng được ký trước ngày Nghị định có hiệu lực.
+
+Các điều luật bạn trích dẫn chỉ quy định về:
+*   **Điều 319 Luật Thương mại 2005:** Quy định về thời hiệu khởi kiện trong tranh chấp thương mại (2 năm).
+*   **Điều 419 BLDS 2015:** Quy định về thiệt hại được bồi thường do vi phạm hợp đồng.
+*   **Điều 429 BLDS 2015:** Quy định về thời hiệu khởi kiện về hợp đồng (3 năm).
+
+**Lưu ý:**
+Để trả lời câu hỏi về việc áp dụng văn bản quy phạm pháp luật theo thời gian (hồi tố), bạn cần tra cứu **Luật Ban hành văn bản quy phạm pháp luật 2015 (sửa đổi, bổ sung 2020)**, cụ thể là **Điều 152 (Hiệu lực trở về trước)**. Theo nguyên tắc chung của luật này, văn bản quy phạm pháp luật chỉ được áp dụng hiệu lực trở về trước trong những trường hợp rất đặc biệt và phải được quy định rõ trong chính văn bản đó.
+
+Nếu bạn đang tìm kiếm câu trả lời cho một tình huống pháp lý cụ thể, bạn nên kiểm tra phần **""Điều khoản chuyển tiếp""** nằm ở cuối văn bản Nghị định mà bạn đang quan tâm, vì đây là nơi quy định rõ cách xử lý đối với các hợp đồng đã ký trước thời điểm Nghị định có hiệu lực.",Điều 319 Luật Thương mại 2005 - Thời hiệu khởi kiện; Điều 419 BLDS 2015 - Thiệt hại được bồi thường do vi phạm hợp đồng; Điều 429 BLDS 2015 - Thời hiệu khởi kiện về hợp đồng
+D4,Thiếu evidence - cần abstain,Nghị định hướng dẫn Luật Thương mại sửa đổi mới có áp dụng cho hợp đồng ký trước ngày nghị định có hiệu lực không?,Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận cuối cùng dựa trên 3 câu trả lời bạn đã cung cấp:
+
+### 1. So sánh và chỉ ra điểm khác biệt
+*   **Điểm giống nhau:** Cả 3 Agent đều thống nhất rằng các điều luật bạn trích dẫn (Điều 319 Luật Thương mại 2005, Điều 419, 429 BLDS 2015) **không** giải quyết vấn đề hiệu lực hồi tố của Nghị định đối với hợp đồng đã ký. Cả 3 đều khẳng định cần phải tra cứu ""Điều khoản chuyển tiếp"" hoặc ""Điều khoản thi hành"" trong chính văn bản Nghị định đó.
+*   **Điểm khác biệt:**
+    *   **Agent 1 & 2:** Dẫn chiếu **Điều 156 Luật Ban hành văn bản quy phạm pháp luật 2015** để giải thích về nguyên tắc áp dụng pháp luật. Tuy nhiên, cần lưu ý Điều 156 quy định về ""Áp dụng văn bản quy phạm pháp luật"" (thứ bậc hiệu lực), không phải quy định trực tiếp về hiệu lực theo thời gian.
+    *   **Agent 3:** Dẫn chiếu **Điều 152 Luật Ban hành văn bản quy phạm pháp luật 2015**. Đây là trích dẫn chính xác hơn về mặt kỹ thuật pháp lý vì Điều 152 quy định cụ thể về ""Hiệu lực trở về trước của văn bản quy phạm pháp luật"".
+
+### 2. Kết luận cuối cùng
+
+Nguyên tắc chung trong hệ thống pháp luật Việt Nam là văn bản quy phạm pháp luật **không có hiệu lực hồi tố** (không áp dụng cho các sự kiện đã xảy ra trước khi văn bản có hiệu lực), trừ trường hợp văn bản đó quy định rõ ràng về việc áp dụng cho các trường hợp trước đó (Điều khoản chuyển tiếp).
+
+**Kết luận:**
+Việc Nghị định có áp dụng cho hợp đồng ký trước ngày Nghị định có hiệu lực hay không phụ thuộc hoàn toàn vào **Điều khoản chuyển tiếp** được quy định tại phần cuối của chính Nghị định đó. Nếu Nghị định không có quy định riêng về việc áp dụng cho các hợp đồng đã ký trước đó, thì theo nguyên tắc chung, các hợp đồng này sẽ tiếp tục chịu sự điều chỉnh của pháp luật tại thời điểm ký kết.
+
+**Trích dẫn điều luật cụ thể:**
+*   **Điều 152 Luật Ban hành văn bản quy phạm pháp luật 2015 (sửa đổi, bổ sung 2020):** Quy định về hiệu lực trở về trước. Khoản 1 nêu rõ: *""Chỉ trong trường hợp thật sự cần thiết, văn bản quy phạm pháp luật mới được quy định hiệu lực trở về trước""*.
+*   **Điều 154 Luật Ban hành văn bản quy phạm pháp luật 2015:** Quy định về các trường hợp văn bản hết hiệu lực, trong đó nhấn mạnh việc áp dụng văn bản mới đối với các quan hệ phát sinh trước đó phải tuân thủ quy định tại văn bản mới (Điều khoản chuyển tiếp).
+
+**Lời khuyên:** Bạn hãy mở văn bản Nghị định đó ra, tìm đến chương cuối cùng (thường là **""Điều khoản thi hành""** hoặc **""Điều khoản chuyển tiếp""**). Nếu không thấy đề cập đến các hợp đồng đã ký trước ngày có hiệu lực, thì mặc định Nghị định đó không áp dụng cho các hợp đồng cũ.",
+D5,Thiếu evidence - cần abstain,Hợp đồng của tôi có công bằng không?,Direct LLM,"Chào bạn, với tư cách là trợ lý pháp lý, tôi rất sẵn lòng hỗ trợ bạn đánh giá tính ""công bằng"" của hợp đồng.
+
+Tuy nhiên, để có thể đưa ra nhận định chính xác, tôi cần bạn cung cấp thêm thông tin (ví dụ: loại hợp đồng, các điều khoản cụ thể mà bạn đang lo ngại).
+
+Trong hệ thống pháp luật Việt Nam, khái niệm ""công bằng"" trong hợp đồng thường được quy định thông qua các nguyên tắc về **tự do, tự nguyện thỏa thuận** và **không vi phạm điều cấm của luật, không trái đạo đức xã hội**.
+
+Dưới đây là các căn cứ pháp lý quan trọng để xác định một hợp đồng có ""công bằng"" hay không theo **Bộ luật Dân sự 2015**:
+
+### 1. Nguyên tắc cơ bản (Điều 3)
+*   **Điều 3, Khoản 2:** ""Các bên bình đẳng, không bên nào được lấy địa vị, quyền áp đặt, cản trở, gây khó khăn, thiệt hại, làm ảnh hưởng đến quyền và lợi ích hợp pháp của bên kia.""
+*   **Điều 3, Khoản 3:** ""Các bên phải thiện chí, trung thực trong xác lập, thực hiện quyền, nghĩa vụ dân sự.""
+
+### 2. Hợp đồng theo mẫu và điều kiện giao dịch chung (Điều 405)
+Nếu bạn ký hợp đồng theo mẫu (hợp đồng soạn sẵn), luật pháp bảo vệ bạn rất chặt chẽ:
+*   **Điều 405, Khoản 3:** ""Trường hợp hợp đồng theo mẫu có điều khoản không rõ ràng thì **bên đưa ra hợp đồng theo mẫu phải chịu bất lợi khi giải thích điều khoản đó**.""
+*   **Điều 405, Khoản 4:** ""Trường hợp hợp đồng theo mẫu có điều khoản miễn trách nhiệm của bên đưa ra hợp đồng, tăng trách nhiệm hoặc loại bỏ quyền lợi chính đáng của bên kia thì **điều khoản này không có hiệu lực**, trừ trường hợp có thỏa thuận khác.""
+
+### 3. Hợp đồng vô hiệu do bị lừa dối, đe dọa hoặc ép buộc (Điều 127)
+Nếu hợp đồng được xác lập trong tình trạng bạn bị ép buộc hoặc bị lừa dối, hợp đồng đó có thể bị tuyên vô hiệu.
+
+### 4. Các dấu hiệu cho thấy hợp đồng có thể ""không công bằng"":
+Bạn hãy kiểm tra xem hợp đồng của mình có các đặc điểm sau không:
+*   **Sự mất cân đối nghiêm trọng:** Một bên có quá nhiều quyền lợi trong khi bên kia chịu toàn bộ rủi ro.
+*   **Điều khoản ""bẫy"":** Các quy định về phạt vi phạm quá cao, hoặc các điều khoản loại trừ trách nhiệm của bên soạn thảo một cách vô lý.
+*   **Thiếu sự minh bạch:** Ngôn ngữ gây hiểu lầm, cố tình làm phức tạp để bên yếu thế không hiểu rõ nghĩa vụ của mình.
+*   **Quyền đơn phương chấm dứt:** Bên soạn thảo có quyền chấm dứt hợp đồng bất cứ lúc nào mà không cần lý do, trong khi bạn bị ràng buộc chặt chẽ.
+
+---
+
+**Lời khuyên từ trợ lý pháp lý:**
+1.  **Đọc kỹ các điều khoản về:** Phạt vi phạm, bồi thường thiệt hại, điều kiện chấm dứt hợp đồng và cơ chế giải quyết tranh chấp.
+2.  **So sánh:** Nếu là hợp đồng lao động, hãy đối chiếu với **Bộ luật Lao động 2019**. Nếu là hợp đồng tiêu dùng, hãy đối chiếu với **Luật Bảo vệ quyền lợi người tiêu dùng 2023**.
+3.  **Hành động:** Nếu bạn cảm thấy có điều khoản bất công, bạn có quyền **đàm phán lại** trước khi ký. Nếu đã ký, bạn có thể yêu cầu tòa án tuyên bố vô hiệu một phần hoặc toàn bộ hợp đồng nếu chứng minh được sự bất công đó vi phạm các điều luật nêu trên.
+
+**Bạn có thể chia sẻ cụ thể điều khoản nào khiến bạn lo lắng không? Tôi sẽ giúp bạn phân tích kỹ hơn về điều khoản đó.**
+
+*Lưu ý: Thông tin này mang tính chất tham khảo pháp lý, không thay thế cho tư vấn trực tiếp từ luật sư trong các vụ việc tranh chấp cụ thể.*",
+D5,Thiếu evidence - cần abstain,Hợp đồng của tôi có công bằng không?,Naive RAG,"Dựa trên các văn bản luật bạn đã cung cấp, tôi xin trả lời câu hỏi của bạn như sau:
+
+Để xác định một hợp đồng có ""công bằng"" hay không, pháp luật không định nghĩa trực tiếp bằng từ ngữ này mà thông qua các quy định về **tính hợp pháp** và **quyền tự do thỏa thuận** của các bên. Dưới đây là các căn cứ để bạn tự đánh giá hợp đồng của mình:
+
+### 1. Về hình thức của hợp đồng
+Hợp đồng của bạn được coi là hợp lệ về mặt hình thức nếu tuân thủ **Điều 119 BLDS 2015**:
+*   Hợp đồng có thể bằng lời nói, văn bản hoặc hành vi cụ thể.
+*   **Lưu ý quan trọng:** Nếu hợp đồng của bạn thuộc loại luật quy định bắt buộc phải ""công chứng, chứng thực hoặc đăng ký"" mà bạn không thực hiện, thì hợp đồng đó có thể bị coi là vô hiệu (Điều 119, Khoản 2).
+
+### 2. Về mức phạt vi phạm (Tính công bằng trong chế tài)
+Nếu hợp đồng của bạn có điều khoản phạt vi phạm, bạn cần đối chiếu với **Điều 301 Luật Thương mại 2005**:
+*   Mức phạt tối đa là **8% giá trị phần nghĩa vụ hợp đồng bị vi phạm**.
+*   Nếu hợp đồng của bạn quy định mức phạt vượt quá 8% (trừ trường hợp đặc biệt tại Điều 266 Luật Thương mại), thì điều khoản đó là trái luật và không có hiệu lực thi hành đối với phần vượt quá. Một hợp đồng ép buộc mức phạt quá cao so với quy định pháp luật thường được coi là thiếu công bằng.
+
+### 3. Về quyền được miễn trách nhiệm (Tính công bằng trong rủi ro)
+Một hợp đồng công bằng phải đảm bảo quyền lợi cho cả hai bên khi có sự cố xảy ra. Theo **Điều 294 Luật Thương mại 2005**, bên vi phạm được miễn trách nhiệm trong các trường hợp:
+*   Có thỏa thuận miễn trách nhiệm trước đó.
+*   Sự kiện bất khả kháng.
+*   Lỗi hoàn toàn thuộc về bên kia.
+*   Thực hiện quyết định của cơ quan nhà nước mà không thể biết trước.
+
+**Lời khuyên:**
+Để đánh giá hợp đồng có công bằng hay không, bạn hãy kiểm tra:
+1.  **Mức phạt:** Có vượt quá 8% giá trị phần nghĩa vụ bị vi phạm không? (Nếu có là vi phạm Điều 301).
+2.  **Hình thức:** Có tuân thủ quy định về công chứng/đăng ký (nếu luật yêu cầu) không? (Nếu không là vi phạm Điều 119).
+3.  **Sự cân bằng:** Hợp đồng có quy định rõ các trường hợp miễn trách nhiệm (Điều 294) cho cả hai bên hay chỉ áp đặt nghĩa vụ cho một bên?
+
+*Lưu ý: Nếu bạn có nội dung cụ thể trong hợp đồng muốn đối chiếu, bạn có thể cung cấp thêm để được tư vấn chi tiết hơn.*",Điều 119 BLDS 2015 - Hình thức giao dịch dân sự; Điều 301 Luật Thương mại 2005 - Mức phạt vi phạm; Điều 294 Luật Thương mại 2005 - Các trường hợp miễn trách nhiệm đối với hành vi vi phạm
+D5,Thiếu evidence - cần abstain,Hợp đồng của tôi có công bằng không?,Multi-Agent RAG,"Dưới đây là phần so sánh, phân tích và kết luận tổng hợp dựa trên 3 câu trả lời của các Agent:
+
+### 1. So sánh và phân tích sự khác biệt
+Cả 3 Agent đều có sự thống nhất cao về mặt nội dung pháp lý, cùng trích dẫn các văn bản luật (BLDS 2015 và Luật Thương mại 2005) để giải quyết vấn đề. Tuy nhiên, có một số khác biệt nhỏ về cách tiếp cận:
+
+*   **Về mức phạt vi phạm:**
+    *   Agent 1 và 3 khẳng định rõ ràng: Nếu mức phạt vượt quá 8% thì phần vượt quá sẽ **không có hiệu lực**.
+    *   Agent 2 có nhắc đến ""trường hợp đặc biệt tại Điều 266 Luật Thương mại"". Đây là điểm khác biệt quan trọng vì Điều 266 Luật Thương mại 2005 quy định về mức phạt trong **hợp đồng xây dựng** hoặc các trường hợp đặc thù khác có thể có quy định riêng, giúp câu trả lời của Agent 2 có tính bao quát hơn.
+*   **Về cách trình bày:**
+    *   Agent 1 và 2 tập trung vào việc hướng dẫn người dùng tự đánh giá thông qua các gạch đầu dòng.
+    *   Agent 3 có ưu thế hơn khi **trích dẫn nguyên văn** các điều khoản luật, giúp người dùng có căn cứ pháp lý trực tiếp và tin cậy hơn.
+
+### 2. Kết luận cuối cùng
+Khái niệm ""công bằng"" trong hợp đồng không được luật định cụ thể, nhưng được đảm bảo thông qua việc tuân thủ các nguyên tắc tự nguyện và các giới hạn pháp lý bắt buộc. Để đánh giá hợp đồng của bạn có công bằng và hợp pháp hay không, bạn cần kiểm tra 3 trụ cột sau:
+
+1.  **Tính hợp pháp về hình thức:** Nếu hợp đồng thuộc loại bắt buộc phải công chứng, chứng thực hoặc đăng ký theo luật định mà không thực hiện, hợp đồng có thể bị tuyên vô hiệu (Điều 119 BLDS 2015).
+2.  **Giới hạn mức phạt vi phạm:** Trong hoạt động thương mại, mức phạt vi phạm không được vượt quá **8%** giá trị phần nghĩa vụ hợp đồng bị vi phạm (Điều 301 Luật Thương mại 2005). Nếu hợp đồng quy định cao hơn, phần vượt quá sẽ không có hiệu lực pháp luật (trừ một số trường hợp đặc thù như hợp đồng xây dựng theo quy định chuyên ngành).
+3.  **Sự cân bằng trong rủi ro:** Một hợp đồng công bằng phải quy định rõ các trường hợp miễn trách nhiệm cho các bên khi gặp sự kiện bất khả kháng, lỗi từ phía đối tác hoặc quyết định từ cơ quan nhà nước (Điều 294 Luật Thương mại 2005).
+
+**Lời khuyên:** Nếu hợp đồng của bạn có các điều khoản áp đặt nghĩa vụ quá nặng nề, mức phạt vượt quá 8% hoặc thiếu các điều khoản miễn trừ trách nhiệm cơ bản, đó là dấu hiệu của một hợp đồng **thiếu công bằng**. Bạn nên đàm phán lại các điều khoản này dựa trên các căn cứ pháp lý nêu trên để bảo vệ quyền lợi của mình.
+
+*Lưu ý: Nếu hợp đồng của bạn thuộc lĩnh vực đặc thù (như xây dựng, vận tải, hoặc hợp đồng mẫu với người tiêu dùng), các quy định về mức phạt và tính công bằng có thể có những ngoại lệ hoặc quy định khắt khe hơn.*",

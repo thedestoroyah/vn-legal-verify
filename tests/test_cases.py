@@ -171,3 +171,43 @@ def test_cli_freeze_refuses_overwrite_unless_forced(tmp_path):
 def test_render_md_shows_each_field_readably():
     md = render_md([make_case(id="c1", facts=("Dữ kiện một.", "Dữ kiện hai."), notes="ghi chú")])
     assert "## c1" in md and "1. Dữ kiện một.\n2. Dữ kiện hai." in md and "ghi chú" in md
+
+
+def _family_cases(n_parents=40, n_children=10):
+    parents = [make_case(id=f"p{i}", group="single_hop" if i % 2 else "multi_hop") for i in range(n_parents)]
+    children = [make_case(id=f"k{i}", group="insufficient", requires_abstention=True, gold_citations=(),
+                          source="fact_removal", parent_id=f"p{i}") for i in range(n_children)]
+    return parents + children
+
+
+def test_assign_split_keeps_parent_and_child_together():
+    for seed in range(20):
+        out = {c.id: c for c in assign_split(_family_cases(), n_dev=10, seed=seed)}
+        assert sum(c.split == "dev" for c in out.values()) == 10
+        assert all(c.split == out[c.parent_id].split for c in out.values() if c.parent_id)
+        assert any(c.split == "dev" for c in out.values() if c.parent_id)
+
+
+def test_assign_split_new_child_follows_parent_already_split():
+    parent = make_case(id="p", split="locked")
+    child = make_case(id="k", group="insufficient", requires_abstention=True, gold_citations=(),
+                      source="fact_removal", parent_id="p")
+    out = assign_split([parent, child, make_case(id="x")], n_dev=1)
+    assert [c.split for c in out] == ["locked", "locked", "dev"]
+
+
+def test_assign_split_siblings_follow_parent_into_dev():
+    cases = _family_cases(n_parents=20, n_children=4)
+    twin = make_case(id="k0b", group="insufficient", requires_abstention=True, gold_citations=(),
+                     source="fact_removal", parent_id="p0")
+    for seed in range(20):
+        out = {c.id: c for c in assign_split(cases + [twin], n_dev=6, seed=seed)}
+        assert all(c.split == out[c.parent_id].split for c in out.values() if c.parent_id)
+
+
+def test_validate_flags_child_split_different_from_parent(store):
+    parent = make_case(id="p", split="dev")
+    child = make_case(id="k", group="insufficient", requires_abstention=True, gold_citations=(),
+                      source="fact_removal", parent_id="p", split="locked")
+    assert any("case cha" in e for e in validate([parent, child], store))
+    assert not any("case cha" in e for e in validate([parent, replace(child, split="dev")], store))
