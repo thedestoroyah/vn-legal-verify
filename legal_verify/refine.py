@@ -73,7 +73,9 @@ def refine(llm, case, fields, chunks, store, max_revisions=2, hierarchy=None, se
                        "conflicts": [asdict(c) for c in conflicts]})
         special = [c.special_citation for c in conflicts]
         if seen is not None:
-            seen.add_ids([cid for c in claims for cid in c["citations"]] + special, store)
+            # chỉ tính Điều thật sự được gửi: mã trích dẫn phải còn dùng được, special_citation chỉ cần tồn tại
+            seen.add_ids([cid for c in claims for cid in c["citations"] if _usable(cid, store, case.event_date)]
+                         + special, store)
             seen.add_chunks(shown)
         if not (issues or conflicts or any(c.label != "supported" for c in checks)) or r == max_revisions:
             break
