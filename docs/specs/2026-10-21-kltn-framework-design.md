@@ -17,7 +17,7 @@ Demo `legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến độ. Nó 
 - Kiểm trích dẫn chỉ theo số Điều, không theo luật.
 - 20 case pilot do Gemini sinh và đã bị dùng để chỉnh prompt.
 
-**Thành công** với tác giả = trả lời được câu hỏi nghiên cứu với thực nghiệm công bằng. Đề cương là tài liệu do tác giả tự lập (không phải yêu cầu bắt buộc), dùng để định hướng và trình bày hướng đi với GVHD; nó không phải cam kết từng hạng mục, và cách làm cụ thể do tác giả quyết (cập nhật 05/11/2026). **Một kết quả trung thực trong đó B4 chỉ thắng ở vài chiều (ví dụ từ chối, xung đột luật) và ngang/thua B1 ở chiều khác vẫn là thành công.** GVHD đã đồng ý (29/10/2026): B4 có thể thua ở một số chiều; GVHD cũng đồng ý cách ánh xạ baseline.
+**Thành công** với tác giả = trả lời được câu hỏi nghiên cứu với thực nghiệm công bằng. Đề cương là tài liệu do tác giả tự lập (không phải yêu cầu bắt buộc), dùng để định hướng và trình bày hướng đi với GVHD; nó không phải cam kết từng hạng mục, và cách làm cụ thể do tác giả quyết (cập nhật 05/11/2026). **Một kết quả trung thực trong đó B4 chỉ thắng ở vài chiều (ví dụ từ chối, xung đột luật) và ngang/thua B1 ở chiều khác vẫn là thành công.** Việc B4 có thể thua ở một số chiều và cách ánh xạ baseline là quyết định của tác giả.
 
 ## 2. Mục tiêu, phi mục tiêu, phản mục tiêu
 
@@ -143,7 +143,7 @@ Chi tiết prompt, schema JSON, cách gộp nhãn NLI, giá trị k để builde
 - LTM sẽ có tỉ lệ case tự soạn cao nhất; ghi vào phần giới hạn.
 - Văn bản luật trích trong ALQAC phải đối chiếu với kho `vn-legal-qa` (cùng số hiệu, còn hiệu lực).
 
-**Quy trình kiểm định**: AI hỗ trợ soạn nháp → tác giả đối chiếu từng case với văn bản gốc qua `get_article` → gán căn cứ và kết luận → một người học/làm Luật (người quen của tác giả) kiểm độc lập mẫu ngẫu nhiên 20–30 case → báo cáo tỉ lệ đồng ý, ca lệch giải quyết bằng đối chiếu văn bản. Tác giả chịu trách nhiệm về bộ test; người kiểm được ghi là "kiểm tra độc lập một mẫu", ẩn danh hoặc nêu tên trong lời cảm ơn nếu họ đồng ý.
+**Quy trình kiểm định**: AI hỗ trợ soạn nháp → tác giả đối chiếu từng case với văn bản gốc qua `get_article` → gán căn cứ và kết luận → một người học/làm Luật (người quen của tác giả) kiểm độc lập mẫu ngẫu nhiên 20–30 case → báo cáo tỉ lệ đồng ý, ca lệch giải quyết bằng đối chiếu văn bản. Cập nhật 05/11/2026: tác giả báo người học Luật đã kiểm và đồng ý 80 case đầu; 22 case thiếu căn cứ sẽ kiểm sau khi tác giả duyệt. Tác giả chịu trách nhiệm về bộ test; người kiểm được ghi là "kiểm tra độc lập một mẫu", ẩn danh hoặc nêu tên trong lời cảm ơn nếu họ đồng ý.
 
 **Chia tập**: 20 case dev (dùng để chỉnh prompt, k, τ), ~80 case khoá — chỉ chạy một lần khi ra kết quả cuối. Đóng băng tập khoá trước khi chỉnh B4. 20 case pilot cũ không dùng. Case xoá dữ kiện luôn cùng tập với case cha, để tình huống đã thấy ở dev không xuất hiện lại ở tập khoá (`assign_split`, `validate`).
 
