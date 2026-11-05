@@ -114,6 +114,12 @@ CRITIC_RULES = (
     '{"claims": [{"text": str, "citations": [mã]}], "conclusion": str, "missing_facts": [str]}\n'
 )
 
+ROUND2_TASK = (
+    "Nhiệm vụ vòng này: đọc lập luận của các tác nhân khác, rồi giữ hoặc sửa lập trường của mình; "
+    "nếu sửa thì nêu rõ chỗ thay đổi trong nội dung lập trường, không thêm trường ngoài schema. "
+    "Mã do tác nhân khác trích chưa chắc nằm trong các đoạn trích của bạn."
+)
+
 # B4 ④: kiểm thứ bậc luật. Chỉ nêu quy tắc cấp văn bản, không nêu cặp Điều cụ thể nào.
 ROLES["hierarchy"] = "Bạn là người kiểm tra thứ bậc áp dụng giữa luật chung và luật chuyên ngành."
 
