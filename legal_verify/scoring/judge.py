@@ -9,6 +9,8 @@ from legal_verify.qa_bridge import article_key, cited_ids
 
 LABELS = ("supported", "contradicted", "not_enough")
 _EDGE = " \t\n\"“”'‘’.,;:"
+# Ngưỡng độ dài tối thiểu (sau normalize) của câu trích; tác giả chốt sau khi xem `agreement report`. 0 = không giới hạn.
+MIN_QUOTE_CHARS = 0
 
 
 @dataclass(frozen=True)
@@ -43,13 +45,13 @@ def _articles_block(ids, store):
 
 
 def _quote_ok(quote, source, case, store, sent):
-    """Câu trích khác rỗng và là chuỗi con (sau chuẩn hoá) của nguồn; nguồn Điều phải nằm trong các Điều đã gửi."""
+    """Câu trích đủ dài (>= MIN_QUOTE_CHARS) và là chuỗi con (sau chuẩn hoá) của nguồn; nguồn Điều phải nằm trong các Điều đã gửi."""
     if source == "facts":
         haystack = case_prompt(case)
     else:
         haystack = store.article_text(source) if article_key(source) in sent else None
     q = normalize(quote)
-    return bool(q) and haystack is not None and q in normalize(haystack)
+    return bool(q) and len(q) >= MIN_QUOTE_CHARS and haystack is not None and q in normalize(haystack)
 
 
 def _verdict(raw, case, store, sent):

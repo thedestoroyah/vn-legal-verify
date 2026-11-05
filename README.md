@@ -19,3 +19,16 @@ cp .env.example .env    # điền LLM_API_KEY, JUDGE_API_KEY
 set -x PY "/home/thedestoroyah/0. Ton_Duc_Thang_University/HK7/IT_Project/vn-legal-qa/.venv/bin/python"
 $PY -m pytest
 ```
+
+## Chạy thực nghiệm
+
+Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`.
+
+```fish
+$PY -m legal_verify.run --config b4 --split dev --tag <tag> --tau 0.7     # đổi prompt, mã pipeline, --k hoặc --tau thì dùng --tag mới
+$PY -m legal_verify.score --split dev --tag <tag> --configs b0,b1,b1plus,b2,b3,b4
+$PY -m legal_verify.tau derive --tag <tag> --config b4 --taus 0,0.5,0.6,0.7,0.8,0.9,1
+$PY -m legal_verify.tau report --tag <tag> --config b4
+$PY -m legal_verify.agreement export --tag <tag> --configs b0,b1,b1plus,b2,b3,b4 --out data/agreement
+$PY -m legal_verify.agreement report --file data/agreement/claims.csv
+```

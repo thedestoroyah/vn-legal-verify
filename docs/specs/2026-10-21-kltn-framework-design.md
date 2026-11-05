@@ -44,7 +44,7 @@ Demo `archive/poc/legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến
 
 - **Hạn**: nộp 23/01/2027. DACNTT kết thúc cuối 11/2026; hai việc chạy song song, làm được tới đâu hay tới đó.
 - **Model chính**: `gemini-3.1-flash-lite`, temperature 0, cố định cho mọi cấu hình. Phát triển trên free tier (15 RPM, ~500 RPD đo được ở DACNTT); có thể chuyển sang paid tier cùng model. Nếu đổi model thì chạy lại toàn bộ cấu hình, không trộn kết quả hai model.
-- **Chạy tập khoá bằng Gemini Batch API** (giảm 50% giá, không bị giới hạn 15 RPM). Phát triển trên dev dùng API thường/free tier. **[quyết định của Claude]**
+- **Chạy tập khoá bằng API thường trên tài khoản đã bật thanh toán** (tác giả quyết 06/11/2026, thay cho Batch API trong bản đầu). Lý do: ước tính chênh lệch chi phí dưới 2 USD, không đáng viết bộ chạy batch nhiều vòng; free tier bị Google dùng để cải thiện sản phẩm nên không dùng cho tập khoá. Phát triển trên dev dùng free tier.
 - **Model giám khảo** (chấm NLI Tầng 2 và chấm suy luận Tầng 3): **DeepSeek V4.1 Flash (`DeepSeek-V4.1-Flash-1017`)** — khác họ với model chính để giảm thiên vị tự chấm (lựa chọn của tác giả). Endpoint `deepseek-flash` là tên chung, nhà cung cấp có thể đổi phiên bản phía sau → ghi lại phiên bản thực tế trong mọi log, và chạy hết phần chấm trong cùng một phiên bản. Giờ cao điểm DeepSeek giá gấp đôi → ưu tiên chạy chấm ngoài giờ cao điểm. Ước tính một lần chạy chính (sinh + chấm) ~$15–30.
 - **GPU**: RTX 3050 4GB laptop — chỉ dùng cho embedding (BGE-M3), reranker. Không chạy LLM sinh local.
 - **Ngân sách gọi API**: một lần chạy chính ~9.000 lượt (6 cấu hình + 4 ablation + chấm), chưa tính chạy thử trên dev; mọi lượt gọi phải cache theo khoá xác định và chạy tiếp được từ chỗ dừng. Ablation chạy trên toàn bộ tập khoá.
@@ -88,6 +88,8 @@ Cách KLTN gọi vào `vn-legal-qa` (cài editable, thêm vào `sys.path`, hay c
 
 Ablation: B4 bỏ lần lượt ②, ③⑤, ④, ⑥.
 
+Cột "~lượt LLM/case" là ước lượng ban đầu. Đo thực tế trên 20 case dev (tag `dev-v2`, commit `b1f77f4`, tính cả lượt trúng cache): B0 1,05; B1 1; B1+ 3; B2 10 (3 viết truy vấn + 6 tác nhân + 1 tổng hợp); B3 1,8 (1–2, không case nào cần sửa); B4 13 (11–19).
+
 B1+ được thêm (so với đề cương) vì H2 so sánh kiểm chứng bằng tool với "tự phản chiếu nội tại" mà ma trận cũ không có cấu hình nào đại diện, và để đáp ứng góp ý GVHD 23/8/2026 ("chạy từng baseline Self-RAG, CRAG, CRITIC, Multi-Agent").
 
 **Ràng buộc chung cho mọi cấu hình**
@@ -123,12 +125,15 @@ B1+ được thêm (so với đề cương) vì H2 so sánh kiểm chứng bằn
 - F_claim = tỉ lệ mệnh đề được hỗ trợ.
 - **Trả lời** khi F_claim ≥ τ, không còn xung đột thứ bậc chưa giải quyết, và Agent Phản biện không còn chỉ ra dữ kiện quyết định bị thiếu. Ngược lại → **từ chối** kèm lý do và hướng dẫn có điều kiện ("nếu … thì …").
 - τ chọn trên tập dev; báo cáo đường cong độ phủ–độ chính xác theo τ.
+- **τ = 0,7** (tác giả chốt trên tập dev `dev-v2`). Quy tắc chọn: `overall` cao nhất, hoà thì lấy τ nhỏ hơn, với `overall` = (số ca trả lời được đã trả lời đúng + số ca phải từ chối đã từ chối) / n. Trên dev, τ từ 0,7 đến 1,0 cho kết quả như nhau (`overall` 0,75) và đường cong chỉ đổi ở một case, nên giá trị này ít tín hiệu; khi báo cáo phải nêu rõ.
 
 Chi tiết prompt, schema JSON, cách gộp nhãn NLI, giá trị k để builder quyết định trong khuôn khổ trên.
 
 ## 6. Bộ test
 
 **Quy mô và phân bố**: ~100 case, 25 case mỗi luật (Dân sự, Doanh nghiệp, Thương mại, Lao động). Trong mỗi luật: một bước / nhiều bước / xung đột luật / thiếu căn cứ theo tỉ lệ 30/30/20/20.
+
+**Mở rộng 06/11/2026 (tác giả quyết)**: bộ test thành **150 case**, số case theo nhóm một bước / nhiều bước / xung đột / thiếu căn cứ là **30 / 40 / 40 / 40**, để nhóm xung đột và thiếu căn cứ đủ lớn cho kiểm định cặp. Theo luật: BLDS 29, BLLĐ 41, LDN 39, LTM 41. Xung đột dùng 22 cặp (thêm T7, T8, L5, L7, D3, D6; bỏ T5 vì không có đáp án chắc), mỗi cặp 1–3 tình huống, nên phân tích nhóm này phải gộp theo cặp. 48 case thêm được soạn theo đúng quy trình dưới đây, nháp do AI soạn ở ngữ cảnh riêng không được đọc kết quả chạy; tác giả duyệt và người học Luật kiểm, đồng ý cả 48 case. Nhật ký: `data/cases/changelog.md`.
 
 **Nhóm xung đột thuộc luật chuyên ngành** **[quyết định của Claude]**: mọi cặp xung đột là BLDS với một luật chuyên ngành, nên case xung đột được xếp vào lĩnh vực của luật chuyên ngành (~20 case chia cho LTM/LDN/BLLĐ). Lĩnh vực Dân sự không có case xung đột; 20% đó chuyển sang các nhóm còn lại của Dân sự. Nhóm xung đột gồm cả hai chiều: luật chuyên ngành có quy định riêng → áp dụng luật chuyên ngành; luật chuyên ngành im lặng → áp dụng BLDS (Điều 4 khoản 3 LTM). E4 = áp dụng sai chiều.
 
@@ -146,7 +151,7 @@ Chi tiết prompt, schema JSON, cách gộp nhãn NLI, giá trị k để builde
 
 **Quy trình kiểm định**: AI hỗ trợ soạn nháp → tác giả đối chiếu từng case với văn bản gốc qua `get_article` → gán căn cứ và kết luận → một người học/làm Luật (người quen của tác giả) kiểm độc lập mẫu ngẫu nhiên 20–30 case → báo cáo tỉ lệ đồng ý, ca lệch giải quyết bằng đối chiếu văn bản. Cập nhật 05/11/2026: các lượt rà soát pháp lý trước khi tác giả duyệt là do AI, không tính là kiểm độc lập. Người học Luật đọc và duyệt sau khi soạn xong toàn bộ data; tác giả báo người này đã kiểm và đồng ý 80 case đầu (`ds_sh_06` cần xem lại vì đã sửa). Tác giả chịu trách nhiệm về bộ test; người kiểm được ghi là "kiểm tra độc lập một mẫu", ẩn danh hoặc nêu tên trong lời cảm ơn nếu họ đồng ý.
 
-**Chia tập**: 20 case dev (dùng để chỉnh prompt, k, τ), ~80 case khoá — chỉ chạy một lần khi ra kết quả cuối. Đóng băng tập khoá trước khi chỉnh B4. 20 case pilot cũ không dùng. Case xoá dữ kiện luôn cùng tập với case cha, để tình huống đã thấy ở dev không xuất hiện lại ở tập khoá (`assign_split`, `validate`).
+**Chia tập**: 20 case dev (dùng để chỉnh prompt, k, τ), ~80 case khoá — chỉ chạy một lần khi ra kết quả cuối. Sau mở rộng 06/11/2026: **28 dev / 122 khoá**; 82 case khoá ban đầu đóng băng trước khi tác giả xem kết quả B2–B4 trên dev (commit `d64a5de`) và không đổi; đóng băng lại 122 case sau khi người học Luật kiểm xong. Đóng băng tập khoá trước khi chỉnh B4. 20 case pilot cũ không dùng. Case xoá dữ kiện luôn cùng tập với case cha, để tình huống đã thấy ở dev không xuất hiện lại ở tập khoá (`assign_split`, `validate`).
 
 **Người kiểm và thời điểm đóng băng** **[quyết định của Claude]**: bước kiểm mẫu của người học Luật là điều kiện trước khi đóng băng. Nếu phát hiện sai nhãn sau khi đóng băng: chỉ sửa nhãn (không sửa câu hỏi), ghi vào nhật ký thay đổi kèm lý do, chấm lại mọi cấu hình trên case đó; không chỉnh B4 theo case đó.
 

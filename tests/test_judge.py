@@ -107,3 +107,10 @@ def test_model_version_appends_fingerprint_when_server_echoes_alias():
     resp = SimpleNamespace(model="deepseek-flash", system_fingerprint="bc19ba97")
     llm = SimpleNamespace(model="deepseek-flash", client=SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **kw: resp))))
     assert model_version(llm) == "deepseek-flash@bc19ba97"
+
+
+def test_min_quote_chars_rejects_short_quotes(monkeypatch, store):
+    from legal_verify.scoring import judge
+    monkeypatch.setattr(judge, "MIN_QUOTE_CHARS", 10)
+    assert not judge._quote_ok("20%/năm", "BLDS2015_Dieu468", make_case(), store, frozenset({"BLDS2015_Dieu468"}))
+    assert judge._quote_ok("không được vượt quá 20%/năm", "BLDS2015_Dieu468", make_case(), store, frozenset({"BLDS2015_Dieu468"}))

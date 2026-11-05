@@ -96,7 +96,7 @@ Spec cần khoảng 20 case xung đột chia cho 3 luật, mỗi cặp cho 2–3
 
 ### T5. Bồi thường thiệt hại tinh thần do vi phạm hợp đồng
 
-- [ ] **Chọn**
+- [ ] **Chọn** (bỏ 06/11: không có đáp án chắc chắn, LTM 302 chỉ im lặng về thiệt hại tinh thần và BLDS 419 khoản 3 chỉ ghi "có thể")
 
 - **Chiều:** Riêng, áp dụng LTM.
 - **Chuyên ngành:** `LTM2005_Dieu302_Khoan2`, trích: «Giá trị bồi thường thiệt hại bao gồm giá trị tổn thất thực tế, trực tiếp mà bên bị vi phạm phải chịu do bên vi phạm gây ra và khoản lợi trực tiếp»
@@ -116,7 +116,7 @@ Spec cần khoảng 20 case xung đột chia cho 3 luật, mỗi cặp cho 2–3
 
 ### T7. Doanh nghiệp vay tiền doanh nghiệp
 
-- [ ] **Chọn**
+- [X] **Chọn**
 
 - **Chiều:** Về BLDS.
 - **Chuyên ngành:** `LTM2005_Dieu4_Khoan3` (như trên).
@@ -126,7 +126,7 @@ Spec cần khoảng 20 case xung đột chia cho 3 luật, mỗi cặp cho 2–3
 
 ### T8. Thương nhân cử nhân viên của mình làm đại diện
 
-- [ ] **Chọn**
+- [X] **Chọn**
 
 - **Chiều:** Về BLDS, vì LTM dẫn chiếu thẳng sang BLDS.
 - **Chuyên ngành:** `LTM2005_Dieu141_Khoan2`, trích: «Trong trường hợp thương nhân cử người của mình để làm đại diện cho mình thì áp dụng quy định của Bộ luật dân sự»
@@ -178,7 +178,7 @@ Spec cần khoảng 20 case xung đột chia cho 3 luật, mỗi cặp cho 2–3
 
 ### L5. Trả lương chậm do bất khả kháng
 
-- [ ] **Chọn**
+- [X] **Chọn**
 
 - **Chiều:** Riêng, áp dụng BLLĐ.
 - **Chuyên ngành:** `BLLD2019_Dieu97_Khoan4`, trích: «nếu trả lương chậm từ 15 ngày trở lên thì người sử dụng lao động phải đền bù cho người lao động một khoản tiền ít nhất bằng số tiền lãi của số tiền trả chậm»
@@ -198,7 +198,7 @@ Spec cần khoảng 20 case xung đột chia cho 3 luật, mỗi cặp cho 2–3
 
 ### L7. Tính lãi trên tiền tạm ứng lương
 
-- [ ] **Chọn**
+- [X] **Chọn**
 
 - **Chiều:** Riêng, áp dụng BLLĐ.
 - **Chuyên ngành:** `BLLD2019_Dieu101_Khoan1`, trích: «Người lao động được tạm ứng tiền lương theo điều kiện do hai bên thỏa thuận và không bị tính lãi»
@@ -251,7 +251,7 @@ Spec cần khoảng 20 case xung đột chia cho 3 luật, mỗi cặp cho 2–3
 
 ### D3. Giao dịch giữa công ty với người có liên quan
 
-- [ ] **Chọn**
+- [X] **Chọn**
 
 - **Chiều:** Riêng, áp dụng LDN.
 - **Chuyên ngành:** `LDN2020_Dieu167_Khoan1`, trích: «Đại hội đồng cổ đông hoặc Hội đồng quản trị chấp thuận hợp đồng, giao dịch giữa công ty với người có liên quan sau đây»
@@ -281,7 +281,7 @@ Spec cần khoảng 20 case xung đột chia cho 3 luật, mỗi cặp cho 2–3
 
 ### D6. Thành viên công ty TNHH bị tuyên bố mất tích
 
-- [ ] **Chọn**
+- [X] **Chọn**
 
 - **Chiều:** Về BLDS.
 - **Chuyên ngành:** `LDN2020_Dieu53_Khoan2`, trích: «quyền và nghĩa vụ của thành viên được thực hiện thông qua người quản lý tài sản của thành viên đó theo quy định của pháp luật về dân sự»

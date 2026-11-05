@@ -329,3 +329,30 @@ def test_score_answer_handles_empty_gold_on_fact_removal_case(tmp_path, store):
     case = make_case(group="insufficient", requires_abstention=True, gold_citations=())
     row = score_answer(case, make_answer(), store, make_llm(tmp_path), 5)
     assert row["error_type"] == "E5" and row["retrieval_recall"] is None and row["citation"]["recall"] is None
+
+
+def test_score_accepts_derived_config_directory(cli):
+    cases_file, out, _, tmp = cli
+    derived = tmp / "results" / "dev" / "b4_tau0.60"
+    derived.mkdir()
+    (derived / "answers.jsonl").write_text((out / "answers.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+    assert run_cli(cases_file, "--configs", "b4_tau0.60") == 0
+    assert json.loads((derived / "summary.json").read_text())["n"] == 2
+
+
+@pytest.mark.parametrize("current_labels, expected", [("A", 1.0), ("B", 0.0)])
+def test_summary_uses_row_matching_current_labels_after_revert(tmp_path, current_labels, expected):
+    rows = [score_row(case_id="d1", labels_fingerprint="A", reasoning_correct=True),
+            score_row(case_id="d1", labels_fingerprint="B", reasoning_correct=False)]
+    (tmp_path / "scores.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    score._write_summary(tmp_path, [], "judge", "sha", labels={"d1": current_labels})
+    assert json.loads((tmp_path / "summary.json").read_text(encoding="utf-8"))["reasoning_accuracy"] == expected
+
+
+@pytest.mark.parametrize("shas, warned", [(("aaa1111", "bbb2222"), True), (("aaa1111", None), True),
+                                          (("aaa1111", "aaa1111"), False), ((None, None), False)])
+def test_cli_warns_when_answers_mix_git_shas(cli, capsys, shas, warned):
+    cases_file, out, _, _ = cli
+    _write_answers(out, **{i: {"git_sha": s} if s else {} for i, s in zip(("d1", "d2"), shas)})
+    assert run_cli(cases_file, "--configs", "b0") == 0
+    assert ("lẫn nhiều git_sha" in capsys.readouterr().err) is warned

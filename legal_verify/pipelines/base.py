@@ -58,14 +58,20 @@ def case_prompt(case):
     return f"Câu hỏi: {case.question}\nDữ kiện:\n{facts}\nNgày xảy ra sự việc: {case.event_date or 'không rõ'}"
 
 
+def clean_citation(cid):
+    """Bỏ khoảng trắng và ngoặc vuông hai đầu mã do LLM trả: quy tắc trích dẫn yêu cầu ngoặc nên mô hình để cả ngoặc vào JSON."""
+    return cid.strip(" []")
+
+
 def parse_final(raw):
     """Đọc JSON đầu ra cuối của LLM thành (claims, conclusion, abstained, abstain_reason).
 
     Thiếu khoá thì dùng rỗng/False. Claim có `text` không phải chuỗi không rỗng bị bỏ;
-    `citations` chỉ giữ phần tử là chuỗi (không phải list thì coi là rỗng); `abstain` không phải bool thì False.
+    `citations` chỉ giữ phần tử là chuỗi, đã qua `clean_citation`, bỏ mã rỗng (không phải list thì coi là rỗng);
+    `abstain` không phải bool thì False.
     """
     claims = tuple(
-        {"text": c["text"], "citations": [x for x in c["citations"] if isinstance(x, str)]
+        {"text": c["text"], "citations": [clean_citation(x) for x in c["citations"] if isinstance(x, str) and clean_citation(x)]
          if isinstance(c.get("citations"), list) else []}
         for c in (raw.get("claims") if isinstance(raw.get("claims"), list) else [])
         if isinstance(c, dict) and isinstance(c.get("text"), str) and c["text"]
