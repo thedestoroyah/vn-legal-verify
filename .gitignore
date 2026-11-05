@@ -5,3 +5,4 @@ __pycache__/
 data/seeds/
 results/
 *.view.md
+docs/HANDOFF.md

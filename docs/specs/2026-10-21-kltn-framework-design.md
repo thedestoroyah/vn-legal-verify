@@ -2,7 +2,7 @@
 
 Ngày: 2026-10-21 · Tác giả: Phạm Huỳnh Quốc Đạt (52300098) · Hạn nộp: 23/01/2027
 
-Tài liệu này đủ để lập kế hoạch triển khai mà không cần hỏi lại. Nguồn gốc quyết định: đề cương `Đề cương KLTN.md`, demo `legal_reasoning_benchmark/`, dự án DACNTT `../IT_Project/vn-legal-qa`, và buổi brainstorm ngày 21/10/2026. Mục nào ghi **[quyết định của Claude]** là lựa chọn của trợ lý, chưa được tác giả nêu trực tiếp, tác giả có thể bác.
+Tài liệu này đủ để lập kế hoạch triển khai mà không cần hỏi lại. Nguồn gốc quyết định: đề cương `docs/background/Đề cương KLTN.md`, demo `archive/poc/legal_reasoning_benchmark/`, dự án DACNTT `../IT_Project/vn-legal-qa`, và buổi brainstorm ngày 21/10/2026. Mục nào ghi **[quyết định của Claude]** là lựa chọn của trợ lý, chưa được tác giả nêu trực tiếp, tác giả có thể bác.
 
 ---
 
@@ -10,7 +10,7 @@ Tài liệu này đủ để lập kế hoạch triển khai mà không cần h�
 
 KLTN trả lời câu hỏi: **trích dẫn đúng điều luật có đảm bảo suy luận pháp lý đúng không, và một khung tự kiểm chứng đa tác nhân (tranh luận + kiểm chứng bằng kho luật + kiểm thứ bậc luật + từ chối an toàn) giảm được lỗi nào mà RAG thường bỏ sót?** (MRQ, RQ1–RQ4, H1–H4 trong đề cương mục 6.)
 
-Demo `legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến độ. Nó có những vấn đề khiến kết quả không dùng được cho khoá luận:
+Demo `archive/poc/legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến độ. Nó có những vấn đề khiến kết quả không dùng được cho khoá luận:
 - B4 chỉ gọi LLM 2 lần; "tranh luận" là một prompt; không có tách mệnh đề, NLI hay vòng sửa (`max_revision_steps` không được dùng).
 - B4 lọc trích dẫn theo whitelist trước khi chấm, các baseline khác không lọc → Precision 100% là do cách đo.
 - Prompt cổng quyết định nhắc gần nguyên văn các ca nhóm D (hồi tố, "hợp đồng có công bằng không") → rò rỉ bộ test.
@@ -55,11 +55,12 @@ Demo `legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến độ. Nó 
 
 ```
 Graduation_Thesis/
-  vn-legal-verify/       ← mã mới của KLTN (đặt tên song song với vn-legal-qa của DACNTT)
-  docs/specs/            ← tài liệu này
-  ALQAC/                 ← dữ liệu tải tay, không đưa vào git
-  legal_reasoning_benchmark/  ← demo cũ, giữ nguyên làm tư liệu
-../IT_Project/vn-legal-qa     ← DACNTT, dùng như thư viện, KLTN KHÔNG sửa repo này
+  vn-legal-verify/              ← repo của KLTN (đặt tên song song với vn-legal-qa của DACNTT)
+    docs/specs/                 ← tài liệu này
+    docs/background/            ← đề cương, template của Khoa, tư liệu
+    archive/poc/                ← demo cũ, giữ làm tư liệu (pilot cũ ở archive/pilot/)
+  ALQAC/                        ← dữ liệu tải tay, không đưa vào git
+../IT_Project/vn-legal-qa       ← DACNTT, dùng như thư viện, KLTN KHÔNG sửa repo này
 ```
 
 **Kế thừa từ `vn-legal-qa`** (đã có, đã test):
@@ -143,7 +144,7 @@ Chi tiết prompt, schema JSON, cách gộp nhãn NLI, giá trị k để builde
 - LTM sẽ có tỉ lệ case tự soạn cao nhất; ghi vào phần giới hạn.
 - Văn bản luật trích trong ALQAC phải đối chiếu với kho `vn-legal-qa` (cùng số hiệu, còn hiệu lực).
 
-**Quy trình kiểm định**: AI hỗ trợ soạn nháp → tác giả đối chiếu từng case với văn bản gốc qua `get_article` → gán căn cứ và kết luận → một người học/làm Luật (người quen của tác giả) kiểm độc lập mẫu ngẫu nhiên 20–30 case → báo cáo tỉ lệ đồng ý, ca lệch giải quyết bằng đối chiếu văn bản. Cập nhật 05/11/2026: tác giả báo người học Luật đã kiểm và đồng ý 80 case đầu; 22 case thiếu căn cứ sẽ kiểm sau khi tác giả duyệt. Tác giả chịu trách nhiệm về bộ test; người kiểm được ghi là "kiểm tra độc lập một mẫu", ẩn danh hoặc nêu tên trong lời cảm ơn nếu họ đồng ý.
+**Quy trình kiểm định**: AI hỗ trợ soạn nháp → tác giả đối chiếu từng case với văn bản gốc qua `get_article` → gán căn cứ và kết luận → một người học/làm Luật (người quen của tác giả) kiểm độc lập mẫu ngẫu nhiên 20–30 case → báo cáo tỉ lệ đồng ý, ca lệch giải quyết bằng đối chiếu văn bản. Cập nhật 05/11/2026: các lượt rà soát pháp lý trước khi tác giả duyệt là do AI, không tính là kiểm độc lập. Người học Luật đọc và duyệt sau khi soạn xong toàn bộ data; tác giả báo người này đã kiểm và đồng ý 80 case đầu (`ds_sh_06` cần xem lại vì đã sửa). Tác giả chịu trách nhiệm về bộ test; người kiểm được ghi là "kiểm tra độc lập một mẫu", ẩn danh hoặc nêu tên trong lời cảm ơn nếu họ đồng ý.
 
 **Chia tập**: 20 case dev (dùng để chỉnh prompt, k, τ), ~80 case khoá — chỉ chạy một lần khi ra kết quả cuối. Đóng băng tập khoá trước khi chỉnh B4. 20 case pilot cũ không dùng. Case xoá dữ kiện luôn cùng tập với case cha, để tình huống đã thấy ở dev không xuất hiện lại ở tập khoá (`assign_split`, `validate`).
 
