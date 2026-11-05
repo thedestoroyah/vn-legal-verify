@@ -2,9 +2,10 @@
 from legal_verify.pipelines.b0_direct import DirectPipeline
 from legal_verify.pipelines.b1_rag import NaiveRagPipeline
 from legal_verify.pipelines.b1plus_reflect import SelfReflectPipeline
+from legal_verify.pipelines.b2_debate import DebatePipeline
 from legal_verify.pipelines.b3_tools import ToolVerifyPipeline
 
-CONFIGS = {"b0": DirectPipeline, "b1": NaiveRagPipeline, "b1plus": SelfReflectPipeline, "b3": ToolVerifyPipeline}
+CONFIGS = {"b0": DirectPipeline, "b1": NaiveRagPipeline, "b1plus": SelfReflectPipeline, "b2": DebatePipeline, "b3": ToolVerifyPipeline}
 NEEDS_STORE = frozenset({"b3"})  # cấu hình cần ArticleStore để kiểm chứng bằng công cụ
 
 

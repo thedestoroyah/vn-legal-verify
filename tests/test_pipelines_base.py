@@ -68,7 +68,17 @@ def test_base_rules_shared_content():
 
 
 def test_build_pipeline_registry():
-    assert set(CONFIGS) == {"b0", "b1", "b1plus", "b3"}
+    assert set(CONFIGS) == {"b0", "b1", "b1plus", "b2", "b3"}
     assert build_pipeline("b0", llm=None, retriever=object(), k=9).name == "b0"
     with pytest.raises(ValueError):
         build_pipeline("zzz", llm=None)
+
+
+def test_base_rules_bytes_are_frozen_for_cache_keys():
+    import hashlib
+    assert hashlib.sha256(BASE_RULES.encode()).hexdigest() == "f7754f964aad391192d5ba0b21ce51114485dda647efecf0ca6090046f6adab9"
+
+
+def test_no_role_sentence_is_prefix_of_another():
+    roles = list(ROLES.values())
+    assert not [(a, b) for a in roles for b in roles if a != b and b.startswith(a)]
