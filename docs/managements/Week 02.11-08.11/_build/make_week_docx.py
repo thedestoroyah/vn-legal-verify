@@ -59,10 +59,11 @@ def chapter1(w):
     w.table(["Biến thể", "Bắt được câu sai", "Báo nhầm câu đúng"], REPLAY, [7, 2.5, 2.5], center_cols=(1, 2))
     w.para("Thử thêm prompt tách mệnh đề của giám khảo trên Gemini: bắt được 1/4 câu sai có chấm mệnh đề, trong khi DeepSeek với cùng prompt bắt 3/4 (lưu ý nhãn đúng/sai cũng do DeepSeek chấm nên "
            "so sánh này không độc lập hẳn). Như vậy hạn chế chủ yếu nằm ở việc model tự kiểm đầu ra của chính nó, không phải ở câu chữ prompt.")
-    w.para("Tác giả chọn giữ Gemini và dùng prompt mới, đồng thời sửa một đợt các nguyên nhân khiến B4 từ chối nhầm (commit a74b8a9). Chạy thử trên 8 case ở τ = 0, chưa chấm giám khảo:")
+    w.para("Tác giả chọn giữ Gemini và dùng prompt mới, đồng thời sửa một đợt các nguyên nhân khiến B4 từ chối nhầm (commit a74b8a9). Chạy thử trên 8 case (4 case từ chối nhầm và 4 case thiếu căn cứ):")
     w.caption(1, "Chạy thử B4 sau khi chỉnh trên 8 case dev")
     w.table(["Case", "Trước khi chỉnh", "Sau khi chỉnh"], SMOKE_V3, [3.6, 2.4, 6])
-    w.para("Đây mới là kết quả chạy thử. Kết quả chính thức sẽ có sau lượt chạy dev-v3 trên 28 case.")
+    w.para("Tính riêng 8 case này ở τ = 0,7, B4 được thêm ld_mh_06 nhưng mất tm_in_04 (từ chối đúng từ 4/4 xuống 3/4), nên chưa tăng; 12 case còn lại chưa chạy. "
+           "Đây mới là kết quả chạy thử, chưa chấm giám khảo. Kết quả chính thức sẽ có sau lượt chạy dev-v3 trên 28 case.")
     w.h2("Các quyết định của tác giả trong tuần")
     for d in DECISIONS:
         w.bullet(d)
@@ -87,7 +88,7 @@ def chapter2(w):
     w.h2("Tự đánh giá")
     w.bullet("bộ test đã đủ, đã được người học Luật kiểm và đóng băng từ 06/11 (hạn 30/11), lại mở rộng từ khoảng 100 lên 150 case; B2, B3, B4 đã cài xong và chạy dev, sớm khoảng 3–4 tuần.",
              "Vượt tiến độ: ")
-    w.bullet("bộ kiểm chứng ③ gần như chưa có tác dụng và B4 từ chối nhầm nhiều; chưa chạy 28 case và 4 ablation trên dev; tác giả chưa chấm tay 50 cặp NLI và 30 câu trả lời; "
+    w.bullet("bộ kiểm chứng ③ gần như chưa có tác dụng và B4 từ chối nhầm nhiều, lần chỉnh đầu chưa làm tăng kết quả trên 8 case chạy thử; chưa chạy 28 case và 4 ablation trên dev; tác giả chưa chấm tay 50 cặp NLI và 30 câu trả lời; "
              "Chương 2 mới là bản nháp.", "Còn mở: ")
     w.bullet("thời gian dư của tháng 11 dành cho việc chỉnh trên dev và đo độ khớp giám khảo, rồi đưa lần chạy tập khoá lên cuối tháng 11. Hạn nộp 23/01/2027 giữ nguyên.", "Điều chỉnh: ")
     w.bullet("buổi báo cáo 30/10 không diễn ra; tác giả đã nộp file để Thầy đọc.", "Liên lạc GVHD: ")

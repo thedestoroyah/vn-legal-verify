@@ -260,13 +260,13 @@ const st = (t, kind) => ({ text: t, options: { bold: true, color: STATUS[kind][0
     "Phản biện chỉ nêu sự việc, không nêu quy định pháp luật",
     "④ không báo xung đột khi Điều không áp dụng được hoặc dẫn chiếu sang BLDS",
   ], 12.5), { x: 8.2, y: 2.08, w: 4.3, h: 2.15, fontFace: FONT, valign: "top", margin: 0.05, isTextBox: true });
-  text(s, "Chạy thử 8 case, τ = 0, chưa chấm", 8.2, 4.2, 4.3, 0.36, { size: 13, bold: true, color: C.amber });
+  text(s, "Chạy thử 8 case, chưa chấm", 8.2, 4.2, 4.3, 0.36, { size: 13, bold: true, color: C.amber });
   s.addText(bullets([
     "ld_mh_06 hết từ chối nhầm; ds_mh_03 trả lời nhưng F_claim 0,33",
     "cf_D5_2, cf_L8_1 vẫn bị phản biện chặn",
-    "3/4 case thiếu căn cứ vẫn từ chối đúng",
+    "tm_in_04 tụt: F_claim 0,67 → 1,0, ở τ = 0,7 không còn bị chặn (từ chối đúng 4/4 → 3/4)",
   ], 12), { x: 8.2, y: 4.55, w: 4.3, h: 2.15, fontFace: FONT, valign: "top", margin: 0.05, isTextBox: true });
-  s.addNotes("Vì B3 trùng hệt B1, em phát lại riêng bước kiểm chứng trên 16 câu của B3, gồm 6 câu sai và 10 câu đúng. Em phát hiện các mệnh đề được kiểm phần lớn là câu chép lại luật nên đúng thật, còn lỗi nằm ở phần áp dụng vào tình huống. Nhưng đưa thêm kết luận vào bước kiểm chứng cũng không bắt được thêm câu sai nào, mà còn báo nhầm nhiều hơn. Em thử dùng prompt tách mệnh đề của giám khảo trên Gemini thì chỉ bắt 1 trên 4 câu sai, còn DeepSeek với cùng prompt bắt 3 trên 4, tuy nhãn đúng sai cũng do DeepSeek chấm nên so sánh này không độc lập hẳn. Vì vậy em nhận định hạn chế chủ yếu là do model tự kiểm đầu ra của chính nó. Em quyết định giữ Gemini, dùng prompt mới không báo nhầm, và không dùng DeepSeek cho bước này vì đó là model giám khảo. Em cũng sửa một đợt các nguyên nhân khiến B4 từ chối nhầm; chạy thử trên 8 case cho thấy mới khắc phục được một phần. Kết quả chính thức sẽ có sau lượt chạy 28 case.");
+  s.addNotes("Vì B3 trùng hệt B1, em phát lại riêng bước kiểm chứng trên 16 câu của B3, gồm 6 câu sai và 10 câu đúng. Em phát hiện các mệnh đề được kiểm phần lớn là câu chép lại luật nên đúng thật, còn lỗi nằm ở phần áp dụng vào tình huống. Nhưng đưa thêm kết luận vào bước kiểm chứng cũng không bắt được thêm câu sai nào, mà còn báo nhầm nhiều hơn. Em thử dùng prompt tách mệnh đề của giám khảo trên Gemini thì chỉ bắt 1 trên 4 câu sai, còn DeepSeek với cùng prompt bắt 3 trên 4, tuy nhãn đúng sai cũng do DeepSeek chấm nên so sánh này không độc lập hẳn. Vì vậy em nhận định hạn chế chủ yếu là do model tự kiểm đầu ra của chính nó. Em quyết định giữ Gemini, dùng prompt mới không báo nhầm, và không dùng DeepSeek cho bước này vì đó là model giám khảo. Em cũng sửa một đợt các nguyên nhân khiến B4 từ chối nhầm; chạy thử trên 8 case cho thấy mới khắc phục được một phần, đồng thời case tm_in_04 không còn bị chặn ở tau 0,7, nên riêng 8 case này kết quả B4 chưa tăng. Kết quả chính thức sẽ có sau lượt chạy 28 case.");
 }
 
 // ---------- 7. Tiến độ ----------
@@ -314,7 +314,7 @@ const st = (t, kind) => ({ text: t, options: { bold: true, color: STATUS[kind][0
     ["Giai đoạn 1", "đến 02/12/2026", "Chốt trên dev, chạy tập khoá", [
       "✓ Bộ test 150 case, đã đóng băng", "✓ Cài B2, B3, B4, 4 ablation",
       "Tuần 14: 6 cấu hình trên 28 case dev; 4 ablation", "Tuần 15: chấm tay; chốt τ; hợp nhất Kế hoạch 2",
-      "Tuần 16: hoàn thiện Chương 2; bật thanh toán", "★ Tuần 17: chạy tập khoá 10 cấu hình × 122 case"]],
+      "Tuần 16: hoàn thiện Chương 2; bật thanh toán, nạp DeepSeek", "★ Tuần 17: chạy tập khoá 10 cấu hình × 122 case"]],
     ["Giai đoạn 2", "03/12 – 30/12/2026", "Phân tích kết quả", [
       "Tuần 18: hoàn tất chấm điểm tập khoá", "Tuần 19: phân tích lỗi E1–E5, thống kê, biểu đồ",
       "Tuần 20–21: dự phòng; viết Chương 3 và phần kết quả Chương 4"]],
@@ -332,7 +332,7 @@ const st = (t, kind) => ({ text: t, options: { bold: true, color: STATUS[kind][0
       : t.startsWith("✓") ? [{ text: t, color: C.green, bold: true }] : t);
     s.addText(bullets(runs, i === 0 ? 13 : 14), { x: x + 0.12, y: 2.95, w: 3.6, h: 3.7, fontFace: FONT, valign: "top", margin: 0.05, isTextBox: true });
   });
-  s.addNotes("Kế hoạch từ nay đến hạn nộp vẫn chia ba giai đoạn, nhưng các tuần 14 đến 21 được điều chỉnh vì phần đầu đã xong sớm. Giai đoạn 1: tuần 14 chạy 6 cấu hình trên đủ 28 case dev và 4 ablation; tuần 15 em chấm tay để đo độ khớp giám khảo, chốt tau, rà soát và hợp nhất Kế hoạch 2; tuần 16 hoàn thiện Chương 2 và bật thanh toán; tuần 17 chạy tập khoá một lần, 10 cấu hình trên 122 case. Giai đoạn 2 trong tháng 12: hoàn tất chấm điểm, phân tích lỗi E1 đến E5, kiểm định thống kê, và có hai tuần dự phòng. Giai đoạn 3 giữ nguyên: viết các chương, xin Thầy góp ý, kiểm tra Turnitin và nộp trước 23 giờ 59 ngày 23/01/2027.");
+  s.addNotes("Kế hoạch từ nay đến hạn nộp vẫn chia ba giai đoạn, nhưng các tuần 14 đến 21 được điều chỉnh vì phần đầu đã xong sớm. Giai đoạn 1: tuần 14 chạy 6 cấu hình trên đủ 28 case dev và 4 ablation; tuần 15 em chấm tay để đo độ khớp giám khảo, chốt tau, rà soát và hợp nhất Kế hoạch 2; tuần 16 hoàn thiện Chương 2, bật thanh toán Gemini và nạp thêm DeepSeek; tuần 17 chạy tập khoá một lần, 10 cấu hình trên 122 case. Giai đoạn 2 trong tháng 12: hoàn tất chấm điểm, phân tích lỗi E1 đến E5, kiểm định thống kê, và có hai tuần dự phòng. Giai đoạn 3 giữ nguyên: viết các chương, xin Thầy góp ý, kiểm tra Turnitin và nộp trước 23 giờ 59 ngày 23/01/2027.");
 }
 
 // ---------- 9. Rủi ro ----------
@@ -340,9 +340,9 @@ const st = (t, kind) => ({ text: t, options: { bold: true, color: STATUS[kind][0
   const s = contentSlide("Khó khăn, rủi ro và giải pháp", "Rủi ro chính chuyển từ bộ test sang hiệu quả của khung đề xuất");
   const risks = [
     ["Bộ kiểm chứng ③ yếu", "Chỉnh prompt, đo lại trên 28 case; không cải thiện thì báo cáo trung thực, phù hợp bài NLLP 2026"],
-    ["B4 từ chối nhầm 4/16 case", "Chỉnh một đợt; dùng 8 case dev mới kiểm tra khớp quá mức; mới khắc phục được một phần"],
+    ["B4 từ chối nhầm 4/16 case", "Chỉnh một đợt: mới khắc phục một phần và có một case tụt; dùng 8 case dev mới kiểm tra khớp quá mức"],
     ["Lỗi chỉ lộ trên dữ liệu thật", "Chạy thử với đầu ra thật trước khi chạy cả tập; test hồi quy dùng dạng thật"],
-    ["Quota và thời gian chấm", "Khoá chính chạm trần 500 lượt/ngày; có cache, khoá dự phòng; chấm ngoài giờ cao điểm, ước tính 10–15 giờ"],
+    ["Quota, chi phí và thời gian chấm", "Gemini có cache, khoá dự phòng; DeepSeek phải nạp thêm trước tập khoá (ước tính 5–9 USD); chấm ngoài giờ cao điểm, 10–15 giờ"],
     ["Kho chưa hợp nhất, không có Nghị định", "Giới hạn đã khoanh vùng: case đặt ngày trước sửa đổi, số liệu ghi trong dữ kiện; ghi vào khoá luận"],
     ["Xác nhận cuối kỳ 18–22/01", "Gửi bản thảo sớm, hẹn lịch với Thầy từ đầu tháng 1"],
   ];
@@ -354,7 +354,7 @@ const st = (t, kind) => ({ text: t, options: { bold: true, color: STATUS[kind][0
     text(s, r, x + 0.15, y + 0.05, 3.55, 0.85, { size: 14.5, bold: true, color: C.amber, valign: "middle" });
     text(s, g, x + 0.15, y + 1.05, 3.55, 1.3, { size: 13.5 });
   });
-  s.addNotes("Rủi ro chính giờ đã chuyển từ bộ test sang hiệu quả của khung đề xuất. Thứ nhất, bộ kiểm chứng còn yếu; em chỉnh prompt và đo lại trên 28 case, nếu không cải thiện thì báo cáo trung thực, phù hợp với nhận xét của bài NLLP 2026 rằng bước sửa cải thiện rất ít. Thứ hai, B4 từ chối nhầm nhiều; em chỉnh một đợt và dùng 8 case dev mới để kiểm tra có khớp quá mức không. Thứ ba, có những lỗi chỉ lộ trên dữ liệu thật, nên em luôn chạy thử trước. Thứ tư, quota và thời gian chấm: khoá chính đã chạm trần 500 lượt mỗi ngày, nhưng mọi lượt gọi đều được cache; chấm tập khoá ước tính 10 đến 15 giờ, chạy ngoài giờ cao điểm. Thứ năm, kho chưa hợp nhất sửa đổi và không có Nghị định, đây là giới hạn đã khoanh vùng và sẽ ghi vào khoá luận. Cuối cùng là lịch xác nhận cuối kỳ, em sẽ gửi bản thảo sớm.");
+  s.addNotes("Rủi ro chính giờ đã chuyển từ bộ test sang hiệu quả của khung đề xuất. Thứ nhất, bộ kiểm chứng còn yếu; em chỉnh prompt và đo lại trên 28 case, nếu không cải thiện thì báo cáo trung thực, phù hợp với nhận xét của bài NLLP 2026 rằng bước sửa cải thiện rất ít. Thứ hai, B4 từ chối nhầm nhiều; em chỉnh một đợt, mới khắc phục được một phần và có một case tụt, nên em dùng 8 case dev mới để kiểm tra có khớp quá mức không. Thứ ba, có những lỗi chỉ lộ trên dữ liệu thật, nên em luôn chạy thử trước. Thứ tư, quota, chi phí và thời gian chấm: khoá Gemini chính đã chạm trần 500 lượt mỗi ngày, nhưng mọi lượt gọi đều được cache; số dư DeepSeek chưa đủ cho tập khoá nên em sẽ nạp thêm, ước tính 5 đến 9 đô la; chấm ước tính 10 đến 15 giờ, chạy ngoài giờ cao điểm. Thứ năm, kho chưa hợp nhất sửa đổi và không có Nghị định, đây là giới hạn đã khoanh vùng và sẽ ghi vào khoá luận. Cuối cùng là lịch xác nhận cuối kỳ, em sẽ gửi bản thảo sớm.");
 }
 
 // ---------- 10. Tổng kết ----------
