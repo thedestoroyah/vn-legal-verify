@@ -2,7 +2,7 @@
 
 Ngày: 2026-10-21 · Tác giả: Phạm Huỳnh Quốc Đạt (52300098) · Hạn nộp: 23/01/2027
 
-Tài liệu này đủ để lập kế hoạch triển khai mà không cần hỏi lại. Nguồn gốc quyết định: đề cương `Đề cương KLTN.md`, demo `legal_reasoning_benchmark/`, dự án DACNTT `../IT_Project/vn-legal-qa`, và buổi brainstorm ngày 21/10/2026. Mục nào ghi **[quyết định của Claude]** là lựa chọn của trợ lý, chưa được tác giả nêu trực tiếp, tác giả có thể bác.
+Tài liệu này đủ để lập kế hoạch triển khai mà không cần hỏi lại. Nguồn gốc quyết định: đề cương `docs/background/Đề cương KLTN.md`, demo `archive/poc/legal_reasoning_benchmark/`, dự án DACNTT `../IT_Project/vn-legal-qa`, và buổi brainstorm ngày 21/10/2026. Mục nào ghi **[quyết định của Claude]** là lựa chọn của trợ lý, chưa được tác giả nêu trực tiếp, tác giả có thể bác.
 
 ---
 
@@ -10,7 +10,7 @@ Tài liệu này đủ để lập kế hoạch triển khai mà không cần h�
 
 KLTN trả lời câu hỏi: **trích dẫn đúng điều luật có đảm bảo suy luận pháp lý đúng không, và một khung tự kiểm chứng đa tác nhân (tranh luận + kiểm chứng bằng kho luật + kiểm thứ bậc luật + từ chối an toàn) giảm được lỗi nào mà RAG thường bỏ sót?** (MRQ, RQ1–RQ4, H1–H4 trong đề cương mục 6.)
 
-Demo `legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến độ. Nó có những vấn đề khiến kết quả không dùng được cho khoá luận:
+Demo `archive/poc/legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến độ. Nó có những vấn đề khiến kết quả không dùng được cho khoá luận:
 - B4 chỉ gọi LLM 2 lần; "tranh luận" là một prompt; không có tách mệnh đề, NLI hay vòng sửa (`max_revision_steps` không được dùng).
 - B4 lọc trích dẫn theo whitelist trước khi chấm, các baseline khác không lọc → Precision 100% là do cách đo.
 - Prompt cổng quyết định nhắc gần nguyên văn các ca nhóm D (hồi tố, "hợp đồng có công bằng không") → rò rỉ bộ test.
@@ -55,11 +55,12 @@ Demo `legal_reasoning_benchmark/` chỉ phục vụ báo cáo tiến độ. Nó 
 
 ```
 Graduation_Thesis/
-  vn-legal-verify/       ← mã mới của KLTN (đặt tên song song với vn-legal-qa của DACNTT)
-  docs/specs/            ← tài liệu này
-  ALQAC/                 ← dữ liệu tải tay, không đưa vào git
-  legal_reasoning_benchmark/  ← demo cũ, giữ nguyên làm tư liệu
-../IT_Project/vn-legal-qa     ← DACNTT, dùng như thư viện, KLTN KHÔNG sửa repo này
+  vn-legal-verify/              ← repo của KLTN (đặt tên song song với vn-legal-qa của DACNTT)
+    docs/specs/                 ← tài liệu này
+    docs/background/            ← đề cương, template của Khoa, tư liệu
+    archive/poc/                ← demo cũ, giữ làm tư liệu (pilot cũ ở archive/pilot/)
+  ALQAC/                        ← dữ liệu tải tay, không đưa vào git
+../IT_Project/vn-legal-qa       ← DACNTT, dùng như thư viện, KLTN KHÔNG sửa repo này
 ```
 
 **Kế thừa từ `vn-legal-qa`** (đã có, đã test):
