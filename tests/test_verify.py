@@ -81,3 +81,12 @@ def test_verify_claims_min_quote_chars_downgrades_short_quote(monkeypatch, tmp_p
     monkeypatch.setattr(judge, "MIN_QUOTE_CHARS", 10)
     got = verify_claims(make_llm(tmp_path / "b", verify=[reply]), make_case(), claims, store)[0]
     assert (got.label, got.quote_ok) == ("not_enough", False)
+
+
+def test_verify_claims_normalizes_bracketed_source(tmp_path, store):
+    case = make_case(facts=("A vay B 100 triệu đồng.",))
+    claims = ({"text": "a", "citations": ["BLDS2015_Dieu468"]}, {"text": "b", "citations": []})
+    reply = {"claims": [{"index": 0, "label": "supported", "quote": "không được vượt quá 20%/năm", "source": "[BLDS2015_Dieu468]"},
+                        {"index": 1, "label": "supported", "quote": "A vay B 100 triệu đồng", "source": "[facts]"}]}
+    checks = verify_claims(make_llm(tmp_path, verify=[reply]), case, claims, store)
+    assert [(c.label, c.source) for c in checks] == [("supported", "BLDS2015_Dieu468"), ("supported", "facts")]

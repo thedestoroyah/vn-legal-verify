@@ -4,10 +4,12 @@ from pathlib import Path
 import openai
 import pytest
 
-from fakes import (ANSWER_ABSTAIN, ANSWER_OK, CRIT, GOOD, POS, Q, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_answer,
-                   make_case, make_llm)
+from fakes import (ANSWER_ABSTAIN, ANSWER_OK, ANSWER_OK_BRACKETED, CRIT, GOOD, POS, Q, RAISE_RATE_LIMIT, FakeRetriever, chunk,
+                   make_answer, make_case, make_llm)
 from legal_verify.pipelines import CONFIGS, build_pipeline
 from legal_verify.pipelines.b4_framework import FrameworkPipeline, analyze, apply_gate
+from legal_verify.pipelines.base import render
+from legal_verify.qa_bridge import cited_ids
 
 ANALYSIS_CIVIL = {"facts": ["x"], "relation": "dan_su", "event_date": None}
 
@@ -149,3 +151,27 @@ def test_b4_abstains_when_synthesis_returns_no_claims(tmp_path, store):
                    agent_critic=[POS, POS], synthesize=[empty])
     a = FrameworkPipeline(llm, FakeRetriever([[], [], [], []]), store, tau=0.0).run(make_case())
     assert a.abstained and a.abstain_reason == "Không có mệnh đề để kiểm chứng"
+
+
+BRACKETED_POS = {**POS, "claims": [{**POS["claims"][0], "citations": ["[BLDS2015_Dieu468]"]}]}
+
+
+def test_b4_real_form_reply_with_brackets_flows_through_verification(tmp_path, store):
+    verdict = {"claims": [{**GOOD["claims"][0], "source": "[BLDS2015_Dieu468]"}]}
+    llm = make_llm(tmp_path, analyze=[ANALYSIS_CIVIL], query=[Q, Q, Q], agent_general=[BRACKETED_POS] * 2,
+                   agent_special=[BRACKETED_POS] * 2, agent_critic=[BRACKETED_POS] * 2,
+                   synthesize=[ANSWER_OK_BRACKETED], verify=[verdict] * 3, fix=[ANSWER_OK_BRACKETED] * 2)
+    a = FrameworkPipeline(llm, FakeRetriever([[], [], [], []]), store, tau=0.5).run(make_case())
+    assert a.trace["rounds"][0]["citation_issues"] == [] and a.trace["gate"]["f_claim"] == 1.0 and not a.abstained
+    verify_user = next(m for role, m in llm.client.seen if role == "verify")[1]["content"]
+    assert "[BLDS2015_Dieu468] Bộ luật Dân sự 2015" in verify_user
+    assert cited_ids(render(a)) == ["BLDS2015_Dieu468"] and a.seen_articles == ("BLDS2015_Dieu468",)
+
+
+def test_b4_bracketed_blds_claim_still_reaches_hierarchy_check(tmp_path, store):
+    conflict = {"conflicts": [{"claim_index": 0, "special_citation": "[LTM2005_Dieu306]", "reason": "riêng"}]}
+    llm = make_llm(tmp_path, analyze=[{**ANALYSIS_CIVIL, "relation": "thuong_mai"}], query=[Q, Q, Q], agent_general=[POS, POS],
+                   agent_special=[POS, POS], agent_critic=[POS, POS], synthesize=[ANSWER_OK_BRACKETED], hierarchy=[conflict])
+    r = FakeRetriever([[], [], [], [], [chunk("LTM2005_Dieu306")]])
+    a = FrameworkPipeline(llm, r, store, verify=False, name="b4_no_verify").run(make_case())
+    assert a.trace["gate"]["conflicts_unresolved"] == 1 and "LTM2005_Dieu306" in a.seen_articles

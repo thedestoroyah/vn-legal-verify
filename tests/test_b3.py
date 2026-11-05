@@ -1,9 +1,14 @@
+from dataclasses import replace
+
 import openai
 import pytest
 
-from fakes import ANSWER_ABSTAIN, ANSWER_OK, GOOD, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
+from fakes import (ANSWER_ABSTAIN, ANSWER_OK, ANSWER_OK_BRACKETED, GOOD, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case,
+                   make_llm)
 from legal_verify.pipelines import build_pipeline
 from legal_verify.pipelines.b3_tools import ToolVerifyPipeline
+from legal_verify.pipelines.base import render
+from legal_verify.qa_bridge import cited_ids
 
 QUOTE = "không được vượt quá 20%/năm"
 
@@ -72,3 +77,14 @@ def test_b3_seen_articles_include_retrieved_then_cited(tmp_path, store):
     llm = make_llm(tmp_path, answer=[cited], verify=[ok, GOOD], fix=[ANSWER_OK])
     a = pipeline(llm, store).run(make_case())
     assert a.seen_articles == ("BLDS2015_Dieu468", "LTM2005_Dieu306")
+
+
+def test_b3_bracketed_citation_passes_check_and_reaches_nli(tmp_path, store):
+    llm = make_llm(tmp_path, answer=[ANSWER_OK_BRACKETED], verify=[GOOD] * 3, fix=[ANSWER_OK_BRACKETED] * 2)
+    a = pipeline(llm, store).run(make_case())
+    assert a.trace["rounds"][0]["citation_issues"] == [] and a.llm_requests == 2
+    verify_user = next(m for role, m in llm.client.seen if role == "verify")[1]["content"]
+    assert "[BLDS2015_Dieu468] Bộ luật Dân sự 2015" in verify_user
+    assert a.claims[0]["citations"] == ["BLDS2015_Dieu468"] and "[[" not in render(a)
+    raw = replace(a, claims=tuple(ANSWER_OK_BRACKETED["claims"]))
+    assert cited_ids(render(a)) == cited_ids(render(raw)) == ["BLDS2015_Dieu468"]

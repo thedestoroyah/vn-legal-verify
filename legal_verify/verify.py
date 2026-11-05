@@ -1,7 +1,7 @@
 """Kiểm chứng 2 tầng ③: kiểm mã trích dẫn bằng code, rồi NLI từng mệnh đề bằng LLM kèm kiểm câu trích."""
 from dataclasses import dataclass
 
-from legal_verify.pipelines.base import case_prompt
+from legal_verify.pipelines.base import case_prompt, clean_citation
 from legal_verify.prompts import ROLES, VERIFY_RULES
 from legal_verify.qa_bridge import article_key
 from legal_verify.scoring import judge
@@ -76,7 +76,7 @@ def _check(index, raw, facts, sent):
     if not isinstance(raw, dict):
         return ClaimCheck(index, "not_enough", "", "", False)
     quote = raw["quote"] if isinstance(raw.get("quote"), str) else ""
-    source = raw["source"] if isinstance(raw.get("source"), str) else ""
+    source = clean_citation(raw["source"]) if isinstance(raw.get("source"), str) else ""
     label = raw.get("label") if raw.get("label") in LABELS else "not_enough"
     ok = _quote_ok(quote, source, facts, sent)
     return ClaimCheck(index, label if ok else "not_enough", quote, source, ok)

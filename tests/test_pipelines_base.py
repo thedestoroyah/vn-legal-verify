@@ -53,6 +53,11 @@ def test_parse_final_sanitizes():
     assert parse_final({"claims": "bậy"})[0] == ()
 
 
+def test_parse_final_strips_brackets_and_drops_empty_citations():
+    raw = {"claims": [{"text": "x", "citations": ["[BLDS2015_Dieu468]", " BLDS2015_Dieu357 ", "[ LTM2005_Dieu306 ]", "[]", "  ", ""]}]}
+    assert parse_final(raw)[0][0]["citations"] == ["BLDS2015_Dieu468", "BLDS2015_Dieu357", "LTM2005_Dieu306"]
+
+
 def test_format_context():
     c = chunk("BLDS2015_Dieu468", "nội dung điều")
     assert format_context([c]) == "[BLDS2015_Dieu468] Văn bản BLDS2015 Điều 468 Tiêu đề: nội dung điều"

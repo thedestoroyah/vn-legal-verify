@@ -1,5 +1,5 @@
 """Kiểm thứ bậc luật ④: phát hiện mệnh đề dựa BLDS trong khi luật chuyên ngành có quy định riêng (lex specialis)."""
-from legal_verify.pipelines.base import case_prompt, format_context
+from legal_verify.pipelines.base import case_prompt, clean_citation, format_context
 from legal_verify.pipelines.common import RELATION_LAW, search_laws
 from legal_verify.prompts import HIERARCHY_RULES, ROLES
 from legal_verify.qa_bridge import article_key
@@ -45,7 +45,10 @@ def find_conflicts(llm, retriever, case, relation, claims, k, store):
         if not isinstance(item, dict):
             continue
         idx, cite, reason = item.get("claim_index"), item.get("special_citation"), item.get("reason")
-        if type(idx) is not int or idx not in chunks_of or not isinstance(cite, str) or not store.exists(cite):
+        if type(idx) is not int or idx not in chunks_of or not isinstance(cite, str):
+            continue
+        cite = clean_citation(cite)
+        if not store.exists(cite):
             continue
         if article_key(cite) not in {article_key(c["chunk_id"]) for c in chunks_of[idx]}:
             continue
