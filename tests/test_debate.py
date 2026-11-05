@@ -126,9 +126,10 @@ def test_debate_only_critic_gets_missing_facts_schema(tmp_path):
 
 def test_critic_rules_ask_only_for_decisive_facts():
     from legal_verify.prompts import CRITIC_RULES
-    for phrase in ("tình huống không nêu", "quy định mặc định của luật", "kết luận đổi", "chi tiết phụ", "nên biết thêm", "[]"):
+    for phrase in ("tình huống không nêu", "quy định mặc định của luật có trong các đoạn trích", "kết luận đổi theo chính các đoạn trích đó",
+                   "thiếu căn cứ pháp lý", "chi tiết phụ", "nên biết thêm", "[]"):
         assert phrase in CRITIC_RULES
-    assert "từ chối" not in ROLES["agent_critic"] and "dữ kiện còn thiếu" not in ROLES["agent_critic"]
+    assert ROLES["agent_critic"] == "Bạn là người phản biện, xét kết luận nào đứng vững trước dữ kiện của tình huống và các đoạn trích luật."
 
 
 def test_debate_stray_missing_facts_of_other_agents_never_reach_any_prompt(tmp_path):

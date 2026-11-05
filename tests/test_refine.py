@@ -51,8 +51,8 @@ def test_fix_system_explains_not_enough_label():
         assert phrase in FIX_SYSTEM
 
 
-def test_fix_prompt_reports_mismatched_quote(tmp_path, store):
+def test_fix_prompt_reports_rejected_quote(tmp_path, store):
     bad = {"claims": [{"index": 0, "label": "supported", "quote": "câu không có trong Điều", "source": "BLDS2015_Dieu468"}]}
     llm = TracingLLM(make_llm(tmp_path, verify=[bad, GOOD], fix=[ANSWER_OK]))
     refine(llm, make_case(), parse_final(ANSWER_OK), CHUNKS, store)
-    assert "câu trích không khớp nguyên văn nguồn đã nêu" in llm.log[1]["messages"][1]["content"]
+    assert "câu trích không được chấp nhận làm bằng chứng cho mệnh đề này" in llm.log[1]["messages"][1]["content"]

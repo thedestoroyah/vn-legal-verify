@@ -84,7 +84,7 @@ VERIFY_RULES = (
 ROLES["query"] = "Bạn là người viết truy vấn tìm kiếm văn bản luật cho một góc nhìn pháp lý."
 ROLES["agent_general"] = "Bạn là luật sư nhìn tình huống từ Bộ luật Dân sự (luật chung)."
 ROLES["agent_special"] = "Bạn là luật sư nhìn tình huống từ luật chuyên ngành (Thương mại, Lao động, Doanh nghiệp)."
-ROLES["agent_critic"] = "Bạn là người phản biện, kiểm tra lập luận có đứng vững trước dữ kiện của tình huống và các đoạn trích luật hay không."
+ROLES["agent_critic"] = "Bạn là người phản biện, xét kết luận nào đứng vững trước dữ kiện của tình huống và các đoạn trích luật."
 ROLES["synthesize"] = "Bạn là người tổng hợp các lập luận thành một câu trả lời pháp lý cuối cùng."
 
 # Góc nhìn của từng tác nhân, nối sau ROLES["query"] để ba truy vấn khác nhau (lượt này chưa có chunk).
@@ -115,7 +115,9 @@ AGENT_RULES = (
 CRITIC_RULES = (
     _AGENT_BASE +
     "4. missing_facts chỉ liệt kê dữ kiện quyết định, tức là dữ kiện đồng thời: (a) tình huống không nêu; "
-    "(b) không suy ra được từ quy định mặc định của luật; (c) nếu nhận giá trị khác thì kết luận đổi. "
+    "(b) không suy ra được từ quy định mặc định của luật có trong các đoạn trích; "
+    "(c) nếu nhận giá trị khác thì kết luận đổi theo chính các đoạn trích đó. "
+    "Các đoạn trích không có quy định về điểm đó thì là thiếu căn cứ pháp lý, không phải thiếu dữ kiện, nên không liệt kê. "
     "Không liệt kê chi tiết phụ hoặc điều chỉ nên biết thêm. Tình huống đã đủ để kết luận thì trả missing_facts là [].\n"
     "5. Chỉ trả về một đối tượng JSON, đúng schema:\n"
     '{"claims": [{"text": str, "citations": [mã]}], "conclusion": str, "missing_facts": [str]}\n'
