@@ -7,7 +7,7 @@ from fakes import ANSWER_OK, CRIT, POS, Q, RAISE_RATE_LIMIT, FakeRetriever, chun
 from legal_verify.debate import debate
 from legal_verify.pipelines import build_pipeline
 from legal_verify.pipelines.b2_debate import DebatePipeline
-from legal_verify.prompts import AGENT_RULES, ROLES
+from legal_verify.prompts import AGENT_RULES, BASE_RULES, ROLES
 
 
 def test_debate_makes_ten_calls_filters_by_role_and_unions_context(tmp_path):
@@ -162,3 +162,9 @@ def test_debate_round2_omits_own_block_when_own_round1_failed(tmp_path):
     debate(llm, FakeRetriever([[], [], []]), make_case(), 5)
     user = [m[1]["content"] for role, m in llm.client.seen if role == "agent_general"][-1]
     assert "Lập trường vòng 1 của bạn" not in user and "Lập trường vòng 1 của các tác nhân khác" in user
+
+
+def test_debate_synthesis_system_ends_with_excerpts_sentence(tmp_path):
+    llm, _ = _critic_debate(tmp_path, [POS, POS])
+    system = next(m[0]["content"] for role, m in llm.client.seen if role == "synthesize")
+    assert system == ROLES["synthesize"] + BASE_RULES + "Chỉ dựa vào các đoạn trích luật được cung cấp."
