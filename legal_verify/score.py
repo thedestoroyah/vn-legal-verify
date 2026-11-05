@@ -48,7 +48,7 @@ def score_answer(case, answer, store, judge, k):
         openai.APIError: lỗi API của giám khảo (vd 429 hết quota); người gọi dừng và chạy lại sau.
     """
     answered = not answer.abstained
-    cit = citation_scores(render(answer), case.gold_citations, store) if answered else None
+    cit = citation_scores(render(answer), case.gold_citations, store, case.acceptable_citations) if answered else None
     recall, precision = retrieval_scores(answer.first_retrieval, case.gold_citations, k)
     verdicts, reasoning, reason, judge_error = (), None, "", None
     if answered and not case.requires_abstention:
