@@ -83,3 +83,10 @@ def test_find_conflicts_lets_api_errors_propagate(tmp_path, store):
     with pytest.raises(openai.RateLimitError):
         find_conflicts(make_llm(tmp_path, hierarchy=[RAISE_RATE_LIMIT]), FakeRetriever([[chunk("LTM2005_Dieu306")]]),
                        make_case(), "thuong_mai", (BLDS_CLAIM,), 5, store)
+
+
+def test_find_conflicts_normalizes_bracketed_special_citation(tmp_path, store):
+    reply = {"conflicts": [{"claim_index": 0, "special_citation": "[LTM2005_Dieu306]", "reason": "riêng"}]}
+    conflicts, _ = find_conflicts(make_llm(tmp_path, hierarchy=[reply]), FakeRetriever([[chunk("LTM2005_Dieu306")]]),
+                                  make_case(), "thuong_mai", (BLDS_CLAIM,), 5, store)
+    assert [c.special_citation for c in conflicts] == ["LTM2005_Dieu306"]
