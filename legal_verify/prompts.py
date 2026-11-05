@@ -52,3 +52,18 @@ JUDGE_REASONING_RULES = (
     "Chỉ trả về một đối tượng JSON, đúng schema:\n"
     '{"correct": bool, "reason": str}\n'
 )
+
+# Bộ kiểm chứng của B3/B4 (tách khỏi giám khảo chấm điểm, spec §7).
+ROLES["verify"] = "Bạn là người kiểm chứng từng mệnh đề của bản nháp dựa trên văn bản luật và dữ kiện."
+
+VERIFY_RULES = (
+    "\nNhiệm vụ: với từng mệnh đề đánh số của bản nháp, cho nhãn:\n"
+    '- "supported": văn bản luật hoặc dữ kiện xác nhận mệnh đề;\n'
+    '- "contradicted": văn bản luật hoặc dữ kiện mâu thuẫn với mệnh đề;\n'
+    '- "not_enough": không đủ căn cứ để xác nhận hay bác bỏ.\n'
+    "Mỗi mệnh đề phải kèm quote: câu TRÍCH NGUYÊN VĂN, không diễn đạt lại, từ đúng một nguồn, và source là mã của Điều "
+    '(đúng mã ghi ở đầu mỗi văn bản) chứa câu đó, hoặc "facts" nếu câu lấy từ dữ kiện tình huống. '
+    "Không bịa câu trích; không có câu trích nguyên văn thì dùng not_enough với quote rỗng.\n"
+    "Chỉ trả về một đối tượng JSON, đúng schema (index là số thứ tự của mệnh đề, bắt đầu từ 0):\n"
+    '{"claims": [{"index": int, "label": str, "quote": str, "source": str}]}\n'
+)
