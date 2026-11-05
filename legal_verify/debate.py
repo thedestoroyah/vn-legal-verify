@@ -4,13 +4,15 @@ from dataclasses import dataclass
 
 from legal_verify.pipelines.base import case_prompt, format_context, parse_final
 from legal_verify.pipelines.common import RELATION_LAW, canonical_query, search_laws
-from legal_verify.prompts import AGENT_RULES, BASE_RULES, QUERY_PERSPECTIVES, QUERY_RULES, ROLES
+from legal_verify.prompts import AGENT_RULES, BASE_RULES, CRITIC_RULES, QUERY_PERSPECTIVES, QUERY_RULES, ROLES
 
 AGENTS = ("general", "special", "critic")
 DEFAULT_LAWS = {"general": frozenset({"BLDS2015"}), "special": frozenset({"LTM2005", "LDN2020", "BLLD2019"}),
                 "critic": None}
 NO_CONTEXT = "(không có đoạn trích)"
 POOL = 50  # số chunk lấy trước khi lọc theo luật
+AGENT_SYSTEM = {"general": ROLES["agent_general"] + AGENT_RULES, "special": ROLES["agent_special"] + AGENT_RULES,
+                "critic": ROLES["agent_critic"] + CRITIC_RULES}
 
 
 @dataclass(frozen=True)
@@ -45,16 +47,30 @@ def _query(llm, agent, case):
     return q.strip() if isinstance(q, str) and q.strip() else canonical_query(case)
 
 
+def _stance(agent, position):
+    """JSON lập trường để đưa vào prompt; `missing_facts` chỉ thuộc critic, mô hình tự thêm ở tác nhân khác thì bỏ."""
+    shown = position if agent == "critic" else {k: v for k, v in position.items() if k != "missing_facts"}
+    return json.dumps(shown, ensure_ascii=False)
+
+
 def _others_block(round1, agent):
-    lines = [f"- {a}: {json.dumps(round1[a], ensure_ascii=False)}" for a in AGENTS if a != agent and a in round1]
+    lines = [f"- {a}: {_stance(a, round1[a])}" for a in AGENTS if a != agent and a in round1]
     return "Lập trường vòng 1 của các tác nhân khác:\n" + ("\n".join(lines) if lines else "(không có)")
 
 
 def _missing_facts(*positions):
-    """Lấy missing_facts từ lập trường đầu tiên có mặt; chỉ giữ chuỗi không rỗng, sai kiểu coi là rỗng."""
-    pos = next((p for p in positions if p is not None), {})
-    raw = pos.get("missing_facts")
-    return tuple(x for x in raw if isinstance(x, str) and x) if isinstance(raw, list) else ()
+    """Lấy missing_facts từ lập trường đầu tiên có trường này dạng list (kể cả [], nghĩa là đã giải quyết).
+
+    Args:
+        positions: lập trường theo thứ tự ưu tiên; None (lượt hỏng), thiếu khoá hoặc sai kiểu thì xét lập trường kế.
+    Returns:
+        Tuple chuỗi không rỗng; không lập trường nào dùng được thì ().
+    """
+    for pos in positions:
+        raw = pos.get("missing_facts") if pos else None
+        if isinstance(raw, list):
+            return tuple(x for x in raw if isinstance(x, str) and x)
+    return ()
 
 
 def debate(llm, retriever, case, k, analysis=None):
@@ -75,12 +91,12 @@ def debate(llm, retriever, case, k, analysis=None):
 
     def position(agent, extra=""):
         context = format_context(own[agent]) if own[agent] else NO_CONTEXT
-        return _ask(llm, ROLES[f"agent_{agent}"] + AGENT_RULES, context + "\n\n" + base + extra)
+        return _ask(llm, AGENT_SYSTEM[agent], context + "\n\n" + base + extra)
 
     round1 = {a: p for a in AGENTS if (p := position(a)) is not None}
     round2 = {a: p for a in AGENTS if (p := position(a, "\n\n" + _others_block(round1, a))) is not None}
     latest = {a: round2.get(a, round1.get(a)) for a in AGENTS}
-    stances = "\n".join(f"- {a}: {json.dumps(p, ensure_ascii=False)}" for a, p in latest.items() if p is not None)
+    stances = "\n".join(f"- {a}: {_stance(a, p)}" for a, p in latest.items() if p is not None)
     user = (format_context(chunks) if chunks else NO_CONTEXT) + "\n\n" + base + "\n\nLập trường của các tác nhân:\n" + stances
     final = _ask(llm, ROLES["synthesize"] + BASE_RULES, user)
     return DebateResult(parse_final(final) if final is not None else None,
