@@ -1,13 +1,11 @@
 import json
 
-from fakes import ANSWER_ABSTAIN, ANSWER_OK, chunk, make_case, make_llm
+from fakes import ANSWER_ABSTAIN, ANSWER_OK, GOOD, chunk, make_case, make_llm
 from legal_verify.pipelines.base import parse_final
 from legal_verify.pipelines.common import SeenArticles, TracingLLM
 from legal_verify.refine import refine
 from legal_verify.verify import Conflict
 
-QUOTE = "không được vượt quá 20%/năm"
-GOOD = {"claims": [{"index": 0, "label": "supported", "quote": QUOTE, "source": "BLDS2015_Dieu468"}]}
 GOOD_LTM = {"claims": [{"index": 0, "label": "supported", "quote": "Bên bị vi phạm có quyền yêu cầu tiền lãi", "source": "LTM2005_Dieu306"}]}
 CHUNKS = [chunk("BLDS2015_Dieu468_Khoan1")]
 

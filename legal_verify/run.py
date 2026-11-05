@@ -1,7 +1,7 @@
 """Chạy một cấu hình trên một split, ghi answers.jsonl và nối tiếp được.
 
-Chạy: python -m legal_verify.run --config b1 --split dev [--cases data/cases/cases.jsonl] [--k 5] [--tag <tên>] [--allow-locked]
-Đổi --k hoặc file cases giữa chừng thì phải dùng --tag mới, nếu không các dòng cũ (chạy với thiết lập khác) bị tái sử dụng.
+Chạy: python -m legal_verify.run --config b1 --split dev [--cases data/cases/cases.jsonl] [--k 5] [--tau 0.0] [--tag <tên>] [--allow-locked]
+Đổi --k, --tau hoặc file cases giữa chừng thì phải dùng --tag mới, nếu không các dòng cũ (chạy với thiết lập khác) bị tái sử dụng.
 """
 import argparse
 import dataclasses
@@ -117,6 +117,7 @@ def main(argv=None):
     p.add_argument("--split", required=True, choices=["dev", "locked"])
     p.add_argument("--cases", type=Path, default=Path(DEFAULT_FILE))
     p.add_argument("--k", type=int, default=DEFAULT_K, help="đổi --k hoặc --cases thì phải dùng --tag mới")
+    p.add_argument("--tau", type=float, default=0.0, help="ngưỡng F_claim của cổng ⑥ (B4); đổi --tau thì dùng --tag mới")
     p.add_argument("--tag")
     p.add_argument("--allow-locked", action="store_true")
     args = p.parse_args(argv)
@@ -129,14 +130,14 @@ def main(argv=None):
     llm = qa_bridge.load_llm("LLM")
     retriever = None if args.config == "b0" else qa_bridge.load_retriever()
     store = ArticleStore.from_qa() if args.config in NEEDS_STORE else None
-    pipeline = build_pipeline(args.config, llm, retriever, args.k, store)
+    pipeline = build_pipeline(args.config, llm, retriever, args.k, store, args.tau)
     out_dir = qa_bridge.ROOT / "results" / tag / args.config
     out_dir.mkdir(parents=True, exist_ok=True)
     stats = run_cases(pipeline, cases, out_dir / "answers.jsonl", llm, args.k)
     print(f"done={stats['done']} skipped={stats['skipped']}")
     if stats["stopped"]:
         resume = ["python", "-m", "legal_verify.run", "--config", args.config, "--split", args.split,
-                  "--cases", str(args.cases), "--k", str(args.k), "--tag", tag]
+                  "--cases", str(args.cases), "--k", str(args.k), "--tau", str(args.tau), "--tag", tag]
         print(f"Dừng do lỗi API ({stats['stopped']}). Chạy lại sau khi quota phục hồi để tiếp tục từ case kế tiếp:\n"
               f"  {shlex.join(resume + ['--allow-locked'] * args.allow_locked)}\n"
               "Nếu lỗi không phải hết quota (vd 400) thì cần kiểm tra thủ công trước khi chạy lại.")
