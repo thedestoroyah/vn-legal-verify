@@ -113,6 +113,7 @@ B1+ được thêm (so với đề cương) vì H2 so sánh kiểm chứng bằn
 - *Tầng trích dẫn (code, không LLM)*: (luật, Điều, Khoản) có tồn tại không; văn bản có hiệu lực tại ngày xảy ra không. Bắt E1 (bịa) và E2 (dẫn sai).
 - *Tầng mệnh đề (LLM làm NLI, một lượt cho cả bản nháp)*: mệnh đề quy tắc đối chiếu toàn văn Điều được tra; mệnh đề dữ kiện đối chiếu đề bài. Nhãn: được hỗ trợ / mâu thuẫn / không đủ. **LLM bắt buộc trích nguyên văn câu bằng chứng; code kiểm câu trích có thật trong Điều/đề bài** (không có thì nhãn bị hạ xuống "không đủ").
 - Lý do dùng LLM-NLI thay model NLI local: model NLI đa ngôn ngữ cỡ nhỏ yếu với văn bản luật tiếng Việt và giới hạn 512 token trong khi nhiều Điều dài hơn.
+- *Cập nhật 06/11/2026 (tác giả chốt):* bản cài không có trường loại mệnh đề như ② nêu và `conclusion` không đi qua NLI. Phát lại trên 16 câu của B3 (6 sai, 10 đúng): prompt cũ thêm kết luận bắt 1/6, báo nhầm 3/10; prompt mới thêm kết luận 1/6, 1/10; prompt mới không thêm kết luận 1/6, 0/10. Cùng prompt tách mệnh đề, Gemini bắt 1/4 câu sai có chấm mệnh đề, DeepSeek 3/4 (nhãn đúng/sai cũng do DeepSeek chấm nên không độc lập hẳn). Vì vậy giữ Gemini cho ③, dùng prompt phân biệt mệnh đề nêu quy định với mệnh đề áp dụng, không đưa kết luận vào NLI; không dùng DeepSeek cho ③ vì trái §7. Phải khai giới hạn này trong khoá luận.
 
 ④ **Kiểm thứ bậc luật (lex specialis).**
 - Bảng thứ bậc ở cấp văn bản: BLDS là luật chung; LTM/LDN/BLLĐ là luật chuyên ngành cho quan hệ tương ứng (căn cứ Điều 4 BLDS 2015, Điều 4 LTM 2005).
@@ -133,7 +134,7 @@ Chi tiết prompt, schema JSON, cách gộp nhãn NLI, giá trị k để builde
 
 **Quy mô và phân bố**: ~100 case, 25 case mỗi luật (Dân sự, Doanh nghiệp, Thương mại, Lao động). Trong mỗi luật: một bước / nhiều bước / xung đột luật / thiếu căn cứ theo tỉ lệ 30/30/20/20.
 
-**Mở rộng 06/11/2026 (tác giả quyết)**: bộ test thành **150 case**, số case theo nhóm một bước / nhiều bước / xung đột / thiếu căn cứ là **30 / 40 / 40 / 40**, để nhóm xung đột và thiếu căn cứ đủ lớn cho kiểm định cặp. Theo luật: BLDS 29, BLLĐ 41, LDN 39, LTM 41. Xung đột dùng 22 cặp (thêm T7, T8, L5, L7, D3, D6; bỏ T5 vì không có đáp án chắc), mỗi cặp 1–3 tình huống, nên phân tích nhóm này phải gộp theo cặp. 48 case thêm được soạn theo đúng quy trình dưới đây, nháp do AI soạn ở ngữ cảnh riêng không được đọc kết quả chạy; tác giả duyệt và người học Luật kiểm, đồng ý cả 48 case. Nhật ký: `data/cases/changelog.md`.
+**Mở rộng 06/11/2026 (tác giả quyết)**: bộ test thành **150 case**, số case theo nhóm một bước / nhiều bước / xung đột / thiếu căn cứ là **30 / 40 / 40 / 40**, để nhóm xung đột và thiếu căn cứ đủ lớn cho kiểm định cặp. Theo luật: BLDS 29, BLLĐ 41, LDN 39, LTM 41. Xung đột dùng 21 cặp (thêm T7, T8, L5, L7, D3, D6; bỏ T5 vì không có đáp án chắc), mỗi cặp 1–3 tình huống, nên phân tích nhóm này phải gộp theo cặp. 48 case thêm được soạn theo đúng quy trình dưới đây, nháp do AI soạn ở ngữ cảnh riêng không được đọc kết quả chạy; tác giả duyệt và người học Luật kiểm, đồng ý cả 48 case. Nhật ký: `data/cases/changelog.md`.
 
 **Nhóm xung đột thuộc luật chuyên ngành** **[quyết định của Claude]**: mọi cặp xung đột là BLDS với một luật chuyên ngành, nên case xung đột được xếp vào lĩnh vực của luật chuyên ngành (~20 case chia cho LTM/LDN/BLLĐ). Lĩnh vực Dân sự không có case xung đột; 20% đó chuyển sang các nhóm còn lại của Dân sự. Nhóm xung đột gồm cả hai chiều: luật chuyên ngành có quy định riêng → áp dụng luật chuyên ngành; luật chuyên ngành im lặng → áp dụng BLDS (Điều 4 khoản 3 LTM). E4 = áp dụng sai chiều.
 
@@ -190,6 +191,8 @@ Tuỳ chọn, không bắt buộc: đề cương đã xong vai trò trình bày 
 | 01/01 – 23/01/2027 | Viết báo cáo, biểu đồ, Turnitin, đóng gói mã, slide. |
 
 Lịch này trễ ~1 tháng so với bảng tiến độ đề cương; đổi lại không phải xây lại hạ tầng.
+
+**Cập nhật 06/11/2026:** bộ test và B2–B4 đã xong sớm, nên lịch còn lại theo báo cáo tuần 02/11–08/11: đến 25/11 chỉnh và đo trên dev, chấm tay, hoàn thiện Chương 2; tuần 17 (26/11–02/12) chạy tập khoá; tuần 18–19 chấm và phân tích; tuần 20–21 dự phòng; từ 31/12 viết như cũ.
 
 ## 11. Điểm còn mở
 

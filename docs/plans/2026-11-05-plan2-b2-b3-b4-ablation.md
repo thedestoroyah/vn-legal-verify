@@ -1,5 +1,7 @@
 # Kế hoạch 2: B2, B3, B4, ablation, Batch API — Implementation Plan
 
+> **Cập nhật 06/11/2026:** Task 1–10 đã xong, **Task 11 (Batch API) đã bỏ** (spec §3). Lần chạy tập khoá dùng API thường, 10 cấu hình × 122 case, thay cho số liệu 82 case, 9 cấu hình và Batch API ghi bên dưới. Các phần dưới đây giữ nguyên làm vết.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Cài ba cấu hình còn lại (B2 tranh luận, B3 kiểm chứng bằng công cụ, B4 khung đề xuất) cùng 4 biến thể ablation của B4, công cụ dò τ, đo độ khớp giám khảo – người, sửa lỗi bảng tổng hợp đã park, và bộ chạy Gemini Batch API cho lần chạy tập khoá.

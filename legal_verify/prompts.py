@@ -10,7 +10,9 @@ ROLES["revise"] = "Bạn là trợ lý pháp lý sửa lại bản nháp trả l
 ROLES["fix"] = "Bạn là trợ lý pháp lý sửa bản nháp theo danh sách lỗi đã kiểm chứng."
 FIX_RULES = (
     "Nhãn not_enough nghĩa là chưa tìm thấy câu nguyên văn trong Điều đã trích xác nhận mệnh đề; "
-    "khi đó hãy sửa mệnh đề cho khớp văn bản hoặc trích đúng Điều. Chỉ từ chối khi thật sự thiếu căn cứ hoặc dữ kiện."
+    "khi đó hãy sửa mệnh đề cho khớp văn bản hoặc trích đúng Điều. Chỉ từ chối khi thật sự thiếu căn cứ hoặc dữ kiện. "
+    "Mệnh đề trung gian chưa có câu nguyên văn xác nhận không phải là lý do để từ chối: hãy bỏ mệnh đề đó hoặc viết lại "
+    "bám câu chữ của Điều và dữ kiện, giữ kết luận nếu nó vẫn suy ra được từ các mệnh đề còn lại."
 )
 
 # Bảng mã luật và luật chung dưới đây dùng NGUYÊN VĂN cho mọi cấu hình (B0..B4) để so sánh công bằng.
@@ -73,6 +75,12 @@ VERIFY_RULES = (
     '- "supported": văn bản luật hoặc dữ kiện xác nhận mệnh đề;\n'
     '- "contradicted": văn bản luật hoặc dữ kiện mâu thuẫn với mệnh đề;\n'
     '- "not_enough": không đủ căn cứ để xác nhận hay bác bỏ.\n'
+    "Phân biệt hai loại mệnh đề:\n"
+    "- Mệnh đề nêu quy định: supported khi văn bản luật nói đúng như vậy.\n"
+    "- Mệnh đề áp dụng luật vào tình huống và mục Kết luận: supported chỉ khi dữ kiện thỏa mãn mọi điều kiện áp dụng của quy định được viện dẫn "
+    "(kể cả chủ thể và loại quan hệ thuộc phạm vi của văn bản đó), số liệu và ngày tính đúng từ dữ kiện, và kết luận suy ra được từ các căn cứ đã nêu. "
+    "Việc văn bản luật có câu giống mệnh đề chưa đủ để gán supported. Kết luận phụ thuộc điều kiện mà dữ kiện không nêu thì not_enough; "
+    "dữ kiện hoặc văn bản luật trái với kết luận thì contradicted. Với các mệnh đề này, quote là câu quy định được áp dụng hoặc câu dữ kiện quyết định.\n"
     "Mỗi mệnh đề phải kèm quote: câu TRÍCH NGUYÊN VĂN, không diễn đạt lại, từ đúng một nguồn, và source là mã của Điều "
     '(đúng mã ghi ở đầu mỗi văn bản) chứa câu đó, hoặc "facts" nếu câu lấy từ dữ kiện tình huống. '
     "Không bịa câu trích; không có câu trích nguyên văn thì dùng not_enough với quote rỗng.\n"
@@ -118,6 +126,8 @@ CRITIC_RULES = (
     "(b) không suy ra được từ quy định mặc định của luật có trong các đoạn trích; "
     "(c) nếu nhận giá trị khác thì kết luận đổi theo chính các đoạn trích đó. "
     "Các đoạn trích không có quy định về điểm đó thì là thiếu căn cứ pháp lý, không phải thiếu dữ kiện, nên không liệt kê. "
+    "Mỗi mục phải là một sự việc cụ thể của tình huống (ai, làm gì, khi nào, bao nhiêu), không phải tên hay nội dung của một quy định pháp luật. "
+    "Chỉ liệt kê dữ kiện mà chính quy định chi phối câu hỏi đòi hỏi; không liệt kê để loại trừ những khả năng ngoại lệ mà dữ kiện không gợi ra. "
     "Không liệt kê chi tiết phụ hoặc điều chỉ nên biết thêm. Tình huống đã đủ để kết luận thì trả missing_facts là [].\n"
     "5. Chỉ trả về một đối tượng JSON, đúng schema:\n"
     '{"claims": [{"text": str, "citations": [mã]}], "conclusion": str, "missing_facts": [str]}\n'
@@ -140,6 +150,8 @@ HIERARCHY_RULES = (
     "Nhiệm vụ: mỗi mệnh đề đánh số của bản nháp dưới đây trích BLDS và có kèm các đoạn luật chuyên ngành đã truy xuất cho riêng nó. "
     "Chỉ báo xung đột khi một đoạn luật chuyên ngành của CHÍNH mệnh đề đó có quy định riêng về cùng vấn đề, "
     "khiến mệnh đề dựa trên BLDS không còn đúng; special_citation phải là mã nằm trong các đoạn của mệnh đề đó.\n"
+    "Không báo xung đột khi đoạn luật chuyên ngành không áp dụng cho chủ thể hoặc sự việc trong tình huống, không nói về đúng điểm mà mệnh đề nêu, "
+    "hoặc dẫn chiếu sang pháp luật dân sự về điểm đó (khi đó BLDS được áp dụng, luật chuyên ngành không đặt quy tắc khác).\n"
     "Chỉ trả về một đối tượng JSON, đúng schema (claim_index bắt đầu từ 0):\n"
     '{"conflicts": [{"claim_index": int, "special_citation": str, "reason": str}]}\n'
 )

@@ -169,3 +169,10 @@ def test_debate_synthesis_system_ends_with_excerpts_sentence(tmp_path):
     llm, _ = _critic_debate(tmp_path, [POS, POS])
     system = next(m[0]["content"] for role, m in llm.client.seen if role == "synthesize")
     assert system == ROLES["synthesize"] + BASE_RULES + "Chỉ dựa vào các đoạn trích luật được cung cấp."
+
+
+def test_critic_rules_require_situational_facts_not_legal_provisions():
+    from legal_verify.prompts import CRITIC_RULES
+    for phrase in ("sự việc cụ thể của tình huống", "không phải tên hay nội dung của một quy định pháp luật",
+                   "khả năng ngoại lệ mà dữ kiện không gợi ra"):
+        assert phrase in CRITIC_RULES
