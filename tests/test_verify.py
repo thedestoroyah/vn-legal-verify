@@ -145,3 +145,9 @@ def test_issue_lines_do_not_call_true_quote_of_unusable_citation_a_mismatch(tmp_
     checks = verify_claims(make_llm(tmp_path, verify=[reply]), make_case(event_date="2016-06-01"), claims, store)
     line = issue_lines(claims, (), checks)[0]
     assert REJECTED in line and "không khớp nguyên văn" not in line
+
+
+def test_verify_rules_separate_rule_statements_from_application():
+    from legal_verify.prompts import VERIFY_RULES
+    for phrase in ("Mệnh đề nêu quy định", "Mệnh đề áp dụng luật vào tình huống", "mọi điều kiện áp dụng"):
+        assert phrase in VERIFY_RULES

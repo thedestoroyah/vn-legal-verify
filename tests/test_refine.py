@@ -56,3 +56,8 @@ def test_fix_prompt_reports_rejected_quote(tmp_path, store):
     llm = TracingLLM(make_llm(tmp_path, verify=[bad, GOOD], fix=[ANSWER_OK]))
     refine(llm, make_case(), parse_final(ANSWER_OK), CHUNKS, store)
     assert "câu trích không được chấp nhận làm bằng chứng cho mệnh đề này" in llm.log[1]["messages"][1]["content"]
+
+
+def test_fix_system_does_not_treat_unquoted_intermediate_claim_as_reason_to_abstain():
+    from legal_verify.refine import FIX_SYSTEM
+    assert "không phải là lý do để từ chối" in FIX_SYSTEM
