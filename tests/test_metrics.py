@@ -147,3 +147,12 @@ def test_classify_error_citing_acceptable_article_is_not_e2():
                          acceptable_citations=("BLDS2015_Dieu357",))
     verdict = V("not_enough", ("BLDS2015_Dieu357",))
     assert classify_error(conflict, make_answer(), OK_CIT, (verdict,), False) == "E4"
+
+
+def test_classify_error_facts_pseudo_citation_is_not_e2():
+    # giám khảo hay ghi "facts" vào citations của mệnh đề lấy từ dữ kiện; đó không phải Điều dẫn sai
+    case = make_case(gold_citations=("BLDS2015_Dieu468",))
+    verdict = V("not_enough", ("facts",))
+    assert classify_error(case, make_answer(), OK_CIT, (verdict,), True) is None
+    assert classify_error(case, make_answer(), OK_CIT, (verdict,), False) == "E3"
+    assert classify_error(case, make_answer(), OK_CIT, (V("not_enough", ("facts", "LTM2005_Dieu306")),), True) == "E2"

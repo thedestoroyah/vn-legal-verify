@@ -114,7 +114,7 @@ def _read_answers(path, cases_by_id):
     Dòng cuối không đọc được (runner bị ngắt giữa chừng) bị bỏ qua kèm cảnh báo trên stderr.
 
     Raises:
-        ValueError: dòng giữa file không đọc được, hoặc có case_id ngoài split (sai --cases hoặc --split).
+        ValueError: dòng giữa file không đọc được, case_id lặp lại, hoặc có case_id ngoài split (sai --cases hoặc --split).
     """
     lines = [(n, l) for n, l in enumerate(path.read_text(encoding="utf-8").splitlines(), 1) if l.strip()]
     answers = []
@@ -125,6 +125,10 @@ def _read_answers(path, cases_by_id):
             if i < len(lines) - 1:
                 raise ValueError(f"{path}:{n}: dòng không đọc được, file đã hỏng (kiểm tra thủ công)") from None
             print(f"Cảnh báo: {path}:{n}: dòng cuối không đọc được, bỏ qua (runner có thể bị ngắt giữa chừng)", file=sys.stderr)
+    ids = [a.case_id for a in answers]
+    dupes = sorted({i for i in ids if ids.count(i) > 1})
+    if dupes:  # hai tiến trình cùng ghi một config: chấm cả hai là tốn tiền và dòng sau thắng lặng lẽ
+        raise ValueError(f"{path}: case_id lặp lại (hai lần chạy ghi chung file?): {', '.join(dupes)}")
     strays = sorted({a.case_id for a in answers if a.case_id not in cases_by_id})
     if strays:
         raise ValueError(f"{path}: case_id không thuộc split đã chọn (sai --cases hoặc --split?): {', '.join(strays)}")
@@ -142,7 +146,9 @@ def _score_config(answers, cases_by_id, scores_path, store, judge, k, judge_name
     Dòng cũ chấm theo nhãn khác nhãn hiện tại của case (sửa gold/kết luận/requires_abstention) coi như chưa chấm.
     """
     labels = _labels_by_id(cases_by_id)
-    seen = done_ids(scores_path, lambda row: row.get("labels_fingerprint") == labels.get(row["case_id"]))
+    # dòng giám khảo hỏng chấm lại ở lần chạy sau (chat_json đã xoá cache hỏng nên là lượt gọi mới)
+    seen = done_ids(scores_path, lambda row: row.get("labels_fingerprint") == labels.get(row["case_id"])
+                    and not row.get("judge_error"))
     with scores_path.open("a", encoding="utf-8") as f:
         for answer in answers:
             if answer.case_id in seen:
