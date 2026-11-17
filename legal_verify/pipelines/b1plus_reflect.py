@@ -80,5 +80,6 @@ class SelfReflectPipeline:
             revised = parse_final(self.llm.chat_json([
                 {"role": "system", "content": REVISE_SYSTEM}, {"role": "user", "content": revise_user}]))
         except ValueError:
-            return result(((), "", False, ""), {**trace, "revised": True}, "invalid_json")
+            # giống lượt sửa của B3/B4: bản sửa hỏng thì giữ bản nháp
+            return result(fields, {**trace, "revised": True, "revise_failed": True})
         return result(revised, {**trace, "revised": True})

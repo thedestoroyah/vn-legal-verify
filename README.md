@@ -33,3 +33,26 @@ $PY -m legal_verify.agreement export --tag <tag> --configs b0,b1,b1plus,b2,b3,b4
 $PY -m legal_verify.agreement report --file data/agreement/claims.csv
 $PY -m legal_verify.analysis --split dev --tag <tag>    # bảng, kiểm định H1–H4, biểu đồ → results/<tag>/analysis/
 ```
+
+## Chạy tập khoá (một lần)
+
+Điều kiện: `LLM_API_KEY` là khoá của project Gemini **đã bật thanh toán** (không dùng `run_rotate.sh`, không free tier); DeepSeek đủ tiền; chạy chấm ngoài giờ cao điểm DeepSeek (08–11 và 13–17 giờ Việt Nam, thứ Hai–Sáu).
+
+1. Cây mã sạch: `git status --porcelain legal_verify` không in gì (`git_sha` trong trace không ghi thay đổi chưa commit).
+2. Chạy **tuần tự**, đúng thứ tự dưới, không chạy song song hai cấu hình: B3 dùng lại bản nháp của B1, các ablation dùng lại tranh luận của B4 qua cache; chạy song song thì hai tiến trình cùng gọi Gemini và chênh lệch ablation lẫn nhiễu lấy mẫu.
+
+   ```bash
+   for c in b0 b1 b1plus b2 b3 b4 b4_no_debate b4_no_verify b4_no_hierarchy b4_no_gate; do
+     PYTHONPATH=. $PY -m legal_verify.run --config $c --split locked --allow-locked --tau 0 --tag locked-v1 || break
+   done
+   ```
+   Mã thoát 3 (hết quota, lỗi API): chạy lại đúng lệnh in ra, câu đã xong được bỏ qua.
+3. Trước khi chấm, kiểm:
+   - câu hỏng JSON: `grep -c '"error": "invalid_json"' results/locked-v1/*/answers.jsonl`; có thì xoá các dòng đó và chạy lại cùng tag (phần còn lại phát lại từ cache);
+   - các ablation dùng chung tranh luận với B4 ở mọi case (in `0` là đúng):
+     ```bash
+     $PY -c "import json;L=lambda c:{(r:=json.loads(l))['case_id']:r['trace'].get('debate') for l in open(f'results/locked-v1/{c}/answers.jsonl')};b=L('b4');print(sum(L(c).get(i)!=d for c in ('b4_no_verify','b4_no_hierarchy','b4_no_gate') for i,d in b.items()))"
+     ```
+4. Chấm đủ 10 cấu hình (mặc định của `--configs` chỉ là B0–B1+): `PYTHONPATH=. $PY -m legal_verify.score --split locked --tag locked-v1 --configs b0,b1,b1plus,b2,b3,b4,b4_no_debate,b4_no_verify,b4_no_hierarchy,b4_no_gate`. Dừng giữa chừng thì chạy lại; câu giám khảo hỏng được chấm lại.
+5. Phân tích: `PYTHONPATH=. $PY -m legal_verify.analysis --split locked --tag locked-v1` (cảnh báo nếu cấu hình nào chấm thiếu case).
+6. Sao lưu `results/` và `.cache/` ra ngoài repo.

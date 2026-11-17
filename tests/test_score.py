@@ -356,3 +356,22 @@ def test_cli_warns_when_answers_mix_git_shas(cli, capsys, shas, warned):
     _write_answers(out, **{i: {"git_sha": s} if s else {} for i, s in zip(("d1", "d2"), shas)})
     assert run_cli(cases_file, "--configs", "b0") == 0
     assert ("lẫn nhiều git_sha" in capsys.readouterr().err) is warned
+
+
+def test_cli_rescores_rows_with_judge_error(cli):
+    cases_file, out, _, _ = cli
+    run_cli(cases_file, "--configs", "b0")
+    lines = (out / "scores.jsonl").read_text().splitlines()
+    broken = {**json.loads(lines[0]), "judge_error": "invalid_json"}
+    (out / "scores.jsonl").write_text(json.dumps(broken) + "\n" + lines[1] + "\n")
+    run_cli(cases_file, "--configs", "b0")
+    rows = [json.loads(l) for l in (out / "scores.jsonl").read_text().splitlines()]
+    assert [r["case_id"] for r in rows] == [broken["case_id"], "d2", broken["case_id"]] and rows[-1]["judge_error"] is None
+
+
+def test_cli_rejects_duplicate_case_ids_in_answers(cli, capsys):
+    cases_file, out, _, _ = cli
+    with (out / "answers.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(make_answer(case_id="d1", config="b0", abstained=True).to_dict()) + "\n")
+    assert run_cli(cases_file, "--configs", "b0") == 2
+    assert "d1" in capsys.readouterr().err and not (out / "scores.jsonl").exists()
