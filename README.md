@@ -25,7 +25,7 @@ $PY -m pytest
 Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`.
 
 ```fish
-$PY -m legal_verify.run --config b4 --split dev --tag <tag> --tau 0.7     # đổi prompt, mã pipeline, --k hoặc --tau thì dùng --tag mới
+$PY -m legal_verify.run --config b4 --split dev --tag <tag> --tau 0       # τ chốt 17/11 trên dev-v3; đổi prompt, mã pipeline, --k hoặc --tau thì dùng --tag mới
 $PY -m legal_verify.score --split dev --tag <tag> --configs b0,b1,b1plus,b2,b3,b4
 $PY -m legal_verify.tau derive --tag <tag> --config b4 --taus 0,0.5,0.6,0.7,0.8,0.9,1
 $PY -m legal_verify.tau report --tag <tag> --config b4
