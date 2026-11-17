@@ -9,7 +9,7 @@ from legal_verify.qa_bridge import article_key, cited_ids
 
 LABELS = ("supported", "contradicted", "not_enough")
 _EDGE = " \t\n\"“”'‘’.,;:"
-# Ngưỡng độ dài tối thiểu (sau normalize) của câu trích; tác giả chốt sau khi xem `agreement report`. 0 = không giới hạn.
+# Ngưỡng độ dài tối thiểu (sau normalize) của câu trích; 0 = không giới hạn. Tác giả chốt 0 ngày 17/11 sau `agreement report` trên dev-v3.
 MIN_QUOTE_CHARS = 0
 
 
