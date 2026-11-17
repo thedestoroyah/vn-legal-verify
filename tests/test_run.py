@@ -193,3 +193,11 @@ def test_cli_rejects_tau_outside_unit_interval(cli, tau, capsys):
     with pytest.raises(SystemExit) as e:
         run.main(["--config", "b4", "--split", "dev", "--cases", str(cases_file), f"--tau={tau}"])
     assert e.value.code == 2 and "--tau" in capsys.readouterr().err and loaded == []
+
+
+@pytest.mark.parametrize("config", ["b4", "b4_no_debate", "b4_no_gate"])
+def test_cli_locked_b4_requires_explicit_tau(cli, config, capsys):
+    cases_file, loaded = cli
+    with pytest.raises(SystemExit) as e:
+        run.main(["--config", config, "--split", "locked", "--allow-locked", "--cases", str(cases_file)])
+    assert e.value.code == 2 and "--tau" in capsys.readouterr().err and loaded == []

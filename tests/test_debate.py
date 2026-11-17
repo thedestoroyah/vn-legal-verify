@@ -5,7 +5,7 @@ import pytest
 
 from fakes import ANSWER_OK, CRIT, POS, Q, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
 from legal_verify.debate import debate
-from legal_verify.pipelines import build_pipeline
+from legal_verify.pipelines.registry import build_pipeline
 from legal_verify.pipelines.b2_debate import DebatePipeline
 from legal_verify.prompts import AGENT_RULES, BASE_RULES, ROLES
 
