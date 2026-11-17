@@ -68,7 +68,9 @@ def classify_error(case, answer, cit, verdicts, reasoning_correct):
     if cit["fabricated"]:
         return "E1"
     allowed = {article_key(g) for g in case.gold_citations + case.acceptable_citations}
-    if any(v.label != "supported" and any(article_key(c) not in allowed for c in v.citations) for v in verdicts):
+    # "facts" là nguồn dữ kiện giám khảo tự ghi, không phải Điều được trích nên không tính dẫn sai
+    if any(v.label != "supported" and any(c != "facts" and article_key(c) not in allowed for c in v.citations)
+           for v in verdicts):
         return "E2"
     if reasoning_correct is False:
         if case.group == "conflict":

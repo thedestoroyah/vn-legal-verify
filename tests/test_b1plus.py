@@ -65,10 +65,12 @@ def test_b1plus_draft_invalid_json_skips_reflect(tmp_path):
     assert a.error == "invalid_json" and a.llm_requests == 2 and a.claims == ()
 
 
-def test_b1plus_revise_invalid_json(tmp_path):
+def test_b1plus_revise_invalid_json_keeps_draft(tmp_path):
+    # như lượt sửa của B3/B4: bản sửa hỏng thì giữ bản nháp, không biến thành câu trả lời rỗng
     llm = make_llm(tmp_path, answer=[ANSWER_OK], reflect=[{**CLEAN, "should_abstain": True}], revise=["hỏng", "hỏng nữa"])
     a = SelfReflectPipeline(llm, FakeRetriever([[chunk("BLDS2015_Dieu468")]])).run(make_case())
-    assert a.error == "invalid_json" and a.claims == ()
+    assert a.error is None and a.claims[0]["citations"] == ["BLDS2015_Dieu468"]
+    assert a.trace["revised"] is True and a.trace["revise_failed"] is True
 
 
 def test_b1plus_has_no_tool_access():
