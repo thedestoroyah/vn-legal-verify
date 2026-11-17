@@ -156,6 +156,20 @@ def _score_config(answers, cases_by_id, scores_path, store, judge, k, judge_name
     return None
 
 
+def current_rows(scores_path, labels):
+    """Dòng chấm hiện hành của một config: chỉ giữ dòng có vân tay nhãn khớp `labels[case_id]`, mỗi case lấy dòng mới nhất.
+
+    Args:
+        scores_path: đường dẫn scores.jsonl; labels: {case_id: vân tay nhãn} của các case trong split.
+
+    Returns:
+        list dòng (dict); case không có trong `labels` hoặc dòng thiếu vân tay bị bỏ.
+    """
+    lines = Path(scores_path).read_text(encoding="utf-8").splitlines()
+    current = [r for r in map(json.loads, filter(str.strip, lines)) if r.get("labels_fingerprint") == labels.get(r["case_id"])]
+    return list({r["case_id"]: r for r in current}.values())
+
+
 def _write_summary(config_dir, answers, judge_name, cases_sha, labels):
     """Ghi summary.json của một config; `judge_models` là các phiên bản giám khảo thật sự đã chấm các dòng.
 
@@ -165,9 +179,7 @@ def _write_summary(config_dir, answers, judge_name, cases_sha, labels):
     Returns:
         (judge_models, main_models), mỗi cái là list giá trị khác nhau đã sắp xếp, để người gọi cảnh báo khi lẫn nhiều giá trị.
     """
-    lines = (config_dir / "scores.jsonl").read_text(encoding="utf-8").splitlines()
-    current = [r for r in map(json.loads, filter(str.strip, lines)) if r.get("labels_fingerprint") == labels.get(r["case_id"])]
-    rows = list({r["case_id"]: r for r in current}.values())
+    rows = current_rows(config_dir / "scores.jsonl", labels)
     models = sorted({r["judge_model"] for r in rows if r.get("judge_model")})
     main_models = sorted({a.trace["model"] for a in answers if a.trace.get("model")}) or [m for m in [os.environ.get("LLM_MODEL")] if m]
     summary = {**aggregate(rows), "judge_model": judge_name, "judge_models": models,

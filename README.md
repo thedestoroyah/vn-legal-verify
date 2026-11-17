@@ -31,4 +31,5 @@ $PY -m legal_verify.tau derive --tag <tag> --config b4 --taus 0,0.5,0.6,0.7,0.8,
 $PY -m legal_verify.tau report --tag <tag> --config b4
 $PY -m legal_verify.agreement export --tag <tag> --configs b0,b1,b1plus,b2,b3,b4 --out data/agreement
 $PY -m legal_verify.agreement report --file data/agreement/claims.csv
+$PY -m legal_verify.analysis --split dev --tag <tag>    # bảng, kiểm định H1–H4, biểu đồ → results/<tag>/analysis/
 ```
