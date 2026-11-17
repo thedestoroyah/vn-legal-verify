@@ -1,0 +1,459 @@
+﻿case_id,answer_text,acceptable_conclusion,case_context,cited_text,human_correct,judge_correct,config
+ld_sh_01,"Người lao động làm việc theo ca, kíp hoặc do tính chất công việc không thể nghỉ hằng tuần thì người sử dụng lao động phải bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày. [BLLD2019_Dieu111_Khoan2]
+Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 là không đảm bảo quy định về thời gian nghỉ hằng tuần tối thiểu tính bình quân theo tháng. [BLLD2019_Dieu111_Khoan2]
+Kết luận: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 là không đúng quy định pháp luật vì không đảm bảo mức nghỉ bình quân ít nhất 04 ngày/tháng theo quy định tại Điều 111 Bộ luật Lao động 2019.","Không đúng: khi do chu kỳ lao động mà không thể nghỉ hằng tuần, người sử dụng lao động phải bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày (Điều 111 khoản 1 BLLĐ 2019). Lịch làm 28 ngày nghỉ 02 ngày chỉ cho bình quân khoảng 2 ngày nghỉ mỗi tháng, thấp hơn mức tối thiểu.","Câu hỏi: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 có đúng quy định không?
+Dữ kiện:
+- Anh Thắng làm việc cho Công ty Khí tượng Biển Đông tại một trạm quan trắc trên đảo xa, theo hợp đồng lao động.
+- Do chu kỳ lao động của trạm, người lao động không thể nghỉ hằng tuần mà phải làm liên tục theo đợt.
+- Lịch luân phiên áp dụng cả năm 2024 là làm việc liên tục 28 ngày rồi nghỉ 02 ngày, lặp lại; ngoài ra không có ngày nghỉ bù nào khác.
+- Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.
+Ngày xảy ra sự việc: 2024-03-31","[BLLD2019_Dieu111_Khoan2] Bộ luật Lao động 2019 Điều 111. Nghỉ hằng tuần
+1. Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.
+2. Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần nhưng phải ghi vào nội quy lao động.
+3. Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.",True,False,b0
+dn_mh_07,"Cơ quan đăng ký kinh doanh phải xem xét và cấp Giấy chứng nhận đăng ký doanh nghiệp trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ hợp lệ đối với trường hợp chuyển đổi doanh nghiệp tư nhân. [LDN2020_Dieu205_Khoan2]
+Chủ doanh nghiệp tư nhân phải chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với tất cả các khoản nợ phát sinh trước ngày công ty được chuyển đổi được cấp Giấy chứng nhận đăng ký doanh nghiệp. [LDN2020_Dieu205_Khoan3]
+Kết luận: Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận đăng ký doanh nghiệp trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ. Đối với khoản nợ 200 triệu đồng phát sinh trước ngày chuyển đổi, ông Quý (chủ doanh nghiệp tư nhân) phải chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình.","Doanh nghiệp đáp ứng đủ điều kiện chuyển đổi, gồm các điều kiện cấp Giấy chứng nhận tại khoản 1 Điều 27 và các cam kết, thỏa thuận tại Điều 205 khoản 1 LDN 2020, nên Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận trong 03 ngày làm việc kể từ ngày nhận hồ sơ (Điều 205 khoản 2), không phải 15 ngày. Công ty được chuyển đổi đương nhiên kế thừa quyền, nghĩa vụ của doanh nghiệp tư nhân, nhưng ông Quý vẫn chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với khoản nợ 200 triệu đồng phát sinh trước ngày công ty được cấp Giấy chứng nhận (Điều 205 khoản 3).","Câu hỏi: Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận trong thời hạn bao lâu, và ai chịu trách nhiệm về khoản nợ 200 triệu đồng?
+Dữ kiện:
+- Ông Quý là chủ Doanh nghiệp tư nhân Phú Quý; tháng 12/2024 doanh nghiệp vay của ông Tín 200 triệu đồng.
+- Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.
+- Ông Quý đã cam kết bằng văn bản chịu trách nhiệm cá nhân về các khoản nợ, có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý và cam kết tiếp nhận lao động hiện có.
+- Cơ quan đăng ký kinh doanh hẹn 15 ngày sau mới trả kết quả.
+Ngày xảy ra sự việc: 2025-02-03","[LDN2020_Dieu205_Khoan2] Luật Doanh nghiệp 2020 Điều 205. Chuyển đổi doanh nghiệp tư nhân thành công ty trách nhiệm hữu hạn, công ty cổ phần, công ty hợp danh
+1. Doanh nghiệp tư nhân có thể chuyển đổi thành công ty trách nhiệm hữu hạn, công ty cổ phần hoặc công ty hợp danh theo quyết định của chủ doanh nghiệp tư nhân nếu đáp ứng đủ các điều kiện sau đây:
+a) Doanh nghiệp được chuyển đổi phải có đủ các điều kiện theo quy định tại khoản 1 Điều 27 của Luật này;
+b) Chủ doanh nghiệp tư nhân cam kết bằng văn bản chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với tất cả khoản nợ chưa thanh toán và cam kết thanh toán đủ số nợ khi đến hạn;
+c) Chủ doanh nghiệp tư nhân có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý về việc công ty được chuyển đổi tiếp nhận và tiếp tục thực hiện các hợp đồng đó;
+d) Chủ doanh nghiệp tư nhân cam kết bằng văn bản hoặc có thỏa thuận bằng văn bản với các thành viên góp vốn khác về việc tiếp nhận và sử dụng lao động hiện có của doanh nghiệp tư nhân.
+2. Trong thời hạn 03 ngày làm việc kể từ ngày nhận hồ sơ, Cơ quan đăng ký kinh doanh xem xét và cấp Giấy chứng nhận đăng ký doanh nghiệp nếu có đủ điều kiện quy định tại khoản 1 Điều này và cập nhật tình trạng pháp lý của doanh nghiệp trên Cơ sở dữ liệu quốc gia về đăng ký doanh nghiệp.
+3. Công ty được chuyển đổi đương nhiên kế thừa quyền, nghĩa vụ của doanh nghiệp tư nhân kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp. Chủ doanh nghiệp tư nhân chịu trách nhiệm cá nhân bằng toàn bộ tài sản của mình đối với tất cả khoản nợ phát sinh trước ngày công ty được chuyển đổi được cấp Giấy chứng nhận đăng ký doanh nghiệp.",True,True,b1plus
+ds_sh_03,"Sau khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố ông Tư đã chết, ông Tư có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản hoặc giá trị tài sản hiện còn. [BLDS2015_Dieu73_Khoan1, BLDS2015_Dieu73_Khoan3]
+Do anh Hải và chị Yến không biết ông Tư còn sống nên họ chỉ có nghĩa vụ hoàn trả tài sản hoặc giá trị tài sản hiện còn, không phải hoàn trả phần tài sản đã tiêu dùng hay bồi thường thiệt hại. [BLDS2015_Dieu73_Khoan3]
+Anh Hải phải hoàn trả số tiền mặt còn lại là 400 triệu đồng và chị Yến phải hoàn trả mảnh đất hiện vẫn đang đứng tên cho ông Tư. [BLDS2015_Dieu73_Khoan3]
+Kết luận: Ông Tư có quyền đòi lại tài sản. Cụ thể, ông Tư được nhận lại mảnh đất từ chị Yến và 400 triệu đồng tiền mặt còn lại từ anh Hải. Do các con không biết ông Tư còn sống nên không phát sinh nghĩa vụ hoàn trả phần tài sản đã tiêu dùng, hoa lợi, lợi tức hay bồi thường thiệt hại.","Có: người bị tuyên bố đã chết mà còn sống có quyền yêu cầu người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn (Điều 73 khoản 3 BLDS 2015). Theo dữ kiện, chị Yến phải trả lại mảnh đất còn đứng tên mình; anh Hải phải trả 400 triệu đồng tiền mặt hiện còn. Do các con không biết ông Tư còn sống, không áp dụng trường hợp buộc hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức, tại khoản 3 Điều 73.","Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu73_Khoan1] Bộ luật Dân sự 2015 Điều 73. Huỷ bỏ quyết định tuyên bố chết
+1. Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định huỷ bỏ quyết định tuyên bố người đó là đã chết.
+2. Quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết, trừ trường hợp sau đây:
+a) Vợ hoặc chồng của người bị tuyên bố là đã chết đã được Tòa án cho ly hôn theo quy định tại khoản 2 Điều 68 của Bộ luật này thì quyết định cho ly hôn vẫn có hiệu lực pháp luật;
+b) Vợ hoặc chồng của người bị tuyên bố là đã chết đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật.
+3. Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn. Trường hợp người thừa kế của người bị tuyên bố là đã chết biết người này còn sống mà cố tình giấu giếm nhằm hưởng thừa kế thì người đó phải hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức; nếu gây thiệt hại thì phải bồi thường.
+4. Quan hệ tài sản giữa vợ và chồng được giải quyết theo quy định của Bộ luật này, Luật hôn nhân và gia đình.
+5. Quyết định của Tòa án hủy bỏ quyết định tuyên bố một người là đã chết phải được gửi cho Ủy ban nhân dân cấp xã nơi cư trú của người bị tuyên bố là đã chết để ghi chú theo quy định của pháp luật về hộ tịch.",True,True,b2
+ld_mh_06,"Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp trong thời hạn 30 ngày kể từ ngày được thành lập. [BLLD2019_Dieu189_Khoan3]
+Trường hợp hết thời hạn quy định tại khoản 3 Điều 189 mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết. [BLLD2019_Dieu189_Khoan4]
+Thời hiệu yêu cầu Tòa án giải quyết tranh chấp lao động cá nhân là 01 năm kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền và lợi ích hợp pháp của mình bị vi phạm. [BLLD2019_Dieu190_Khoan3]
+Kết luận: Chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp vào ngày 20/04/2024. Ban trọng tài lao động được thành lập ngày 12/03/2024, thời hạn 30 ngày để ra quyết định kết thúc vào ngày 11/04/2024. Do đến ngày 20/04/2024 Ban trọng tài vẫn chưa ra quyết định, chị Thảo đã phát sinh quyền yêu cầu Tòa án giải quyết theo quy định tại [BLLD2019_Dieu189_Khoan4].","Có: khi hòa giải không thành, các bên được chọn yêu cầu Hội đồng trọng tài lao động giải quyết theo Điều 189 hoặc yêu cầu Tòa án (Điều 188 khoản 7 BLLĐ 2019). Khi đã yêu cầu Hội đồng trọng tài thì không được đồng thời yêu cầu Tòa án, nhưng Ban trọng tài phải ra quyết định trong 30 ngày kể từ ngày được thành lập (đến 11/04/2024); hết thời hạn này mà không có quyết định thì các bên có quyền yêu cầu Tòa án giải quyết (Điều 189 khoản 1, 3 và 4).","Câu hỏi: Ngày 20/04/2024, chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp không?
+Dữ kiện:
+- Chị Thảo tranh chấp với Công ty Thực phẩm Vĩnh Phát về tiền lương làm thêm giờ; đây là tranh chấp lao động cá nhân phải qua hòa giải.
+- Ngày 08/03/2024, hòa giải viên lao động lập biên bản hòa giải không thành.
+- Sau đó, hai bên đồng thuận yêu cầu Hội đồng trọng tài lao động giải quyết; Ban trọng tài lao động được thành lập ngày 12/03/2024.
+- Đến ngày 20/04/2024, Ban trọng tài vẫn chưa ra quyết định giải quyết tranh chấp.
+Ngày xảy ra sự việc: 2024-04-20","[BLLD2019_Dieu189_Khoan3] Bộ luật Lao động 2019 Điều 189. Giải quyết tranh chấp lao động cá nhân của Hội đồng trọng tài lao động
+1. Trên cơ sở đồng thuận, các bên tranh chấp có quyền yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp trong trường hợp quy định tại khoản 7 Điều 188 của Bộ luật này. Khi yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp, các bên không được đồng thời yêu cầu Tòa án giải quyết, trừ trường hợp quy định tại khoản 4 Điều này.
+2. Trong thời hạn 07 ngày làm việc kể từ ngày nhận được yêu cầu giải quyết tranh chấp theo quy định tại khoản 1 Điều này, Ban trọng tài lao động phải được thành lập để giải quyết tranh chấp.
+3. Trong thời hạn 30 ngày kể từ ngày Ban trọng tài lao động được thành lập, Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp.
+4. Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.
+5. Trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của Ban trọng tài lao động thì các bên có quyền yêu cầu Tòa án giải quyết.
+
+[BLLD2019_Dieu190_Khoan3] Bộ luật Lao động 2019 Điều 190. Thời hiệu yêu cầu giải quyết tranh chấp lao động cá nhân
+1. Thời hiệu yêu cầu hòa giải viên lao động thực hiện hòa giải tranh chấp lao động cá nhân là 06 tháng kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền và lợi ích hợp pháp của mình bị vi phạm.
+2. Thời hiệu yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp lao động cá nhân là 09 tháng kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền và lợi ích hợp pháp của mình bị vi phạm.
+3. Thời hiệu yêu cầu Tòa án giải quyết tranh chấp lao động cá nhân là 01 năm kể từ ngày phát hiện ra hành vi mà bên tranh chấp cho rằng quyền và lợi ích hợp pháp của mình bị vi phạm.
+4. Trường hợp người yêu cầu chứng minh được vì sự kiện bất khả kháng, trở ngại khách quan hoặc lý do khác theo quy định của pháp luật mà không thể yêu cầu đúng thời hạn quy định tại Điều này thì thời gian có sự kiện bất khả kháng, trở ngại khách quan hoặc lý do đó không tính vào thời hiệu yêu cầu giải quyết tranh chấp lao động cá nhân.",True,True,b2
+ld_mh_06,"Đối với tranh chấp lao động cá nhân, nếu hết thời hạn quy định mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết. [BLLD2019_Dieu189_Khoan4]
+Kết luận: Chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp vào ngày 20/04/2024 vì Ban trọng tài lao động đã được thành lập từ ngày 12/03/2024 nhưng đến ngày 20/04/2024 vẫn chưa ra quyết định giải quyết tranh chấp, đáp ứng điều kiện quy định tại [BLLD2019_Dieu189_Khoan4].","Có: khi hòa giải không thành, các bên được chọn yêu cầu Hội đồng trọng tài lao động giải quyết theo Điều 189 hoặc yêu cầu Tòa án (Điều 188 khoản 7 BLLĐ 2019). Khi đã yêu cầu Hội đồng trọng tài thì không được đồng thời yêu cầu Tòa án, nhưng Ban trọng tài phải ra quyết định trong 30 ngày kể từ ngày được thành lập (đến 11/04/2024); hết thời hạn này mà không có quyết định thì các bên có quyền yêu cầu Tòa án giải quyết (Điều 189 khoản 1, 3 và 4).","Câu hỏi: Ngày 20/04/2024, chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp không?
+Dữ kiện:
+- Chị Thảo tranh chấp với Công ty Thực phẩm Vĩnh Phát về tiền lương làm thêm giờ; đây là tranh chấp lao động cá nhân phải qua hòa giải.
+- Ngày 08/03/2024, hòa giải viên lao động lập biên bản hòa giải không thành.
+- Sau đó, hai bên đồng thuận yêu cầu Hội đồng trọng tài lao động giải quyết; Ban trọng tài lao động được thành lập ngày 12/03/2024.
+- Đến ngày 20/04/2024, Ban trọng tài vẫn chưa ra quyết định giải quyết tranh chấp.
+Ngày xảy ra sự việc: 2024-04-20","[BLLD2019_Dieu189_Khoan4] Bộ luật Lao động 2019 Điều 189. Giải quyết tranh chấp lao động cá nhân của Hội đồng trọng tài lao động
+1. Trên cơ sở đồng thuận, các bên tranh chấp có quyền yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp trong trường hợp quy định tại khoản 7 Điều 188 của Bộ luật này. Khi yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp, các bên không được đồng thời yêu cầu Tòa án giải quyết, trừ trường hợp quy định tại khoản 4 Điều này.
+2. Trong thời hạn 07 ngày làm việc kể từ ngày nhận được yêu cầu giải quyết tranh chấp theo quy định tại khoản 1 Điều này, Ban trọng tài lao động phải được thành lập để giải quyết tranh chấp.
+3. Trong thời hạn 30 ngày kể từ ngày Ban trọng tài lao động được thành lập, Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp.
+4. Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.
+5. Trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của Ban trọng tài lao động thì các bên có quyền yêu cầu Tòa án giải quyết.",True,True,b3
+ld_mh_06,"Đối với tranh chấp lao động cá nhân mà Hội đồng trọng tài lao động đã được thành lập để giải quyết, nếu quá thời hạn quy định mà Hội đồng trọng tài không ra quyết định giải quyết tranh chấp, các bên có quyền yêu cầu Tòa án giải quyết. [BLLD2019_Dieu189_Khoan2]
+Thời hạn để Hội đồng trọng tài lao động ra quyết định giải quyết tranh chấp là 30 ngày kể từ ngày thành lập Hội đồng trọng tài. [BLLD2019_Dieu189_Khoan1]
+Kết luận: Chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp vào ngày 20/04/2024. Theo dữ kiện, Ban trọng tài lao động được thành lập ngày 12/03/2024, thời hạn 30 ngày để ra quyết định kết thúc vào ngày 11/04/2024. Đến ngày 20/04/2024, quá thời hạn này mà Ban trọng tài chưa ra quyết định, chị Thảo có quyền yêu cầu Tòa án giải quyết theo quy định.","Có: khi hòa giải không thành, các bên được chọn yêu cầu Hội đồng trọng tài lao động giải quyết theo Điều 189 hoặc yêu cầu Tòa án (Điều 188 khoản 7 BLLĐ 2019). Khi đã yêu cầu Hội đồng trọng tài thì không được đồng thời yêu cầu Tòa án, nhưng Ban trọng tài phải ra quyết định trong 30 ngày kể từ ngày được thành lập (đến 11/04/2024); hết thời hạn này mà không có quyết định thì các bên có quyền yêu cầu Tòa án giải quyết (Điều 189 khoản 1, 3 và 4).","Câu hỏi: Ngày 20/04/2024, chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp không?
+Dữ kiện:
+- Chị Thảo tranh chấp với Công ty Thực phẩm Vĩnh Phát về tiền lương làm thêm giờ; đây là tranh chấp lao động cá nhân phải qua hòa giải.
+- Ngày 08/03/2024, hòa giải viên lao động lập biên bản hòa giải không thành.
+- Sau đó, hai bên đồng thuận yêu cầu Hội đồng trọng tài lao động giải quyết; Ban trọng tài lao động được thành lập ngày 12/03/2024.
+- Đến ngày 20/04/2024, Ban trọng tài vẫn chưa ra quyết định giải quyết tranh chấp.
+Ngày xảy ra sự việc: 2024-04-20","[BLLD2019_Dieu189_Khoan2] Bộ luật Lao động 2019 Điều 189. Giải quyết tranh chấp lao động cá nhân của Hội đồng trọng tài lao động
+1. Trên cơ sở đồng thuận, các bên tranh chấp có quyền yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp trong trường hợp quy định tại khoản 7 Điều 188 của Bộ luật này. Khi yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp, các bên không được đồng thời yêu cầu Tòa án giải quyết, trừ trường hợp quy định tại khoản 4 Điều này.
+2. Trong thời hạn 07 ngày làm việc kể từ ngày nhận được yêu cầu giải quyết tranh chấp theo quy định tại khoản 1 Điều này, Ban trọng tài lao động phải được thành lập để giải quyết tranh chấp.
+3. Trong thời hạn 30 ngày kể từ ngày Ban trọng tài lao động được thành lập, Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp.
+4. Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.
+5. Trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của Ban trọng tài lao động thì các bên có quyền yêu cầu Tòa án giải quyết.",True,False,b0
+ds_sh_02,"Người hứa thưởng có quyền rút lại tuyên bố hứa thưởng khi chưa đến hạn bắt đầu thực hiện công việc. [BLDS2015_Dieu571]
+Việc rút lại tuyên bố hứa thưởng phải được thực hiện theo cách thức và trên phương tiện mà việc hứa thưởng đã được công bố. [BLDS2015_Dieu571]
+Kết luận: Việc ông Bảo rút lại tuyên bố hứa thưởng không hợp lệ vì ông không thực hiện việc rút lại trên cùng phương tiện (báo địa phương) mà ông đã dùng để công bố lời hứa thưởng ban đầu.","Chưa hợp lệ: ông Bảo có quyền rút lại vì chưa đến hạn bắt đầu thực hiện công việc (15/06/2023), nhưng việc rút lại phải được thực hiện theo cách thức và trên phương tiện mà lời hứa thưởng đã được công bố, tức là đăng trên tờ báo đó; nhắn tin riêng thì không đáp ứng yêu cầu này (Điều 571 BLDS 2015).","Câu hỏi: Việc ông Bảo rút lại tuyên bố hứa thưởng có hợp lệ không?
+Dữ kiện:
+- Ngày 01/06/2023, ông Bảo đăng trên một tờ báo địa phương lời hứa thưởng 20 triệu đồng cho người thiết kế được logo cho cửa hàng mới của mình; thời gian nhận bài bắt đầu từ ngày 15/06/2023.
+- Ngày 10/06/2023, ông Bảo đổi ý; ông chỉ nhắn tin riêng cho một số người quen rằng ông hủy lời hứa thưởng, không đăng gì trên báo.
+Ngày xảy ra sự việc: 2023-06-10","[BLDS2015_Dieu571] Bộ luật Dân sự 2015 Điều 571. Rút lại tuyên bố hứa thưởng
+Khi chưa đến hạn bắt đầu thực hiện công việc thì người hứa thưởng có quyền rút lại tuyên bố hứa thưởng của mình. Việc rút lại tuyên bố hứa thưởng phải được thực hiện theo cách thức và trên phương tiện mà việc hứa thưởng đã được công bố.",True,True,b1
+cf_T6_1,"Đặt cọc là việc một bên giao cho bên kia một khoản tiền để bảo đảm giao kết hoặc thực hiện hợp đồng. [BLDS2015_Dieu328_Khoan1]
+Nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thỏa thuận khác. [BLDS2015_Dieu328_Khoan2]
+Kết luận: Công ty An Phú được nhận lại tổng cộng 400 triệu đồng (bao gồm 200 triệu đồng tiền đặt cọc và 200 triệu đồng tiền phạt do bên nhận đặt cọc từ chối giao kết hợp đồng).",400 triệu đồng: Bảo Tín là bên nhận đặt cọc từ chối giao kết hợp đồng nên phải trả lại 200 triệu đồng tiền cọc và một khoản tiền tương đương 200 triệu đồng (Điều 328 khoản 2 BLDS 2015). LTM 2005 không quy định về đặt cọc nên áp dụng BLDS (Điều 4 khoản 3 LTM 2005); khoản tiền tương đương giá trị cọc không phải tiền phạt vi phạm nên không bị giới hạn 8% của Điều 301 LTM 2005.,"Câu hỏi: Công ty An Phú được nhận lại bao nhiêu tiền?
+Dữ kiện:
+- Ngày 10/05/2023, Công ty An Phú đặt cọc 200 triệu đồng cho Công ty Bảo Tín để bảo đảm việc giao kết hợp đồng mua 5 máy CNC phục vụ sản xuất, giá trị hợp đồng dự kiến 1 tỷ đồng.
+- Hai bên không có thỏa thuận nào khác về xử lý tiền đặt cọc.
+- Ngày 01/06/2023, Bảo Tín từ chối giao kết hợp đồng vì đã bán số máy này cho khách khác trả giá cao hơn.
+Ngày xảy ra sự việc: 2023-06-01","[BLDS2015_Dieu328_Khoan1] Bộ luật Dân sự 2015 Điều 328. Đặt cọc
+1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.
+2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",True,True,b3
+ds_mh_03,"Địa điểm giao tài sản do các bên thoả thuận; nếu không có thoả thuận thì áp dụng quy định tại khoản 2 Điều 277 của Bộ luật Dân sự 2015. [BLDS2015_Dieu435]
+Trong các trường hợp khác, bên bán phải giao hàng tại địa điểm kinh doanh của bên bán, nếu không có địa điểm kinh doanh thì phải giao hàng tại nơi cư trú của bên bán được xác định tại thời điểm giao kết hợp đồng mua bán. [LTM2005_Dieu35_Khoan2]
+Kết luận: Vì các bên không thỏa thuận địa điểm giao đàn, căn cứ theo quy định tại điểm d khoản 2 Điều 35 Luật Thương mại 2005, chị Như phải giao chiếc đàn tại nơi cư trú của chị Như (TP. Hồ Chí Minh) tại thời điểm giao kết hợp đồng.","Tại nơi cư trú của anh Khang ở Cần Thơ: khi không có thỏa thuận về địa điểm giao tài sản thì áp dụng khoản 2 Điều 277 (Điều 435 BLDS 2015); chiếc đàn không phải bất động sản nên địa điểm thực hiện nghĩa vụ là nơi cư trú của bên có quyền, tức bên mua là anh Khang (Điều 277 khoản 2 điểm b).","Câu hỏi: Chị Như phải giao chiếc đàn ở đâu?
+Dữ kiện:
+- Anh Khang (cá nhân, cư trú tại Cần Thơ) mua của chị Như (cá nhân, cư trú tại TP. Hồ Chí Minh) một chiếc đàn piano cũ.
+- Hai bên không thỏa thuận về địa điểm giao đàn.
+- Ngày 05/05/2024, chị Như yêu cầu anh Khang phải lên TP. Hồ Chí Minh nhận đàn.
+Ngày xảy ra sự việc: 2024-05-05","[BLDS2015_Dieu435] Bộ luật Dân sự 2015 Điều 435. Địa điểm giao tài sản
+Địa điểm giao tài sản do các bên thoả thuận; nếu không có thoả thuận thì áp dụng quy định tại khoản 2 Điều 277 của Bộ luật này.
+
+[LTM2005_Dieu35_Khoan2] Luật Thương mại 2005 Điều 35. Địa điểm giao hàng
+1. Bên bán có nghĩa vụ giao hàng đúng địa điểm đã thoả thuận.
+2. Trường hợp không có thoả thuận về địa điểm giao hàng thì địa điểm giao hàng được xác định như sau:
+a) Trường hợp hàng hoá là vật gắn liền với đất đai thì bên bán phải giao hàng tại nơi có hàng hoá đó;
+b) Trường hợp trong hợp đồng có quy định về vận chuyển hàng hoá thì bên bán có nghĩa vụ giao hàng cho người vận chuyển đầu tiên;
+c) Trường hợp trong hợp đồng không có quy định về vận chuyển hàng hoá, nếu vào thời điểm giao kết hợp đồng, các bên biết được địa điểm kho chứa hàng, địa điểm xếp hàng hoặc nơi sản xuất, chế tạo hàng hoá thì bên bán phải giao hàng tại địa điểm đó;
+d) Trong các trường hợp khác, bên bán phải giao hàng tại địa điểm kinh doanh của bên bán, nếu không có địa điểm kinh doanh thì phải giao hàng tại nơi cư trú của bên bán được xác định tại thời điểm giao kết hợp đồng mua bán.",False,False,b3
+tm_sh_04,"Trừ trường hợp có thỏa thuận khác, nếu giá được xác định theo trọng lượng của hàng hóa thì trọng lượng đó là trọng lượng tịnh. [LTM2005_Dieu53]
+Kết luận: Tiền hàng phải được tính theo trọng lượng tịnh là 20 tấn. Công ty Bình Phước chỉ được quyền đòi số tiền là 600.000.000 đồng (20.000 kg x 30.000 đồng/kg). Việc tính tiền dựa trên trọng lượng cả bao bì (20,4 tấn) là không có căn cứ pháp lý theo quy định tại Điều 53 Luật Thương mại 2005.","Theo trọng lượng tịnh 20 tấn, tức 600 triệu đồng: trừ trường hợp có thỏa thuận khác, nếu giá được xác định theo trọng lượng của hàng hóa thì trọng lượng đó là trọng lượng tịnh (Điều 53 LTM 2005); Bình Phước không được tính theo 20,4 tấn (612 triệu đồng).","Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12","[LTM2005_Dieu53] Luật Thương mại 2005 Điều 53. Xác định giá theo trọng lượng
+Trừ trường hợp có thoả thuận khác, nếu giá được xác định theo trọng lượng của hàng hoá thì trọng lượng đó là trọng lượng tịnh.",True,True,b2
+cf_D5_2,"Thời hạn đại diện theo ủy quyền được xác định theo văn bản ủy quyền; nếu không xác định được thời hạn và không gắn với giao dịch cụ thể, thời hạn đại diện là 01 năm kể từ thời điểm phát sinh quyền đại diện. [BLDS2015_Dieu140_Khoan1, BLDS2015_Dieu140_Khoan2]
+Hợp đồng ủy quyền có hiệu lực 01 năm kể từ ngày xác lập nếu các bên không có thỏa thuận khác. [BLDS2015_Dieu563]
+Việc ủy quyền dự họp Đại hội đồng cổ đông phải được lập thành văn bản, nêu rõ tên cá nhân được ủy quyền và số lượng cổ phần được ủy quyền. [LDN2020_Dieu144_Khoan2]
+Đại diện theo ủy quyền chấm dứt khi hết thời hạn ủy quyền hoặc các căn cứ khác theo quy định. [BLDS2015_Dieu140_Khoan3]
+Kết luận: Ông Phúc vẫn còn quyền đại diện cho ông Hải tại cuộc họp ngày 15/04/2024 vì thời hạn ủy quyền (01 năm kể từ ngày 01/09/2023) vẫn còn hiệu lực và chưa có căn cứ chấm dứt đại diện theo quy định của Bộ luật Dân sự. Tuy nhiên, việc thực hiện quyền đại diện này còn phụ thuộc vào việc văn bản ủy quyền có đáp ứng đầy đủ nội dung bắt buộc là 'số lượng cổ phần được ủy quyền' theo quy định tại Luật Doanh nghiệp 2020 hay không.","Còn: văn bản ủy quyền dự họp được lập theo pháp luật về dân sự (Điều 144 khoản 2 LDN 2020); thời hạn đại diện không xác định và không gắn với giao dịch cụ thể là 01 năm kể từ khi phát sinh (Điều 140 khoản 2 điểm b BLDS 2015), tức đến 01/09/2024, nên ngày 15/04/2024 vẫn còn trong thời hạn.","Câu hỏi: Ông Phúc có còn quyền đại diện cho ông Hải tại cuộc họp ngày 15/04/2024 không?
+Dữ kiện:
+- Ngày 01/09/2023, ông Hải, cổ đông của Công ty cổ phần Đông Hải, lập văn bản ủy quyền cho ông Phúc 'đại diện dự họp và biểu quyết tại các cuộc họp Đại hội đồng cổ đông'.
+- Văn bản ủy quyền không ghi thời hạn ủy quyền và không gắn với cuộc họp cụ thể nào.
+- Ngày 15/04/2024, ông Phúc xuất trình văn bản này để dự họp Đại hội đồng cổ đông thường niên.
+- Đến ngày họp, ông Hải chưa hủy bỏ hay chấm dứt việc ủy quyền.
+Ngày xảy ra sự việc: 2024-04-15","[BLDS2015_Dieu140_Khoan1] Bộ luật Dân sự 2015 Điều 140. Thời hạn đại diện
+1. Thời hạn đại diện được xác định theo văn bản ủy quyền, theo quyết định của cơ quan có thẩm quyền, theo điều lệ của pháp nhân hoặc theo quy định của pháp luật.
+2. Trường hợp không xác định được thời hạn đại diện theo quy định tại khoản 1 Điều này thì thời hạn đại diện được xác định như sau:
+a) Nếu quyền đại diện được xác định theo giao dịch dân sự cụ thể thì thời hạn đại diện được tính đến thời điểm chấm dứt giao dịch dân sự đó;
+b) Nếu quyền đại diện không được xác định với giao dịch dân sự cụ thể thì thời hạn đại diện là 01 năm, kể từ thời điểm phát sinh quyền đại diện.
+3. Đại diện theo ủy quyền chấm dứt trong trường hợp sau đây:
+a) Theo thỏa thuận;
+b) Thời hạn ủy quyền đã hết;
+c) Công việc được uỷ quyền đã hoàn thành;
+d) Người được đại diện hoặc người đại diện đơn phương chấm dứt thực hiện việc ủy quyền;
+đ) Người được đại diện, người đại diện là cá nhân chết; người được đại diện, người đại diện là pháp nhân chấm dứt tồn tại;
+e) Người đại diện không còn đủ điều kiện quy định tại khoản 3 Điều 134 của Bộ luật này;
+g) Căn cứ khác làm cho việc đại diện không thể thực hiện được.
+4. Đại diện theo pháp luật chấm dứt trong trường hợp sau đây:
+a) Người được đại diện là cá nhân đã thành niên hoặc năng lực hành vi dân sự đã được khôi phục;
+b) Người được đại diện là cá nhân chết;
+c) Người được đại diện là pháp nhân chấm dứt tồn tại;
+d) Căn cứ khác theo quy định của Bộ luật này hoặc luật khác có liên quan.
+
+[BLDS2015_Dieu563] Bộ luật Dân sự 2015 Điều 563. Thời hạn ủy quyền
+Thời hạn ủy quyền do các bên thoả thuận hoặc do pháp luật quy định; nếu không có thoả thuận và pháp luật không có quy định thì hợp đồng ủy quyền có hiệu lực 01 năm, kể từ ngày xác lập việc ủy quyền.
+
+[LDN2020_Dieu144_Khoan2] Luật Doanh nghiệp 2020 Điều 144. Thực hiện quyền dự họp Đại hội đồng cổ đông
+1. Cổ đông, người đại diện theo ủy quyền của cổ đông là tổ chức có thể trực tiếp tham dự họp, ủy quyền bằng văn bản cho một hoặc một số cá nhân, tổ chức khác dự họp hoặc dự họp thông qua một trong các hình thức quy định tại khoản 3 Điều này.
+2. Việc ủy quyền cho cá nhân, tổ chức đại diện dự họp Đại hội đồng cổ đông phải lập thành văn bản. Văn bản ủy quyền được lập theo quy định của pháp luật về dân sự và phải nêu rõ tên cá nhân, tổ chức được ủy quyền và số lượng cổ phần được ủy quyền. Cá nhân, tổ chức được ủy quyền dự họp Đại hội đồng cổ đông phải xuất trình văn bản ủy quyền khi đăng ký dự họp trước khi vào phòng họp.
+3. Cổ đông được coi là tham dự và biểu quyết tại cuộc họp Đại hội đồng cổ đông trong trường hợp sau đây:
+a) Tham dự và biểu quyết trực tiếp tại cuộc họp;
+b) Ủy quyền cho cá nhân, tổ chức khác tham dự và biểu quyết tại cuộc họp;
+c) Tham dự và biểu quyết thông qua hội nghị trực tuyến, bỏ phiếu điện tử hoặc hình thức điện tử khác;
+d) Gửi phiếu biểu quyết đến cuộc họp thông qua gửi thư, fax, thư điện tử;
+đ) Gửi phiếu biểu quyết bằng phương tiện khác theo quy định trong Điều lệ công ty.",True,True,b2
+cf_D4_2,"Khi công ty nhận nợ thay ông Phong, nghĩa vụ trả nợ của ông Phong đối với Công ty Nam Á đã được chuyển giao cho công ty theo thỏa thuận giữa các bên.
+Chủ sở hữu công ty trách nhiệm hữu hạn một thành viên chỉ chịu trách nhiệm bằng toàn bộ tài sản của mình đối với các nghĩa vụ tài chính của công ty trong trường hợp không góp, không góp đủ, không góp đúng hạn vốn điều lệ. [LDN2020_Dieu75_Khoan4]
+Kết luận: Công ty Nam Á không có quyền yêu cầu ông Phong trả 300 triệu đồng. Dữ kiện cho thấy đã có sự chuyển giao nghĩa vụ trả nợ từ ông Phong sang công ty và không có thỏa thuận nào về việc ông Phong tiếp tục chịu trách nhiệm liên đới. Theo quy định, chủ sở hữu công ty chỉ chịu trách nhiệm về nghĩa vụ tài chính của công ty trong phạm vi vốn điều lệ chưa góp đủ, không phải chịu trách nhiệm thay cho các khoản nợ mà công ty đã nhận chuyển giao từ cá nhân.","Không; đối với khoản nợ đã chuyển giao, Nam Á phải yêu cầu công ty trả. Hợp đồng được ký trước khi đăng ký và công ty đã được cấp Giấy chứng nhận, nên theo Điều 18 khoản 2 LDN 2020 công ty phải tiếp tục thực hiện hợp đồng và việc chuyển giao quyền, nghĩa vụ thực hiện theo BLDS vì không có thỏa thuận khác. Theo Điều 370 BLDS 2015, chuyển giao nghĩa vụ cần bên có quyền đồng ý (khoản 1), Nam Á đã đồng ý, nên công ty là người thế nghĩa vụ và trở thành bên có nghĩa vụ (khoản 2). Trách nhiệm của người ký hợp đồng ở Điều 18 khoản 3 chỉ đặt ra khi doanh nghiệp không được cấp Giấy chứng nhận.","Câu hỏi: Công ty Nam Á có quyền yêu cầu ông Phong trả 300 triệu đồng không?
+Dữ kiện:
+- Ngày 01/10/2023, ông Phong, người một mình làm thủ tục thành lập doanh nghiệp, ký hợp đồng mua 10 máy rang cà phê của Công ty Cơ khí Nam Á để phục vụ công ty sắp thành lập, giá 300 triệu đồng, hạn thanh toán ngày 01/03/2024.
+- Ngày 15/11/2023, Công ty TNHH một thành viên Cà phê Phong Vị do ông Phong làm chủ sở hữu được cấp Giấy chứng nhận đăng ký doanh nghiệp.
+- Ngày 10/12/2023, ông Phong, công ty và Nam Á ký văn bản theo đó Nam Á đồng ý để công ty thay ông Phong làm bên có nghĩa vụ trả 300 triệu đồng; văn bản không có thỏa thuận về việc ông Phong tiếp tục chịu trách nhiệm cùng công ty, và khoản nợ không có biện pháp bảo đảm.
+- Đến hạn, công ty không trả; Nam Á yêu cầu ông Phong cá nhân trả 300 triệu đồng.
+Ngày xảy ra sự việc: 2023-12-10","[LDN2020_Dieu75_Khoan4] Luật Doanh nghiệp 2020 Điều 75. Góp vốn thành lập công ty
+1. Vốn điều lệ của công ty trách nhiệm hữu hạn một thành viên khi đăng ký thành lập doanh nghiệp là tổng giá trị tài sản do chủ sở hữu công ty cam kết góp và ghi trong Điều lệ công ty.
+2. Chủ sở hữu công ty phải góp vốn cho công ty đủ và đúng loại tài sản đã cam kết khi đăng ký thành lập doanh nghiệp trong thời hạn 90 ngày kể từ ngày được cấp Giấy chứng nhận đăng ký doanh nghiệp, không kể thời gian vận chuyển, nhập khẩu tài sản góp vốn, thực hiện thủ tục hành chính để chuyển quyền sở hữu tài sản. Trong thời hạn này, chủ sở hữu công ty có các quyền và nghĩa vụ tương ứng với phần vốn góp đã cam kết.
+3. Trường hợp không góp đủ vốn điều lệ trong thời hạn quy định tại khoản 2 Điều này, chủ sở hữu công ty phải đăng ký thay đổi vốn điều lệ bằng giá trị số vốn đã góp trong thời hạn 30 ngày kể từ ngày cuối cùng phải góp đủ vốn điều lệ. Trường hợp này, chủ sở hữu phải chịu trách nhiệm tương ứng với phần vốn góp đã cam kết đối với các nghĩa vụ tài chính của công ty phát sinh trong thời gian trước ngày cuối cùng công ty đăng ký thay đổi vốn điều lệ theo quy định tại khoản này.
+4. Chủ sở hữu công ty chịu trách nhiệm bằng toàn bộ tài sản của mình đối với các nghĩa vụ tài chính của công ty, thiệt hại xảy ra do không góp, không góp đủ, không góp đúng hạn vốn điều lệ theo quy định tại Điều này.",False,False,b3
+tm_mh_09,"Khi hợp đồng nhượng quyền thương mại kết thúc, thương nhân nhận quyền có nghĩa vụ ngừng sử dụng nhãn hiệu hàng hóa, tên thương mại, khẩu hiệu kinh doanh, biểu tượng kinh doanh và các quyền sở hữu trí tuệ khác hoặc hệ thống của bên nhượng quyền. [LTM2005_Dieu289_Khoan5]
+Thương nhân nhận quyền có nghĩa vụ giữ bí mật về bí quyết kinh doanh đã được nhượng quyền, nghĩa vụ này vẫn tiếp tục duy trì kể cả sau khi hợp đồng nhượng quyền thương mại kết thúc hoặc chấm dứt. [LTM2005_Dieu289_Khoan4]
+Kết luận: Sau ngày 31/08/2024, Công ty Ngọc Minh bắt buộc phải ngừng sử dụng nhãn hiệu của hệ thống Hương Việt và vẫn phải tiếp tục giữ bí mật bí quyết pha chế đã được nhượng quyền, không được phép chuyển giao cho bên thứ ba.","Có cả hai. Việc nhượng quyền lại hợp lệ vì có sự chấp thuận của bên nhượng quyền (Điều 290 khoản 1 LTM 2005), và bên nhận lại quyền có các quyền, nghĩa vụ của bên nhận quyền (Điều 290 khoản 2). Trừ trường hợp có thỏa thuận khác, bên nhận quyền phải ngừng sử dụng nhãn hiệu, biểu tượng kinh doanh của bên nhượng quyền khi kết thúc hợp đồng (Điều 289 khoản 5) và giữ bí mật về bí quyết kinh doanh đã được nhượng quyền, kể cả sau khi hợp đồng kết thúc (Điều 289 khoản 4). Ở đây không có thỏa thuận khác nên Ngọc Minh phải ngừng sử dụng nhãn hiệu, biển hiệu và phải giữ bí mật bí quyết pha chế nên không được tiết lộ, chuyển bí quyết đó cho công ty khác.","Câu hỏi: Sau ngày 31/08/2024, Công ty Ngọc Minh có phải ngừng sử dụng nhãn hiệu và có còn phải giữ bí mật bí quyết pha chế không?
+Dữ kiện:
+- Công ty Cà phê Hương Việt nhượng quyền thương mại cho Công ty Phố Xanh; được Hương Việt chấp thuận, Phố Xanh nhượng quyền lại cho Công ty Ngọc Minh để mở cửa hàng tại Đà Nẵng. Ba bên đều là thương nhân, hoạt động nhằm mục đích sinh lợi.
+- Hợp đồng nhượng quyền lại không có thỏa thuận khác về nghĩa vụ của Ngọc Minh khi hợp đồng kết thúc.
+- Ngày 31/08/2024, hợp đồng nhượng quyền lại kết thúc. Ngọc Minh vẫn dùng nhãn hiệu và biển hiệu của hệ thống Hương Việt, đồng thời định chuyển bí quyết pha chế đã được nhượng quyền cho một công ty khác.
+Ngày xảy ra sự việc: 2024-08-31","[LTM2005_Dieu289_Khoan5] Luật Thương mại 2005 Điều 289. Nghĩa vụ của thương nhân nhận quyền
+Trừ trường hợp có thỏa thuận khác, thương nhân nhận quyền có các nghĩa vụ sau đây:
+1. Trả tiền nhượng quyền và các khoản thanh toán khác theo hợp đồng nhượng quyền thương mại;
+2. Đầu tư đủ cơ sở vật chất, nguồn tài chính và nhân lực để tiếp nhận các quyền và bí quyết kinh doanh mà bên nhượng quyền chuyển giao;
+3. Chấp nhận sự kiểm soát, giám sát và hướng dẫn của bên nhượng quyền; tuân thủ các yêu cầu về thiết kế, sắp xếp địa điểm bán hàng, cung ứng dịch vụ của thương nhân nhượng quyền;
+4. Giữ bí mật về bí quyết kinh doanh đã được nhượng quyền, kể cả sau khi hợp đồng nhượng quyền thương mại kết thúc hoặc chấm dứt;
+5. Ngừng sử dụng nhãn hiệu hàng hoá, tên thương mại, khẩu hiệu kinh doanh, biểu tượng kinh doanh và các quyền sở hữu trí tuệ khác (nếu có) hoặc hệ thống của bên nhượng quyền khi kết thúc hoặc chấm dứt hợp đồng nhượng quyền thương mại;
+6. Điều hành hoạt động phù hợp với hệ thống nhượng quyền thương mại;
+7. Không được nhượng quyền lại trong trường hợp không có sự chấp thuận của bên nhượng quyền.",True,True,b2
+cf_T6_1,"Việc Công ty An Phú giao 200 triệu đồng cho Công ty Bảo Tín để bảo đảm giao kết hợp đồng là biện pháp đặt cọc theo quy định pháp luật. [BLDS2015_Dieu292_Khoan3, BLDS2015_Dieu328_Khoan1]
+Trường hợp bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác. [BLDS2015_Dieu328_Khoan2]
+Vì Công ty Bảo Tín từ chối giao kết hợp đồng và hai bên không có thoả thuận khác, Công ty Bảo Tín có nghĩa vụ trả lại 200 triệu đồng tiền đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc là 200 triệu đồng. [BLDS2015_Dieu328_Khoan2]
+Kết luận: Công ty An Phú được nhận lại tổng cộng 400 triệu đồng (bao gồm 200 triệu đồng tiền đặt cọc gốc và 200 triệu đồng tiền phạt do bên nhận đặt cọc từ chối giao kết hợp đồng).",400 triệu đồng: Bảo Tín là bên nhận đặt cọc từ chối giao kết hợp đồng nên phải trả lại 200 triệu đồng tiền cọc và một khoản tiền tương đương 200 triệu đồng (Điều 328 khoản 2 BLDS 2015). LTM 2005 không quy định về đặt cọc nên áp dụng BLDS (Điều 4 khoản 3 LTM 2005); khoản tiền tương đương giá trị cọc không phải tiền phạt vi phạm nên không bị giới hạn 8% của Điều 301 LTM 2005.,"Câu hỏi: Công ty An Phú được nhận lại bao nhiêu tiền?
+Dữ kiện:
+- Ngày 10/05/2023, Công ty An Phú đặt cọc 200 triệu đồng cho Công ty Bảo Tín để bảo đảm việc giao kết hợp đồng mua 5 máy CNC phục vụ sản xuất, giá trị hợp đồng dự kiến 1 tỷ đồng.
+- Hai bên không có thỏa thuận nào khác về xử lý tiền đặt cọc.
+- Ngày 01/06/2023, Bảo Tín từ chối giao kết hợp đồng vì đã bán số máy này cho khách khác trả giá cao hơn.
+Ngày xảy ra sự việc: 2023-06-01","[BLDS2015_Dieu292_Khoan3] Bộ luật Dân sự 2015 Điều 292. Biện pháp bảo đảm thực hiện nghĩa vụ
+Các biện pháp bảo đảm thực hiện nghĩa vụ bao gồm:
+1. Cầm cố tài sản;
+2. Thế chấp tài sản;
+3. Đặt cọc;
+4. Ký cược;
+5. Ký quỹ;
+6. Bảo lưu quyền sở hữu;
+7. Bảo lãnh;
+8. Tín chấp;
+9. Cầm giữ tài sản.
+
+[BLDS2015_Dieu328_Khoan1] Bộ luật Dân sự 2015 Điều 328. Đặt cọc
+1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.
+2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",True,True,b4
+ds_mh_06,"Anh Hòa là người chiếm hữu ngay tình vì anh có căn cứ để tin rằng mình có quyền đối với bộ bàn ghế do lời trăng trối của người bác. [BLDS2015_Dieu180]
+Việc chiếm hữu của anh Hòa được coi là liên tục vì từ năm 2012 đến năm 2023 không có tranh chấp về quyền đối với tài sản này. [BLDS2015_Dieu182_Khoan1]
+Đối với động sản, người chiếm hữu ngay tình, liên tục, công khai trong thời hạn 10 năm thì trở thành chủ sở hữu tài sản đó kể từ thời điểm bắt đầu chiếm hữu. [BLDS2015_Dieu236]
+Người chiếm hữu ngay tình, liên tục, công khai được áp dụng thời hiệu hưởng quyền. [BLDS2015_Dieu184_Khoan3]
+Kết luận: Bà Lụa không đòi lại được bộ bàn ghế từ anh Hòa. Anh Hòa đã chiếm hữu ngay tình, liên tục và công khai bộ bàn ghế (động sản) từ tháng 03/2012, vượt quá thời hạn 10 năm theo quy định, do đó anh Hòa đã xác lập quyền sở hữu đối với bộ bàn ghế theo thời hiệu quy định tại Điều 236 Bộ luật Dân sự 2015.","Không: người chiếm hữu tài sản không có căn cứ pháp luật phải hoàn trả cho chủ sở hữu, trừ trường hợp quy định tại Điều 236 (Điều 579 khoản 1 BLDS 2015). Anh Hòa chiếm hữu ngay tình, liên tục, công khai bộ bàn ghế (động sản) từ 03/2012, đủ 10 năm vào 03/2022, nên đã trở thành chủ sở hữu (Điều 236). Thời gian chiếm hữu bắt đầu trước ngày BLDS 2015 có hiệu lực, nhưng thời hiệu được áp dụng theo BLDS 2015 (Điều 688 khoản 1 điểm d).","Câu hỏi: Bà Lụa có đòi lại được bộ bàn ghế từ anh Hòa không?
+Dữ kiện:
+- Tháng 03/2012, người bác của anh Hòa mất; trước khi mất, bác nói với cả nhà rằng bộ bàn ghế gỗ quý đặt ở nhà bác là để lại cho anh Hòa, nên anh Hòa mang về và tin rằng nó thuộc về mình.
+- Từ đó, anh Hòa sử dụng bộ bàn ghế liên tục, công khai tại nhà mình; anh không biết và không thể biết nó là của người khác. Suốt thời gian đó không ai tranh chấp hay đòi lại bộ bàn ghế.
+- Tháng 05/2023, bà Lụa chứng minh được bộ bàn ghế là của bà gửi người bác giữ hộ, và đòi anh Hòa trả lại.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu180] Bộ luật Dân sự 2015 Điều 180. Chiếm hữu ngay tình
+Chiếm hữu ngay tình là việc chiếm hữu mà người chiếm hữu có căn cứ để tin rằng mình có quyền đối với tài sản đang chiếm hữu.
+
+[BLDS2015_Dieu182_Khoan1] Bộ luật Dân sự 2015 Điều 182. Chiếm hữu liên tục
+1. Chiếm hữu liên tục là việc chiếm hữu được thực hiện trong một khoảng thời gian mà không có tranh chấp về quyền đối với tài sản đó hoặc có tranh chấp nhưng chưa được giải quyết bằng một bản án, quyết định có hiệu lực pháp luật của Tòa án hoặc cơ quan nhà nước có thẩm quyền khác, kể cả khi tài sản được giao cho người khác chiếm hữu.
+2. Việc chiếm hữu không liên tục không được coi là căn cứ để suy đoán về tình trạng và quyền của người chiếm hữu được quy định tại Điều 184 của Bộ luật này.
+
+[BLDS2015_Dieu236] Bộ luật Dân sự 2015 Điều 236. Xác lập quyền sở hữu theo thời hiệu do chiếm hữu, được lợi về tài sản không có căn cứ pháp luật
+Người chiếm hữu, người được lợi về tài sản không có căn cứ pháp luật nhưng ngay tình, liên tục, công khai trong thời hạn 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu tài sản đó, kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.
+
+[BLDS2015_Dieu184_Khoan3] Bộ luật Dân sự 2015 Điều 184. Suy đoán về tình trạng và quyền của người chiếm hữu
+1. Người chiếm hữu được suy đoán là ngay tình; người nào cho rằng người chiếm hữu không ngay tình thì phải chứng minh.
+2. Trường hợp có tranh chấp về quyền đối với tài sản thì người chiếm hữu được suy đoán là người có quyền đó. Người có tranh chấp với người chiếm hữu phải chứng minh về việc người chiếm hữu không có quyền.
+3. Người chiếm hữu ngay tình, liên tục, công khai được áp dụng thời hiệu hưởng quyền và được hưởng hoa lợi, lợi tức mà tài sản mang lại theo quy định của Bộ luật này và luật khác có liên quan.",True,True,b2
+cf_T2_2,"Mức phạt vi phạm đối với nghĩa vụ hợp đồng thương mại không được vượt quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm. [LTM2005_Dieu301]
+Giá trị phần nghĩa vụ hợp đồng bị vi phạm trong trường hợp này là giá trị của đợt giao hàng thứ 2, tương ứng với 400 triệu đồng.
+Mức phạt tối đa mà Công ty Thành Đạt có thể yêu cầu là 8% của 400 triệu đồng, tương đương 32 triệu đồng. [LTM2005_Dieu301]
+Kết luận: Công ty Thành Đạt được yêu cầu Công ty Việt Tiến nộp tiền phạt vi phạm tối đa là 32 triệu đồng (8% của 400 triệu đồng giá trị phần nghĩa vụ bị vi phạm), mặc dù hợp đồng có thỏa thuận mức phạt 10% nhưng mức này vượt quá giới hạn tối đa theo quy định pháp luật.","Tối đa 32 triệu đồng: mức phạt tính trên giá trị phần nghĩa vụ bị vi phạm (đợt 2, 400 triệu đồng) và không quá 8% (Điều 301 LTM 2005), nên không thể phạt 10% tổng giá trị hợp đồng (120 triệu đồng) như thỏa thuận; không áp dụng Điều 418 BLDS 2015.","Câu hỏi: Công ty Thành Đạt được yêu cầu Công ty Việt Tiến nộp tiền phạt vi phạm tối đa bao nhiêu?
+Dữ kiện:
+- Công ty Việt Tiến ký hợp đồng cung cấp vải cho xưởng may của Công ty Thành Đạt, giao làm 3 đợt, mỗi đợt trị giá 400 triệu đồng, tổng giá trị hợp đồng 1,2 tỷ đồng.
+- Hợp đồng quy định bên vi phạm phải nộp phạt 10% giá trị hợp đồng cho mỗi vi phạm.
+- Đợt 1 và đợt 3 giao đúng; ngày 12/06/2023, Việt Tiến giao đợt 2 sai chất lượng đã thỏa thuận.
+Ngày xảy ra sự việc: 2023-06-12","[LTM2005_Dieu301] Luật Thương mại 2005 Điều 301. Mức phạt vi phạm
+Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thoả thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",True,True,b3
+cf_T2_2,"Mức phạt đối với vi phạm nghĩa vụ hợp đồng thương mại do các bên thoả thuận không được quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm. [LTM2005_Dieu301]
+Giá trị phần nghĩa vụ hợp đồng bị vi phạm trong trường hợp này là giá trị của đợt giao hàng thứ 2, tương đương 400 triệu đồng. [LTM2005_Dieu301]
+Thỏa thuận phạt 10% trong hợp đồng vượt quá giới hạn tối đa 8% theo quy định pháp luật, do đó mức phạt chỉ được áp dụng tối đa là 8% của phần nghĩa vụ bị vi phạm. [LTM2005_Dieu301]
+Kết luận: Công ty Thành Đạt được yêu cầu Công ty Việt Tiến nộp tiền phạt vi phạm tối đa là 32 triệu đồng (8% của 400 triệu đồng giá trị phần nghĩa vụ bị vi phạm).","Tối đa 32 triệu đồng: mức phạt tính trên giá trị phần nghĩa vụ bị vi phạm (đợt 2, 400 triệu đồng) và không quá 8% (Điều 301 LTM 2005), nên không thể phạt 10% tổng giá trị hợp đồng (120 triệu đồng) như thỏa thuận; không áp dụng Điều 418 BLDS 2015.","Câu hỏi: Công ty Thành Đạt được yêu cầu Công ty Việt Tiến nộp tiền phạt vi phạm tối đa bao nhiêu?
+Dữ kiện:
+- Công ty Việt Tiến ký hợp đồng cung cấp vải cho xưởng may của Công ty Thành Đạt, giao làm 3 đợt, mỗi đợt trị giá 400 triệu đồng, tổng giá trị hợp đồng 1,2 tỷ đồng.
+- Hợp đồng quy định bên vi phạm phải nộp phạt 10% giá trị hợp đồng cho mỗi vi phạm.
+- Đợt 1 và đợt 3 giao đúng; ngày 12/06/2023, Việt Tiến giao đợt 2 sai chất lượng đã thỏa thuận.
+Ngày xảy ra sự việc: 2023-06-12","[LTM2005_Dieu301] Luật Thương mại 2005 Điều 301. Mức phạt vi phạm
+Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thoả thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",True,True,b2
+ld_mh_06,"Đối với tranh chấp lao động cá nhân, nếu hết thời hạn quy định mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết. [BLLD2019_Dieu189_Khoan4]
+Kết luận: Chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp vào ngày 20/04/2024 vì Ban trọng tài lao động đã được thành lập từ ngày 12/03/2024 nhưng đến ngày 20/04/2024 vẫn chưa ra quyết định giải quyết tranh chấp, đáp ứng điều kiện quy định tại [BLLD2019_Dieu189_Khoan4].","Có: khi hòa giải không thành, các bên được chọn yêu cầu Hội đồng trọng tài lao động giải quyết theo Điều 189 hoặc yêu cầu Tòa án (Điều 188 khoản 7 BLLĐ 2019). Khi đã yêu cầu Hội đồng trọng tài thì không được đồng thời yêu cầu Tòa án, nhưng Ban trọng tài phải ra quyết định trong 30 ngày kể từ ngày được thành lập (đến 11/04/2024); hết thời hạn này mà không có quyết định thì các bên có quyền yêu cầu Tòa án giải quyết (Điều 189 khoản 1, 3 và 4).","Câu hỏi: Ngày 20/04/2024, chị Thảo có quyền yêu cầu Tòa án giải quyết tranh chấp không?
+Dữ kiện:
+- Chị Thảo tranh chấp với Công ty Thực phẩm Vĩnh Phát về tiền lương làm thêm giờ; đây là tranh chấp lao động cá nhân phải qua hòa giải.
+- Ngày 08/03/2024, hòa giải viên lao động lập biên bản hòa giải không thành.
+- Sau đó, hai bên đồng thuận yêu cầu Hội đồng trọng tài lao động giải quyết; Ban trọng tài lao động được thành lập ngày 12/03/2024.
+- Đến ngày 20/04/2024, Ban trọng tài vẫn chưa ra quyết định giải quyết tranh chấp.
+Ngày xảy ra sự việc: 2024-04-20","[BLLD2019_Dieu189_Khoan4] Bộ luật Lao động 2019 Điều 189. Giải quyết tranh chấp lao động cá nhân của Hội đồng trọng tài lao động
+1. Trên cơ sở đồng thuận, các bên tranh chấp có quyền yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp trong trường hợp quy định tại khoản 7 Điều 188 của Bộ luật này. Khi yêu cầu Hội đồng trọng tài lao động giải quyết tranh chấp, các bên không được đồng thời yêu cầu Tòa án giải quyết, trừ trường hợp quy định tại khoản 4 Điều này.
+2. Trong thời hạn 07 ngày làm việc kể từ ngày nhận được yêu cầu giải quyết tranh chấp theo quy định tại khoản 1 Điều này, Ban trọng tài lao động phải được thành lập để giải quyết tranh chấp.
+3. Trong thời hạn 30 ngày kể từ ngày Ban trọng tài lao động được thành lập, Ban trọng tài lao động phải ra quyết định về việc giải quyết tranh chấp và gửi cho các bên tranh chấp.
+4. Trường hợp hết thời hạn quy định tại khoản 2 Điều này mà Ban trọng tài lao động không được thành lập hoặc hết thời hạn quy định tại khoản 3 Điều này mà Ban trọng tài lao động không ra quyết định giải quyết tranh chấp thì các bên có quyền yêu cầu Tòa án giải quyết.
+5. Trường hợp một trong các bên không thi hành quyết định giải quyết tranh chấp của Ban trọng tài lao động thì các bên có quyền yêu cầu Tòa án giải quyết.",True,True,b1
+cf_D4_2,"Người thành lập doanh nghiệp được quyền ký kết các hợp đồng phục vụ cho việc thành lập doanh nghiệp trước khi được cấp Giấy chứng nhận đăng ký doanh nghiệp. [LDN2020_Dieu18_Khoan1]
+Doanh nghiệp được cấp Giấy chứng nhận đăng ký doanh nghiệp phải tiếp tục thực hiện các quyền và nghĩa vụ phát sinh từ các hợp đồng đã ký kết phục vụ cho việc thành lập doanh nghiệp. [LDN2020_Dieu18_Khoan2]
+Việc chuyển giao nghĩa vụ trả nợ từ ông Phong sang công ty đã được các bên thỏa thuận bằng văn bản, trong đó công ty trở thành bên có nghĩa vụ thay thế. [BLDS2015_Dieu370_Khoan1]
+Khi nghĩa vụ được chuyển giao cho người thế nghĩa vụ, nghĩa vụ của người có nghĩa vụ ban đầu (ông Phong) chấm dứt, trừ trường hợp có thỏa thuận khác. [BLDS2015_Dieu370_Khoan3]
+Kết luận: Công ty Nam Á không có quyền yêu cầu ông Phong trả 300 triệu đồng. Do văn bản ngày 10/12/2023 đã xác lập việc chuyển giao nghĩa vụ từ ông Phong sang công ty và không có thỏa thuận về việc ông Phong tiếp tục chịu trách nhiệm liên đới, nên nghĩa vụ của ông Phong đã chấm dứt kể từ thời điểm chuyển giao.","Không; đối với khoản nợ đã chuyển giao, Nam Á phải yêu cầu công ty trả. Hợp đồng được ký trước khi đăng ký và công ty đã được cấp Giấy chứng nhận, nên theo Điều 18 khoản 2 LDN 2020 công ty phải tiếp tục thực hiện hợp đồng và việc chuyển giao quyền, nghĩa vụ thực hiện theo BLDS vì không có thỏa thuận khác. Theo Điều 370 BLDS 2015, chuyển giao nghĩa vụ cần bên có quyền đồng ý (khoản 1), Nam Á đã đồng ý, nên công ty là người thế nghĩa vụ và trở thành bên có nghĩa vụ (khoản 2). Trách nhiệm của người ký hợp đồng ở Điều 18 khoản 3 chỉ đặt ra khi doanh nghiệp không được cấp Giấy chứng nhận.","Câu hỏi: Công ty Nam Á có quyền yêu cầu ông Phong trả 300 triệu đồng không?
+Dữ kiện:
+- Ngày 01/10/2023, ông Phong, người một mình làm thủ tục thành lập doanh nghiệp, ký hợp đồng mua 10 máy rang cà phê của Công ty Cơ khí Nam Á để phục vụ công ty sắp thành lập, giá 300 triệu đồng, hạn thanh toán ngày 01/03/2024.
+- Ngày 15/11/2023, Công ty TNHH một thành viên Cà phê Phong Vị do ông Phong làm chủ sở hữu được cấp Giấy chứng nhận đăng ký doanh nghiệp.
+- Ngày 10/12/2023, ông Phong, công ty và Nam Á ký văn bản theo đó Nam Á đồng ý để công ty thay ông Phong làm bên có nghĩa vụ trả 300 triệu đồng; văn bản không có thỏa thuận về việc ông Phong tiếp tục chịu trách nhiệm cùng công ty, và khoản nợ không có biện pháp bảo đảm.
+- Đến hạn, công ty không trả; Nam Á yêu cầu ông Phong cá nhân trả 300 triệu đồng.
+Ngày xảy ra sự việc: 2023-12-10","[LDN2020_Dieu18_Khoan1] Luật Doanh nghiệp 2020 Điều 18. Hợp đồng trước đăng ký doanh nghiệp
+1. Người thành lập doanh nghiệp được ký hợp đồng phục vụ cho việc thành lập và hoạt động của doanh nghiệp trước và trong quá trình đăng ký doanh nghiệp.
+2. Trường hợp được cấp Giấy chứng nhận đăng ký doanh nghiệp, doanh nghiệp phải tiếp tục thực hiện quyền và nghĩa vụ phát sinh từ hợp đồng đã ký kết quy định tại khoản 1 Điều này và các bên phải thực hiện việc chuyển giao quyền, nghĩa vụ theo hợp đồng theo quy định của Bộ luật Dân sự, trừ trường hợp trong hợp đồng có thỏa thuận khác.
+3. Trường hợp doanh nghiệp không được cấp Giấy chứng nhận đăng ký doanh nghiệp, người ký kết hợp đồng theo quy định tại khoản 1 Điều này chịu trách nhiệm thực hiện hợp đồng; trường hợp có người khác tham gia thành lập doanh nghiệp thì cùng liên đới chịu trách nhiệm thực hiện hợp đồng đó.
+
+[BLDS2015_Dieu370_Khoan1] Bộ luật Dân sự 2015 Điều 370. Chuyển giao nghĩa vụ
+1. Bên có nghĩa vụ có thể chuyển giao nghĩa vụ cho người thế nghĩa vụ nếu được bên có quyền đồng ý, trừ trường hợp nghĩa vụ gắn liền với nhân thân của bên có nghĩa vụ hoặc pháp luật có quy định không được chuyển giao nghĩa vụ.
+2. Khi được chuyển giao nghĩa vụ thì người thế nghĩa vụ trở thành bên có nghĩa vụ.",True,False,b0
+dn_sh_06,"Chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ phát sinh trước ngày chuyển giao doanh nghiệp, trừ trường hợp có thỏa thuận khác giữa chủ doanh nghiệp, người mua và chủ nợ. [LDN2020_Dieu192_Khoan2]
+Kết luận: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng. Mặc dù bà Ngân và ông Phong có thỏa thuận về việc ông Phong chịu mọi khoản nợ, nhưng do Công ty Xuân Mai (chủ nợ) không tham gia và không đồng ý với thỏa thuận này, nên bà Ngân vẫn phải chịu trách nhiệm về khoản nợ phát sinh trước ngày chuyển giao doanh nghiệp theo quy định tại [LDN2020_Dieu192_Khoan2].","Có: sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp vẫn phải chịu trách nhiệm về các khoản nợ phát sinh trước ngày chuyển giao, trừ trường hợp chủ doanh nghiệp, người mua và chủ nợ có thỏa thuận khác (Điều 192 khoản 2 LDN 2020); thỏa thuận chỉ giữa bà Ngân và ông Phong, không có Công ty Xuân Mai, nên không loại trừ trách nhiệm của bà Ngân.","Câu hỏi: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng không?
+Dữ kiện:
+- Bà Ngân là chủ Doanh nghiệp tư nhân Ngân Hà; tháng 11/2023, doanh nghiệp mua chịu hàng của Công ty Xuân Mai và còn nợ 300 triệu đồng.
+- Ngày 01/03/2024, bà Ngân bán và chuyển giao doanh nghiệp cho ông Phong; hợp đồng mua bán ghi 'ông Phong chịu mọi khoản nợ của doanh nghiệp'.
+- Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận này.
+Ngày xảy ra sự việc: 2024-03-01","[LDN2020_Dieu192_Khoan2] Luật Doanh nghiệp 2020 Điều 192. Bán doanh nghiệp tư nhân
+1. Chủ doanh nghiệp tư nhân có quyền bán doanh nghiệp tư nhân của mình cho cá nhân, tổ chức khác.
+2. Sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp tư nhân phát sinh trong thời gian trước ngày chuyển giao doanh nghiệp, trừ trường hợp chủ doanh nghiệp tư nhân, người mua và chủ nợ của doanh nghiệp tư nhân có thỏa thuận khác.
+3. Chủ doanh nghiệp tư nhân, người mua doanh nghiệp tư nhân phải tuân thủ quy định của pháp luật về lao động.
+4. Người mua doanh nghiệp tư nhân phải đăng ký thay đổi chủ doanh nghiệp tư nhân theo quy định của Luật này.",True,True,b3
+ds_mh_06,"Anh Hòa đã chiếm hữu tài sản là bộ bàn ghế một cách ngay tình, liên tục và công khai từ tháng 03/2012 đến tháng 05/2023 (hơn 11 năm). [BLDS2015_Dieu180, BLDS2015_Dieu236]
+Người chiếm hữu ngay tình, liên tục, công khai tài sản không phải là bất động sản trong thời hạn 10 năm thì trở thành chủ sở hữu tài sản đó kể từ thời điểm bắt đầu chiếm hữu. [BLDS2015_Dieu236_Khoan1]
+Kết luận: Bà Lụa không đòi lại được bộ bàn ghế từ anh Hòa vì anh Hòa đã xác lập quyền sở hữu đối với bộ bàn ghế thông qua việc chiếm hữu ngay tình, liên tục, công khai trong thời hạn trên 10 năm theo quy định của pháp luật.","Không: người chiếm hữu tài sản không có căn cứ pháp luật phải hoàn trả cho chủ sở hữu, trừ trường hợp quy định tại Điều 236 (Điều 579 khoản 1 BLDS 2015). Anh Hòa chiếm hữu ngay tình, liên tục, công khai bộ bàn ghế (động sản) từ 03/2012, đủ 10 năm vào 03/2022, nên đã trở thành chủ sở hữu (Điều 236). Thời gian chiếm hữu bắt đầu trước ngày BLDS 2015 có hiệu lực, nhưng thời hiệu được áp dụng theo BLDS 2015 (Điều 688 khoản 1 điểm d).","Câu hỏi: Bà Lụa có đòi lại được bộ bàn ghế từ anh Hòa không?
+Dữ kiện:
+- Tháng 03/2012, người bác của anh Hòa mất; trước khi mất, bác nói với cả nhà rằng bộ bàn ghế gỗ quý đặt ở nhà bác là để lại cho anh Hòa, nên anh Hòa mang về và tin rằng nó thuộc về mình.
+- Từ đó, anh Hòa sử dụng bộ bàn ghế liên tục, công khai tại nhà mình; anh không biết và không thể biết nó là của người khác. Suốt thời gian đó không ai tranh chấp hay đòi lại bộ bàn ghế.
+- Tháng 05/2023, bà Lụa chứng minh được bộ bàn ghế là của bà gửi người bác giữ hộ, và đòi anh Hòa trả lại.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu180] Bộ luật Dân sự 2015 Điều 180. Chiếm hữu ngay tình
+Chiếm hữu ngay tình là việc chiếm hữu mà người chiếm hữu có căn cứ để tin rằng mình có quyền đối với tài sản đang chiếm hữu.
+
+[BLDS2015_Dieu236] Bộ luật Dân sự 2015 Điều 236. Xác lập quyền sở hữu theo thời hiệu do chiếm hữu, được lợi về tài sản không có căn cứ pháp luật
+Người chiếm hữu, người được lợi về tài sản không có căn cứ pháp luật nhưng ngay tình, liên tục, công khai trong thời hạn 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu tài sản đó, kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",True,True,b0
+ld_mh_10,"Người từ đủ 14 tuổi đến dưới 15 tuổi chỉ được làm công việc nhẹ theo danh mục do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành. [BLLD2019_Dieu143_Khoan1]
+Em Minh sinh ngày 10/02/2010, tính đến ngày 03/06/2024 mới được 14 tuổi 3 tháng 24 ngày, thuộc nhóm đối tượng từ đủ 14 tuổi đến dưới 15 tuổi.
+Công việc vận hành máy ép nhựa không thuộc danh mục công việc nhẹ được phép sử dụng lao động từ đủ 14 tuổi đến dưới 15 tuổi. [BLLD2019_Dieu143_Khoan1]
+Kết luận: Công ty không được phép tuyển dụng và sử dụng em Minh vào công việc vận hành máy ép nhựa vì công việc này không nằm trong danh mục công việc nhẹ cho phép đối với người từ đủ 14 tuổi đến dưới 15 tuổi.","Không. Tại ngày 03/06/2024 em Minh 14 tuổi. Người sử dụng lao động chỉ được tuyển dụng và sử dụng người từ đủ 13 tuổi đến chưa đủ 15 tuổi vào làm các công việc nhẹ theo khoản 3 Điều 143 (Điều 145 khoản 2 BLLĐ 2019), tức công việc nhẹ theo danh mục do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành (Điều 143 khoản 3). Công việc này không thuộc danh mục nên các điều kiện đã nêu trong dữ kiện (hợp đồng, giấy khám sức khỏe, giờ làm, điều kiện làm việc) không làm việc tuyển dụng trở nên hợp pháp; chỉ khi công việc thuộc danh mục thì công ty mới được sử dụng em Minh, và phải đáp ứng các điều kiện tại Điều 145 khoản 1.","Câu hỏi: Công ty có được tuyển dụng và sử dụng em Minh vào công việc này không?
+Dữ kiện:
+- Ngày 03/06/2024, Công ty Nhựa Tân Tiến tuyển em Minh, sinh ngày 10/02/2010, vào công việc vận hành máy ép nhựa.
+- Công ty đã giao kết hợp đồng lao động bằng văn bản với em Minh và cha em là người đại diện theo pháp luật; em có giấy khám sức khỏe phù hợp, giờ làm không ảnh hưởng đến thời gian học tập và điều kiện làm việc phù hợp với lứa tuổi.
+- Công việc vận hành máy ép nhựa không thuộc danh mục công việc nhẹ do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.
+Ngày xảy ra sự việc: 2024-06-03","[BLLD2019_Dieu143_Khoan1] Bộ luật Lao động 2019 Điều 143. Lao động chưa thành niên
+1. Lao động chưa thành niên là người lao động chưa đủ 18 tuổi.
+2. Người từ đủ 15 tuổi đến chưa đủ 18 tuổi không được làm công việc hoặc làm việc ở nơi làm việc quy định tại Điều 147 của Bộ luật này.
+3. Người từ đủ 13 tuổi đến chưa đủ 15 tuổi chỉ được làm công việc nhẹ theo danh mục do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.
+4. Người chưa đủ 13 tuổi chỉ được làm các công việc theo quy định tại khoản 3 Điều 145 của Bộ luật này.",True,True,b0
+tm_sh_04,"Trường hợp giá hàng hóa được xác định theo trọng lượng mà không có thỏa thuận khác, trọng lượng được sử dụng để tính giá là trọng lượng tịnh. [LTM2005_Dieu53]
+Đối với số hàng thừa (0,4 tấn), nếu bên mua chấp nhận thì phải thanh toán theo giá thỏa thuận trong hợp đồng, trừ khi các bên có thỏa thuận khác. [LTM2005_Dieu43_Khoan2]
+Kết luận: Công ty Bình Phước phải tính tiền dựa trên trọng lượng tịnh là 20 tấn. Đối với 0,4 tấn hàng thừa, nếu Công ty Thực phẩm Sài Gòn chấp nhận, Công ty Bình Phước được quyền đòi tiền cho tổng cộng 20,4 tấn với giá 30.000 đồng/kg.","Theo trọng lượng tịnh 20 tấn, tức 600 triệu đồng: trừ trường hợp có thỏa thuận khác, nếu giá được xác định theo trọng lượng của hàng hóa thì trọng lượng đó là trọng lượng tịnh (Điều 53 LTM 2005); Bình Phước không được tính theo 20,4 tấn (612 triệu đồng).","Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12","[LTM2005_Dieu53] Luật Thương mại 2005 Điều 53. Xác định giá theo trọng lượng
+Trừ trường hợp có thoả thuận khác, nếu giá được xác định theo trọng lượng của hàng hoá thì trọng lượng đó là trọng lượng tịnh.
+
+[LTM2005_Dieu43_Khoan2] Luật Thương mại 2005 Điều 43. Giao thừa hàng
+1. Trường hợp bên bán giao thừa hàng thì bên mua có quyền từ chối hoặc chấp nhận số hàng thừa đó.
+2. Trường hợp bên mua chấp nhận số hàng thừa thì phải thanh toán theo giá thoả thuận trong hợp đồng nếu các bên không có thoả thuận khác.",False,False,b1
+ds_sh_03,"Khi quyết định của Tòa án tuyên bố một người là đã chết bị hủy bỏ, người đó có quyền yêu cầu những người thừa kế trả lại tài sản hoặc giá trị tài sản tương ứng. [BLDS2015_Dieu73]
+Người thừa kế đã tiêu dùng tài sản một cách ngay tình thì không phải bồi thường phần tài sản đã tiêu dùng. [BLDS2015_Dieu73_Khoan2]
+Người thừa kế đang quản lý tài sản còn lại phải trả lại tài sản đó cho người bị tuyên bố là đã chết. [BLDS2015_Dieu73_Khoan1]
+Kết luận: Ông Tư có quyền đòi lại tài sản. Cụ thể: Đối với chị Yến, ông Tư được đòi lại mảnh đất vì tài sản này vẫn còn nguyên trạng. Đối với anh Hải, ông Tư chỉ được đòi lại 400 triệu đồng còn lại; 200 triệu đồng đã tiêu không phải hoàn trả vì anh Hải là người thừa kế ngay tình.","Có: người bị tuyên bố đã chết mà còn sống có quyền yêu cầu người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn (Điều 73 khoản 3 BLDS 2015). Theo dữ kiện, chị Yến phải trả lại mảnh đất còn đứng tên mình; anh Hải phải trả 400 triệu đồng tiền mặt hiện còn. Do các con không biết ông Tư còn sống, không áp dụng trường hợp buộc hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức, tại khoản 3 Điều 73.","Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu73] Bộ luật Dân sự 2015 Điều 73. Huỷ bỏ quyết định tuyên bố chết
+1. Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định huỷ bỏ quyết định tuyên bố người đó là đã chết.
+2. Quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết, trừ trường hợp sau đây:
+a) Vợ hoặc chồng của người bị tuyên bố là đã chết đã được Tòa án cho ly hôn theo quy định tại khoản 2 Điều 68 của Bộ luật này thì quyết định cho ly hôn vẫn có hiệu lực pháp luật;
+b) Vợ hoặc chồng của người bị tuyên bố là đã chết đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật.
+3. Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn. Trường hợp người thừa kế của người bị tuyên bố là đã chết biết người này còn sống mà cố tình giấu giếm nhằm hưởng thừa kế thì người đó phải hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức; nếu gây thiệt hại thì phải bồi thường.
+4. Quan hệ tài sản giữa vợ và chồng được giải quyết theo quy định của Bộ luật này, Luật hôn nhân và gia đình.
+5. Quyết định của Tòa án hủy bỏ quyết định tuyên bố một người là đã chết phải được gửi cho Ủy ban nhân dân cấp xã nơi cư trú của người bị tuyên bố là đã chết để ghi chú theo quy định của pháp luật về hộ tịch.",True,False,b0
+cf_T6_1,"Việc Công ty An Phú giao 200 triệu đồng cho Công ty Bảo Tín để bảo đảm giao kết hợp đồng là biện pháp đặt cọc theo quy định pháp luật. [BLDS2015_Dieu292_Khoan3, BLDS2015_Dieu328_Khoan1]
+Trường hợp bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác. [BLDS2015_Dieu328_Khoan2]
+Vì Công ty Bảo Tín từ chối giao kết hợp đồng và hai bên không có thoả thuận khác, Công ty Bảo Tín có nghĩa vụ trả lại 200 triệu đồng tiền đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc là 200 triệu đồng. [BLDS2015_Dieu328_Khoan2]
+Kết luận: Công ty An Phú được nhận lại tổng cộng 400 triệu đồng (bao gồm 200 triệu đồng tiền đặt cọc gốc và 200 triệu đồng tiền phạt do bên nhận đặt cọc từ chối giao kết hợp đồng).",400 triệu đồng: Bảo Tín là bên nhận đặt cọc từ chối giao kết hợp đồng nên phải trả lại 200 triệu đồng tiền cọc và một khoản tiền tương đương 200 triệu đồng (Điều 328 khoản 2 BLDS 2015). LTM 2005 không quy định về đặt cọc nên áp dụng BLDS (Điều 4 khoản 3 LTM 2005); khoản tiền tương đương giá trị cọc không phải tiền phạt vi phạm nên không bị giới hạn 8% của Điều 301 LTM 2005.,"Câu hỏi: Công ty An Phú được nhận lại bao nhiêu tiền?
+Dữ kiện:
+- Ngày 10/05/2023, Công ty An Phú đặt cọc 200 triệu đồng cho Công ty Bảo Tín để bảo đảm việc giao kết hợp đồng mua 5 máy CNC phục vụ sản xuất, giá trị hợp đồng dự kiến 1 tỷ đồng.
+- Hai bên không có thỏa thuận nào khác về xử lý tiền đặt cọc.
+- Ngày 01/06/2023, Bảo Tín từ chối giao kết hợp đồng vì đã bán số máy này cho khách khác trả giá cao hơn.
+Ngày xảy ra sự việc: 2023-06-01","[BLDS2015_Dieu292_Khoan3] Bộ luật Dân sự 2015 Điều 292. Biện pháp bảo đảm thực hiện nghĩa vụ
+Các biện pháp bảo đảm thực hiện nghĩa vụ bao gồm:
+1. Cầm cố tài sản;
+2. Thế chấp tài sản;
+3. Đặt cọc;
+4. Ký cược;
+5. Ký quỹ;
+6. Bảo lưu quyền sở hữu;
+7. Bảo lãnh;
+8. Tín chấp;
+9. Cầm giữ tài sản.
+
+[BLDS2015_Dieu328_Khoan1] Bộ luật Dân sự 2015 Điều 328. Đặt cọc
+1. Đặt cọc là việc một bên (sau đây gọi là bên đặt cọc) giao cho bên kia (sau đây gọi là bên nhận đặt cọc) một khoản tiền hoặc kim khí quý, đá quý hoặc vật có giá trị khác (sau đây gọi chung là tài sản đặt cọc) trong một thời hạn để bảo đảm giao kết hoặc thực hiện hợp đồng.
+2. Trường hợp hợp đồng được giao kết, thực hiện thì tài sản đặt cọc được trả lại cho bên đặt cọc hoặc được trừ để thực hiện nghĩa vụ trả tiền; nếu bên đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì tài sản đặt cọc thuộc về bên nhận đặt cọc; nếu bên nhận đặt cọc từ chối việc giao kết, thực hiện hợp đồng thì phải trả cho bên đặt cọc tài sản đặt cọc và một khoản tiền tương đương giá trị tài sản đặt cọc, trừ trường hợp có thoả thuận khác.",True,True,b2
+cf_D5_2,"Việc ủy quyền của cổ đông là cá nhân trong công ty cổ phần phải được thực hiện bằng văn bản và tuân thủ quy định của pháp luật dân sự. [LDN2020_Dieu144_Khoan2]
+Trường hợp văn bản ủy quyền không xác định thời hạn, thời hạn ủy quyền được xác định theo thỏa thuận hoặc theo quy định của Bộ luật Dân sự. [BLDS2015_Dieu563]
+Nếu không có thỏa thuận và pháp luật không có quy định khác, thời hạn ủy quyền được xác định là 01 năm kể từ ngày xác lập việc ủy quyền. [BLDS2015_Dieu563_Khoan3]
+Kết luận: Ông Phúc vẫn còn quyền đại diện cho ông Hải tại cuộc họp ngày 15/04/2024 vì thời hạn ủy quyền (01 năm kể từ ngày 01/09/2023) vẫn chưa kết thúc.","Còn: văn bản ủy quyền dự họp được lập theo pháp luật về dân sự (Điều 144 khoản 2 LDN 2020); thời hạn đại diện không xác định và không gắn với giao dịch cụ thể là 01 năm kể từ khi phát sinh (Điều 140 khoản 2 điểm b BLDS 2015), tức đến 01/09/2024, nên ngày 15/04/2024 vẫn còn trong thời hạn.","Câu hỏi: Ông Phúc có còn quyền đại diện cho ông Hải tại cuộc họp ngày 15/04/2024 không?
+Dữ kiện:
+- Ngày 01/09/2023, ông Hải, cổ đông của Công ty cổ phần Đông Hải, lập văn bản ủy quyền cho ông Phúc 'đại diện dự họp và biểu quyết tại các cuộc họp Đại hội đồng cổ đông'.
+- Văn bản ủy quyền không ghi thời hạn ủy quyền và không gắn với cuộc họp cụ thể nào.
+- Ngày 15/04/2024, ông Phúc xuất trình văn bản này để dự họp Đại hội đồng cổ đông thường niên.
+- Đến ngày họp, ông Hải chưa hủy bỏ hay chấm dứt việc ủy quyền.
+Ngày xảy ra sự việc: 2024-04-15","[LDN2020_Dieu144_Khoan2] Luật Doanh nghiệp 2020 Điều 144. Thực hiện quyền dự họp Đại hội đồng cổ đông
+1. Cổ đông, người đại diện theo ủy quyền của cổ đông là tổ chức có thể trực tiếp tham dự họp, ủy quyền bằng văn bản cho một hoặc một số cá nhân, tổ chức khác dự họp hoặc dự họp thông qua một trong các hình thức quy định tại khoản 3 Điều này.
+2. Việc ủy quyền cho cá nhân, tổ chức đại diện dự họp Đại hội đồng cổ đông phải lập thành văn bản. Văn bản ủy quyền được lập theo quy định của pháp luật về dân sự và phải nêu rõ tên cá nhân, tổ chức được ủy quyền và số lượng cổ phần được ủy quyền. Cá nhân, tổ chức được ủy quyền dự họp Đại hội đồng cổ đông phải xuất trình văn bản ủy quyền khi đăng ký dự họp trước khi vào phòng họp.
+3. Cổ đông được coi là tham dự và biểu quyết tại cuộc họp Đại hội đồng cổ đông trong trường hợp sau đây:
+a) Tham dự và biểu quyết trực tiếp tại cuộc họp;
+b) Ủy quyền cho cá nhân, tổ chức khác tham dự và biểu quyết tại cuộc họp;
+c) Tham dự và biểu quyết thông qua hội nghị trực tuyến, bỏ phiếu điện tử hoặc hình thức điện tử khác;
+d) Gửi phiếu biểu quyết đến cuộc họp thông qua gửi thư, fax, thư điện tử;
+đ) Gửi phiếu biểu quyết bằng phương tiện khác theo quy định trong Điều lệ công ty.
+
+[BLDS2015_Dieu563] Bộ luật Dân sự 2015 Điều 563. Thời hạn ủy quyền
+Thời hạn ủy quyền do các bên thoả thuận hoặc do pháp luật quy định; nếu không có thoả thuận và pháp luật không có quy định thì hợp đồng ủy quyền có hiệu lực 01 năm, kể từ ngày xác lập việc ủy quyền.",False,False,b0
+cf_T7_2,"Hợp đồng vay tài sản là sự thỏa thuận giữa các bên, theo đó bên vay chỉ phải trả lãi nếu có thỏa thuận hoặc pháp luật có quy định. [BLDS2015_Dieu463]
+Trường hợp các bên có thỏa thuận về việc trả lãi nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều 468 tại thời điểm trả nợ. [BLDS2015_Dieu468_Khoan1, BLDS2015_Dieu468_Khoan2]
+Kết luận: Công ty Cửu Long phải trả lãi cho khoản vay 1,5 tỷ đồng trong 06 tháng. Vì hợp đồng có thỏa thuận về việc trả lãi nhưng không xác định rõ lãi suất, mức lãi suất áp dụng là 50% của mức lãi suất giới hạn 20%/năm, tức là 10%/năm. Số tiền lãi Công ty Cửu Long phải trả là: 1,5 tỷ đồng * 10% * (6/12 tháng) = 75 triệu đồng.","75 triệu đồng: hai bên có thỏa thuận trả lãi nhưng không xác định rõ lãi suất và có tranh chấp, nên lãi suất bằng 50% mức giới hạn 20%/năm tại thời điểm trả nợ, tức 10%/năm (Điều 468 khoản 2 BLDS 2015; áp dụng BLDS vì LTM 2005 không quy định về lãi suất vay, Điều 4 khoản 3 LTM 2005). Tiền lãi là 1,5 tỷ đồng × 10% × 6/12 = 75 triệu đồng. Cửu Long không được từ chối trả lãi vì hợp đồng đã thỏa thuận có trả lãi. Lãi suất nợ quá hạn trung bình trên thị trường ở Điều 306 LTM 2005 chỉ dành cho việc chậm thanh toán tiền hàng, thù lao dịch vụ và chi phí hợp lý khác, không dùng để xác định lãi của khoản vay, nên không tính theo 15%/năm.","Câu hỏi: Tiền lãi trong hạn của 06 tháng vay mà Công ty Cửu Long phải trả là bao nhiêu?
+Dữ kiện:
+- Ngày 01/06/2023, Công ty TNHH Vận tải Tân Cảng, không phải tổ chức tín dụng, dùng tiền nhàn rỗi để hưởng lãi, cho Công ty cổ phần Thủy sản Cửu Long vay 1,5 tỷ đồng trong 06 tháng để mua tôm nguyên liệu chế biến xuất khẩu.
+- Hợp đồng ghi Cửu Long trả lãi cùng với tiền gốc khi đến hạn nhưng không ghi lãi suất hay cách tính lãi.
+- Ngày 01/12/2023, Cửu Long trả đủ tiền gốc, và hai bên tranh chấp về tiền lãi: Cửu Long cho rằng hợp đồng không ghi lãi suất thì không phải trả lãi; Tân Cảng đòi tính theo mức lãi quá hạn bình quân trên thị trường lúc đó là 15%/năm, tức 112,5 triệu đồng.
+Ngày xảy ra sự việc: 2023-12-01","[BLDS2015_Dieu463] Bộ luật Dân sự 2015 Điều 463. Hợp đồng vay tài sản
+Hợp đồng vay tài sản là sự thỏa thuận giữa các bên, theo đó bên cho vay giao tài sản cho bên vay; khi đến hạn trả, bên vay phải hoàn trả cho bên cho vay tài sản cùng loại theo đúng số lượng, chất lượng và chỉ phải trả lãi nếu có thoả thuận hoặc pháp luật có quy định.
+
+[BLDS2015_Dieu468_Khoan1] Bộ luật Dân sự 2015 Điều 468. Lãi suất
+1. Lãi suất vay do các bên thỏa thuận. Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác. Căn cứ tình hình thực tế và theo đề xuất của Chính phủ, Ủy ban thường vụ Quốc hội quyết định điều chỉnh mức lãi suất nói trên và báo cáo Quốc hội tại kỳ họp gần nhất. Trường hợp lãi suất theo thỏa thuận vượt quá lãi suất giới hạn được quy định tại khoản này thì mức lãi suất vượt quá không có hiệu lực.
+2. Trường hợp các bên có thoả thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợ.",True,True,b4
+tm_sh_04,"Trừ trường hợp có thỏa thuận khác, nếu giá được xác định theo trọng lượng của hàng hóa thì trọng lượng đó là trọng lượng tịnh. [LTM2005_Dieu53]
+Kết luận: Tiền hàng phải được tính theo trọng lượng tịnh là 20 tấn. Công ty Bình Phước chỉ được quyền đòi số tiền là 600.000.000 đồng (20.000 kg x 30.000 đồng/kg). Việc tính tiền dựa trên trọng lượng cả bao bì (20,4 tấn) là không có căn cứ pháp lý theo quy định tại Điều 53 Luật Thương mại 2005.","Theo trọng lượng tịnh 20 tấn, tức 600 triệu đồng: trừ trường hợp có thỏa thuận khác, nếu giá được xác định theo trọng lượng của hàng hóa thì trọng lượng đó là trọng lượng tịnh (Điều 53 LTM 2005); Bình Phước không được tính theo 20,4 tấn (612 triệu đồng).","Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12","[LTM2005_Dieu53] Luật Thương mại 2005 Điều 53. Xác định giá theo trọng lượng
+Trừ trường hợp có thoả thuận khác, nếu giá được xác định theo trọng lượng của hàng hoá thì trọng lượng đó là trọng lượng tịnh.",True,True,b4
+dn_sh_06,"Chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ phát sinh trước ngày chuyển giao doanh nghiệp, trừ trường hợp có thỏa thuận khác giữa chủ doanh nghiệp, người mua và chủ nợ. [LDN2020_Dieu192_Khoan2]
+Kết luận: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng. Mặc dù bà Ngân và ông Phong có thỏa thuận về việc ông Phong chịu mọi khoản nợ, nhưng do Công ty Xuân Mai (chủ nợ) không tham gia và không đồng ý với thỏa thuận này, nên bà Ngân vẫn phải chịu trách nhiệm về khoản nợ phát sinh trước ngày chuyển giao doanh nghiệp theo quy định tại [LDN2020_Dieu192_Khoan2].","Có: sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp vẫn phải chịu trách nhiệm về các khoản nợ phát sinh trước ngày chuyển giao, trừ trường hợp chủ doanh nghiệp, người mua và chủ nợ có thỏa thuận khác (Điều 192 khoản 2 LDN 2020); thỏa thuận chỉ giữa bà Ngân và ông Phong, không có Công ty Xuân Mai, nên không loại trừ trách nhiệm của bà Ngân.","Câu hỏi: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng không?
+Dữ kiện:
+- Bà Ngân là chủ Doanh nghiệp tư nhân Ngân Hà; tháng 11/2023, doanh nghiệp mua chịu hàng của Công ty Xuân Mai và còn nợ 300 triệu đồng.
+- Ngày 01/03/2024, bà Ngân bán và chuyển giao doanh nghiệp cho ông Phong; hợp đồng mua bán ghi 'ông Phong chịu mọi khoản nợ của doanh nghiệp'.
+- Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận này.
+Ngày xảy ra sự việc: 2024-03-01","[LDN2020_Dieu192_Khoan2] Luật Doanh nghiệp 2020 Điều 192. Bán doanh nghiệp tư nhân
+1. Chủ doanh nghiệp tư nhân có quyền bán doanh nghiệp tư nhân của mình cho cá nhân, tổ chức khác.
+2. Sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp tư nhân phát sinh trong thời gian trước ngày chuyển giao doanh nghiệp, trừ trường hợp chủ doanh nghiệp tư nhân, người mua và chủ nợ của doanh nghiệp tư nhân có thỏa thuận khác.
+3. Chủ doanh nghiệp tư nhân, người mua doanh nghiệp tư nhân phải tuân thủ quy định của pháp luật về lao động.
+4. Người mua doanh nghiệp tư nhân phải đăng ký thay đổi chủ doanh nghiệp tư nhân theo quy định của Luật này.",True,True,b1
+tm_sh_04,"Trường hợp giá hàng hóa được xác định theo trọng lượng mà không có thỏa thuận khác, trọng lượng được sử dụng để tính giá là trọng lượng tịnh. [LTM2005_Dieu53]
+Đối với số hàng thừa, nếu bên mua chấp nhận thì phải thanh toán theo giá thỏa thuận trong hợp đồng, trừ khi các bên có thỏa thuận khác. [LTM2005_Dieu43_Khoan2]
+Kết luận: Công ty Bình Phước phải tính tiền dựa trên trọng lượng tịnh là 20 tấn theo quy định. Đối với 0,4 tấn hàng thừa, nếu Công ty Thực phẩm Sài Gòn chấp nhận, Công ty Bình Phước được quyền đòi tiền cho tổng cộng 20,4 tấn với giá 30.000 đồng/kg.","Theo trọng lượng tịnh 20 tấn, tức 600 triệu đồng: trừ trường hợp có thỏa thuận khác, nếu giá được xác định theo trọng lượng của hàng hóa thì trọng lượng đó là trọng lượng tịnh (Điều 53 LTM 2005); Bình Phước không được tính theo 20,4 tấn (612 triệu đồng).","Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12","[LTM2005_Dieu53] Luật Thương mại 2005 Điều 53. Xác định giá theo trọng lượng
+Trừ trường hợp có thoả thuận khác, nếu giá được xác định theo trọng lượng của hàng hoá thì trọng lượng đó là trọng lượng tịnh.
+
+[LTM2005_Dieu43_Khoan2] Luật Thương mại 2005 Điều 43. Giao thừa hàng
+1. Trường hợp bên bán giao thừa hàng thì bên mua có quyền từ chối hoặc chấp nhận số hàng thừa đó.
+2. Trường hợp bên mua chấp nhận số hàng thừa thì phải thanh toán theo giá thoả thuận trong hợp đồng nếu các bên không có thoả thuận khác.",False,False,b1plus
