@@ -1,7 +1,7 @@
 import pytest
 
 from fakes import ANSWER_OK, FakeRetriever, chunk, make_case, make_llm
-from legal_verify.pipelines import build_pipeline
+from legal_verify.pipelines.registry import build_pipeline
 from legal_verify.pipelines.b1_rag import NaiveRagPipeline
 from legal_verify.prompts import BASE_RULES, ROLES
 

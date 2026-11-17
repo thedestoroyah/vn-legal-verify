@@ -1,7 +1,7 @@
 import json
 
 from fakes import ANSWER_ABSTAIN, ANSWER_OK, chunk, make_case
-from legal_verify.pipelines import CONFIGS, build_pipeline
+from legal_verify.pipelines.registry import CONFIGS, build_pipeline
 from legal_verify.pipelines.base import Answer, case_prompt, format_context, parse_final, render
 from legal_verify.prompts import BASE_RULES, LAW_TABLE, ROLES
 from legal_verify.qa_bridge import cited_ids

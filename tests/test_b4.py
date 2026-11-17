@@ -6,7 +6,7 @@ import pytest
 
 from fakes import (ANSWER_ABSTAIN, ANSWER_OK, ANSWER_OK_BRACKETED, CRIT, GOOD, POS, Q, RAISE_RATE_LIMIT, FakeRetriever, chunk,
                    make_answer, make_case, make_llm)
-from legal_verify.pipelines import CONFIGS, build_pipeline
+from legal_verify.pipelines.registry import CONFIGS, build_pipeline
 from legal_verify.pipelines.b4_framework import FrameworkPipeline, analyze, apply_gate
 from legal_verify.pipelines.base import render
 from legal_verify.qa_bridge import cited_ids
