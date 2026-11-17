@@ -24,3 +24,12 @@ def test_figures_draw_tau_curve_and_skip_missing(tmp_path):
     data["overall"]["b2"] = None
     data["configs"] = [c for c in data["configs"] if c != "b2"]
     assert len(write_figures(data, curve, tmp_path)) == 4
+
+
+def test_coverage_points_merge_identical_configs():
+    from legal_verify.analysis.figures import _points
+    data = {"configs": ["b1", "b3", "b4", "b4_no_debate", "b9"],
+            "overall": {"b1": {"coverage": 0.7, "selective_accuracy": 0.6}, "b3": {"coverage": 0.7, "selective_accuracy": 0.6},
+                        "b4": {"coverage": 0.68, "selective_accuracy": 0.95},
+                        "b4_no_debate": {"coverage": 0.7, "selective_accuracy": 0.6}, "b9": None}}
+    assert _points(data) == [(0.68, 0.95, "b4", True), (0.7, 0.6, "b1, b3, b4_no_debate", False)]

@@ -71,16 +71,25 @@ def _groups(data, path):
     return _save(fig, path)
 
 
-def _coverage(data, tau_curve, path):
-    fig, ax = _axes((6, 4.5))
+def _points(data):
+    """Các điểm (coverage, selective_accuracy, nhãn, toàn họ B4) đã gộp cấu hình trùng toạ độ, sắp theo toạ độ."""
+    merged = {}
     for cfg in data["configs"]:
         o = data["overall"].get(cfg)
-        if not o or o.get("coverage") is None or o.get("selective_accuracy") is None:
-            continue
-        color = B4_COLOR if cfg.startswith("b4") else BASELINE_COLOR
-        ax.scatter(o["coverage"], o["selective_accuracy"], s=40, color=color, edgecolor=SURFACE, linewidth=2, zorder=3)
-        ax.annotate(cfg, (o["coverage"], o["selective_accuracy"]), xytext=(5, 4), textcoords="offset points",
-                    fontsize=8, color=INK)
+        if o and o.get("coverage") is not None and o.get("selective_accuracy") is not None:
+            merged.setdefault((round(o["coverage"], 6), round(o["selective_accuracy"], 6)), []).append(cfg)
+    return [(x, y, ", ".join(names), all(n.startswith("b4") for n in names)) for (x, y), names in sorted(merged.items())]
+
+
+def _coverage(data, tau_curve, path):
+    fig, ax = _axes((6, 4.5))
+    placed = []
+    for x, y, label, is_b4 in _points(data):
+        ax.scatter(x, y, s=40, color=B4_COLOR if is_b4 else BASELINE_COLOR, edgecolor=SURFACE, linewidth=2, zorder=3)
+        # nhãn của điểm sát điểm đã ghi nhãn thì đặt xuống dưới để không đè chữ
+        crowded = any(abs(x - px) < 0.08 and abs(y - py) < 0.03 for px, py in placed)
+        ax.annotate(label, (x, y), xytext=(5, -11 if crowded else 4), textcoords="offset points", fontsize=8, color=INK)
+        placed.append((x, y))
     if tau_curve:
         pts = sorted(tau_curve, key=lambda r: r["tau"])
         ax.plot([r["coverage"] for r in pts], [r["selective_accuracy"] for r in pts], color=B4_COLOR, linewidth=2,
