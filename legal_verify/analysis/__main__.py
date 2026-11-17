@@ -40,6 +40,11 @@ def main(argv=None):
     if not rows:
         print(f"Lỗi: không cấu hình nào có scores.jsonl trong {tag_dir}", file=sys.stderr)
         return 2
+    for cfg, by_case in rows.items():
+        # chấm dở (dừng vì 429) hoặc dòng theo nhãn cũ thì chỉ số của config tính trên tập con, phải báo
+        if len(by_case) != len(cases_by_id):
+            print(f"Cảnh báo: {cfg}: {len(by_case)}/{len(cases_by_id)} case có điểm hiện hành; chấm tiếp trước khi dùng số liệu",
+                  file=sys.stderr)
     md, data = build_report(rows, cases_by_id, tag)
     out = args.out or tag_dir / "analysis"
     out.mkdir(parents=True, exist_ok=True)
