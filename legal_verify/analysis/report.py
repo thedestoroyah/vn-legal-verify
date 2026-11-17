@@ -103,12 +103,13 @@ def _tests_table(tests):
 
 
 def _main_md(data):
-    head = ("Config", "ok [CI 95%]", *(h for h, _ in MAIN_COLUMNS), *ERROR_TYPES)
+    head = ("Config", "n", "ok [CI 95%]", *(h for h, _ in MAIN_COLUMNS), *ERROR_TYPES, "Giám khảo hỏng")
     body = []
     for cfg in data["configs"]:
         o = data["overall"][cfg]
         ok = f"{_f(o['ok'][0])} [{_f(o['ok'][1])}, {_f(o['ok'][2])}]" if o["ok"] else "—"
-        body.append((cfg, ok, *(_f(o[k]) for _, k in MAIN_COLUMNS), *(o["errors"][e] for e in ERROR_TYPES)))
+        body.append((cfg, o["n"], ok, *(_f(o[k]) for _, k in MAIN_COLUMNS), *(o["errors"][e] for e in ERROR_TYPES),
+                     o["judge_failures"]))
     return _table(head, body)
 
 

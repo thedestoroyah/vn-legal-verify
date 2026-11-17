@@ -60,3 +60,14 @@ def test_missing_config_shows_dash(tiny):
     assert tests["H4"]["verdict"] == "thiếu dữ liệu" and tests["H4"]["cmp"] is None
     assert "| b4_no_gate | — |" in md
     assert {t["id"] for t in data["sensitivity"]} == {"H1", "H2", "H3", "H4"}
+
+
+def test_main_table_shows_n_and_judge_failures(tiny):
+    rows, cases = tiny
+    rows["b2"] = {k: v for k, v in rows["b2"].items() if k != "a1"}
+    rows["b4"]["a2"] = {**rows["b4"]["a2"], "reasoning_correct": None, "judge_error": "boom"}
+    md, _ = build_report(rows, cases, "t")
+    head = next(line for line in md.splitlines() if line.startswith("| Config | n |"))
+    assert "Giám khảo hỏng" in head
+    assert any(line.startswith("| b2 | 5 |") for line in md.splitlines())
+    assert any(line.startswith("| b4 | 6 |") and line.rstrip().endswith("| 1 |") for line in md.splitlines())

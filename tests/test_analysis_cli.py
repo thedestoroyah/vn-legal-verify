@@ -34,3 +34,11 @@ def test_cli_no_scores_exits_2(tmp_path, monkeypatch, capsys):
     cases_file = setup(tmp_path, monkeypatch, [])
     assert cli.main(["--split", "dev", "--tag", "t", "--cases", str(cases_file)]) == 2
     assert "scores.jsonl" in capsys.readouterr().err
+
+
+def test_cli_warns_on_partially_scored_config(tmp_path, monkeypatch, capsys):
+    cases_file = setup(tmp_path, monkeypatch, ["b1"])
+    path = tmp_path / "results" / "t" / "b1" / "scores.jsonl"
+    path.write_text(path.read_text(encoding="utf-8").splitlines()[0] + "\n", encoding="utf-8")
+    assert cli.main(["--split", "dev", "--tag", "t", "--cases", str(cases_file)]) == 0
+    assert "b1: 1/2 case" in capsys.readouterr().err
