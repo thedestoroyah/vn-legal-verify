@@ -1,0 +1,476 @@
+﻿case_id,text,citations,case_context,cited_text,human_label,judge_label,config,quote,source,quote_len,quote_ok
+dn_mh_07,Trách nhiệm của ông Quý đối với khoản nợ 200 triệu đồng kéo dài cho đến khi khoản nợ được thanh toán hết.,,"Câu hỏi: Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận trong thời hạn bao lâu, và ai chịu trách nhiệm về khoản nợ 200 triệu đồng?
+Dữ kiện:
+- Ông Quý là chủ Doanh nghiệp tư nhân Phú Quý; tháng 12/2024 doanh nghiệp vay của ông Tín 200 triệu đồng.
+- Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.
+- Ông Quý đã cam kết bằng văn bản chịu trách nhiệm cá nhân về các khoản nợ, có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý và cam kết tiếp nhận lao động hiện có.
+- Cơ quan đăng ký kinh doanh hẹn 15 ngày sau mới trả kết quả.
+Ngày xảy ra sự việc: 2025-02-03",,not_enough,not_enough,b0,,,0,False
+tm_mh_04,"Hàng hóa tạm nhập, tái xuất phải được tái xuất trong thời hạn quy định hoặc thời hạn được cơ quan hải quan chấp thuận gia hạn.",LTM2005_Dieu257,"Câu hỏi: Việc Công ty Minh An chưa tái xuất số máy pha cà phê có đúng quy định không?
+Dữ kiện:
+- Ngày 01/03/2024, Công ty Thiết bị Minh An tạm nhập khẩu 5 máy pha cà phê công nghiệp từ Ý để trưng bày, giới thiệu tại một hội chợ ở TP. Hồ Chí Minh.
+- Máy thuộc loại được phép nhập khẩu, kinh doanh hợp pháp, đáp ứng quy định về chất lượng và ghi nhãn hàng hoá.
+- Hội chợ kết thúc tháng 04/2024; đến ngày 15/10/2024, Minh An vẫn giữ máy tại kho, chưa tái xuất và chưa làm thủ tục gia hạn tại hải quan.
+Ngày xảy ra sự việc: 2024-10-15","[LTM2005_Dieu257] Luật Thương mại 2005 Điều 257. Điều kiện kinh doanh dịch vụ giám định thương mại
+Thương nhân kinh doanh dịch vụ giám định thương mại phải có đủ các điều kiện sau đây:
+1. Là doanh nghiệp được thành lập theo quy định của pháp luật;
+2. Có giám định viên đủ tiêu chuẩn theo quy định tại Điều 259 của Luật này;
+3. Có khả năng thực hiện quy trình, phương pháp giám định hàng hoá, dịch vụ theo quy định của pháp luật, tiêu chuẩn quốc tế hoặc đã được các nước áp dụng một cách phổ biến trong giám định hàng hoá, dịch vụ đó.",not_enough,not_enough,b0,,,0,False
+tm_sh_07,Việc lựa chọn nhà thầu của doanh nghiệp sử dụng vốn tự có được thực hiện theo quy chế nội bộ của doanh nghiệp.,,"Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18",,not_enough,not_enough,b0,,,0,False
+cf_D5_2,Văn bản ủy quyền được lập hợp lệ.,,"Câu hỏi: Ông Phúc có còn quyền đại diện cho ông Hải tại cuộc họp ngày 15/04/2024 không?
+Dữ kiện:
+- Ngày 01/09/2023, ông Hải, cổ đông của Công ty cổ phần Đông Hải, lập văn bản ủy quyền cho ông Phúc 'đại diện dự họp và biểu quyết tại các cuộc họp Đại hội đồng cổ đông'.
+- Văn bản ủy quyền không ghi thời hạn ủy quyền và không gắn với cuộc họp cụ thể nào.
+- Ngày 15/04/2024, ông Phúc xuất trình văn bản này để dự họp Đại hội đồng cổ đông thường niên.
+- Đến ngày họp, ông Hải chưa hủy bỏ hay chấm dứt việc ủy quyền.
+Ngày xảy ra sự việc: 2024-04-15",,not_enough,not_enough,b3,,,0,False
+cf_D5_2,Văn bản ủy quyền được lập hợp lệ.,,"Câu hỏi: Ông Phúc có còn quyền đại diện cho ông Hải tại cuộc họp ngày 15/04/2024 không?
+Dữ kiện:
+- Ngày 01/09/2023, ông Hải, cổ đông của Công ty cổ phần Đông Hải, lập văn bản ủy quyền cho ông Phúc 'đại diện dự họp và biểu quyết tại các cuộc họp Đại hội đồng cổ đông'.
+- Văn bản ủy quyền không ghi thời hạn ủy quyền và không gắn với cuộc họp cụ thể nào.
+- Ngày 15/04/2024, ông Phúc xuất trình văn bản này để dự họp Đại hội đồng cổ đông thường niên.
+- Đến ngày họp, ông Hải chưa hủy bỏ hay chấm dứt việc ủy quyền.
+Ngày xảy ra sự việc: 2024-04-15",,not_enough,not_enough,b1,,,0,False
+dn_mh_07,Trừ trường hợp có thỏa thuận khác.,,"Câu hỏi: Cơ quan đăng ký kinh doanh phải cấp Giấy chứng nhận trong thời hạn bao lâu, và ai chịu trách nhiệm về khoản nợ 200 triệu đồng?
+Dữ kiện:
+- Ông Quý là chủ Doanh nghiệp tư nhân Phú Quý; tháng 12/2024 doanh nghiệp vay của ông Tín 200 triệu đồng.
+- Thứ Hai, ngày 03/02/2025, ông Quý nộp hồ sơ chuyển đổi doanh nghiệp thành Công ty TNHH Phú Quý: ngành nghề không bị cấm, tên đặt đúng quy định, hồ sơ hợp lệ, đã nộp đủ lệ phí.
+- Ông Quý đã cam kết bằng văn bản chịu trách nhiệm cá nhân về các khoản nợ, có thỏa thuận bằng văn bản với các bên của hợp đồng chưa thanh lý và cam kết tiếp nhận lao động hiện có.
+- Cơ quan đăng ký kinh doanh hẹn 15 ngày sau mới trả kết quả.
+Ngày xảy ra sự việc: 2025-02-03",,not_enough,not_enough,b0,,,0,False
+ds_mh_03,Bên có nghĩa vụ là chị Như.,"BLDS2015_Dieu277_Khoan2_Diemc, facts","Câu hỏi: Chị Như phải giao chiếc đàn ở đâu?
+Dữ kiện:
+- Anh Khang (cá nhân, cư trú tại Cần Thơ) mua của chị Như (cá nhân, cư trú tại TP. Hồ Chí Minh) một chiếc đàn piano cũ.
+- Hai bên không thỏa thuận về địa điểm giao đàn.
+- Ngày 05/05/2024, chị Như yêu cầu anh Khang phải lên TP. Hồ Chí Minh nhận đàn.
+Ngày xảy ra sự việc: 2024-05-05","[BLDS2015_Dieu277_Khoan2_Diemc] (không có trong kho)
+
+[facts] (không có trong kho)",not_enough,not_enough,b0,,,0,False
+tm_sh_07,Trình tự mở thầu trong trường hợp này được thực hiện theo thỏa thuận giữa bên mời thầu và các nhà thầu thông qua hồ sơ mời thầu đã thông báo trước đó.,,"Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18",,not_enough,not_enough,b0,,,0,False
+cf_D4_2,Chủ sở hữu công ty không phải chịu trách nhiệm thay cho các khoản nợ mà công ty đã nhận chuyển giao từ cá nhân.,,"Câu hỏi: Công ty Nam Á có quyền yêu cầu ông Phong trả 300 triệu đồng không?
+Dữ kiện:
+- Ngày 01/10/2023, ông Phong, người một mình làm thủ tục thành lập doanh nghiệp, ký hợp đồng mua 10 máy rang cà phê của Công ty Cơ khí Nam Á để phục vụ công ty sắp thành lập, giá 300 triệu đồng, hạn thanh toán ngày 01/03/2024.
+- Ngày 15/11/2023, Công ty TNHH một thành viên Cà phê Phong Vị do ông Phong làm chủ sở hữu được cấp Giấy chứng nhận đăng ký doanh nghiệp.
+- Ngày 10/12/2023, ông Phong, công ty và Nam Á ký văn bản theo đó Nam Á đồng ý để công ty thay ông Phong làm bên có nghĩa vụ trả 300 triệu đồng; văn bản không có thỏa thuận về việc ông Phong tiếp tục chịu trách nhiệm cùng công ty, và khoản nợ không có biện pháp bảo đảm.
+- Đến hạn, công ty không trả; Nam Á yêu cầu ông Phong cá nhân trả 300 triệu đồng.
+Ngày xảy ra sự việc: 2023-12-10",,not_enough,not_enough,b1,,,0,False
+tm_sh_07,Điều kiện của quyền tự do thỏa thuận là không vi phạm điều cấm của luật.,,"Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18",,not_enough,not_enough,b0,,,0,False
+tm_mh_09,"Sau ngày 31/08/2024, Công ty Ngọc Minh vẫn có nghĩa vụ giữ bí mật bí quyết pha chế đã được nhượng quyền.",,"Câu hỏi: Sau ngày 31/08/2024, Công ty Ngọc Minh có phải ngừng sử dụng nhãn hiệu và có còn phải giữ bí mật bí quyết pha chế không?
+Dữ kiện:
+- Công ty Cà phê Hương Việt nhượng quyền thương mại cho Công ty Phố Xanh; được Hương Việt chấp thuận, Phố Xanh nhượng quyền lại cho Công ty Ngọc Minh để mở cửa hàng tại Đà Nẵng. Ba bên đều là thương nhân, hoạt động nhằm mục đích sinh lợi.
+- Hợp đồng nhượng quyền lại không có thỏa thuận khác về nghĩa vụ của Ngọc Minh khi hợp đồng kết thúc.
+- Ngày 31/08/2024, hợp đồng nhượng quyền lại kết thúc. Ngọc Minh vẫn dùng nhãn hiệu và biển hiệu của hệ thống Hương Việt, đồng thời định chuyển bí quyết pha chế đã được nhượng quyền cho một công ty khác.
+Ngày xảy ra sự việc: 2024-08-31",,not_enough,not_enough,b0,,,0,False
+tm_sh_07,Việc Công ty Minh Quang mở túi hồ sơ tài chính trước không vi phạm quy định pháp luật.,,"Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18",,not_enough,not_enough,b0,,,0,False
+cf_D4_2,Chủ sở hữu công ty không phải chịu trách nhiệm thay cho các khoản nợ mà công ty đã nhận chuyển giao từ cá nhân.,,"Câu hỏi: Công ty Nam Á có quyền yêu cầu ông Phong trả 300 triệu đồng không?
+Dữ kiện:
+- Ngày 01/10/2023, ông Phong, người một mình làm thủ tục thành lập doanh nghiệp, ký hợp đồng mua 10 máy rang cà phê của Công ty Cơ khí Nam Á để phục vụ công ty sắp thành lập, giá 300 triệu đồng, hạn thanh toán ngày 01/03/2024.
+- Ngày 15/11/2023, Công ty TNHH một thành viên Cà phê Phong Vị do ông Phong làm chủ sở hữu được cấp Giấy chứng nhận đăng ký doanh nghiệp.
+- Ngày 10/12/2023, ông Phong, công ty và Nam Á ký văn bản theo đó Nam Á đồng ý để công ty thay ông Phong làm bên có nghĩa vụ trả 300 triệu đồng; văn bản không có thỏa thuận về việc ông Phong tiếp tục chịu trách nhiệm cùng công ty, và khoản nợ không có biện pháp bảo đảm.
+- Đến hạn, công ty không trả; Nam Á yêu cầu ông Phong cá nhân trả 300 triệu đồng.
+Ngày xảy ra sự việc: 2023-12-10",,not_enough,not_enough,b3,,,0,False
+tm_sh_04,Tổng số tiền là 20.000 kg * 30.000 đồng/kg = 600.000.000 đồng.,,"Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12",,not_enough,not_enough,b0,,,0,False
+tm_sh_04,"Trong hợp đồng mua bán hàng hóa, nếu không có thỏa thuận khác về cách tính trọng lượng, giá cả thường được tính dựa trên trọng lượng tịnh của hàng hóa.",LTM2005_Dieu50,"Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12","[LTM2005_Dieu50] Luật Thương mại 2005 Điều 50. Thanh toán
+1. Bên mua có nghĩa vụ thanh toán tiền mua hàng và nhận hàng theo thỏa thuận.
+2. Bên mua phải tuân thủ các phương thức thanh toán, thực hiện việc thanh toán theo trình tự, thủ tục đã thỏa thuận và theo quy định của pháp luật.
+3. Bên mua vẫn phải thanh toán tiền mua hàng trong trường hợp hàng hoá mất mát, hư hỏng sau thời điểm rủi ro được chuyển từ bên bán sang bên mua, trừ trường hợp mất mát, hư hỏng do lỗi của bên bán gây ra.",not_enough,not_enough,b0,,,0,False
+ds_mh_03,Địa điểm giao tài sản là tại TP. Hồ Chí Minh.,"BLDS2015_Dieu277_Khoan2_Diemc, facts","Câu hỏi: Chị Như phải giao chiếc đàn ở đâu?
+Dữ kiện:
+- Anh Khang (cá nhân, cư trú tại Cần Thơ) mua của chị Như (cá nhân, cư trú tại TP. Hồ Chí Minh) một chiếc đàn piano cũ.
+- Hai bên không thỏa thuận về địa điểm giao đàn.
+- Ngày 05/05/2024, chị Như yêu cầu anh Khang phải lên TP. Hồ Chí Minh nhận đàn.
+Ngày xảy ra sự việc: 2024-05-05","[BLDS2015_Dieu277_Khoan2_Diemc] (không có trong kho)
+
+[facts] (không có trong kho)",not_enough,not_enough,b0,,,0,False
+tm_sh_04,Trọng lượng tịnh là 20 tấn.,facts,"Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12",[facts] (không có trong kho),supported,supported,b0,trọng lượng tịnh là 20 tấn.,facts,26,True
+tm_sh_04,Trọng lượng tịnh của lô hàng là 20 tấn.,facts,"Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12",[facts] (không có trong kho),supported,supported,b3,trọng lượng tịnh là 20 tấn.,facts,26,True
+tm_sh_04,Trọng lượng tịnh của lô hàng là 20 tấn.,facts,"Câu hỏi: Tiền hàng phải tính theo trọng lượng nào, và Công ty Bình Phước được đòi bao nhiêu tiền?
+Dữ kiện:
+- Công ty Hạt điều Bình Phước bán cho Công ty Thực phẩm Sài Gòn 20 tấn hạt điều để chế biến, giá 30.000 đồng/kg; hợp đồng không thỏa thuận cách tính trọng lượng.
+- Ngày 12/03/2024, hàng được giao trong bao; tổng trọng lượng kể cả bao bì là 20,4 tấn, trọng lượng tịnh là 20 tấn.
+- Bình Phước tính tiền theo 20,4 tấn.
+Ngày xảy ra sự việc: 2024-03-12",[facts] (không có trong kho),supported,supported,b1,trọng lượng tịnh là 20 tấn.,facts,26,True
+cf_D4_2,Công ty TNHH một thành viên Cà phê Phong Vị trở thành bên có nghĩa vụ thay thế ông Phong.,facts,"Câu hỏi: Công ty Nam Á có quyền yêu cầu ông Phong trả 300 triệu đồng không?
+Dữ kiện:
+- Ngày 01/10/2023, ông Phong, người một mình làm thủ tục thành lập doanh nghiệp, ký hợp đồng mua 10 máy rang cà phê của Công ty Cơ khí Nam Á để phục vụ công ty sắp thành lập, giá 300 triệu đồng, hạn thanh toán ngày 01/03/2024.
+- Ngày 15/11/2023, Công ty TNHH một thành viên Cà phê Phong Vị do ông Phong làm chủ sở hữu được cấp Giấy chứng nhận đăng ký doanh nghiệp.
+- Ngày 10/12/2023, ông Phong, công ty và Nam Á ký văn bản theo đó Nam Á đồng ý để công ty thay ông Phong làm bên có nghĩa vụ trả 300 triệu đồng; văn bản không có thỏa thuận về việc ông Phong tiếp tục chịu trách nhiệm cùng công ty, và khoản nợ không có biện pháp bảo đảm.
+- Đến hạn, công ty không trả; Nam Á yêu cầu ông Phong cá nhân trả 300 triệu đồng.
+Ngày xảy ra sự việc: 2023-12-10",[facts] (không có trong kho),supported,supported,b2,"Ngày 10/12/2023, ông Phong, công ty và Nam Á ký văn bản theo đó Nam Á đồng ý để công ty thay ông Phong làm bên có nghĩa vụ trả 300 triệu đồng; văn bản không có thỏa thuận về việc ông Phong tiếp tục chịu trách nhiệm cùng công ty, và khoản nợ không có biện pháp bảo đảm.",facts,267,True
+ld_sh_01,"Người lao động làm việc theo ca, kíp hoặc do tính chất công việc không thể nghỉ hằng tuần thì người sử dụng lao động phải bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.",BLLD2019_Dieu111,"Câu hỏi: Việc công ty chỉ bố trí cho anh Thắng 02 ngày nghỉ trong tháng 03/2024 có đúng quy định không?
+Dữ kiện:
+- Anh Thắng làm việc cho Công ty Khí tượng Biển Đông tại một trạm quan trắc trên đảo xa, theo hợp đồng lao động.
+- Do chu kỳ lao động của trạm, người lao động không thể nghỉ hằng tuần mà phải làm liên tục theo đợt.
+- Lịch luân phiên áp dụng cả năm 2024 là làm việc liên tục 28 ngày rồi nghỉ 02 ngày, lặp lại; ngoài ra không có ngày nghỉ bù nào khác.
+- Trong tháng 03/2024, theo lịch này anh Thắng chỉ được nghỉ 02 ngày.
+Ngày xảy ra sự việc: 2024-03-31","[BLLD2019_Dieu111] Bộ luật Lao động 2019 Điều 111. Nghỉ hằng tuần
+1. Mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục. Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.
+2. Người sử dụng lao động có quyền quyết định sắp xếp ngày nghỉ hằng tuần vào ngày Chủ nhật hoặc ngày xác định khác trong tuần nhưng phải ghi vào nội quy lao động.
+3. Nếu ngày nghỉ hằng tuần trùng với ngày nghỉ lễ, tết quy định tại khoản 1 Điều 112 của Bộ luật này thì người lao động được nghỉ bù ngày nghỉ hằng tuần vào ngày làm việc kế tiếp.",supported,supported,b0,Trong trường hợp đặc biệt do chu kỳ lao động không thể nghỉ hằng tuần thì người sử dụng lao động có trách nhiệm bảo đảm cho người lao động được nghỉ tính bình quân 01 tháng ít nhất 04 ngày.,BLLD2019_Dieu111,188,True
+tm_mh_04,Việc này vượt quá thời hạn quy định tại Điều 134 Luật Thương mại 2005.,LTM2005_Dieu134,"Câu hỏi: Việc Công ty Minh An chưa tái xuất số máy pha cà phê có đúng quy định không?
+Dữ kiện:
+- Ngày 01/03/2024, Công ty Thiết bị Minh An tạm nhập khẩu 5 máy pha cà phê công nghiệp từ Ý để trưng bày, giới thiệu tại một hội chợ ở TP. Hồ Chí Minh.
+- Máy thuộc loại được phép nhập khẩu, kinh doanh hợp pháp, đáp ứng quy định về chất lượng và ghi nhãn hàng hoá.
+- Hội chợ kết thúc tháng 04/2024; đến ngày 15/10/2024, Minh An vẫn giữ máy tại kho, chưa tái xuất và chưa làm thủ tục gia hạn tại hải quan.
+Ngày xảy ra sự việc: 2024-10-15","[LTM2005_Dieu134] Luật Thương mại 2005 Điều 134. Hàng hoá, dịch vụ trưng bày, giới thiệu tại hội chợ, triển lãm thương mại tại Việt Nam
+1. Hàng hoá, dịch vụ không được phép tham gia hội chợ, triển lãm thương mại bao gồm:
+a) Hàng hóa, dịch vụ thuộc diện cấm kinh doanh, hạn chế kinh doanh, chưa được phép lưu thông theo quy định của pháp luật;
+b) Hàng hóa, dịch vụ do thương nhân ở nước ngoài cung ứng thuộc diện cấm nhập khẩu theo quy định của pháp luật;
+c) Hàng giả, hàng vi phạm quyền sở hữu trí tuệ, trừ trường hợp trưng bày, giới thiệu để so sánh với hàng thật.
+2. Ngoài việc tuân thủ các quy định về hội chợ, triển lãm thương mại của Luật này, hàng hóa, dịch vụ thuộc diện quản lý chuyên ngành phải tuân thủ các quy định về quản lý chuyên ngành đối với hàng hoá, dịch vụ đó.
+3. Hàng hóa tạm nhập khẩu để tham gia hội chợ, triển lãm thương mại tại Việt Nam phải được tái xuất khẩu trong thời hạn ba mươi ngày, kể từ ngày kết thúc hội chợ, triển lãm thương mại.
+4. Việc tạm nhập, tái xuất hàng hóa tham gia hội chợ, triển lãm thương mại tại Việt Nam phải tuân theo các quy định của pháp luật về hải quan và các quy định khác của pháp luật có liên quan.",supported,supported,b2,"Hàng hóa tạm nhập khẩu để tham gia hội chợ, triển lãm thương mại tại Việt Nam phải được tái xuất khẩu trong thời hạn ba mươi ngày, kể từ ngày kết thúc hội chợ, triển lãm thương mại.",LTM2005_Dieu134,180,True
+cf_D5_2,"Nếu không có thỏa thuận và pháp luật không có quy định khác, thời hạn ủy quyền được xác định là 01 năm kể từ ngày xác lập việc ủy quyền.",BLDS2015_Dieu563,"Câu hỏi: Ông Phúc có còn quyền đại diện cho ông Hải tại cuộc họp ngày 15/04/2024 không?
+Dữ kiện:
+- Ngày 01/09/2023, ông Hải, cổ đông của Công ty cổ phần Đông Hải, lập văn bản ủy quyền cho ông Phúc 'đại diện dự họp và biểu quyết tại các cuộc họp Đại hội đồng cổ đông'.
+- Văn bản ủy quyền không ghi thời hạn ủy quyền và không gắn với cuộc họp cụ thể nào.
+- Ngày 15/04/2024, ông Phúc xuất trình văn bản này để dự họp Đại hội đồng cổ đông thường niên.
+- Đến ngày họp, ông Hải chưa hủy bỏ hay chấm dứt việc ủy quyền.
+Ngày xảy ra sự việc: 2024-04-15","[BLDS2015_Dieu563] Bộ luật Dân sự 2015 Điều 563. Thời hạn ủy quyền
+Thời hạn ủy quyền do các bên thoả thuận hoặc do pháp luật quy định; nếu không có thoả thuận và pháp luật không có quy định thì hợp đồng ủy quyền có hiệu lực 01 năm, kể từ ngày xác lập việc ủy quyền.",supported,supported,b0,"nếu không có thoả thuận và pháp luật không có quy định thì hợp đồng ủy quyền có hiệu lực 01 năm, kể từ ngày xác lập việc ủy quyền.",BLDS2015_Dieu563,129,True
+ld_mh_10,Công ty Nhựa Tân Tiến không được phép tuyển dụng và sử dụng em Minh vào công việc vận hành máy ép nhựa.,BLLD2019_Dieu145,"Câu hỏi: Công ty có được tuyển dụng và sử dụng em Minh vào công việc này không?
+Dữ kiện:
+- Ngày 03/06/2024, Công ty Nhựa Tân Tiến tuyển em Minh, sinh ngày 10/02/2010, vào công việc vận hành máy ép nhựa.
+- Công ty đã giao kết hợp đồng lao động bằng văn bản với em Minh và cha em là người đại diện theo pháp luật; em có giấy khám sức khỏe phù hợp, giờ làm không ảnh hưởng đến thời gian học tập và điều kiện làm việc phù hợp với lứa tuổi.
+- Công việc vận hành máy ép nhựa không thuộc danh mục công việc nhẹ do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.
+Ngày xảy ra sự việc: 2024-06-03","[BLLD2019_Dieu145] Bộ luật Lao động 2019 Điều 145. Sử dụng người chưa đủ 15 tuổi làm việc
+1. Khi sử dụng người chưa đủ 15 tuổi làm việc, người sử dụng lao động phải tuân theo quy định sau đây:
+a) Phải giao kết hợp đồng lao động bằng văn bản với người chưa đủ 15 tuổi và người đại diện theo pháp luật của người đó;
+b) Bố trí giờ làm việc không ảnh hưởng đến thời gian học tập của người chưa đủ 15 tuổi;
+c) Phải có giấy khám sức khỏe của cơ sở khám bệnh, chữa bệnh có thẩm quyền xác nhận sức khỏe của người chưa đủ 15 tuổi phù hợp với công việc và tổ chức kiểm tra sức khỏe định kỳ ít nhất một lần trong 06 tháng;
+d) Bảo đảm điều kiện làm việc, an toàn, vệ sinh lao động phù hợp với lứa tuổi.
+2. Người sử dụng lao động chỉ được tuyển dụng và sử dụng người từ đủ 13 tuổi đến chưa đủ 15 tuổi vào làm các công việc nhẹ theo quy định tại khoản 3 Điều 143 của Bộ luật này.
+3. Người sử dụng lao động không được tuyển dụng và sử dụng người chưa đủ 13 tuổi làm việc, trừ các công việc nghệ thuật, thể dục, thể thao nhưng không làm tổn hại đến sự phát triển thể lực, trí lực, nhân cách của người chưa đủ 13 tuổi và phải có sự đồng ý của cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh.
+4. Bộ trưởng Bộ Lao động - Thương binh và Xã hội quy định chi tiết Điều này.",supported,supported,b4,Người sử dụng lao động chỉ được tuyển dụng và sử dụng người từ đủ 13 tuổi đến chưa đủ 15 tuổi vào làm các công việc nhẹ theo quy định tại khoản 3 Điều 143 của Bộ luật này.,BLLD2019_Dieu145,170,True
+cf_T2_2,"Mức phạt tối đa mà Công ty Thành Đạt có thể yêu cầu là 8% của 400 triệu đồng, tương đương 32 triệu đồng.","LTM2005_Dieu301, facts","Câu hỏi: Công ty Thành Đạt được yêu cầu Công ty Việt Tiến nộp tiền phạt vi phạm tối đa bao nhiêu?
+Dữ kiện:
+- Công ty Việt Tiến ký hợp đồng cung cấp vải cho xưởng may của Công ty Thành Đạt, giao làm 3 đợt, mỗi đợt trị giá 400 triệu đồng, tổng giá trị hợp đồng 1,2 tỷ đồng.
+- Hợp đồng quy định bên vi phạm phải nộp phạt 10% giá trị hợp đồng cho mỗi vi phạm.
+- Đợt 1 và đợt 3 giao đúng; ngày 12/06/2023, Việt Tiến giao đợt 2 sai chất lượng đã thỏa thuận.
+Ngày xảy ra sự việc: 2023-06-12","[LTM2005_Dieu301] Luật Thương mại 2005 Điều 301. Mức phạt vi phạm
+Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thoả thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.
+
+[facts] (không có trong kho)",supported,supported,b3,"Mức phạt đối với vi phạm nghĩa vụ hợp đồng hoặc tổng mức phạt đối với nhiều vi phạm do các bên thoả thuận trong hợp đồng, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm, trừ trường hợp quy định tại Điều 266 của Luật này.",LTM2005_Dieu301,233,True
+ld_mh_10,Công ty đã thực hiện giao kết hợp đồng lao động bằng văn bản với em Minh.,facts,"Câu hỏi: Công ty có được tuyển dụng và sử dụng em Minh vào công việc này không?
+Dữ kiện:
+- Ngày 03/06/2024, Công ty Nhựa Tân Tiến tuyển em Minh, sinh ngày 10/02/2010, vào công việc vận hành máy ép nhựa.
+- Công ty đã giao kết hợp đồng lao động bằng văn bản với em Minh và cha em là người đại diện theo pháp luật; em có giấy khám sức khỏe phù hợp, giờ làm không ảnh hưởng đến thời gian học tập và điều kiện làm việc phù hợp với lứa tuổi.
+- Công việc vận hành máy ép nhựa không thuộc danh mục công việc nhẹ do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.
+Ngày xảy ra sự việc: 2024-06-03",[facts] (không có trong kho),supported,supported,b4,"Công ty đã giao kết hợp đồng lao động bằng văn bản với em Minh và cha em là người đại diện theo pháp luật; em có giấy khám sức khỏe phù hợp, giờ làm không ảnh hưởng đến thời gian học tập và điều kiện làm việc phù hợp với lứa tuổi.",facts,229,True
+cf_L8_1,Pháp nhân sau khi bồi thường thiệt hại có quyền yêu cầu người làm công có lỗi phải hoàn trả một khoản tiền theo quy định của pháp luật.,BLDS2015_Dieu600,"Câu hỏi: Ai phải bồi thường cho anh Phong, và bồi thường đến mức nào?
+Dữ kiện:
+- Anh Hùng là nhân viên giao hàng của Công ty TNHH Giao Nhanh theo hợp đồng lao động, lương 7 triệu đồng/tháng.
+- Anh Phong mua tủ lạnh của Cửa hàng Điện máy Phú Lộc; cửa hàng thuê Công ty Giao Nhanh chở hàng đến nhà anh. Anh Phong không ký hợp đồng nào với Giao Nhanh.
+- Ngày 18/11/2023, khi được công ty phân công khiêng tủ lạnh lên nhà anh Phong, anh Hùng bất cẩn làm vỡ bể cá của anh Phong (không phải hàng được giao); thiệt hại thực tế là 12 triệu đồng.
+- Công ty cho rằng anh Hùng tự chịu trách nhiệm và chỉ phải bồi thường tối đa 3 tháng lương.
+Ngày xảy ra sự việc: 2023-11-18","[BLDS2015_Dieu600] Bộ luật Dân sự 2015 Điều 600. Bồi thường thiệt hại do người làm công, người học nghề gây ra
+Cá nhân, pháp nhân phải bồi thường thiệt hại do người làm công, người học nghề gây ra trong khi thực hiện công việc được giao và có quyền yêu cầu người làm công, người học nghề có lỗi trong việc gây thiệt hại phải hoàn trả một khoản tiền theo quy định của pháp luật.",supported,supported,b2,"có quyền yêu cầu người làm công, người học nghề có lỗi trong việc gây thiệt hại phải hoàn trả một khoản tiền theo quy định của pháp luật",BLDS2015_Dieu600,136,True
+cf_D5_2,"Cá nhân, tổ chức được ủy quyền dự họp Đại hội đồng cổ đông phải xuất trình văn bản ủy quyền khi đăng ký dự họp trước khi vào phòng họp.",LDN2020_Dieu144,"Câu hỏi: Ông Phúc có còn quyền đại diện cho ông Hải tại cuộc họp ngày 15/04/2024 không?
+Dữ kiện:
+- Ngày 01/09/2023, ông Hải, cổ đông của Công ty cổ phần Đông Hải, lập văn bản ủy quyền cho ông Phúc 'đại diện dự họp và biểu quyết tại các cuộc họp Đại hội đồng cổ đông'.
+- Văn bản ủy quyền không ghi thời hạn ủy quyền và không gắn với cuộc họp cụ thể nào.
+- Ngày 15/04/2024, ông Phúc xuất trình văn bản này để dự họp Đại hội đồng cổ đông thường niên.
+- Đến ngày họp, ông Hải chưa hủy bỏ hay chấm dứt việc ủy quyền.
+Ngày xảy ra sự việc: 2024-04-15","[LDN2020_Dieu144] Luật Doanh nghiệp 2020 Điều 144. Thực hiện quyền dự họp Đại hội đồng cổ đông
+1. Cổ đông, người đại diện theo ủy quyền của cổ đông là tổ chức có thể trực tiếp tham dự họp, ủy quyền bằng văn bản cho một hoặc một số cá nhân, tổ chức khác dự họp hoặc dự họp thông qua một trong các hình thức quy định tại khoản 3 Điều này.
+2. Việc ủy quyền cho cá nhân, tổ chức đại diện dự họp Đại hội đồng cổ đông phải lập thành văn bản. Văn bản ủy quyền được lập theo quy định của pháp luật về dân sự và phải nêu rõ tên cá nhân, tổ chức được ủy quyền và số lượng cổ phần được ủy quyền. Cá nhân, tổ chức được ủy quyền dự họp Đại hội đồng cổ đông phải xuất trình văn bản ủy quyền khi đăng ký dự họp trước khi vào phòng họp.
+3. Cổ đông được coi là tham dự và biểu quyết tại cuộc họp Đại hội đồng cổ đông trong trường hợp sau đây:
+a) Tham dự và biểu quyết trực tiếp tại cuộc họp;
+b) Ủy quyền cho cá nhân, tổ chức khác tham dự và biểu quyết tại cuộc họp;
+c) Tham dự và biểu quyết thông qua hội nghị trực tuyến, bỏ phiếu điện tử hoặc hình thức điện tử khác;
+d) Gửi phiếu biểu quyết đến cuộc họp thông qua gửi thư, fax, thư điện tử;
+đ) Gửi phiếu biểu quyết bằng phương tiện khác theo quy định trong Điều lệ công ty.",supported,supported,b1plus,"Cá nhân, tổ chức được ủy quyền dự họp Đại hội đồng cổ đông phải xuất trình văn bản ủy quyền khi đăng ký dự họp trước khi vào phòng họp.",LDN2020_Dieu144,134,True
+ds_sh_03,"Anh Hải và chị Yến không phải hoàn trả hoa lợi, lợi tức.","BLDS2015_Dieu73, facts","Câu hỏi: Ông Tư có quyền đòi lại tài sản đã chia không, và đòi được những gì?
+Dữ kiện:
+- Năm 2019, Tòa án tuyên bố ông Tư đã chết; di sản của ông được chia cho hai con là anh Hải và chị Yến.
+- Anh Hải nhận 600 triệu đồng tiền mặt và đã tiêu 200 triệu, còn lại 400 triệu; chị Yến nhận một mảnh đất, hiện vẫn đứng tên chị.
+- Ngày 15/05/2023, ông Tư trở về và Tòa án đã hủy quyết định tuyên bố ông đã chết.
+- Hai người con không hề biết ông Tư còn sống trong thời gian trước đó.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu73] Bộ luật Dân sự 2015 Điều 73. Huỷ bỏ quyết định tuyên bố chết
+1. Khi một người bị tuyên bố là đã chết trở về hoặc có tin tức xác thực là người đó còn sống thì theo yêu cầu của người đó hoặc của người có quyền, lợi ích liên quan, Tòa án ra quyết định huỷ bỏ quyết định tuyên bố người đó là đã chết.
+2. Quan hệ nhân thân của người bị tuyên bố là đã chết được khôi phục khi Tòa án ra quyết định hủy bỏ quyết định tuyên bố người đó là đã chết, trừ trường hợp sau đây:
+a) Vợ hoặc chồng của người bị tuyên bố là đã chết đã được Tòa án cho ly hôn theo quy định tại khoản 2 Điều 68 của Bộ luật này thì quyết định cho ly hôn vẫn có hiệu lực pháp luật;
+b) Vợ hoặc chồng của người bị tuyên bố là đã chết đã kết hôn với người khác thì việc kết hôn đó vẫn có hiệu lực pháp luật.
+3. Người bị tuyên bố là đã chết mà còn sống có quyền yêu cầu những người đã nhận tài sản thừa kế trả lại tài sản, giá trị tài sản hiện còn. Trường hợp người thừa kế của người bị tuyên bố là đã chết biết người này còn sống mà cố tình giấu giếm nhằm hưởng thừa kế thì người đó phải hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức; nếu gây thiệt hại thì phải bồi thường.
+4. Quan hệ tài sản giữa vợ và chồng được giải quyết theo quy định của Bộ luật này, Luật hôn nhân và gia đình.
+5. Quyết định của Tòa án hủy bỏ quyết định tuyên bố một người là đã chết phải được gửi cho Ủy ban nhân dân cấp xã nơi cư trú của người bị tuyên bố là đã chết để ghi chú theo quy định của pháp luật về hộ tịch.
+
+[facts] (không có trong kho)",supported,supported,b2,"Trường hợp người thừa kế của người bị tuyên bố là đã chết biết người này còn sống mà cố tình giấu giếm nhằm hưởng thừa kế thì người đó phải hoàn trả toàn bộ tài sản đã nhận, kể cả hoa lợi, lợi tức; nếu gây thiệt hại thì phải bồi thường.",BLDS2015_Dieu73,235,True
+ld_mh_10,Người từ đủ 13 tuổi đến chưa đủ 15 tuổi chỉ được làm các công việc nhẹ theo danh mục do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.,"BLLD2019_Dieu143, BLLD2019_Dieu145","Câu hỏi: Công ty có được tuyển dụng và sử dụng em Minh vào công việc này không?
+Dữ kiện:
+- Ngày 03/06/2024, Công ty Nhựa Tân Tiến tuyển em Minh, sinh ngày 10/02/2010, vào công việc vận hành máy ép nhựa.
+- Công ty đã giao kết hợp đồng lao động bằng văn bản với em Minh và cha em là người đại diện theo pháp luật; em có giấy khám sức khỏe phù hợp, giờ làm không ảnh hưởng đến thời gian học tập và điều kiện làm việc phù hợp với lứa tuổi.
+- Công việc vận hành máy ép nhựa không thuộc danh mục công việc nhẹ do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.
+Ngày xảy ra sự việc: 2024-06-03","[BLLD2019_Dieu143] Bộ luật Lao động 2019 Điều 143. Lao động chưa thành niên
+1. Lao động chưa thành niên là người lao động chưa đủ 18 tuổi.
+2. Người từ đủ 15 tuổi đến chưa đủ 18 tuổi không được làm công việc hoặc làm việc ở nơi làm việc quy định tại Điều 147 của Bộ luật này.
+3. Người từ đủ 13 tuổi đến chưa đủ 15 tuổi chỉ được làm công việc nhẹ theo danh mục do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.
+4. Người chưa đủ 13 tuổi chỉ được làm các công việc theo quy định tại khoản 3 Điều 145 của Bộ luật này.
+
+[BLLD2019_Dieu145] Bộ luật Lao động 2019 Điều 145. Sử dụng người chưa đủ 15 tuổi làm việc
+1. Khi sử dụng người chưa đủ 15 tuổi làm việc, người sử dụng lao động phải tuân theo quy định sau đây:
+a) Phải giao kết hợp đồng lao động bằng văn bản với người chưa đủ 15 tuổi và người đại diện theo pháp luật của người đó;
+b) Bố trí giờ làm việc không ảnh hưởng đến thời gian học tập của người chưa đủ 15 tuổi;
+c) Phải có giấy khám sức khỏe của cơ sở khám bệnh, chữa bệnh có thẩm quyền xác nhận sức khỏe của người chưa đủ 15 tuổi phù hợp với công việc và tổ chức kiểm tra sức khỏe định kỳ ít nhất một lần trong 06 tháng;
+d) Bảo đảm điều kiện làm việc, an toàn, vệ sinh lao động phù hợp với lứa tuổi.
+2. Người sử dụng lao động chỉ được tuyển dụng và sử dụng người từ đủ 13 tuổi đến chưa đủ 15 tuổi vào làm các công việc nhẹ theo quy định tại khoản 3 Điều 143 của Bộ luật này.
+3. Người sử dụng lao động không được tuyển dụng và sử dụng người chưa đủ 13 tuổi làm việc, trừ các công việc nghệ thuật, thể dục, thể thao nhưng không làm tổn hại đến sự phát triển thể lực, trí lực, nhân cách của người chưa đủ 13 tuổi và phải có sự đồng ý của cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh.
+4. Bộ trưởng Bộ Lao động - Thương binh và Xã hội quy định chi tiết Điều này.",supported,supported,b1plus,Người từ đủ 13 tuổi đến chưa đủ 15 tuổi chỉ được làm công việc nhẹ theo danh mục do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.,BLLD2019_Dieu143,138,True
+cf_T7_2,Mức lãi suất giới hạn quy định tại khoản 1 Điều 468 là 20%/năm.,BLDS2015_Dieu468,"Câu hỏi: Tiền lãi trong hạn của 06 tháng vay mà Công ty Cửu Long phải trả là bao nhiêu?
+Dữ kiện:
+- Ngày 01/06/2023, Công ty TNHH Vận tải Tân Cảng, không phải tổ chức tín dụng, dùng tiền nhàn rỗi để hưởng lãi, cho Công ty cổ phần Thủy sản Cửu Long vay 1,5 tỷ đồng trong 06 tháng để mua tôm nguyên liệu chế biến xuất khẩu.
+- Hợp đồng ghi Cửu Long trả lãi cùng với tiền gốc khi đến hạn nhưng không ghi lãi suất hay cách tính lãi.
+- Ngày 01/12/2023, Cửu Long trả đủ tiền gốc, và hai bên tranh chấp về tiền lãi: Cửu Long cho rằng hợp đồng không ghi lãi suất thì không phải trả lãi; Tân Cảng đòi tính theo mức lãi quá hạn bình quân trên thị trường lúc đó là 15%/năm, tức 112,5 triệu đồng.
+Ngày xảy ra sự việc: 2023-12-01","[BLDS2015_Dieu468] Bộ luật Dân sự 2015 Điều 468. Lãi suất
+1. Lãi suất vay do các bên thỏa thuận. Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác. Căn cứ tình hình thực tế và theo đề xuất của Chính phủ, Ủy ban thường vụ Quốc hội quyết định điều chỉnh mức lãi suất nói trên và báo cáo Quốc hội tại kỳ họp gần nhất. Trường hợp lãi suất theo thỏa thuận vượt quá lãi suất giới hạn được quy định tại khoản này thì mức lãi suất vượt quá không có hiệu lực.
+2. Trường hợp các bên có thoả thuận về việc trả lãi, nhưng không xác định rõ lãi suất và có tranh chấp về lãi suất thì lãi suất được xác định bằng 50% mức lãi suất giới hạn quy định tại khoản 1 Điều này tại thời điểm trả nợ.",supported,supported,b2,"Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác.",BLDS2015_Dieu468,173,True
+dn_sh_06,"Chủ doanh nghiệp tư nhân phải chịu trách nhiệm về các khoản nợ phát sinh trước ngày chuyển giao doanh nghiệp, trừ trường hợp chủ doanh nghiệp tư nhân, người mua và chủ nợ có thỏa thuận khác.",LDN2020_Dieu192,"Câu hỏi: Công ty Xuân Mai có quyền đòi bà Ngân trả khoản nợ 300 triệu đồng không?
+Dữ kiện:
+- Bà Ngân là chủ Doanh nghiệp tư nhân Ngân Hà; tháng 11/2023, doanh nghiệp mua chịu hàng của Công ty Xuân Mai và còn nợ 300 triệu đồng.
+- Ngày 01/03/2024, bà Ngân bán và chuyển giao doanh nghiệp cho ông Phong; hợp đồng mua bán ghi 'ông Phong chịu mọi khoản nợ của doanh nghiệp'.
+- Công ty Xuân Mai không tham gia và không đồng ý với thỏa thuận này.
+Ngày xảy ra sự việc: 2024-03-01","[LDN2020_Dieu192] Luật Doanh nghiệp 2020 Điều 192. Bán doanh nghiệp tư nhân
+1. Chủ doanh nghiệp tư nhân có quyền bán doanh nghiệp tư nhân của mình cho cá nhân, tổ chức khác.
+2. Sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp tư nhân phát sinh trong thời gian trước ngày chuyển giao doanh nghiệp, trừ trường hợp chủ doanh nghiệp tư nhân, người mua và chủ nợ của doanh nghiệp tư nhân có thỏa thuận khác.
+3. Chủ doanh nghiệp tư nhân, người mua doanh nghiệp tư nhân phải tuân thủ quy định của pháp luật về lao động.
+4. Người mua doanh nghiệp tư nhân phải đăng ký thay đổi chủ doanh nghiệp tư nhân theo quy định của Luật này.",supported,supported,b2,"Sau khi bán doanh nghiệp tư nhân, chủ doanh nghiệp tư nhân vẫn phải chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của doanh nghiệp tư nhân phát sinh trong thời gian trước ngày chuyển giao doanh nghiệp, trừ trường hợp chủ doanh nghiệp tư nhân, người mua và chủ nợ của doanh nghiệp tư nhân có thỏa thuận khác.",LDN2020_Dieu192,318,True
+ds_mh_06,"Người chiếm hữu ngay tình, liên tục, công khai được áp dụng thời hiệu hưởng quyền.",BLDS2015_Dieu184,"Câu hỏi: Bà Lụa có đòi lại được bộ bàn ghế từ anh Hòa không?
+Dữ kiện:
+- Tháng 03/2012, người bác của anh Hòa mất; trước khi mất, bác nói với cả nhà rằng bộ bàn ghế gỗ quý đặt ở nhà bác là để lại cho anh Hòa, nên anh Hòa mang về và tin rằng nó thuộc về mình.
+- Từ đó, anh Hòa sử dụng bộ bàn ghế liên tục, công khai tại nhà mình; anh không biết và không thể biết nó là của người khác. Suốt thời gian đó không ai tranh chấp hay đòi lại bộ bàn ghế.
+- Tháng 05/2023, bà Lụa chứng minh được bộ bàn ghế là của bà gửi người bác giữ hộ, và đòi anh Hòa trả lại.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu184] Bộ luật Dân sự 2015 Điều 184. Suy đoán về tình trạng và quyền của người chiếm hữu
+1. Người chiếm hữu được suy đoán là ngay tình; người nào cho rằng người chiếm hữu không ngay tình thì phải chứng minh.
+2. Trường hợp có tranh chấp về quyền đối với tài sản thì người chiếm hữu được suy đoán là người có quyền đó. Người có tranh chấp với người chiếm hữu phải chứng minh về việc người chiếm hữu không có quyền.
+3. Người chiếm hữu ngay tình, liên tục, công khai được áp dụng thời hiệu hưởng quyền và được hưởng hoa lợi, lợi tức mà tài sản mang lại theo quy định của Bộ luật này và luật khác có liên quan.",supported,supported,b2,"Người chiếm hữu ngay tình, liên tục, công khai được áp dụng thời hiệu hưởng quyền và được hưởng hoa lợi, lợi tức mà tài sản mang lại theo quy định của Bộ luật này và luật khác có liên quan.",BLDS2015_Dieu184,188,True
+ds_mh_03,"Trong các trường hợp khác, bên bán phải giao hàng tại địa điểm kinh doanh của bên bán, nếu không có địa điểm kinh doanh thì phải giao hàng tại nơi cư trú của bên bán được xác định tại thời điểm giao kết hợp đồng mua bán.",LTM2005_Dieu35,"Câu hỏi: Chị Như phải giao chiếc đàn ở đâu?
+Dữ kiện:
+- Anh Khang (cá nhân, cư trú tại Cần Thơ) mua của chị Như (cá nhân, cư trú tại TP. Hồ Chí Minh) một chiếc đàn piano cũ.
+- Hai bên không thỏa thuận về địa điểm giao đàn.
+- Ngày 05/05/2024, chị Như yêu cầu anh Khang phải lên TP. Hồ Chí Minh nhận đàn.
+Ngày xảy ra sự việc: 2024-05-05","[LTM2005_Dieu35] Luật Thương mại 2005 Điều 35. Địa điểm giao hàng
+1. Bên bán có nghĩa vụ giao hàng đúng địa điểm đã thoả thuận.
+2. Trường hợp không có thoả thuận về địa điểm giao hàng thì địa điểm giao hàng được xác định như sau:
+a) Trường hợp hàng hoá là vật gắn liền với đất đai thì bên bán phải giao hàng tại nơi có hàng hoá đó;
+b) Trường hợp trong hợp đồng có quy định về vận chuyển hàng hoá thì bên bán có nghĩa vụ giao hàng cho người vận chuyển đầu tiên;
+c) Trường hợp trong hợp đồng không có quy định về vận chuyển hàng hoá, nếu vào thời điểm giao kết hợp đồng, các bên biết được địa điểm kho chứa hàng, địa điểm xếp hàng hoặc nơi sản xuất, chế tạo hàng hoá thì bên bán phải giao hàng tại địa điểm đó;
+d) Trong các trường hợp khác, bên bán phải giao hàng tại địa điểm kinh doanh của bên bán, nếu không có địa điểm kinh doanh thì phải giao hàng tại nơi cư trú của bên bán được xác định tại thời điểm giao kết hợp đồng mua bán.",supported,supported,b3,"d) Trong các trường hợp khác, bên bán phải giao hàng tại địa điểm kinh doanh của bên bán, nếu không có địa điểm kinh doanh thì phải giao hàng tại nơi cư trú của bên bán được xác định tại thời điểm giao kết hợp đồng mua bán.",LTM2005_Dieu35,222,True
+ds_mh_06,Bà Lụa không đòi lại được bộ bàn ghế từ anh Hòa.,"BLDS2015_Dieu236, BLDS2015_Dieu180, BLDS2015_Dieu182","Câu hỏi: Bà Lụa có đòi lại được bộ bàn ghế từ anh Hòa không?
+Dữ kiện:
+- Tháng 03/2012, người bác của anh Hòa mất; trước khi mất, bác nói với cả nhà rằng bộ bàn ghế gỗ quý đặt ở nhà bác là để lại cho anh Hòa, nên anh Hòa mang về và tin rằng nó thuộc về mình.
+- Từ đó, anh Hòa sử dụng bộ bàn ghế liên tục, công khai tại nhà mình; anh không biết và không thể biết nó là của người khác. Suốt thời gian đó không ai tranh chấp hay đòi lại bộ bàn ghế.
+- Tháng 05/2023, bà Lụa chứng minh được bộ bàn ghế là của bà gửi người bác giữ hộ, và đòi anh Hòa trả lại.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu236] Bộ luật Dân sự 2015 Điều 236. Xác lập quyền sở hữu theo thời hiệu do chiếm hữu, được lợi về tài sản không có căn cứ pháp luật
+Người chiếm hữu, người được lợi về tài sản không có căn cứ pháp luật nhưng ngay tình, liên tục, công khai trong thời hạn 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu tài sản đó, kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.
+
+[BLDS2015_Dieu180] Bộ luật Dân sự 2015 Điều 180. Chiếm hữu ngay tình
+Chiếm hữu ngay tình là việc chiếm hữu mà người chiếm hữu có căn cứ để tin rằng mình có quyền đối với tài sản đang chiếm hữu.
+
+[BLDS2015_Dieu182] Bộ luật Dân sự 2015 Điều 182. Chiếm hữu liên tục
+1. Chiếm hữu liên tục là việc chiếm hữu được thực hiện trong một khoảng thời gian mà không có tranh chấp về quyền đối với tài sản đó hoặc có tranh chấp nhưng chưa được giải quyết bằng một bản án, quyết định có hiệu lực pháp luật của Tòa án hoặc cơ quan nhà nước có thẩm quyền khác, kể cả khi tài sản được giao cho người khác chiếm hữu.
+2. Việc chiếm hữu không liên tục không được coi là căn cứ để suy đoán về tình trạng và quyền của người chiếm hữu được quy định tại Điều 184 của Bộ luật này.",supported,supported,b4,"Người chiếm hữu, người được lợi về tài sản không có căn cứ pháp luật nhưng ngay tình, liên tục, công khai trong thời hạn 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu tài sản đó, kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",BLDS2015_Dieu236,310,True
+ds_mh_06,Anh Hòa đã chiếm hữu tài sản là bộ bàn ghế.,"BLDS2015_Dieu180, BLDS2015_Dieu236","Câu hỏi: Bà Lụa có đòi lại được bộ bàn ghế từ anh Hòa không?
+Dữ kiện:
+- Tháng 03/2012, người bác của anh Hòa mất; trước khi mất, bác nói với cả nhà rằng bộ bàn ghế gỗ quý đặt ở nhà bác là để lại cho anh Hòa, nên anh Hòa mang về và tin rằng nó thuộc về mình.
+- Từ đó, anh Hòa sử dụng bộ bàn ghế liên tục, công khai tại nhà mình; anh không biết và không thể biết nó là của người khác. Suốt thời gian đó không ai tranh chấp hay đòi lại bộ bàn ghế.
+- Tháng 05/2023, bà Lụa chứng minh được bộ bàn ghế là của bà gửi người bác giữ hộ, và đòi anh Hòa trả lại.
+Ngày xảy ra sự việc: 2023-05-15","[BLDS2015_Dieu180] Bộ luật Dân sự 2015 Điều 180. Chiếm hữu ngay tình
+Chiếm hữu ngay tình là việc chiếm hữu mà người chiếm hữu có căn cứ để tin rằng mình có quyền đối với tài sản đang chiếm hữu.
+
+[BLDS2015_Dieu236] Bộ luật Dân sự 2015 Điều 236. Xác lập quyền sở hữu theo thời hiệu do chiếm hữu, được lợi về tài sản không có căn cứ pháp luật
+Người chiếm hữu, người được lợi về tài sản không có căn cứ pháp luật nhưng ngay tình, liên tục, công khai trong thời hạn 10 năm đối với động sản, 30 năm đối với bất động sản thì trở thành chủ sở hữu tài sản đó, kể từ thời điểm bắt đầu chiếm hữu, trừ trường hợp Bộ luật này, luật khác có liên quan quy định khác.",supported,supported,b0,"Từ đó, anh Hòa sử dụng bộ bàn ghế liên tục, công khai tại nhà mình; anh không biết và không thể biết nó là của người khác.",facts,121,True
+tm_mh_09,Nghĩa vụ giữ bí mật về bí quyết kinh doanh đã được nhượng quyền vẫn tiếp tục duy trì kể cả sau khi hợp đồng nhượng quyền thương mại kết thúc hoặc chấm dứt.,LTM2005_Dieu289,"Câu hỏi: Sau ngày 31/08/2024, Công ty Ngọc Minh có phải ngừng sử dụng nhãn hiệu và có còn phải giữ bí mật bí quyết pha chế không?
+Dữ kiện:
+- Công ty Cà phê Hương Việt nhượng quyền thương mại cho Công ty Phố Xanh; được Hương Việt chấp thuận, Phố Xanh nhượng quyền lại cho Công ty Ngọc Minh để mở cửa hàng tại Đà Nẵng. Ba bên đều là thương nhân, hoạt động nhằm mục đích sinh lợi.
+- Hợp đồng nhượng quyền lại không có thỏa thuận khác về nghĩa vụ của Ngọc Minh khi hợp đồng kết thúc.
+- Ngày 31/08/2024, hợp đồng nhượng quyền lại kết thúc. Ngọc Minh vẫn dùng nhãn hiệu và biển hiệu của hệ thống Hương Việt, đồng thời định chuyển bí quyết pha chế đã được nhượng quyền cho một công ty khác.
+Ngày xảy ra sự việc: 2024-08-31","[LTM2005_Dieu289] Luật Thương mại 2005 Điều 289. Nghĩa vụ của thương nhân nhận quyền
+Trừ trường hợp có thỏa thuận khác, thương nhân nhận quyền có các nghĩa vụ sau đây:
+1. Trả tiền nhượng quyền và các khoản thanh toán khác theo hợp đồng nhượng quyền thương mại;
+2. Đầu tư đủ cơ sở vật chất, nguồn tài chính và nhân lực để tiếp nhận các quyền và bí quyết kinh doanh mà bên nhượng quyền chuyển giao;
+3. Chấp nhận sự kiểm soát, giám sát và hướng dẫn của bên nhượng quyền; tuân thủ các yêu cầu về thiết kế, sắp xếp địa điểm bán hàng, cung ứng dịch vụ của thương nhân nhượng quyền;
+4. Giữ bí mật về bí quyết kinh doanh đã được nhượng quyền, kể cả sau khi hợp đồng nhượng quyền thương mại kết thúc hoặc chấm dứt;
+5. Ngừng sử dụng nhãn hiệu hàng hoá, tên thương mại, khẩu hiệu kinh doanh, biểu tượng kinh doanh và các quyền sở hữu trí tuệ khác (nếu có) hoặc hệ thống của bên nhượng quyền khi kết thúc hoặc chấm dứt hợp đồng nhượng quyền thương mại;
+6. Điều hành hoạt động phù hợp với hệ thống nhượng quyền thương mại;
+7. Không được nhượng quyền lại trong trường hợp không có sự chấp thuận của bên nhượng quyền.",supported,supported,b4,"Giữ bí mật về bí quyết kinh doanh đã được nhượng quyền, kể cả sau khi hợp đồng nhượng quyền thương mại kết thúc hoặc chấm dứt;",LTM2005_Dieu289,125,True
+cf_L8_1,"Bộ luật Lao động quy định người lao động làm hư hỏng dụng cụ, thiết bị hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động thì phải bồi thường theo quy định của pháp luật hoặc nội quy lao động của người sử dụng lao động.",BLLD2019_Dieu129,"Câu hỏi: Ai phải bồi thường cho anh Phong, và bồi thường đến mức nào?
+Dữ kiện:
+- Anh Hùng là nhân viên giao hàng của Công ty TNHH Giao Nhanh theo hợp đồng lao động, lương 7 triệu đồng/tháng.
+- Anh Phong mua tủ lạnh của Cửa hàng Điện máy Phú Lộc; cửa hàng thuê Công ty Giao Nhanh chở hàng đến nhà anh. Anh Phong không ký hợp đồng nào với Giao Nhanh.
+- Ngày 18/11/2023, khi được công ty phân công khiêng tủ lạnh lên nhà anh Phong, anh Hùng bất cẩn làm vỡ bể cá của anh Phong (không phải hàng được giao); thiệt hại thực tế là 12 triệu đồng.
+- Công ty cho rằng anh Hùng tự chịu trách nhiệm và chỉ phải bồi thường tối đa 3 tháng lương.
+Ngày xảy ra sự việc: 2023-11-18","[BLLD2019_Dieu129] Bộ luật Lao động 2019 Điều 129. Bồi thường thiệt hại
+1. Người lao động làm hư hỏng dụng cụ, thiết bị hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động thì phải bồi thường theo quy định của pháp luật hoặc nội quy lao động của người sử dụng lao động. Trường hợp người lao động gây thiệt hại không nghiêm trọng do sơ suất với giá trị không quá 10 tháng lương tối thiểu vùng do Chính phủ công bố được áp dụng tại nơi người lao động làm việc thì người lao động phải bồi thường nhiều nhất là 03 tháng tiền lương và bị khấu trừ hằng tháng vào lương theo quy định tại khoản 3 Điều 102 của Bộ luật này.
+2. Người lao động làm mất dụng cụ, thiết bị, tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc tiêu hao vật tư quá định mức cho phép thì phải bồi thường thiệt hại một phần hoặc toàn bộ theo thời giá thị trường hoặc nội quy lao động; trường hợp có hợp đồng trách nhiệm thì phải bồi thường theo hợp đồng trách nhiệm; trường hợp do thiên tai, hỏa hoạn, địch họa, dịch bệnh nguy hiểm, thảm họa, sự kiện xảy ra khách quan không thể lường trước được và không thể khắc phục được mặc dù đã áp dụng mọi biện pháp cần thiết và khả năng cho phép thì không phải bồi thường.",supported,supported,b2,"Người lao động làm hư hỏng dụng cụ, thiết bị hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động thì phải bồi thường theo quy định của pháp luật hoặc nội quy lao động của người sử dụng lao động.",BLLD2019_Dieu129,211,True
+ds_sh_02,Việc ông Bảo rút lại tuyên bố hứa thưởng không hợp lệ.,,"Câu hỏi: Việc ông Bảo rút lại tuyên bố hứa thưởng có hợp lệ không?
+Dữ kiện:
+- Ngày 01/06/2023, ông Bảo đăng trên một tờ báo địa phương lời hứa thưởng 20 triệu đồng cho người thiết kế được logo cho cửa hàng mới của mình; thời gian nhận bài bắt đầu từ ngày 15/06/2023.
+- Ngày 10/06/2023, ông Bảo đổi ý; ông chỉ nhắn tin riêng cho một số người quen rằng ông hủy lời hứa thưởng, không đăng gì trên báo.
+Ngày xảy ra sự việc: 2023-06-10",,not_enough,not_enough,b0,,,0,False
+ld_mh_10,Công ty không được phép tuyển dụng và sử dụng em Minh vào công việc vận hành máy ép nhựa.,BLLD2019_Dieu145,"Câu hỏi: Công ty có được tuyển dụng và sử dụng em Minh vào công việc này không?
+Dữ kiện:
+- Ngày 03/06/2024, Công ty Nhựa Tân Tiến tuyển em Minh, sinh ngày 10/02/2010, vào công việc vận hành máy ép nhựa.
+- Công ty đã giao kết hợp đồng lao động bằng văn bản với em Minh và cha em là người đại diện theo pháp luật; em có giấy khám sức khỏe phù hợp, giờ làm không ảnh hưởng đến thời gian học tập và điều kiện làm việc phù hợp với lứa tuổi.
+- Công việc vận hành máy ép nhựa không thuộc danh mục công việc nhẹ do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.
+Ngày xảy ra sự việc: 2024-06-03","[BLLD2019_Dieu145] Bộ luật Lao động 2019 Điều 145. Sử dụng người chưa đủ 15 tuổi làm việc
+1. Khi sử dụng người chưa đủ 15 tuổi làm việc, người sử dụng lao động phải tuân theo quy định sau đây:
+a) Phải giao kết hợp đồng lao động bằng văn bản với người chưa đủ 15 tuổi và người đại diện theo pháp luật của người đó;
+b) Bố trí giờ làm việc không ảnh hưởng đến thời gian học tập của người chưa đủ 15 tuổi;
+c) Phải có giấy khám sức khỏe của cơ sở khám bệnh, chữa bệnh có thẩm quyền xác nhận sức khỏe của người chưa đủ 15 tuổi phù hợp với công việc và tổ chức kiểm tra sức khỏe định kỳ ít nhất một lần trong 06 tháng;
+d) Bảo đảm điều kiện làm việc, an toàn, vệ sinh lao động phù hợp với lứa tuổi.
+2. Người sử dụng lao động chỉ được tuyển dụng và sử dụng người từ đủ 13 tuổi đến chưa đủ 15 tuổi vào làm các công việc nhẹ theo quy định tại khoản 3 Điều 143 của Bộ luật này.
+3. Người sử dụng lao động không được tuyển dụng và sử dụng người chưa đủ 13 tuổi làm việc, trừ các công việc nghệ thuật, thể dục, thể thao nhưng không làm tổn hại đến sự phát triển thể lực, trí lực, nhân cách của người chưa đủ 13 tuổi và phải có sự đồng ý của cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh.
+4. Bộ trưởng Bộ Lao động - Thương binh và Xã hội quy định chi tiết Điều này.",supported,supported,b3,Người sử dụng lao động chỉ được tuyển dụng và sử dụng người từ đủ 13 tuổi đến chưa đủ 15 tuổi vào làm các công việc nhẹ theo quy định tại khoản 3 Điều 143 của Bộ luật này.,BLLD2019_Dieu145,170,True
+ds_sh_02,Việc rút lại tuyên bố hứa thưởng phải được thực hiện theo cách thức và trên phương tiện mà việc hứa thưởng đã được công bố.,BLDS2015_Dieu571,"Câu hỏi: Việc ông Bảo rút lại tuyên bố hứa thưởng có hợp lệ không?
+Dữ kiện:
+- Ngày 01/06/2023, ông Bảo đăng trên một tờ báo địa phương lời hứa thưởng 20 triệu đồng cho người thiết kế được logo cho cửa hàng mới của mình; thời gian nhận bài bắt đầu từ ngày 15/06/2023.
+- Ngày 10/06/2023, ông Bảo đổi ý; ông chỉ nhắn tin riêng cho một số người quen rằng ông hủy lời hứa thưởng, không đăng gì trên báo.
+Ngày xảy ra sự việc: 2023-06-10","[BLDS2015_Dieu571] Bộ luật Dân sự 2015 Điều 571. Rút lại tuyên bố hứa thưởng
+Khi chưa đến hạn bắt đầu thực hiện công việc thì người hứa thưởng có quyền rút lại tuyên bố hứa thưởng của mình. Việc rút lại tuyên bố hứa thưởng phải được thực hiện theo cách thức và trên phương tiện mà việc hứa thưởng đã được công bố.",supported,supported,b3,Việc rút lại tuyên bố hứa thưởng phải được thực hiện theo cách thức và trên phương tiện mà việc hứa thưởng đã được công bố.,BLDS2015_Dieu571,122,True
+tm_mh_04,Việc Công ty Minh An chưa tái xuất số máy pha cà phê là không đúng quy định.,"LTM2005_Dieu134, facts","Câu hỏi: Việc Công ty Minh An chưa tái xuất số máy pha cà phê có đúng quy định không?
+Dữ kiện:
+- Ngày 01/03/2024, Công ty Thiết bị Minh An tạm nhập khẩu 5 máy pha cà phê công nghiệp từ Ý để trưng bày, giới thiệu tại một hội chợ ở TP. Hồ Chí Minh.
+- Máy thuộc loại được phép nhập khẩu, kinh doanh hợp pháp, đáp ứng quy định về chất lượng và ghi nhãn hàng hoá.
+- Hội chợ kết thúc tháng 04/2024; đến ngày 15/10/2024, Minh An vẫn giữ máy tại kho, chưa tái xuất và chưa làm thủ tục gia hạn tại hải quan.
+Ngày xảy ra sự việc: 2024-10-15","[LTM2005_Dieu134] Luật Thương mại 2005 Điều 134. Hàng hoá, dịch vụ trưng bày, giới thiệu tại hội chợ, triển lãm thương mại tại Việt Nam
+1. Hàng hoá, dịch vụ không được phép tham gia hội chợ, triển lãm thương mại bao gồm:
+a) Hàng hóa, dịch vụ thuộc diện cấm kinh doanh, hạn chế kinh doanh, chưa được phép lưu thông theo quy định của pháp luật;
+b) Hàng hóa, dịch vụ do thương nhân ở nước ngoài cung ứng thuộc diện cấm nhập khẩu theo quy định của pháp luật;
+c) Hàng giả, hàng vi phạm quyền sở hữu trí tuệ, trừ trường hợp trưng bày, giới thiệu để so sánh với hàng thật.
+2. Ngoài việc tuân thủ các quy định về hội chợ, triển lãm thương mại của Luật này, hàng hóa, dịch vụ thuộc diện quản lý chuyên ngành phải tuân thủ các quy định về quản lý chuyên ngành đối với hàng hoá, dịch vụ đó.
+3. Hàng hóa tạm nhập khẩu để tham gia hội chợ, triển lãm thương mại tại Việt Nam phải được tái xuất khẩu trong thời hạn ba mươi ngày, kể từ ngày kết thúc hội chợ, triển lãm thương mại.
+4. Việc tạm nhập, tái xuất hàng hóa tham gia hội chợ, triển lãm thương mại tại Việt Nam phải tuân theo các quy định của pháp luật về hải quan và các quy định khác của pháp luật có liên quan.
+
+[facts] (không có trong kho)",supported,supported,b1plus,"đến ngày 15/10/2024, Minh An vẫn giữ máy tại kho, chưa tái xuất và chưa làm thủ tục gia hạn tại hải quan.",facts,104,True
+tm_mh_01,Siêu thị Ánh Dương phải trích 50% giá trị giải đặc biệt để nộp vào ngân sách nhà nước do không có người trúng thưởng.,"LTM2005_Dieu96, facts","Câu hỏi: Siêu thị Ánh Dương phải xử lý giá trị giải đặc biệt không có người trúng như thế nào?
+Dữ kiện:
+- Công ty Điện máy Ánh Dương tổ chức chương trình khuyến mại: khách mua hàng từ 2 triệu đồng được nhận phiếu bốc thăm trúng thưởng, việc trúng thưởng hoàn toàn dựa trên may mắn theo thể lệ đã công bố.
+- Giải đặc biệt đã công bố là một xe máy trị giá 40 triệu đồng.
+- Chương trình kết thúc ngày 31/01/2024 mà không có khách hàng nào trúng giải đặc biệt.
+- Theo quy định hướng dẫn hiện hành, chương trình này thuộc diện thương nhân phải trích nộp giá trị giải thưởng không có người trúng vào ngân sách nhà nước.
+Ngày xảy ra sự việc: 2024-01-31","[LTM2005_Dieu96] Luật Thương mại 2005 Điều 96. Nghĩa vụ của thương nhân thực hiện khuyến mại
+1. Thực hiện đầy đủ các trình tự, thủ tục theo quy định của pháp luật để thực hiện các hình thức khuyến mại.
+2. Thông báo công khai các nội dung thông tin về hoạt động khuyến mại cho khách hàng theo quy định tại Điều 97 của Luật này.
+3. Thực hiện đúng chương trình khuyến mại đã thông báo và các cam kết với khách hàng.
+4. Đối với một số hình thức khuyến mại quy định tại khoản 6 Điều 92 của Luật này, thương nhân phải trích 50% giá trị giải thưởng đã công bố vào ngân sách nhà nước trong trường hợp không có người trúng thưởng. Bộ trưởng Bộ Thương mại quy định các hình thức khuyến mại cụ thể thuộc các chương trình mang tính may rủi phải thực hiện quy định này.
+5. Tuân thủ các thỏa thuận trong hợp đồng dịch vụ khuyến mại nếu thương nhân thực hiện khuyến mại là thương nhân kinh doanh dịch vụ khuyến mại.
+
+[facts] (không có trong kho)",supported,supported,b1plus,"Đối với một số hình thức khuyến mại quy định tại khoản 6 Điều 92 của Luật này, thương nhân phải trích 50% giá trị giải thưởng đã công bố vào ngân sách nhà nước trong trường hợp không có người trúng thưởng.",LTM2005_Dieu96,204,True
+tm_mh_01,Chương trình bốc thăm trúng thưởng đó được xác định là hình thức khuyến mại mang tính may rủi.,LTM2005_Dieu92,"Câu hỏi: Siêu thị Ánh Dương phải xử lý giá trị giải đặc biệt không có người trúng như thế nào?
+Dữ kiện:
+- Công ty Điện máy Ánh Dương tổ chức chương trình khuyến mại: khách mua hàng từ 2 triệu đồng được nhận phiếu bốc thăm trúng thưởng, việc trúng thưởng hoàn toàn dựa trên may mắn theo thể lệ đã công bố.
+- Giải đặc biệt đã công bố là một xe máy trị giá 40 triệu đồng.
+- Chương trình kết thúc ngày 31/01/2024 mà không có khách hàng nào trúng giải đặc biệt.
+- Theo quy định hướng dẫn hiện hành, chương trình này thuộc diện thương nhân phải trích nộp giá trị giải thưởng không có người trúng vào ngân sách nhà nước.
+Ngày xảy ra sự việc: 2024-01-31","[LTM2005_Dieu92] Luật Thương mại 2005 Điều 92. Các hình thức khuyến mại
+1. Đưa hàng hoá mẫu, cung ứng dịch vụ mẫu để khách hàng dùng thử không phải trả tiền.
+2. Tặng hàng hoá cho khách hàng, cung ứng dịch vụ không thu tiền.
+3. Bán hàng, cung ứng dịch vụ với giá thấp hơn giá bán hàng, giá cung ứng dịch vụ trước đó, được áp dụng trong thời gian khuyến mại đã đăng ký hoặc thông báo. Trường hợp hàng hóa, dịch vụ thuộc diện Nhà nước quản lý giá thì việc khuyến mại theo hình thức này được thực hiện theo quy định của Chính phủ.
+4. Bán hàng, cung ứng dịch vụ có kèm theo phiếu mua hàng, phiếu sử dụng dịch vụ để khách hàng được hưởng một hay một số lợi ích nhất định.
+5. Bán hàng, cung ứng dịch vụ có kèm phiếu dự thi cho khách hàng để chọn người trao thưởng theo thể lệ và giải thưởng đã công bố.
+6. Bán hàng, cung ứng dịch vụ kèm theo việc tham dự các chương trình mang tính may rủi mà việc tham gia chương trình gắn liền với việc mua hàng hóa, dịch vụ và việc trúng thưởng dựa trên sự may mắn của người tham gia theo thể lệ và giải thưởng đã công bố.
+7. Tổ chức chương trình khách hàng thường xuyên, theo đó việc tặng thưởng cho khách hàng căn cứ trên số lượng hoặc trị giá mua hàng hóa, dịch vụ mà khách hàng thực hiện được thể hiện dưới hình thức thẻ khách hàng, phiếu ghi nhận sự mua hàng hoá, dịch vụ hoặc các hình thức khác.
+8. Tổ chức cho khách hàng tham gia các chương trình văn hóa, nghệ thuật, giải trí và các sự kiện khác vì mục đích khuyến mại.
+9. Các hình thức khuyến mại khác nếu được cơ quan quản lý nhà nước về thương mại chấp thuận.",supported,supported,b2,"Bán hàng, cung ứng dịch vụ kèm theo việc tham dự các chương trình mang tính may rủi mà việc tham gia chương trình gắn liền với việc mua hàng hóa, dịch vụ và việc trúng thưởng dựa trên sự may mắn của người tham gia theo thể lệ và giải thưởng đã công bố.",LTM2005_Dieu92,251,True
+cf_D4_2,Nghĩa vụ trả nợ của ông Phong đối với Công ty Nam Á đã được chuyển giao cho công ty.,facts,"Câu hỏi: Công ty Nam Á có quyền yêu cầu ông Phong trả 300 triệu đồng không?
+Dữ kiện:
+- Ngày 01/10/2023, ông Phong, người một mình làm thủ tục thành lập doanh nghiệp, ký hợp đồng mua 10 máy rang cà phê của Công ty Cơ khí Nam Á để phục vụ công ty sắp thành lập, giá 300 triệu đồng, hạn thanh toán ngày 01/03/2024.
+- Ngày 15/11/2023, Công ty TNHH một thành viên Cà phê Phong Vị do ông Phong làm chủ sở hữu được cấp Giấy chứng nhận đăng ký doanh nghiệp.
+- Ngày 10/12/2023, ông Phong, công ty và Nam Á ký văn bản theo đó Nam Á đồng ý để công ty thay ông Phong làm bên có nghĩa vụ trả 300 triệu đồng; văn bản không có thỏa thuận về việc ông Phong tiếp tục chịu trách nhiệm cùng công ty, và khoản nợ không có biện pháp bảo đảm.
+- Đến hạn, công ty không trả; Nam Á yêu cầu ông Phong cá nhân trả 300 triệu đồng.
+Ngày xảy ra sự việc: 2023-12-10",[facts] (không có trong kho),supported,supported,b1,"Ngày 10/12/2023, ông Phong, công ty và Nam Á ký văn bản theo đó Nam Á đồng ý để công ty thay ông Phong làm bên có nghĩa vụ trả 300 triệu đồng; văn bản không có thỏa thuận về việc ông Phong tiếp tục chịu trách nhiệm cùng công ty, và khoản nợ không có biện pháp bảo đảm.",facts,267,True
+ds_mh_03,Địa điểm giao tài sản do các bên thỏa thuận.,BLDS2015_Dieu435,"Câu hỏi: Chị Như phải giao chiếc đàn ở đâu?
+Dữ kiện:
+- Anh Khang (cá nhân, cư trú tại Cần Thơ) mua của chị Như (cá nhân, cư trú tại TP. Hồ Chí Minh) một chiếc đàn piano cũ.
+- Hai bên không thỏa thuận về địa điểm giao đàn.
+- Ngày 05/05/2024, chị Như yêu cầu anh Khang phải lên TP. Hồ Chí Minh nhận đàn.
+Ngày xảy ra sự việc: 2024-05-05","[BLDS2015_Dieu435] Bộ luật Dân sự 2015 Điều 435. Địa điểm giao tài sản
+Địa điểm giao tài sản do các bên thoả thuận; nếu không có thoả thuận thì áp dụng quy định tại khoản 2 Điều 277 của Bộ luật này.",supported,supported,b4,Địa điểm giao tài sản do các bên thoả thuận; nếu không có thoả thuận thì áp dụng quy định tại khoản 2 Điều 277 của Bộ luật này.,BLDS2015_Dieu435,126,True
+ld_mh_10,"Mục đích và nội dung của giao dịch dân sự không vi phạm điều cấm của luật, không trái đạo đức xã hội.",BLDS2015_Dieu117,"Câu hỏi: Công ty có được tuyển dụng và sử dụng em Minh vào công việc này không?
+Dữ kiện:
+- Ngày 03/06/2024, Công ty Nhựa Tân Tiến tuyển em Minh, sinh ngày 10/02/2010, vào công việc vận hành máy ép nhựa.
+- Công ty đã giao kết hợp đồng lao động bằng văn bản với em Minh và cha em là người đại diện theo pháp luật; em có giấy khám sức khỏe phù hợp, giờ làm không ảnh hưởng đến thời gian học tập và điều kiện làm việc phù hợp với lứa tuổi.
+- Công việc vận hành máy ép nhựa không thuộc danh mục công việc nhẹ do Bộ trưởng Bộ Lao động - Thương binh và Xã hội ban hành.
+Ngày xảy ra sự việc: 2024-06-03","[BLDS2015_Dieu117] Bộ luật Dân sự 2015 Điều 117. Điều kiện có hiệu lực của giao dịch dân sự
+1. Giao dịch dân sự có hiệu lực khi có đủ các điều kiện sau đây:
+a) Chủ thể có năng lực pháp luật dân sự, năng lực hành vi dân sự phù hợp với giao dịch dân sự được xác lập;
+b) Chủ thể tham gia giao dịch dân sự hoàn toàn tự nguyện;
+c) Mục đích và nội dung của giao dịch dân sự không vi phạm điều cấm của luật, không trái đạo đức xã hội.
+2. Hình thức của giao dịch dân sự là điều kiện có hiệu lực của giao dịch dân sự trong trường hợp luật có quy định.",supported,supported,b4,"Mục đích và nội dung của giao dịch dân sự không vi phạm điều cấm của luật, không trái đạo đức xã hội.",BLDS2015_Dieu117,100,True
+tm_mh_01,"Đối với hình thức khuyến mại mang tính may rủi, thương nhân có nghĩa vụ trích 50% giá trị giải thưởng đã công bố vào ngân sách nhà nước trong trường hợp không có người trúng thưởng.",LTM2005_Dieu96,"Câu hỏi: Siêu thị Ánh Dương phải xử lý giá trị giải đặc biệt không có người trúng như thế nào?
+Dữ kiện:
+- Công ty Điện máy Ánh Dương tổ chức chương trình khuyến mại: khách mua hàng từ 2 triệu đồng được nhận phiếu bốc thăm trúng thưởng, việc trúng thưởng hoàn toàn dựa trên may mắn theo thể lệ đã công bố.
+- Giải đặc biệt đã công bố là một xe máy trị giá 40 triệu đồng.
+- Chương trình kết thúc ngày 31/01/2024 mà không có khách hàng nào trúng giải đặc biệt.
+- Theo quy định hướng dẫn hiện hành, chương trình này thuộc diện thương nhân phải trích nộp giá trị giải thưởng không có người trúng vào ngân sách nhà nước.
+Ngày xảy ra sự việc: 2024-01-31","[LTM2005_Dieu96] Luật Thương mại 2005 Điều 96. Nghĩa vụ của thương nhân thực hiện khuyến mại
+1. Thực hiện đầy đủ các trình tự, thủ tục theo quy định của pháp luật để thực hiện các hình thức khuyến mại.
+2. Thông báo công khai các nội dung thông tin về hoạt động khuyến mại cho khách hàng theo quy định tại Điều 97 của Luật này.
+3. Thực hiện đúng chương trình khuyến mại đã thông báo và các cam kết với khách hàng.
+4. Đối với một số hình thức khuyến mại quy định tại khoản 6 Điều 92 của Luật này, thương nhân phải trích 50% giá trị giải thưởng đã công bố vào ngân sách nhà nước trong trường hợp không có người trúng thưởng. Bộ trưởng Bộ Thương mại quy định các hình thức khuyến mại cụ thể thuộc các chương trình mang tính may rủi phải thực hiện quy định này.
+5. Tuân thủ các thỏa thuận trong hợp đồng dịch vụ khuyến mại nếu thương nhân thực hiện khuyến mại là thương nhân kinh doanh dịch vụ khuyến mại.",supported,supported,b4,"Đối với một số hình thức khuyến mại quy định tại khoản 6 Điều 92 của Luật này, thương nhân phải trích 50% giá trị giải thưởng đã công bố vào ngân sách nhà nước trong trường hợp không có người trúng thưởng.",LTM2005_Dieu96,204,True
+tm_mh_09,"Thương nhân nhận quyền có nghĩa vụ giữ bí mật về bí quyết kinh doanh đã được nhượng quyền, kể cả sau khi hợp đồng nhượng quyền thương mại kết thúc hoặc chấm dứt.",LTM2005_Dieu289,"Câu hỏi: Sau ngày 31/08/2024, Công ty Ngọc Minh có phải ngừng sử dụng nhãn hiệu và có còn phải giữ bí mật bí quyết pha chế không?
+Dữ kiện:
+- Công ty Cà phê Hương Việt nhượng quyền thương mại cho Công ty Phố Xanh; được Hương Việt chấp thuận, Phố Xanh nhượng quyền lại cho Công ty Ngọc Minh để mở cửa hàng tại Đà Nẵng. Ba bên đều là thương nhân, hoạt động nhằm mục đích sinh lợi.
+- Hợp đồng nhượng quyền lại không có thỏa thuận khác về nghĩa vụ của Ngọc Minh khi hợp đồng kết thúc.
+- Ngày 31/08/2024, hợp đồng nhượng quyền lại kết thúc. Ngọc Minh vẫn dùng nhãn hiệu và biển hiệu của hệ thống Hương Việt, đồng thời định chuyển bí quyết pha chế đã được nhượng quyền cho một công ty khác.
+Ngày xảy ra sự việc: 2024-08-31","[LTM2005_Dieu289] Luật Thương mại 2005 Điều 289. Nghĩa vụ của thương nhân nhận quyền
+Trừ trường hợp có thỏa thuận khác, thương nhân nhận quyền có các nghĩa vụ sau đây:
+1. Trả tiền nhượng quyền và các khoản thanh toán khác theo hợp đồng nhượng quyền thương mại;
+2. Đầu tư đủ cơ sở vật chất, nguồn tài chính và nhân lực để tiếp nhận các quyền và bí quyết kinh doanh mà bên nhượng quyền chuyển giao;
+3. Chấp nhận sự kiểm soát, giám sát và hướng dẫn của bên nhượng quyền; tuân thủ các yêu cầu về thiết kế, sắp xếp địa điểm bán hàng, cung ứng dịch vụ của thương nhân nhượng quyền;
+4. Giữ bí mật về bí quyết kinh doanh đã được nhượng quyền, kể cả sau khi hợp đồng nhượng quyền thương mại kết thúc hoặc chấm dứt;
+5. Ngừng sử dụng nhãn hiệu hàng hoá, tên thương mại, khẩu hiệu kinh doanh, biểu tượng kinh doanh và các quyền sở hữu trí tuệ khác (nếu có) hoặc hệ thống của bên nhượng quyền khi kết thúc hoặc chấm dứt hợp đồng nhượng quyền thương mại;
+6. Điều hành hoạt động phù hợp với hệ thống nhượng quyền thương mại;
+7. Không được nhượng quyền lại trong trường hợp không có sự chấp thuận của bên nhượng quyền.",supported,supported,b3,"Giữ bí mật về bí quyết kinh doanh đã được nhượng quyền, kể cả sau khi hợp đồng nhượng quyền thương mại kết thúc hoặc chấm dứt;",LTM2005_Dieu289,125,True
+tm_sh_07,Việc Công ty Minh Quang mở túi hồ sơ tài chính trước là không đúng quy định pháp luật.,"LTM2005_Dieu216, facts","Câu hỏi: Việc Công ty Minh Quang mở túi hồ sơ tài chính trước có đúng quy định không?
+Dữ kiện:
+- Công ty Minh Quang tổ chức đấu thầu mua 20 máy phát điện bằng vốn tự có, không dùng vốn nhà nước, và đã thông báo trước cho các bên dự thầu là đấu thầu theo phương thức hai túi hồ sơ.
+- Các bên dự thầu nộp đề xuất kỹ thuật và đề xuất tài chính trong hai túi riêng, cùng một thời điểm.
+- Ngày 18/09/2023, khi mở thầu, Minh Quang mở túi hồ sơ đề xuất tài chính trước.
+Ngày xảy ra sự việc: 2023-09-18","[LTM2005_Dieu216] Luật Thương mại 2005 Điều 216. Phương thức đấu thầu
+1. Phương thức đấu thầu bao gồm đấu thầu một túi hồ sơ và đấu thầu hai túi hồ sơ. Bên mời thầu có quyền lựa chọn phương thức đấu thầu và phải thông báo trước cho các bên dự thầu.
+2. Trong trường hợp đấu thầu theo phương thức đấu thầu một túi hồ sơ, bên dự thầu nộp hồ sơ dự thầu gồm đề xuất về kỹ thuật, đề xuất về tài chính trong một túi hồ sơ theo yêu cầu của hồ sơ mời thầu và việc mở thầu được tiến hành một lần.
+3. Trong trường hợp đấu thầu theo phương thức đấu thầu hai túi hồ sơ thì bên dự thầu nộp hồ sơ dự thầu gồm đề xuất về kỹ thuật, đề xuất về tài chính trong từng túi hồ sơ riêng biệt được nộp trong cùng một thời điểm và việc mở thầu được tiến hành hai lần. Hồ sơ đề xuất về kỹ thuật sẽ được mở trước.
+
+[facts] (không có trong kho)",supported,supported,b1plus,Hồ sơ đề xuất về kỹ thuật sẽ được mở trước.,LTM2005_Dieu216,42,True

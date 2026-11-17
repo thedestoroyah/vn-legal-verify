@@ -15,7 +15,7 @@ import openai
 
 from legal_verify import qa_bridge
 from legal_verify.cases import DEFAULT_FILE, frozen_violations, load_cases
-from legal_verify.pipelines import CONFIGS, NEEDS_STORE, build_pipeline
+from legal_verify.pipelines.registry import B4_FLAGS, CONFIGS, NEEDS_STORE, build_pipeline
 from legal_verify.store import ArticleStore
 
 
@@ -128,10 +128,15 @@ def main(argv=None):
     p.add_argument("--split", required=True, choices=["dev", "locked"])
     p.add_argument("--cases", type=Path, default=Path(DEFAULT_FILE))
     p.add_argument("--k", type=int, default=DEFAULT_K, help="đổi --k hoặc --cases thì phải dùng --tag mới")
-    p.add_argument("--tau", type=float, default=0.0, help="ngưỡng F_claim của cổng ⑥ (B4); đổi --tau thì dùng --tag mới")
+    p.add_argument("--tau", type=float, help="ngưỡng F_claim của cổng ⑥ (B4), mặc định 0 trên dev, bắt buộc với B4 trên locked; đổi --tau thì dùng --tag mới")
     p.add_argument("--tag")
     p.add_argument("--allow-locked", action="store_true")
     args = p.parse_args(argv)
+    if args.tau is None:
+        # quên --tau ở lần chạy tập khoá thì B4 chạy sai ngưỡng mà không báo, nên bắt buộc tường minh
+        if args.split == "locked" and args.config in B4_FLAGS:
+            p.error("--split locked với cấu hình B4 cần --tau tường minh (τ đã chốt trên dev)")
+        args.tau = 0.0
     if not 0 <= args.tau <= 1:  # nan cũng rơi vào đây
         p.error(f"--tau phải nằm trong [0, 1], nhận {args.tau}")
     tag = args.tag or args.split
