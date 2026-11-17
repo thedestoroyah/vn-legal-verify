@@ -36,7 +36,10 @@ DEFAULT_CONFIGS = "b0,b1,b1plus,b2,b3,b4"
 
 
 def sample_claims(score_rows, n=50, seed=2026):
-    """Lấy ngẫu nhiên (xác định theo seed) tối đa n mệnh đề từ mọi dòng điểm; `human_label` để rỗng.
+    """Lấy ngẫu nhiên (xác định theo seed) tối đa n mệnh đề, phân tầng theo LENGTH_BUCKETS; `human_label` để rỗng.
+
+    Mỗi nhóm độ dài câu trích được tối đa n // số nhóm mệnh đề, phần còn thiếu lấy ngẫu nhiên từ phần còn lại,
+    để nhóm câu trích ngắn (ít nhưng quyết định MIN_QUOTE_CHARS) không bị mất khi lấy mẫu.
 
     Args:
         score_rows: dòng scores.jsonl; n: số mệnh đề tối đa (ít hơn thì lấy hết); seed: hạt giống.
@@ -48,7 +51,14 @@ def sample_claims(score_rows, n=50, seed=2026):
              "judge_label": c["label"], "quote": c["quote"], "source": c["source"],
              "quote_len": len(normalize(c["quote"])), "quote_ok": c["quote_ok"], "human_label": ""}
             for r in sorted(score_rows, key=lambda r: (r["config"], r["case_id"])) for c in r["claims"]]
-    return random.Random(seed).sample(pool, min(n, len(pool)))
+    rng, quota, picked = random.Random(seed), n // len(LENGTH_BUCKETS), []
+    for _, in_bucket in LENGTH_BUCKETS:
+        bucket = [i for i, c in enumerate(pool) if in_bucket(c["quote_len"])]
+        picked += rng.sample(bucket, min(quota, len(bucket)))
+    taken = set(picked)
+    rest = [i for i in range(len(pool)) if i not in taken]
+    picked += rng.sample(rest, min(n - len(picked), len(rest)))
+    return [pool[i] for i in picked]
 
 
 def sample_answers(score_rows, answers, cases_by_id, n=30, seed=2026):

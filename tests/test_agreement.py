@@ -37,6 +37,15 @@ def test_sample_claims_fields_order_independence_and_n():
     assert {"case_id", "config", "text", "citations", "judge_label", "quote", "source", "quote_len", "human_label"} <= first.keys()
 
 
+def test_sample_claims_stratified_by_quote_length():
+    # 2 câu trích ngắn lẫn trong 40 câu dài: lấy ngẫu nhiên thuần thì thường mất chúng
+    long_q = "x" * 40
+    rows = [score_row(case_id=f"c{i}", claims=[claim(f"t{i}", quote=long_q if i >= 2 else "ab")]) for i in range(42)]
+    got = ag.sample_claims(rows, n=9)
+    lens = [c["quote_len"] for c in got]
+    assert len(got) == 9 and lens.count(2) == 2 and len({(c["case_id"], c["text"]) for c in got}) == 9
+
+
 def test_sample_answers_only_answered_with_verdict_and_known_answer():
     cases = {"c1": make_case(id="c1"), "c2": make_case(id="c2"), "c3": make_case(id="c3")}
     rows = [score_row(case_id="c1"), score_row(case_id="c2", reasoning_correct=None),
