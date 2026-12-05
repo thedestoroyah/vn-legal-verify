@@ -14,7 +14,7 @@ Câu hỏi nghiên cứu của đề tài đòi hỏi so sánh nhiều phương 
 4. Bộ chấm tách khỏi các khối kiểm chứng bên trong pipeline, và độ tin cậy của nó được đo đối chiếu với người chấm.
 5. Không prompt, quy tắc cứng hay dữ liệu nào trong B4 được viết dựa trên nội dung tập khoá.
 
-Các phương pháp Self-RAG, CRAG, CRITIC và tranh luận đa tác nhân được mô phỏng bằng prompt trên cùng mô hình, không cài lại mã gốc và không tinh chỉnh mô hình (xem mục 2.x). Đề tài cũng không xây giao diện hay API cho người dùng cuối, vì phần đó đã thuộc dự án công nghệ thông tin.
+Các phương pháp Self-RAG, CRAG, CRITIC và tranh luận đa tác nhân được mô phỏng bằng prompt trên cùng mô hình, không cài lại mã gốc và không tinh chỉnh mô hình (xem mục 2.5.2). Đề tài cũng không xây giao diện hay API cho người dùng cuối, vì phần đó đã thuộc dự án công nghệ thông tin.
 
 ### 4.1.2 Nguyên tắc so sánh công bằng
 
@@ -42,7 +42,9 @@ Khoá luận gọi các thành phần này qua một module cầu nối. Toàn b
 
 Hình 4.1 thể hiện luồng dữ liệu từ tình huống kiểm thử đến bảng kết quả.
 
-> **[Hình 4.1 — vẽ sau]** Kiến trúc tổng thể. Từ trái sang phải: bộ dữ liệu kiểm thử (tập dev, tập khoá đã đóng băng) → bộ chạy (chọn một trong mười cấu hình) → pipeline của cấu hình, dùng chung kho văn bản, bộ truy xuất và client mô hình chính → file câu trả lời kèm vết → bộ chấm (giám khảo DeepSeek, kho văn bản) → file điểm từng câu → bảng tổng hợp và kiểm định thống kê. Đánh dấu phần kế thừa từ dự án công nghệ thông tin bằng màu khác.
+![Hình 4.1](figures/hinh_4_1_kien_truc.png)
+
+**Hình 4.1.** Kiến trúc tổng thể của khung thực nghiệm. Xanh dương: phần mới của khoá luận; xanh lá: phần kế thừa từ dự án công nghệ thông tin; vàng: dữ liệu. *(Nguồn draw.io: `figures/hinh_4_1_kien_truc.drawio`.)*
 
 Khung gồm năm nhóm thành phần:
 
@@ -94,7 +96,7 @@ B1+ đại diện cho nhóm phương pháp để mô hình tự đánh giá đ�
 2. Gửi lại bản nháp cùng các đoạn trích để mô hình tự chấm ba điểm: đoạn trích nào không liên quan, mệnh đề nào không được đoạn trích hỗ trợ, và có nên từ chối không.
 3. Nếu bước 2 báo bất kỳ vấn đề nào, mô hình viết lại câu trả lời. Đoạn trích bị đánh giá là không liên quan được bỏ khỏi ngữ cảnh, và nhận xét tự rà soát được đưa vào prompt. Nếu không có vấn đề, bản nháp được giữ nguyên.
 
-Self-RAG gốc dùng các token phản tỉnh do mô hình được huấn luyện riêng sinh ra. CRAG dùng một bộ đánh giá truy xuất riêng và có thể tìm thêm trên web. B1+ chỉ giữ ý tưởng chung là để mô hình tự chấm ngữ cảnh và đầu ra của chính nó. Khoảng cách này đã được nêu ở mục 2.x. Cấu hình B1+ được thêm vào để kiểm định H2: kiểm chứng bằng công cụ có tốt hơn tự phản tỉnh nội tại không.
+Self-RAG gốc dùng các token phản tỉnh do mô hình được huấn luyện riêng sinh ra. CRAG dùng một bộ đánh giá truy xuất riêng và có thể tìm thêm trên web. B1+ chỉ giữ ý tưởng chung là để mô hình tự chấm ngữ cảnh và đầu ra của chính nó. Khoảng cách này đã được nêu ở mục 2.5.2. Cấu hình B1+ được thêm vào để kiểm định H2: kiểm chứng bằng công cụ có tốt hơn tự phản tỉnh nội tại không.
 
 ### 4.3.3 Cấu hình B2: tranh luận đa tác nhân
 
@@ -110,7 +112,9 @@ Trên tập dev, B3 trung bình chỉ tốn 1,9 lượt gọi. Lý do là phần
 
 Hình 4.2 thể hiện luồng xử lý của B4 qua sáu khối. Khung được thiết kế để nhắm vào ba dạng lỗi mà RAG cơ bản thường bỏ sót: trích dẫn đúng Điều nhưng suy luận sai, áp dụng luật chung khi luật chuyên ngành có quy định riêng, và trả lời khi tình huống thiếu dữ kiện quyết định.
 
-> **[Hình 4.2 — vẽ sau]** Luồng xử lý của B4. ① Phân tích tình huống → ② Tranh luận: ba tác nhân (luật chung, luật chuyên ngành, phản biện), mỗi tác nhân tự viết truy vấn và truy xuất, hai vòng, rồi tác nhân tổng hợp → bản nháp → ③ Kiểm chứng hai tầng (mã trích dẫn bằng code; NLI có câu trích bằng mô hình) và ④ Kiểm thứ bậc luật → nếu có lỗi: ⑤ Sửa, quay lại ③ (tối đa 2 lần) → ⑥ Cổng quyết định → Trả lời hoặc Từ chối kèm lý do. Đánh dấu hai đầu vào của cổng: F_claim từ ③, số xung đột chưa giải quyết từ ④, dữ kiện còn thiếu từ tác nhân phản biện ở ②.
+![Hình 4.2](figures/hinh_4_2_luong_b4.png)
+
+**Hình 4.2.** Luồng xử lý sáu khối của B4. *(Nguồn draw.io: `figures/hinh_4_2_luong_b4.drawio`.)*
 
 ### 4.4.1 Khối ①: phân tích tình huống
 
@@ -153,7 +157,7 @@ Hạn chế chính của khối này là mô hình tự kiểm đầu ra của c
 
 ### 4.4.4 Khối ④: kiểm thứ bậc luật
 
-Khối ④ áp dụng nguyên tắc luật chuyên ngành được ưu tiên hơn luật chung (*lex specialis*). Căn cứ là Điều 4 Bộ luật Dân sự 2015 và Điều 4 Luật Thương mại 2005 (mục 3.x). Thứ bậc được xác định ở cấp văn bản: Bộ luật Dân sự là luật chung; Luật Thương mại, Luật Doanh nghiệp và Bộ luật Lao động là luật chuyên ngành của quan hệ tương ứng. Khối chạy theo các bước sau.
+Khối ④ áp dụng nguyên tắc luật chuyên ngành được ưu tiên hơn luật chung (*lex specialis*). Căn cứ là Điều 4 Bộ luật Dân sự 2015 và Điều 4 Luật Thương mại 2005 (mục 3.4). Thứ bậc được xác định ở cấp văn bản: Bộ luật Dân sự là luật chung; Luật Thương mại, Luật Doanh nghiệp và Bộ luật Lao động là luật chuyên ngành của quan hệ tương ứng. Khối chạy theo các bước sau.
 
 1. Nếu khối ① xác định quan hệ là dân sự, hoặc không xác định được, thì khối bỏ qua.
 2. Mỗi mệnh đề có trích Bộ luật Dân sự là một ứng viên. Với mỗi ứng viên, khối truy xuất k = 5 đoạn trong đúng luật chuyên ngành của quan hệ. Truy vấn là câu hỏi nối với nội dung mệnh đề; nếu chỉ dùng nội dung mệnh đề, truy vấn thường không kéo được Điều chuyên ngành nào.

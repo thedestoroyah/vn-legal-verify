@@ -2,7 +2,7 @@
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
-**Điểm dừng (cuối phiên 05/12):** mã và dữ liệu sẵn sàng cho tập khoá; **chỉ còn bước 9 (chạy tập khoá), vẫn bị chặn** vì Google chưa gỡ lỗi thanh toán Gemini `OR_BACR2_59` (tác giả đã mở ticket, chờ khoảng 48 giờ). **Hạn chót 09/12:** nếu vẫn lỗi thì dùng khoá của project Google Cloud của người thân/bạn đã bật thanh toán (mục 8). DeepSeek đã nạp (10,9 USD). Script kiểm tra trước khi chạy đã có (`legal_verify/preflight.py`). Khoá luận theo **cấu trúc 6 chương như DACNTT**; đã có nháp Chương 2 (17/11, cũ 5 chương) và Chương 4 (05/12). **Tác giả chưa duyệt hay quyết điểm nào trong "Chờ tác giả quyết" ở đầu mục 8** (cả danh sách 05/12 và 17/11); phiên mới hỏi lại trước khi làm việc phụ thuộc vào chúng. Nhật ký phiên 05/12 cho báo cáo tuần ở mục 12.
+**Điểm dừng (cuối phiên 05/12):** mã và dữ liệu sẵn sàng cho tập khoá; **chỉ còn bước 9 (chạy tập khoá), vẫn bị chặn** vì Google chưa gỡ lỗi thanh toán Gemini `OR_BACR2_59` (tác giả đã mở ticket, chờ khoảng 48 giờ). **Hạn chót 09/12:** nếu vẫn lỗi thì dùng khoá của project Google Cloud của người thân/bạn đã bật thanh toán (mục 8). DeepSeek đã nạp (10,9 USD). Script kiểm tra trước khi chạy đã có (`legal_verify/preflight.py`). Khoá luận theo **cấu trúc 6 chương như DACNTT**; đã có nháp Chương 1–4 và khung Chương 5 (05/12), hình 4.1, 4.2 bằng draw.io; danh mục tài liệu chung ở `docs/thesis/tai_lieu_tham_khao.md`. **Tác giả chưa duyệt hay quyết điểm nào trong "Chờ tác giả quyết" ở đầu mục 8** (cả danh sách 05/12 và 17/11); phiên mới hỏi lại trước khi làm việc phụ thuộc vào chúng. Nhật ký phiên 05/12 cho báo cáo tuần ở mục 12.
 
 **Trạng thái ngắn:** bộ test **150 case đã duyệt và đóng băng** (28 dev / 122 khoá). Kế hoạch 2 xong Task 1–10, Task 11 bỏ. Kết quả dev cuối cùng: tag `dev-v3`, 28 case, 10 cấu hình, τ = 0 (mục 8 bước 4–5). Đã chốt τ = 0 và `MIN_QUOTE_CHARS` = 0. Mã đã qua review cuối trước tập khoá; phương pháp phân tích đã đăng ký trước (Kế hoạch 3). Báo cáo tuần 02/11–08/11 đã xong và tác giả đã duyệt. Báo cáo tuần 16/11–22/11 đã làm ở phiên 20/11 (mục 6, nhật ký mục 11), chưa rõ tác giả đã duyệt hay nộp. **Báo cáo tuần 09/11–15/11 và từ 23/11 trở đi chưa làm**; không có commit nào từ 18/11 đến trước phiên 05/12. **Việc của tác giả:** xem danh sách đầu mục 8.
 
@@ -38,6 +38,11 @@
 | `data/agreement/claims_dat_graded.csv`, `answers_dat_graded.csv` | **Bản tác giả đã chấm tay** (17/11) để đo độ khớp giám khảo; `claims.csv`, `answers.csv` là mẫu trống cùng nội dung |
 | `docs/managements/` | Báo cáo giữa kỳ, báo cáo tuần, file kế hoạch Excel (mục 6) |
 | `docs/thesis/chuong2.md` | **Nháp Chương 2** (17/11), chờ tác giả duyệt (mục 8). `chuong2_draft.md` là bản 05/11, giữ làm vết |
+| `docs/thesis/chuong1.md` | **Nháp Chương 1** Tổng quan đề tài (05/12). Mục 1.6.1 còn chỗ tóm tắt kết quả tập khoá |
+| `docs/thesis/chuong2.md`, `chuong3.md` | **Chương 2 Tổng quan tài liệu, Chương 3 Cơ sở lý thuyết** (05/12): tách từ nháp Chương 2 cũ (17/11, bản gốc ở commit `06e9f76`), đánh số lại, sửa dẫn chéo; thêm mục 2.4.3 (DACNTT), 3.7 (kiểm định thống kê), hai tiểu kết mới |
+| `docs/thesis/chuong5.md` | **Khung Chương 5** (05/12): 5.1 (bộ dữ liệu, chỉ số, phương pháp đăng ký trước, tham số, độ tin cậy bộ chấm), 5.2 (kết quả dev) và 5.9.2–5.9.4 (giới hạn) đã viết; chỗ chờ số liệu tập khoá đánh dấu `[TODO-khoá]` |
+| `docs/thesis/tai_lieu_tham_khao.md` | Danh mục tài liệu chung (A văn bản luật theo năm, B APA theo ABC); đầu file liệt kê các mục chưa tra lại |
+| `docs/thesis/figures/` | Hình 4.1, 4.2: file `.drawio` (nguồn, tác giả sửa bằng draw.io) và `.png` xuất bằng `drawio -x -f png -s 1.5 -o <png> <drawio>`. Tác giả muốn mọi hình, sơ đồ vẽ bằng draw.io |
 | `docs/thesis/chuong4.md` | **Nháp Chương 4** (05/12, khung 6 chương): thiết kế khung, các cấu hình, bộ chấm, tái lập. Chờ tác giả duyệt |
 | `docs/thesis/check_overlap.py` | Kiểm trùng chuỗi 8 từ với văn bản PDF báo cáo DACNTT (đã nộp Turnitin 27/11); chạy trước khi giao mỗi chương |
 | `docs/HƯỚNG DẪN BÁO CÁO/` | Quy định trình bày khoá luận, template, mẫu phiếu của Khoa (tác giả thêm 17/11) |
@@ -175,7 +180,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 **Cập nhật 05/12:** Google vẫn báo `OR_BACR2_59`; tác giả đã mở ticket nhờ gỡ thủ công, chờ khoảng 48 giờ. **Quyết định 05/12:** đến **09/12** nếu vẫn lỗi thì dùng **project Google Cloud của người thân/bạn đã bật thanh toán**, lấy khoá của project đó. Giữ nguyên model và endpoint (`generativelanguage.googleapis.com`), nên không tính là đổi model và cache dùng tiếp được (khoá cache gồm base_url, model, messages, params, không gồm khoá API). Không chuyển sang OpenRouter. Điểm 2 dưới đây: tác giả theo đề nghị (giữ nguyên, khai trong khoá luận). Điểm 1 (Chương 2): tác giả đang xem.
 
 **Chờ tác giả quyết (05/12, chưa duyệt điểm nào):**
-1. **Nháp Chương 4** (`docs/thesis/chuong4.md`): duyệt nội dung. Hai hình 4.1, 4.2 mới có khung mô tả, chưa vẽ; tham chiếu `mục 2.x`, `3.x` điền khi tách Chương 2/3.
+1. **Nháp Chương 1, 2, 3, 4 và khung Chương 5**, hình 4.1, 4.2 (`docs/thesis/`): duyệt nội dung. Chương 2/3 là bản tách lại từ nháp 17/11 mà tác giả đang xem; góp ý viết cho bản cũ thì áp vào hai file mới. Mục 3.7 (thống kê) và mục 2.4.3 (DACNTT) là phần viết mới. Ba tài liệu thống kê (McNemar 1947, Holm 1979, Efron & Tibshirani 1993) viết theo trí nhớ, chưa tra.
 2. **Trích DACNTT:** Claude đang ghi "Phạm Huỳnh Quốc Đạt & Hoàng Sinh Hùng, 2026"; tác giả xác nhận thứ tự tên và tên báo cáo (PDF ghi tựa "Phát triển hệ thống hỏi đáp pháp luật Việt Nam dựa trên Agentic-RAG với truy xuất căn cứ theo hiệu lực và kiểm chứng trích dẫn") để đưa vào danh mục tài liệu.
 3. **Khai việc dùng AI hỗ trợ soạn nháp** (case, văn bản khoá luận): xem quy định của Khoa hoặc hỏi Thầy.
 4. **Năm của bài hội nghị** (câu hỏi (a) của Chương 2 dưới đây): bản DACNTT đã nộp ghi Self-RAG 2024, tức theo năm đăng; Claude đề nghị dùng thống nhất như vậy.
@@ -223,7 +228,7 @@ Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt 
 - **Chạy tập khoá (khi đã có khoá trả phí và nạp DeepSeek):**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Khoá Gemini trả phí là biến `<TÊN_BIẾN>` trong `.env`, DeepSeek đã nạp. Làm mục 8 bước 9 theo README "Chạy tập khoá". Không push.
 - **Trong lúc chờ khoá:**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Hỏi tôi các điểm "Chờ tác giả quyết" ở mục 8 (danh sách 05/12 và 17/11), rồi làm <tách `chuong2.md` thành Chương 2 và 3 theo khung 6 chương | viết Chương 1 | khung Chương 5 với kết quả dev | sửa Chương 4 theo góp ý: ...>. Trước khi giao chương chạy `docs/thesis/check_overlap.py`. Không push.
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Hỏi tôi các điểm "Chờ tác giả quyết" ở mục 8 (danh sách 05/12 và 17/11), rồi làm <sửa Chương 1–5 theo góp ý: ... | phần đầu khoá luận | dựng docx theo template Khoa>. Trước khi giao chương chạy `docs/thesis/check_overlap.py`; hình vẽ bằng draw.io. Không push.
 - **Báo cáo tuần sau:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Làm báo cáo tuần <09/11–15/11 | 16/11–22/11> (docx, pdf, pptx) trong `vn-legal-verify/docs/managements/Week <dd.mm-dd.mm>/`, theo cách làm ở HANDOFF mục 6, nội dung lấy từ nhật ký mục 11 (17/11 thuộc tuần lịch 16/11–22/11), số liệu kiểm lại từ `results/` và git log.
 - **Ghi phản hồi của GVHD:**
@@ -364,7 +369,8 @@ Trước khi tốn quota, chạy một lượt review toàn nhánh (Opus) có d�
 ### 12.3 Viết khoá luận
 
 - Nháp Chương 4 "Phân tích và thiết kế khung" (`docs/thesis/chuong4.md`, khoảng 6.500 chữ, 4 bảng): yêu cầu và nguyên tắc so sánh công bằng, phần kế thừa DACNTT, sáu cấu hình, sáu khối của B4 và bốn ablation, bộ chấm bốn tầng và phân loại lỗi, cache và bảo vệ tập khoá. Viết theo mã thật ở những chỗ khác spec. Chờ tác giả duyệt.
-- Báo cáo DACNTT đã nộp Turnitin ngày 27/11 và có thể còn trong kho so trùng, nên khoá luận chỉ theo khung chương, không chép câu chữ. Viết script kiểm trùng chuỗi 8 từ (`docs/thesis/check_overlap.py`): Chương 4 trùng 0%, nháp Chương 2 trùng 3,4% (toàn bộ ở danh mục tài liệu tham khảo).
+- Viết thêm (cùng ngày, sau khi tác giả duyệt khung 6 chương): **Chương 1** Tổng quan đề tài; **tách nháp Chương 2 cũ thành Chương 2 (Tổng quan tài liệu) và Chương 3 (Cơ sở lý thuyết)**, thêm mục kiểm định thống kê và mục về dự án DACNTT; **khung Chương 5** với phần bộ dữ liệu, phương pháp, tham số, độ tin cậy bộ chấm, kết quả dev và các giới hạn đã viết, phần tập khoá để trống; danh mục tài liệu tham khảo chung; **hình 4.1, 4.2 bằng draw.io** (tác giả chọn công cụ). Khoá luận hiện có khoảng 21.000 chữ nháp.
+- Báo cáo DACNTT đã nộp Turnitin ngày 27/11 và có thể còn trong kho so trùng, nên khoá luận chỉ theo khung chương, không chép câu chữ. Viết script kiểm trùng chuỗi 8 từ (`docs/thesis/check_overlap.py`): Sau khi viết: Chương 1 trùng 3,7% (chủ yếu tên chương và tiêu đề mục, do dùng cùng khung chương), Chương 2–5 dưới 0,5%.
 
 ### 12.4 Khó khăn
 
@@ -373,4 +379,4 @@ Trước khi tốn quota, chạy một lượt review toàn nhánh (Opus) có d�
 
 ### 12.5 So với kế hoạch
 
-- Trễ: chạy tập khoá (tuần 17) chưa làm được do phụ thuộc bên ngoài. Sớm: Chương 4 đã có nháp, trong khi lịch đặt việc viết từ 31/12. Việc còn lại theo thứ tự: chạy tập khoá; tách Chương 2/3; Chương 1; Chương 5 (khung và kết quả dev viết trước, số liệu tập khoá điền sau); Chương 6.
+- Trễ: chạy tập khoá (tuần 17) chưa làm được do phụ thuộc bên ngoài. Sớm: Chương 1–4 và khung Chương 5 đã có nháp, trong khi lịch đặt việc viết từ 31/12. Việc còn lại theo thứ tự: chạy tập khoá; điền Chương 5; Chương 6; phần đầu (lời cảm ơn, tóm tắt, abstract, danh mục); dựng file docx theo template.
