@@ -1,6 +1,6 @@
 # TÀI LIỆU THAM KHẢO
 
-*Danh mục chung của khoá luận, cập nhật mỗi khi thêm trích dẫn. Phần A xếp theo năm ban hành, phần B xếp theo ABC (APA). Các mục chưa tra lại bản gốc: số trang Bowman (2015), Gao (2023), Min (2023), Kamath (2020), Lewis (2020); số tập 43(2) của L. Huang (2025); ba mục thống kê Efron & Tibshirani (1993), Holm (1979), McNemar (1947) viết theo trí nhớ; mục Phạm Huỳnh Quốc Đạt & Hoàng Sinh Hùng (2026) chờ tác giả xác nhận.*
+*Danh mục chung của khoá luận, cập nhật mỗi khi thêm trích dẫn. Phần A xếp theo năm ban hành, phần B xếp theo ABC (APA). Các mục chưa tra lại bản gốc: số trang Bowman (2015), Gao (2023), Min (2023), Kamath (2020), Lewis (2020); số tập 43(2) của L. Huang (2025); mục Phạm Huỳnh Quốc Đạt & Hoàng Sinh Hùng (2026) chờ tác giả xác nhận.*
 
 **A. Văn bản quy phạm pháp luật**
 
@@ -22,7 +22,7 @@ Dahl, M., Magesh, V., Suzgun, M., & Ho, D. E. (2024). Large legal fictions: Prof
 
 Du, Y., Li, S., Torralba, A., Tenenbaum, J. B., & Mordatch, I. (2024). Improving factuality and reasoning in language models through multiagent debate. In *Proceedings of the 41st International Conference on Machine Learning (ICML 2024)*. arXiv:2305.14325.
 
-Efron, B., & Tibshirani, R. J. (1993). *An introduction to the bootstrap*. Chapman & Hall.
+Efron, B., & Tibshirani, R. J. (1993). *An introduction to the bootstrap*. Chapman & Hall. https://doi.org/10.1201/9780429246593
 
 Gao, T., Yen, H., Yu, J., & Chen, D. (2023). Enabling large language models to generate text with citations. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing* (pp. 6465–6488). Association for Computational Linguistics.
 
@@ -30,7 +30,7 @@ Geifman, Y., & El-Yaniv, R. (2017). Selective classification for deep neural net
 
 Gou, Z., Shao, Z., Gong, Y., Shen, Y., Yang, Y., Duan, N., & Chen, W. (2024). CRITIC: Large language models can self-correct with tool-interactive critiquing. In *The Twelfth International Conference on Learning Representations (ICLR 2024)*. arXiv:2305.11738.
 
-Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70.
+Holm, S. (1979). A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics, 6*(2), 65–70. https://www.jstor.org/stable/4615733
 
 Huang, J., Chen, X., Mishra, S., Zheng, H. S., Yu, A. W., Song, X., & Zhou, D. (2024). Large language models cannot self-correct reasoning yet. In *The Twelfth International Conference on Learning Representations (ICLR 2024)*. arXiv:2310.01798.
 
@@ -42,7 +42,7 @@ Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttle
 
 Magesh, V., Surani, F., Dahl, M., Suzgun, M., Manning, C. D., & Ho, D. E. (2025). Hallucination-free? Assessing the reliability of leading AI legal research tools. *Journal of Empirical Legal Studies, 22*(2), 216–242. https://doi.org/10.1111/jels.12413
 
-McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika, 12*(2), 153–157.
+McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika, 12*(2), 153–157. https://doi.org/10.1007/BF02295996
 
 Min, S., Krishna, K., Lyu, X., Lewis, M., Yih, W., Koh, P. W., Iyyer, M., Zettlemoyer, L., & Hajishirzi, H. (2023). FActScore: Fine-grained atomic evaluation of factual precision in long form text generation. In *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing* (pp. 12076–12100). Association for Computational Linguistics.
 

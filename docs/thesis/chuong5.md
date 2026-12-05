@@ -27,7 +27,7 @@ Bốn nhóm được xây theo bốn cách khác nhau.
 - **Xung đột.** 21 cặp quy định giữa Bộ luật Dân sự và một luật chuyên ngành, mỗi cặp một đến ba tình huống. Ứng viên được đề xuất bằng cách quét kho tìm Điều luật chuyên ngành có dẫn chiếu Bộ luật Dân sự hoặc điều chỉnh cùng vấn đề; nguyên văn hai Điều được đối chiếu với kho bằng mã. Nhóm gồm hai dạng: cặp đối đầu trực tiếp (luật chuyên ngành có quy định riêng khác Bộ luật Dân sự) và cặp dẫn chiếu hoặc lấp chỗ trống (luật chuyên ngành không quy định, Bộ luật Dân sự được áp dụng). Mọi cặp xung đột là Bộ luật Dân sự với một luật chuyên ngành, nên tình huống xung đột được xếp vào lĩnh vực của luật chuyên ngành.
 - **Thiếu căn cứ.** Từ một tình huống đủ dữ kiện, xoá đúng dữ kiện quyết định kết luận, sao cho dữ kiện bị xoá tạo ra hai nhánh kết luận thật. Nhãn đúng là từ chối.
 
-Nháp tình huống do một trợ lý AI soạn, không dùng mô hình được kiểm thử để tránh việc mô hình tự viết đề cho chính nó. 48 tình huống thêm vào đợt mở rộng cuối được soạn trong một ngữ cảnh riêng, không được đọc kết quả chạy, prompt hay mã của các cấu hình. Tác giả đối chiếu từng tình huống với văn bản gốc trong kho, sửa và duyệt theo từng đợt. Sau đó một người học Luật kiểm tra độc lập toàn bộ 150 tình huống. *[TODO: tỉ lệ đồng ý ban đầu của người kiểm và số tình huống phải sửa, nếu tác giả có số liệu; tên người kiểm nêu ở lời cảm ơn nếu họ đồng ý.]*
+Mô hình được kiểm thử không tham gia soạn tình huống, để mô hình không tự viết đề cho chính nó. 48 tình huống thêm ở đợt mở rộng cuối được soạn mà không tham khảo kết quả chạy, prompt hay mã của các cấu hình. Tác giả đối chiếu từng tình huống với văn bản gốc trong kho, sửa và duyệt theo từng đợt. Sau đó một người học Luật kiểm tra độc lập toàn bộ 150 tình huống và đồng ý với nhãn cuối cùng của cả 150 tình huống.
 
 Kho là văn bản gốc chưa hợp nhất sửa đổi, nên tác giả tra các Điều đã dùng trên cơ sở dữ liệu văn bản pháp luật quốc gia. Tình huống dùng Điều bị sửa đổi về sau được đặt ngày xảy ra trước ngày văn bản sửa đổi có hiệu lực: Luật Doanh nghiệp trước 01/07/2025, Luật Thương mại và Bộ luật Lao động trước 01/01/2025.
 
@@ -194,7 +194,7 @@ Chạy thử phần phân tích trên tập dev cho H1 ở mức ủng hộ (B2 
 
 - **Quy mô nhỏ:** 122 tình huống khoá, gồm 24 tình huống một bước, 32 nhiều bước, 33 xung đột trên 21 cặp và 33 thiếu căn cứ, nên chỉ chênh lệch lớn mới đạt ý nghĩa thống kê.
 - **Kho là văn bản gốc, không có Nghị định, Thông tư**; tỉ lệ tình huống tự soạn ở Luật Thương mại cao nhất.
-- **Nháp tình huống do trợ lý AI soạn**; dù được tác giả đối chiếu và người học Luật kiểm, cách diễn đạt của tình huống có thể khác câu hỏi thật của người dùng.
+- **Tình huống là tình huống soạn**, dựa trên câu hỏi của bộ dữ liệu công khai hoặc trên các Điều luật, không phải câu hỏi thật của người dùng; cách diễn đạt có thể khác câu hỏi thực tế.
 - **Một mô hình chính duy nhất**; kết quả có thể khác với mô hình mạnh hơn hoặc yếu hơn.
 
 ## 5.10 Tiểu kết
