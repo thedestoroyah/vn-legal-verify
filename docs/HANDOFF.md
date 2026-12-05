@@ -1,10 +1,10 @@
-# HANDOFF — KLTN (cập nhật 17/11/2026)
+# HANDOFF — KLTN (cập nhật 05/12/2026)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
-**Điểm dừng (cuối phiên 17/11):** bước 4–8 mục 8 đã xong; **chỉ còn bước 9 (chạy tập khoá), đang bị chặn** vì Google chưa cho bật thanh toán Gemini (mục 8, "Tồn đọng"). Trong lúc chờ đã viết nháp Chương 2 (`docs/thesis/chuong2.md`). **Tác giả chưa duyệt hay quyết điểm nào trong danh sách "Chờ tác giả quyết" ở đầu mục 8**; phiên mới hỏi lại các điểm đó trước khi làm việc phụ thuộc vào chúng. Nhật ký phiên 17/11 cho báo cáo tuần ở mục 11.
+**Điểm dừng (cuối phiên 05/12):** mã và dữ liệu sẵn sàng cho tập khoá; **chỉ còn bước 9 (chạy tập khoá), vẫn bị chặn** vì Google chưa gỡ lỗi thanh toán Gemini `OR_BACR2_59` (tác giả đã mở ticket, chờ khoảng 48 giờ). **Hạn chót 09/12:** nếu vẫn lỗi thì dùng khoá của project Google Cloud của người thân/bạn đã bật thanh toán (mục 8). DeepSeek đã nạp (10,9 USD). Script kiểm tra trước khi chạy đã có (`legal_verify/preflight.py`). Khoá luận theo **cấu trúc 6 chương như DACNTT**; đã có nháp Chương 2 (17/11, cũ 5 chương) và Chương 4 (05/12). **Tác giả chưa duyệt hay quyết điểm nào trong "Chờ tác giả quyết" ở đầu mục 8** (cả danh sách 05/12 và 17/11); phiên mới hỏi lại trước khi làm việc phụ thuộc vào chúng. Nhật ký phiên 05/12 cho báo cáo tuần ở mục 12.
 
-**Trạng thái ngắn:** bộ test **150 case đã duyệt và đóng băng** (28 dev / 122 khoá). Kế hoạch 2 xong Task 1–10, Task 11 bỏ. Kết quả dev cuối cùng: tag `dev-v3`, 28 case, 10 cấu hình, τ = 0 (mục 8 bước 4–5). Đã chốt τ = 0 và `MIN_QUOTE_CHARS` = 0. Mã đã qua review cuối trước tập khoá; phương pháp phân tích đã đăng ký trước (Kế hoạch 3). Báo cáo tuần 02/11–08/11 đã xong và tác giả đã duyệt; **báo cáo tuần 09/11–15/11 chưa làm.** **Việc của tác giả:** xem danh sách đầu mục 8.
+**Trạng thái ngắn:** bộ test **150 case đã duyệt và đóng băng** (28 dev / 122 khoá). Kế hoạch 2 xong Task 1–10, Task 11 bỏ. Kết quả dev cuối cùng: tag `dev-v3`, 28 case, 10 cấu hình, τ = 0 (mục 8 bước 4–5). Đã chốt τ = 0 và `MIN_QUOTE_CHARS` = 0. Mã đã qua review cuối trước tập khoá; phương pháp phân tích đã đăng ký trước (Kế hoạch 3). Báo cáo tuần 02/11–08/11 đã xong và tác giả đã duyệt. Báo cáo tuần 16/11–22/11 đã làm ở phiên 20/11 (mục 6, nhật ký mục 11), chưa rõ tác giả đã duyệt hay nộp. **Báo cáo tuần 09/11–15/11 và từ 23/11 trở đi chưa làm**; không có commit nào từ 18/11 đến trước phiên 05/12. **Việc của tác giả:** xem danh sách đầu mục 8.
 
 ## 1. Bối cảnh
 
@@ -38,6 +38,8 @@
 | `data/agreement/claims_dat_graded.csv`, `answers_dat_graded.csv` | **Bản tác giả đã chấm tay** (17/11) để đo độ khớp giám khảo; `claims.csv`, `answers.csv` là mẫu trống cùng nội dung |
 | `docs/managements/` | Báo cáo giữa kỳ, báo cáo tuần, file kế hoạch Excel (mục 6) |
 | `docs/thesis/chuong2.md` | **Nháp Chương 2** (17/11), chờ tác giả duyệt (mục 8). `chuong2_draft.md` là bản 05/11, giữ làm vết |
+| `docs/thesis/chuong4.md` | **Nháp Chương 4** (05/12, khung 6 chương): thiết kế khung, các cấu hình, bộ chấm, tái lập. Chờ tác giả duyệt |
+| `docs/thesis/check_overlap.py` | Kiểm trùng chuỗi 8 từ với văn bản PDF báo cáo DACNTT (đã nộp Turnitin 27/11); chạy trước khi giao mỗi chương |
 | `docs/HƯỚNG DẪN BÁO CÁO/` | Quy định trình bày khoá luận, template, mẫu phiếu của Khoa (tác giả thêm 17/11) |
 | `docs/background/Đề cương KLTN.md` | Đề cương, tuỳ chọn |
 | `archive/poc/legal_reasoning_benchmark/` | Demo PoC cũ, không dùng kết quả của nó làm kết luận |
@@ -104,7 +106,8 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 
 - **Trạng thái git (cuối 17/11):** làm trên `main`. PR #4 (Kế hoạch 2) đã merge trên GitHub (`fdd8269`). `main` ở máy đi trước `origin/main` các commit: merge `plan3-analysis` (`9c53c48`), merge `plan2-final-review` (`1e6f865`), nháp Chương 2 (`06e9f76`), commit HANDOFF cuối phiên; **tác giả push `main`**. Commit cuối phiên cũng đưa vào git thư mục `docs/HƯỚNG DẪN BÁO CÁO/` (quy định, template của Khoa, 40 MB) và file docx báo cáo tuần 02/11–08/11 tác giả đã sửa. Fetch qua SSH không chạy được trong shell của Claude (không có khoá); dùng `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' fetch https://github.com/TheDestoroyah/vn-legal-verify.git main:refs/remotes/origin/main`. Nhánh cũ đã nằm trong `main`, xoá được: `plan2-b2-b3-b4`, `more-cases-150`, `plan1-foundation`, `week14-*`, `week15-*`. Remote **private**.
 - **Bẫy:** các commit `51a5705`..`77be429` còn theo dõi `docs/HANDOFF.md`; checkout commit cũ hơn `ac5ea30` sẽ ghi đè HANDOFF ở máy. Chép ra ngoài trước.
-- **Test:** 348 test đạt (17/11, tại `1e6f865`).
+- **Git (05/12):** các thay đổi phiên 05/12 (preflight, README, HANDOFF, Chương 4, script kiểm trùng) và phần còn tồn từ phiên 20/11 (thư mục báo cáo tuần 16/11–22/11, dòng `graphify-out` trong `.gitignore` do tác giả thêm) được commit trên `main` cuối phiên; **tác giả push**.
+- **Test:** 353 test đạt (05/12; 348 cũ + 5 của `test_preflight.py`).
 - **Ngoài repo, cố ý:** `ALQAC/`, `data/seeds/` (dữ liệu gated), `.env`, `.venv`, `results/`, `.cache/`, `.superpowers/`, `*.view.md`.
 - **Chỉ có ở máy này, chưa sao lưu:** `results/`, `.cache/`, `.superpowers/` (sổ Kế hoạch 2 giữ quyết định P1–P20 phải khai trong khoá luận, và `run_rotate.sh`; **không xoá**, dù bước 7 cũ ghi xoá sau review). Sau lần chạy tập khoá phải sao lưu `results/` và `.cache/` ra ngoài repo, vì mất là phải trả tiền chạy lại và lần chạy không còn là "một lần".
 - **Python:** `PY="/home/thedestoroyah/0. Ton_Duc_Thang_University/HK7/IT_Project/vn-legal-qa/.venv/bin/python"`. Không sửa repo `vn-legal-qa`.
@@ -124,6 +127,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
   | `analysis/` | Kế hoạch 3: `outcomes` (kết quả từng case, cụm), `stats` (so sánh cặp theo cụm, Holm), `hypotheses` (phép thử H1–H4 đăng ký trước), `report`, `figures`, CLI `python -m legal_verify.analysis` |
   | `agreement.py` | Xuất mẫu chấm tay, tính độ khớp và κ; `MIN_QUOTE_CHARS` ở `scoring/judge.py` |
   | `scoring/metrics.py`, `scoring/judge.py` | Chỉ số bằng code; giám khảo |
+  | `preflight.py` | Kiểm tra trước khi chạy tập khoá (bước 0 README): cây mã sạch, freeze, `.env`, khoá Gemini gọi được, phiên bản giám khảo `bc19ba97…`, số dư DeepSeek (`/user/balance`), ước tính chi phí; `--offline` bỏ các mục gọi mạng. Không biết được khoá đã thuộc project trả phí hay chưa: kiểm tay |
 
 - **Lệnh chạy:** xem `README.md`. Đổi prompt, mã pipeline, `--k`, `--tau` hoặc file case thì dùng `--tag` mới. Lệnh `score` ghi đè `summary.md` theo `--configs`, nên luôn truyền đủ các cấu hình cần có trong bảng. **Quy trình chạy tập khoá: README mục "Chạy tập khoá"** (tuần tự, kiểm `trace.debate`, xoá `invalid_json` trước khi chấm). Phân tích: `$PY -m legal_verify.analysis --split <split> --tag <tag>`.
 - **Script chạy dev có đổi khoá tự động:** `.superpowers/sdd/2026-11-05-plan2-b2-b3-b4-ablation/run_rotate.sh <tag> <file case> <cấu hình>...`, chạy từ `vn-legal-verify/`. Mã thoát 3 (hết quota) thì đổi sang khoá kế tiếp trong `KEYVARS` (mặc định `LLM_API_KEY1 LLM_API_KEY2`; thêm khoá chính bằng `KEYVARS="LLM_API_KEY LLM_API_KEY1 LLM_API_KEY2"`), không in khoá. Script dùng `--split dev`, không truyền `--tau` nên B4 chạy ở τ = 0, đúng cho bước dò τ. **Không dùng script này cho tập khoá:** hai khoá dự phòng là free tier, mà tập khoá không được đi qua free tier. `LLM_API_KEY2` chưa được thử trong phiên 06/11. `LLM_MIN_INTERVAL` đang là 4,2 giây (mức free tier).
@@ -136,7 +140,8 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 - **`Mid_Term/`:** báo cáo giữa kỳ (docx, pdf, pptx 13 slide), template, script trong `Mid_Term/_build/`.
 - **`Week 26.10-01.11/`:** báo cáo tuần trước (docx, pdf 12 trang, 4 chương: tiến độ và kết quả, đánh giá so với kế hoạch Khoa, kế hoạch đến khi kết thúc, rủi ro và giải pháp; pptx 10 slide cùng thiết kế deck giữa kỳ, script trong speaker notes). `_build/`: `week_content.py` (số liệu, `WEEK_UPDATES`), `make_week_docx.py` (gọi `Mid_Term/_build/make_docx.py`), `make_week_pptx.js`, `update_xlsx.py`. Khó khăn đã nêu tuần trước gồm "Kho chưa có Nghị định" (xem mục 3 về cách viết tuần này).
 - **`Week 02.11-08.11/`:** báo cáo mới nhất (docx, pdf 13 trang, pptx 10 slide). `_build/` có `week_content.py` (số liệu, `WEEK_PLAN`), `make_week_docx.py`, `make_week_pptx.js`; không có `update_xlsx.py`.
-- **Báo cáo tuần sau:** tuần 09/11–15/11 không có phiên làm việc; việc của 17/11 thuộc tuần lịch 16/11–22/11 (nhật ký mục 11). Tạo `Week 16.11-22.11/` (hoặc `Week 09.11-15.11/` nếu Khoa cần báo cáo tuần đó) (chỉ docx, pdf, pptx; **không** chép xlsx), chép `_build/` của `Week 02.11-08.11/`. Sửa `PERIOD`, `REPORT_DATE`, `CURRENT_WEEK`, `WEEK_PLAN`, các bảng số liệu và `COVER_LINE`; số liệu và nội dung slide trong `make_week_pptx.js` viết cứng, phải sửa riêng. Báo cáo chỉ nói về Thầy những việc có thật, không ghi Thầy đã đồng ý; rà soát do AI thì ghi là AI.
+- **`Week 16.11-22.11/`** (làm ở phiên 20/11, commit 05/12): docx, pdf 12 trang, pptx 11 slide, `_build/` chép từ tuần 02/11–08/11. Theo nhật ký claude-mem phiên 20/11: `Mid_Term/_build/render.sh` hỏng vì font của OnlyOffice (`AllFonts.js` trỏ tên TTF chữ hoa, font hệ thống chữ thường); PDF được render bằng bản `AllFonts.js` đã chữ thường hoá trong thư mục tạm, script dùng chung chưa sửa. Số lượt gọi và chi phí trong báo cáo đó lấy từ HANDOFF, chưa đối chiếu log. Nên mở pptx bằng PowerPoint để kiểm (bản xem trước OnlyOffice hiện ký hiệu τ nhỏ).
+- **Báo cáo tuần sau (cũ):** tuần 09/11–15/11 không có phiên làm việc; việc của 17/11 thuộc tuần lịch 16/11–22/11 (nhật ký mục 11). Tạo `Week 16.11-22.11/` (hoặc `Week 09.11-15.11/` nếu Khoa cần báo cáo tuần đó) (chỉ docx, pdf, pptx; **không** chép xlsx), chép `_build/` của `Week 02.11-08.11/`. Sửa `PERIOD`, `REPORT_DATE`, `CURRENT_WEEK`, `WEEK_PLAN`, các bảng số liệu và `COVER_LINE`; số liệu và nội dung slide trong `make_week_pptx.js` viết cứng, phải sửa riêng. Báo cáo chỉ nói về Thầy những việc có thật, không ghi Thầy đã đồng ý; rà soát do AI thì ghi là AI.
 - **Tạo lại file:** venv có `openpyxl python-docx python-pptx` và `npm i pptxgenjs@3.12.0` (venv đặt trong scratchpad nên mất sau mỗi phiên: `python3 -m venv <dir> && <dir>/bin/pip install openpyxl python-docx python-pptx`). PDF: `Mid_Term/_build/render.sh in out.pdf` (x2t của OnlyOffice). docx: `python make_week_docx.py ../../Mid_Term/Bao_cao_giua_ky_KLTN.docx <out.docx>` (trong `_build/`). pptx: `NODE_PATH=<node_modules> node make_week_pptx.js <out.pptx>`.
 - **Lưu ý kỹ thuật:** bìa docx chỉ đủ một dòng cho `COVER_LINE`; x2t hiện nhãn "0" trên biểu đồ số case (PowerPoint ẩn được nhờ định dạng `0;-0;;`); không dùng `null` trong dữ liệu chart của pptxgenjs.
 
@@ -162,15 +167,24 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 **Tồn đọng của tác giả (Claude không tự làm được):**
 - Push `main` (`git push origin main`).
 - **Thanh toán Gemini bị chặn (17/11):** bật thanh toán cho project báo lỗi `OR_BACR2_59`; thử nhiều lần nên Google gửi email "Google denied the signup attempt" và đang rà soát tài khoản; tác giả đã xác minh danh tính ở Google Payments, chờ khoảng 48 giờ (đến khoảng 19/11). **Không thử bật lại trong lúc chờ.** Làm theo email: quét mã độc, đổi mật khẩu Google. Nếu được: báo Claude tên biến khoá trong `.env` thuộc project trả phí (không dán giá trị). Nếu vẫn không được: thử thẻ tín dụng (không phải thẻ ghi nợ) hoặc ngân hàng khác, tạo billing account ở `console.cloud.google.com/billing`, mở ticket hỗ trợ; đường cuối là nhà cung cấp khác (cần tác giả quyết, xem dưới). Lỗi này nhiều người gặp, kể cả ở Việt Nam với thẻ ghi nợ Visa và MoMo (diễn đàn discuss.ai.google.dev).
-- Nạp DeepSeek khoảng 10 USD (còn 0,93 USD; tập khoá khoảng 1.300–1.500 lượt × 0,0039 USD).
+- ~~Nạp DeepSeek~~ **đã nạp 05/12**, số dư 10,9 USD (preflight đọc qua API). Đủ cho ước tính 7,1 USD ở đơn giá 0,0039 USD/lượt; ở cận trên 0,0061 USD/lượt thì cần 11,2 USD.
 - Thu hồi API key Gemini cũ trên AI Studio nếu chưa làm.
 - Chốt ô tuần 14 trong Excel kế hoạch (đang 50% tạm tính, hạn 11/11 đã qua).
 - Báo cáo tuần 09/11–15/11 (nếu Khoa cần; chỉ làm khi tác giả yêu cầu).
 
-**Chờ tác giả quyết (17/11, chưa duyệt điểm nào):**
+**Cập nhật 05/12:** Google vẫn báo `OR_BACR2_59`; tác giả đã mở ticket nhờ gỡ thủ công, chờ khoảng 48 giờ. **Quyết định 05/12:** đến **09/12** nếu vẫn lỗi thì dùng **project Google Cloud của người thân/bạn đã bật thanh toán**, lấy khoá của project đó. Giữ nguyên model và endpoint (`generativelanguage.googleapis.com`), nên không tính là đổi model và cache dùng tiếp được (khoá cache gồm base_url, model, messages, params, không gồm khoá API). Không chuyển sang OpenRouter. Điểm 2 dưới đây: tác giả theo đề nghị (giữ nguyên, khai trong khoá luận). Điểm 1 (Chương 2): tác giả đang xem.
+
+**Chờ tác giả quyết (05/12, chưa duyệt điểm nào):**
+1. **Nháp Chương 4** (`docs/thesis/chuong4.md`): duyệt nội dung. Hai hình 4.1, 4.2 mới có khung mô tả, chưa vẽ; tham chiếu `mục 2.x`, `3.x` điền khi tách Chương 2/3.
+2. **Trích DACNTT:** Claude đang ghi "Phạm Huỳnh Quốc Đạt & Hoàng Sinh Hùng, 2026"; tác giả xác nhận thứ tự tên và tên báo cáo (PDF ghi tựa "Phát triển hệ thống hỏi đáp pháp luật Việt Nam dựa trên Agentic-RAG với truy xuất căn cứ theo hiệu lực và kiểm chứng trích dẫn") để đưa vào danh mục tài liệu.
+3. **Khai việc dùng AI hỗ trợ soạn nháp** (case, văn bản khoá luận): xem quy định của Khoa hoặc hỏi Thầy.
+4. **Năm của bài hội nghị** (câu hỏi (a) của Chương 2 dưới đây): bản DACNTT đã nộp ghi Self-RAG 2024, tức theo năm đăng; Claude đề nghị dùng thống nhất như vậy.
+5. **Commit:** tác giả yêu cầu commit hết cuối phiên 05/12 (đã làm, xem mục 5); tác giả push.
+
+**Chờ tác giả quyết (17/11):**
 1. **Nháp Chương 2** (`docs/thesis/chuong2.md`): duyệt nội dung. Kèm ba câu hỏi: (a) năm của bài hội nghị ghi theo năm đăng (Self-RAG, CRITIC, tranh luận đa tác nhân: 2024) hay theo arXiv (2023), dùng thống nhất cả khoá luận; (b) đồng ý ghi đề tài chỉ "một phần" kiểm chứng độc lập (Bảng 2.4, mục 2.4.4: tra Điều độc lập nhưng NLI vẫn do Gemini) không; (c) soát thông tin thư mục Claude viết theo trí nhớ, chưa tra: số trang Bowman (2015), Gao (2023), Min (2023), Kamath (2020), Lewis (2020), số tập 43(2) của L. Huang (2025); số liệu Bảng 2.2, 2.3 và kết quả Self-RAG, CRAG giữ từ nháp 05/11, chưa mở lại bài gốc.
-2. **Hai điểm reviewer để tác giả quyết** (bước 7): cổng ⑥ không chặn câu còn lỗi trích dẫn chưa sửa (spec §5⑥ không nêu); E4 gán cho mọi ca xung đột suy luận sai, không xét chiều. Claude đề nghị giữ nguyên và khai trong khoá luận.
-3. **Nếu Google vẫn không cho bật thanh toán:** chạy tập khoá qua đâu (nhà cung cấp khác như OpenRouter đổi điều khoản dữ liệu; mục 3 ghi "đổi model thì chạy lại toàn bộ", nên phải xác định đổi nơi gọi có tính là đổi model không). Free tier không dùng được cho tập khoá.
+2. **[Đã quyết 05/12: giữ nguyên, khai trong khoá luận]** **Hai điểm reviewer để tác giả quyết** (bước 7): cổng ⑥ không chặn câu còn lỗi trích dẫn chưa sửa (spec §5⑥ không nêu); E4 gán cho mọi ca xung đột suy luận sai, không xét chiều. Claude đề nghị giữ nguyên và khai trong khoá luận.
+3. **[Đã quyết 05/12: project của người thân/bạn, cùng model và endpoint; xem "Cập nhật 05/12" ở trên]** **Nếu Google vẫn không cho bật thanh toán:** chạy tập khoá qua đâu (nhà cung cấp khác như OpenRouter đổi điều khoản dữ liệu; mục 3 ghi "đổi model thì chạy lại toàn bộ", nên phải xác định đổi nơi gọi có tính là đổi model không). Free tier không dùng được cho tập khoá.
 
 **Các bước:**
 
@@ -198,8 +212,8 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
    (Cũ, bỏ) ~~Sau đó mới xoá workspace `.superpowers/sdd/2026-11-05-...`~~: **không xoá**, sổ giữ P1–P20 cho khoá luận (mục 5).
 8. **Đã xong 17/11 (nhánh `plan3-analysis`):** Kế hoạch 3 `docs/plans/2026-11-17-plan3-analysis.md` (tác giả duyệt, là bản đăng ký trước), cài ở `legal_verify/analysis/`, lệnh `$PY -m legal_verify.analysis --split <split> --tag <tag>` ghi `results/<tag>/analysis/` (analysis.md, analysis.json, 4 PNG). Chạy thử `dev-v3`: H1 ủng hộ (b2 8/0 cụm, p Holm 0,031), H2, H3, H4 chưa đủ bằng chứng (H4.cov không đạt: b4 từ chối nhầm 3/21). Mô tả cũ của bước:
    **Viết Kế hoạch 3: phân tích kết quả, trước khi chạy tập khoá.** Chưa có mã nào cho phần này (không có kiểm định, biểu đồ; Kế hoạch 2 xếp ngoài phạm vi). Chốt trước khi thấy kết quả tập khoá để tránh chọn phép thử theo kết quả, rồi cài và chạy thử trên `dev-v3`. Gồm: ánh xạ chỉ số sang H1–H4 (`docs/background/Đề cương KLTN.md`, phần câu hỏi nghiên cứu và giả thuyết; spec §7); kiểm định cặp giữa cấu hình và khoảng tin cậy (spec §12 để builder chọn; gợi ý McNemar, bootstrap); nhóm xung đột **gộp theo cặp** và tách hai loại đối đầu trực tiếp / dẫn chiếu (mục 4.1); đọc tay các case ở mục 4.3 trước khi tính lỗi; đường cong độ phủ – độ chính xác; bảng ablation; biểu đồ cho Chương 4. Mục này chưa có trong báo cáo tuần và Excel, thêm vào ở lần cập nhật sau.
-9. **Chạy tập khoá một lần (tuần 17 theo lịch mới, 26/11–02/12):** bước 4–8 đã xong; **còn chờ tác giả bật thanh toán Gemini và nạp DeepSeek** (Tồn đọng ở trên). **Làm đúng README mục "Chạy tập khoá"** (tag gợi ý `locked-v1`, chạy tuần tự, kiểm `trace.debate`, xoá `invalid_json`, chấm đủ 10 cấu hình, rồi `legal_verify.analysis --split locked`). Việc có thể làm trước khi có khoá: script kiểm tra trước khi chạy (khoá trả phí gọi được, freeze còn nguyên, cây mã sạch, ước tính chi phí). 10 cấu hình × 122 case, `--split locked --allow-locked --tau 0`; `LLM_API_KEY` phải là khoá của project trả phí, không dùng `run_rotate.sh`; ước tính Gemini khoảng 2.700 lượt, khoảng 7,5 giờ ở tốc độ hiện tại. Chấm ngoài giờ cao điểm, khoảng 13 giờ, chạy nối tiếp được khi dừng. Xong thì sao lưu (mục 5).
-10. **Viết khoá luận (spec §10):** **Chương 2 có nháp 17/11 ở `docs/thesis/chuong2.md`** (chờ tác giả duyệt; `chuong2_draft.md` là bản 05/11, giữ làm vết). Quy định của trường ở `docs/HƯỚNG DẪN BÁO CÁO/2. Quy định và hướng dẫn/` (Times New Roman 13, nội dung 30–80 trang, tiểu mục tối đa 3 cấp, mỗi nhóm ít nhất 2 tiểu mục, trích dẫn APA, danh mục chia A văn bản quy phạm pháp luật / B tài liệu); template chương ở `docs/HƯỚNG DẪN BÁO CÁO/3. Template báo cáo/` (Chương 1 Mở đầu và tổng quan, 2 Cơ sở lý thuyết, 3 Mô hình đề xuất, 4 Thực nghiệm, 5 Kết luận). Kế tiếp: dàn ý Chương 1 và 3; Chương 1–3 từ 31/12, Chương 4–5 trước 13/01. Chưa dựng file docx khoá luận (bìa theo `mau+bia+khoa+luan+tot+nghiep` trong thư mục template; báo cáo giữa kỳ dùng `Mid_Term/Bao_cao_giua_ky_KLTN.docx`) và chưa có danh mục tài liệu hoàn chỉnh (nguồn: cuối `chuong2.md`, mục 7). Phải khai các điểm ở mục 7, ghi công DACNTT (mục 1), Turnitin, đóng gói `source_code` + `readme.txt`.
+9. **Chạy tập khoá một lần (lịch cũ tuần 17, 26/11–02/12; đã trễ, chờ khoá trả phí, hạn chọn phương án B 09/12):** bước 4–8 đã xong; **còn chờ bật thanh toán Gemini** (DeepSeek đã nạp 05/12; Tồn đọng ở trên). **Làm đúng README mục "Chạy tập khoá"** (tag gợi ý `locked-v1`, chạy tuần tự, kiểm `trace.debate`, xoá `invalid_json`, chấm đủ 10 cấu hình, rồi `legal_verify.analysis --split locked`). **Script kiểm tra trước khi chạy đã có (05/12):** `legal_verify/preflight.py`, chạy là bước 0 của README. Lần chạy 05/12: freeze đạt (122 case), `.env` đạt, Gemini gọi được (khoá hiện tại chưa phải project trả phí), giám khảo đúng `bc19ba97…`, DeepSeek 10,9 USD. Gemini tối đa 8.479 lượt logic (là cận trên, lượt thật ít hơn nhờ cache); ở `LLM_MIN_INTERVAL` 4,2 giây là ≥ 9,9 giờ nếu mọi lượt đều thật. Khoá trả phí cho phép giảm giãn cách, nhưng nhớ đổi biến này trước khi chạy. 10 cấu hình × 122 case, `--split locked --allow-locked --tau 0`; `LLM_API_KEY` phải là khoá của project trả phí, không dùng `run_rotate.sh`; ước tính Gemini khoảng 2.700 lượt, khoảng 7,5 giờ ở tốc độ hiện tại. Chấm ngoài giờ cao điểm, khoảng 13 giờ, chạy nối tiếp được khi dừng. Xong thì sao lưu (mục 5).
+10. **Viết khoá luận (spec §10):** **Cập nhật 05/12: tác giả chọn cấu trúc 6 chương như báo cáo DACNTT** (Tổng quan đề tài / Tổng quan tài liệu / Cơ sở lý thuyết / Phân tích và thiết kế khung / Thực nghiệm và đánh giá / Kết luận; quy định trường cho phép số chương linh hoạt). Ánh xạ: mục 2.4–2.6 và 2.10 của `chuong2.md` sang Chương 2, mục 2.1–2.3 và 2.7–2.9 sang Chương 3, thêm phần thống kê; chưa tách vì tác giả đang duyệt `chuong2.md`. **Nháp Chương 4 xong 05/12 (`docs/thesis/chuong4.md`)**, chờ duyệt; hai hình 4.1, 4.2 chưa vẽ; các tham chiếu `mục 2.x`, `3.x` sẽ điền khi tách chương. **DACNTT đã nộp Turnitin 27/11** (có thể còn trong kho): không chép câu chữ; trước khi giao mỗi chương chạy `docs/thesis/check_overlap.py` với văn bản PDF DACNTT (Chương 4: 0%, `chuong2.md`: 3,4%, toàn bộ ở danh mục tài liệu). Nội dung cũ của bước: **Chương 2 có nháp 17/11 ở `docs/thesis/chuong2.md`** (chờ tác giả duyệt; `chuong2_draft.md` là bản 05/11, giữ làm vết). Quy định của trường ở `docs/HƯỚNG DẪN BÁO CÁO/2. Quy định và hướng dẫn/` (Times New Roman 13, nội dung 30–80 trang, tiểu mục tối đa 3 cấp, mỗi nhóm ít nhất 2 tiểu mục, trích dẫn APA, danh mục chia A văn bản quy phạm pháp luật / B tài liệu); template chương ở `docs/HƯỚNG DẪN BÁO CÁO/3. Template báo cáo/` (Chương 1 Mở đầu và tổng quan, 2 Cơ sở lý thuyết, 3 Mô hình đề xuất, 4 Thực nghiệm, 5 Kết luận). Kế tiếp: dàn ý Chương 1 và 3; Chương 1–3 từ 31/12, Chương 4–5 trước 13/01. Chưa dựng file docx khoá luận (bìa theo `mau+bia+khoa+luan+tot+nghiep` trong thư mục template; báo cáo giữa kỳ dùng `Mid_Term/Bao_cao_giua_ky_KLTN.docx`) và chưa có danh mục tài liệu hoàn chỉnh (nguồn: cuối `chuong2.md`, mục 7). Phải khai các điểm ở mục 7, ghi công DACNTT (mục 1), Turnitin, đóng gói `source_code` + `readme.txt`.
 11. **Rủi ro cuối kỳ:** Thầy khó gặp mà phải ký xác nhận trong 18–22/01/2027. Gửi bản thảo sớm, hẹn lịch ký từ đầu tháng 1.
 
 ## 9. Gợi ý prompt cho phiên mới
@@ -209,7 +223,7 @@ Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt 
 - **Chạy tập khoá (khi đã có khoá trả phí và nạp DeepSeek):**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Khoá Gemini trả phí là biến `<TÊN_BIẾN>` trong `.env`, DeepSeek đã nạp. Làm mục 8 bước 9 theo README "Chạy tập khoá". Không push.
 - **Trong lúc chờ khoá:**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Hỏi tôi các điểm "Chờ tác giả quyết" ở mục 8, rồi làm <script kiểm tra trước tập khoá | dàn ý Chương 1 và 3 | sửa Chương 2 theo góp ý: ...>. Không push.
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Hỏi tôi các điểm "Chờ tác giả quyết" ở mục 8 (danh sách 05/12 và 17/11), rồi làm <tách `chuong2.md` thành Chương 2 và 3 theo khung 6 chương | viết Chương 1 | khung Chương 5 với kết quả dev | sửa Chương 4 theo góp ý: ...>. Trước khi giao chương chạy `docs/thesis/check_overlap.py`. Không push.
 - **Báo cáo tuần sau:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Làm báo cáo tuần <09/11–15/11 | 16/11–22/11> (docx, pdf, pptx) trong `vn-legal-verify/docs/managements/Week <dd.mm-dd.mm>/`, theo cách làm ở HANDOFF mục 6, nội dung lấy từ nhật ký mục 11 (17/11 thuộc tuần lịch 16/11–22/11), số liệu kiểm lại từ `results/` và git log.
 - **Ghi phản hồi của GVHD:**
@@ -290,7 +304,7 @@ Trước khi tốn quota, chạy một lượt review toàn nhánh (Opus) có d�
 
 ## 11. Nhật ký phiên 17/11/2026 (tuần đề tài 15; tuần lịch 16/11–22/11)
 
-**Chưa đưa vào báo cáo tuần nào.** Từ 06/11 đến 16/11 không có phiên làm việc (tác giả làm báo cáo tuần và việc khác). Số liệu dưới đây đã kiểm bằng code hoặc git log.
+**Đã đưa vào báo cáo tuần 16/11–22/11** (phiên 20/11, `docs/managements/Week 16.11-22.11/`). Từ 06/11 đến 16/11 không có phiên làm việc (tác giả làm báo cáo tuần và việc khác). Số liệu dưới đây đã kiểm bằng code hoặc git log.
 
 ### 11.1 Thực nghiệm trên dev (tag `dev-v3`, 28 case)
 
@@ -330,3 +344,33 @@ Trước khi tốn quota, chạy một lượt review toàn nhánh (Opus) có d�
 
 - Lịch spec §10 cập nhật 06/11: đến 25/11 chỉnh và đo trên dev, chấm tay, hoàn thiện Chương 2; tuần 17 chạy tập khoá. Thực tế 17/11 đã xong chỉnh và đo trên dev, chấm tay, phân tích đăng ký trước, review mã, và có nháp Chương 2: đúng hoặc sớm hơn lịch. Việc còn phụ thuộc bên ngoài: thanh toán Gemini.
 
+## 12. Nhật ký phiên 05/12/2026 (tuần đề tài 18: 03/12–09/12; tuần lịch 30/11–06/12)
+
+**Chưa đưa vào báo cáo tuần nào.** Không có commit nào từ 18/11 đến trước phiên này. Số liệu dưới đây đã kiểm bằng code hoặc API.
+
+### 12.1 Chuẩn bị chạy tập khoá
+
+- Viết script kiểm tra trước khi chạy (`legal_verify/preflight.py`, 5 test mới; tổng 353 test đạt), thêm vào README làm bước 0 của quy trình chạy tập khoá. Chạy thật 05/12: freeze còn nguyên (122 case), cấu hình `.env` đúng, khoá Gemini gọi được, giám khảo đúng phiên bản dùng trên dev, số dư DeepSeek 10,9 USD.
+- Ước tính tập khoá từ kết quả dev: tối đa 8.479 lượt gọi Gemini (lượt thật ít hơn nhờ cache), tối đa 1.830 lượt chấm DeepSeek, 7,1–11,2 USD.
+- Tác giả nạp thêm 10 USD DeepSeek.
+
+### 12.2 Quyết định của tác giả
+
+- Thanh toán Gemini vẫn lỗi `OR_BACR2_59`; tác giả đã mở ticket nhờ Google gỡ thủ công. **Nếu đến 09/12 vẫn lỗi:** dùng khoá của project Google Cloud của người thân/bạn đã bật thanh toán, giữ nguyên model và endpoint nên không phải chạy lại dev (cache không phụ thuộc khoá API). Không dùng OpenRouter.
+- Cân nhắc đổi model chính sang GPT-6 Luna (rẻ hơn khoảng 2,5–3 lần): **không đổi**. Chênh lệch chi phí chỉ khoảng 1 USD, còn đổi model thì phải chạy lại toàn bộ dev và chỉnh lại; có thể gặp lại vấn đề thanh toán thẻ.
+- Hai điểm reviewer (cổng ⑥ không chặn câu còn lỗi trích dẫn chưa sửa; E4 không xét chiều xung đột): giữ nguyên, khai trong khoá luận.
+- Khoá luận theo **cấu trúc 6 chương** như báo cáo DACNTT: Tổng quan đề tài; Tổng quan tài liệu; Cơ sở lý thuyết; Phân tích và thiết kế khung; Thực nghiệm và đánh giá; Kết luận và hướng phát triển. Hướng dẫn trình bày của trường cho phép số chương linh hoạt và chính ví dụ trong hướng dẫn có 6 chương.
+
+### 12.3 Viết khoá luận
+
+- Nháp Chương 4 "Phân tích và thiết kế khung" (`docs/thesis/chuong4.md`, khoảng 6.500 chữ, 4 bảng): yêu cầu và nguyên tắc so sánh công bằng, phần kế thừa DACNTT, sáu cấu hình, sáu khối của B4 và bốn ablation, bộ chấm bốn tầng và phân loại lỗi, cache và bảo vệ tập khoá. Viết theo mã thật ở những chỗ khác spec. Chờ tác giả duyệt.
+- Báo cáo DACNTT đã nộp Turnitin ngày 27/11 và có thể còn trong kho so trùng, nên khoá luận chỉ theo khung chương, không chép câu chữ. Viết script kiểm trùng chuỗi 8 từ (`docs/thesis/check_overlap.py`): Chương 4 trùng 0%, nháp Chương 2 trùng 3,4% (toàn bộ ở danh mục tài liệu tham khảo).
+
+### 12.4 Khó khăn
+
+- **Tập khoá chưa chạy được** vì thanh toán Gemini vẫn bị chặn (từ 17/11). Lịch đặt tập khoá ở tuần 17 (26/11–02/12) nên **đã trễ khoảng một tuần**. Phần chạy và chấm chỉ cần 2–3 ngày, nên nếu có khoá trước giữa tháng 12 thì vẫn kịp viết Chương 5–6 trước hạn nộp 23/01/2027.
+- Rủi ro Turnitin: khoá luận kế thừa DACNTT nên dễ trùng với báo cáo DACNTT đã nộp; xử lý bằng cách viết mới, tóm tắt và trích dẫn phần kế thừa, kiểm trùng trước khi giao từng chương.
+
+### 12.5 So với kế hoạch
+
+- Trễ: chạy tập khoá (tuần 17) chưa làm được do phụ thuộc bên ngoài. Sớm: Chương 4 đã có nháp, trong khi lịch đặt việc viết từ 31/12. Việc còn lại theo thứ tự: chạy tập khoá; tách Chương 2/3; Chương 1; Chương 5 (khung và kết quả dev viết trước, số liệu tập khoá điền sau); Chương 6.

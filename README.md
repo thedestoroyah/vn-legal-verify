@@ -38,6 +38,7 @@ $PY -m legal_verify.analysis --split dev --tag <tag>    # bảng, kiểm định
 
 Điều kiện: `LLM_API_KEY` là khoá của project Gemini **đã bật thanh toán** (không dùng `run_rotate.sh`, không free tier); DeepSeek đủ tiền; chạy chấm ngoài giờ cao điểm DeepSeek (08–11 và 13–17 giờ Việt Nam, thứ Hai–Sáu).
 
+0. Kiểm tra trước: `PYTHONPATH=. $PY -m legal_verify.preflight` (mã thoát 0 mới chạy; `--offline` bỏ các mục gọi mạng). Kiểm cây mã, freeze, `.env`, khoá Gemini gọi được, phiên bản giám khảo, số dư DeepSeek, và in ước tính chi phí. Riêng việc khoá thuộc project đã bật thanh toán thì phải kiểm tay.
 1. Cây mã sạch: `git status --porcelain legal_verify` không in gì (`git_sha` trong trace không ghi thay đổi chưa commit).
 2. Chạy **tuần tự**, đúng thứ tự dưới, không chạy song song hai cấu hình: B3 dùng lại bản nháp của B1, các ablation dùng lại tranh luận của B4 qua cache; chạy song song thì hai tiến trình cùng gọi Gemini và chênh lệch ablation lẫn nhiễu lấy mẫu.
 
