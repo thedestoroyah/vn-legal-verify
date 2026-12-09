@@ -1,6 +1,8 @@
-# HANDOFF — KLTN (cập nhật 05/12/2026)
+# HANDOFF — KLTN (cập nhật 09/12/2026)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
+
+**Cập nhật 09/12:** Google gửi mail 07/12 báo ticket `OR_BACR2_59` đang được phân loại, hẹn cập nhật sau 48–72 giờ, chưa gỡ. Theo quyết định 05/12, **đã dùng phương án B**: bạn của tác giả tạo project Google Cloud riêng, bật thanh toán, nạp 150.000 đồng (mức tối thiểu) và tạo khoá mới. **Tác giả sẽ tự điền khoá vào `.env` ở biến `LLM_API_KEY`** (README "Chạy tập khoá" đọc đúng biến này), sau đó chạy bước 9 mục 8, bắt đầu bằng `preflight`. Phiên 09/12 đã tra xong mọi tài liệu còn nghi ngờ của Chương 2 (khớp hết, thêm DOI) và viết nháp phần đầu khoá luận (`docs/thesis/phan_dau.md`); nhật ký ở mục 13. Tác giả để sau: duyệt Chương 1–5 và hình, Chương 6, dựng docx, báo cáo tuần.
 
 **Điểm dừng (cuối phiên 05/12):** mã và dữ liệu sẵn sàng cho tập khoá; **chỉ còn bước 9 (chạy tập khoá), vẫn bị chặn** vì Google chưa gỡ lỗi thanh toán Gemini `OR_BACR2_59` (tác giả đã mở ticket, chờ khoảng 48 giờ). **Hạn chót 09/12:** nếu vẫn lỗi thì dùng khoá của project Google Cloud của người thân/bạn đã bật thanh toán (mục 8). DeepSeek đã nạp (10,9 USD). Script kiểm tra trước khi chạy đã có (`legal_verify/preflight.py`). Khoá luận theo **cấu trúc 6 chương như DACNTT**; đã có nháp Chương 1–4 và khung Chương 5 (05/12), hình 4.1, 4.2 bằng draw.io theo phong cách sơ đồ DACNTT; danh mục tài liệu chung ở `docs/thesis/tai_lieu_tham_khao.md`. **Tác giả chưa duyệt file chương hay hình nào, và chưa quyết các điểm còn mở trong "Chờ tác giả quyết" ở đầu mục 8** (danh sách 05/12 và 17/11; điểm nào đã quyết thì có ghi [Đã quyết]); phiên mới hỏi lại trước khi làm việc phụ thuộc vào chúng. Nhật ký phiên 05/12 cho báo cáo tuần ở mục 12.
 
@@ -41,7 +43,8 @@
 | `docs/thesis/chuong1.md` | **Nháp Chương 1** Tổng quan đề tài (05/12). Mục 1.6.1 còn chỗ tóm tắt kết quả tập khoá |
 | `docs/thesis/chuong2.md`, `chuong3.md` | **Chương 2 Tổng quan tài liệu, Chương 3 Cơ sở lý thuyết** (05/12): tách từ nháp Chương 2 cũ (17/11, bản gốc ở commit `06e9f76`), đánh số lại, sửa dẫn chéo; thêm mục 2.4.3 (DACNTT), 3.7 (kiểm định thống kê), hai tiểu kết mới |
 | `docs/thesis/chuong5.md` | **Khung Chương 5** (05/12): 5.1 (bộ dữ liệu, chỉ số, phương pháp đăng ký trước, tham số, độ tin cậy bộ chấm), 5.2 (kết quả dev) và 5.9.2–5.9.4 (giới hạn) đã viết; chỗ chờ số liệu tập khoá đánh dấu `[TODO-khoá]` |
-| `docs/thesis/tai_lieu_tham_khao.md` | Danh mục tài liệu chung (A văn bản luật theo năm, B APA theo ABC); đầu file liệt kê các mục chưa tra lại |
+| `docs/thesis/tai_lieu_tham_khao.md` | Danh mục tài liệu chung (A văn bản luật theo năm, B APA theo ABC); phần B đã tra lại toàn bộ (09/12) |
+| `docs/thesis/phan_dau.md` | **Nháp phần đầu** (09/12): lời cảm ơn (chỗ `[Tác giả: ...]` để điền tên người học Luật), lời cam đoan theo Mẫu 4-1, 4-2, tóm tắt, abstract (kết quả để `[TODO-khoá]`), danh mục hình, bảng, ký hiệu và chữ viết tắt. Chờ tác giả duyệt |
 | `docs/thesis/figures/` | Hình 4.1, 4.2: file `.drawio` (nguồn, tác giả sửa bằng draw.io) và `.png` xuất bằng `drawio -x -f png -s 1.5 -o <png> <drawio> --no-sandbox`. Tác giả muốn mọi hình, sơ đồ vẽ bằng draw.io, **theo phong cách sơ đồ DACNTT** (`../IT_Project/vn-legal-qa/assets/diagrams/`): thanh tiêu đề xanh đậm `#1f3a5f` có biểu tượng cán cân, nhóm dạng swimlane có dải màu (xanh dương, xanh lá, vàng, xám, tím, cam), ô trắng bo góc có biểu tượng SVG phía trên, font Arial, mũi tên xanh đậm, vòng lặp cam, nhánh từ chối đỏ. Biểu tượng lấy từ file drawio của DACNTT (SVG base64, đổi màu theo nhóm) |
 | `docs/thesis/chuong4.md` | **Nháp Chương 4** (05/12, khung 6 chương): thiết kế khung, các cấu hình, bộ chấm, tái lập. Chờ tác giả duyệt |
 | `docs/thesis/check_overlap.py` | Kiểm trùng chuỗi 8 từ với văn bản PDF báo cáo DACNTT (đã nộp Turnitin 27/11); chạy trước khi giao mỗi chương |
@@ -181,13 +184,13 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 
 **Chờ tác giả quyết (05/12; điểm 3 đã quyết, còn lại chưa):**
 1. **Chưa duyệt: `chuong1.md`, `chuong2.md`, `chuong3.md`, `chuong4.md`, `chuong5.md` (khung), `tai_lieu_tham_khao.md`, hình `figures/hinh_4_1_kien_truc`, `figures/hinh_4_2_luong_b4` (bản phong cách DACNTT, commit `e0324c3`)** (`docs/thesis/`): duyệt nội dung và hình. Chương 2/3 là bản tách lại từ nháp 17/11 mà tác giả đang xem; góp ý viết cho bản cũ thì áp vào hai file mới. Mục 3.7 (thống kê) và mục 2.4.3 (DACNTT) là phần viết mới. Ba tài liệu thống kê (McNemar 1947, Holm 1979, Efron & Tibshirani 1993) đã tra 05/12 (Springer, JSTOR, Taylor & Francis), khớp, đã thêm DOI/URL.
-2. **Trích DACNTT:** Claude đang ghi "Phạm Huỳnh Quốc Đạt & Hoàng Sinh Hùng, 2026"; tác giả xác nhận thứ tự tên và tên báo cáo (PDF ghi tựa "Phát triển hệ thống hỏi đáp pháp luật Việt Nam dựa trên Agentic-RAG với truy xuất căn cứ theo hiệu lực và kiểm chứng trích dẫn") để đưa vào danh mục tài liệu.
+2. **[Đã quyết 09/12: đúng thứ tự tên và tên báo cáo]** **Trích DACNTT:** Claude đang ghi "Phạm Huỳnh Quốc Đạt & Hoàng Sinh Hùng, 2026"; tác giả xác nhận thứ tự tên và tên báo cáo (PDF ghi tựa "Phát triển hệ thống hỏi đáp pháp luật Việt Nam dựa trên Agentic-RAG với truy xuất căn cứ theo hiệu lực và kiểm chứng trích dẫn") để đưa vào danh mục tài liệu.
 3. **[Đã quyết 05/12] Hạn chế nhắc AI soạn trong khoá luận:** bỏ câu "nháp do trợ lý AI soạn" ở Chương 5; giữ ý "mô hình được kiểm thử không tham gia soạn tình huống" (đảm bảo công bằng). Việc khai báo dùng AI theo quy định của Khoa (nếu có) vẫn do tác giả tự kiểm. Người học Luật đồng ý với nhãn cuối cùng của cả 150 tình huống (tác giả xác nhận 05/12, đã ghi vào mục 5.1.1).
-4. **Năm của bài hội nghị** (câu hỏi (a) của Chương 2 dưới đây): bản DACNTT đã nộp ghi Self-RAG 2024, tức theo năm đăng; Claude đề nghị dùng thống nhất như vậy.
+4. **[Đã quyết 09/12: giữ năm đăng như hiện tại]** **Năm của bài hội nghị** (câu hỏi (a) của Chương 2 dưới đây): bản DACNTT đã nộp ghi Self-RAG 2024, tức theo năm đăng; Claude đề nghị dùng thống nhất như vậy.
 5. **Commit:** mọi thay đổi phiên 05/12 đã commit trên `main` (`1b9e69b`, `2289810`, `e0324c3` và commit HANDOFF cuối phiên); tác giả push.
 
 **Chờ tác giả quyết (17/11):**
-1. **Nháp Chương 2** (`docs/thesis/chuong2.md`): duyệt nội dung. Kèm ba câu hỏi: (a) [chuyển sang điểm 4 danh sách 05/12] năm của bài hội nghị ghi theo năm đăng (Self-RAG, CRITIC, tranh luận đa tác nhân: 2024) hay theo arXiv (2023), dùng thống nhất cả khoá luận; (b) đồng ý ghi đề tài chỉ "một phần" kiểm chứng độc lập (Bảng 2.4, mục 2.4.4: tra Điều độc lập nhưng NLI vẫn do Gemini) không; (c) soát thông tin thư mục Claude viết theo trí nhớ, chưa tra: số trang Bowman (2015), Gao (2023), Min (2023), Kamath (2020), Lewis (2020), số tập 43(2) của L. Huang (2025); số liệu Bảng 2.2, 2.3 và kết quả Self-RAG, CRAG giữ từ nháp 05/11, chưa mở lại bài gốc.
+1. **Nháp Chương 2** (`docs/thesis/chuong2.md`): duyệt nội dung. Kèm ba câu hỏi: (a) [chuyển sang điểm 4 danh sách 05/12] năm của bài hội nghị ghi theo năm đăng (Self-RAG, CRITIC, tranh luận đa tác nhân: 2024) hay theo arXiv (2023), dùng thống nhất cả khoá luận; (b) **[Đã quyết 09/12: đồng ý ghi "một phần", giữ nguyên Bảng 2.4]** đồng ý ghi đề tài chỉ "một phần" kiểm chứng độc lập (Bảng 2.4, mục 2.4.4: tra Điều độc lập nhưng NLI vẫn do Gemini) không; (c) **[Đã xong 09/12: mọi mục khớp bản gốc; thêm DOI, sửa cách ghi chênh lệch của CRAG thành điểm phần trăm; xem mục 13]** soát thông tin thư mục Claude viết theo trí nhớ, chưa tra: số trang Bowman (2015), Gao (2023), Min (2023), Kamath (2020), Lewis (2020), số tập 43(2) của L. Huang (2025); số liệu Bảng 2.2, 2.3 và kết quả Self-RAG, CRAG giữ từ nháp 05/11, chưa mở lại bài gốc.
 2. **[Đã quyết 05/12: giữ nguyên, khai trong khoá luận]** **Hai điểm reviewer để tác giả quyết** (bước 7): cổng ⑥ không chặn câu còn lỗi trích dẫn chưa sửa (spec §5⑥ không nêu); E4 gán cho mọi ca xung đột suy luận sai, không xét chiều. Claude đề nghị giữ nguyên và khai trong khoá luận.
 3. **[Đã quyết 05/12: project của người thân/bạn, cùng model và endpoint; xem "Cập nhật 05/12" ở trên]** **Nếu Google vẫn không cho bật thanh toán:** chạy tập khoá qua đâu (nhà cung cấp khác như OpenRouter đổi điều khoản dữ liệu; mục 3 ghi "đổi model thì chạy lại toàn bộ", nên phải xác định đổi nơi gọi có tính là đổi model không). Free tier không dùng được cho tập khoá.
 
@@ -226,7 +229,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt sau.
 
 - **Chạy tập khoá (khi đã có khoá trả phí và nạp DeepSeek):**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Khoá Gemini trả phí là biến `<TÊN_BIẾN>` trong `.env`, DeepSeek đã nạp. Làm mục 8 bước 9 theo README "Chạy tập khoá". Không push.
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Đã điền khoá Gemini trả phí (project của bạn) vào `LLM_API_KEY` trong `.env`, DeepSeek đã nạp. Làm mục 8 bước 9 theo README "Chạy tập khoá", bắt đầu bằng preflight. Không push.
 - **Trong lúc chờ khoá:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Hỏi tôi các điểm "Chờ tác giả quyết" ở mục 8 (danh sách 05/12 và 17/11), rồi làm <sửa Chương 1–5 theo góp ý: ... | phần đầu khoá luận | dựng docx theo template Khoa>. Trước khi giao chương chạy `docs/thesis/check_overlap.py`; hình vẽ bằng draw.io. Không push.
 - **Báo cáo tuần sau:**
@@ -382,3 +385,26 @@ Trước khi tốn quota, chạy một lượt review toàn nhánh (Opus) có d�
 ### 12.5 So với kế hoạch
 
 - Trễ: chạy tập khoá (tuần 17) chưa làm được do phụ thuộc bên ngoài. Sớm: Chương 1–4 và khung Chương 5 đã có nháp, trong khi lịch đặt việc viết từ 31/12. Việc còn lại theo thứ tự: chạy tập khoá; điền Chương 5; Chương 6; phần đầu (lời cảm ơn, tóm tắt, abstract, danh mục); dựng file docx theo template.
+
+## 13. Nhật ký phiên 09/12/2026 (tuần đề tài 18: 03/12–09/12; tuần lịch 07/12–13/12)
+
+**Chưa đưa vào báo cáo tuần nào.**
+
+### 13.1 Thanh toán Gemini
+
+- Google Cloud Support trả lời ticket ngày 07/12: lỗi `OR_BACR2_59` đang được chuyển cho nhóm chuyên trách, hẹn cập nhật sau 48–72 giờ. Chưa có cam kết gỡ lỗi.
+- Đến hạn 09/12, tác giả dùng phương án B đã chốt hôm 05/12: bạn của tác giả tạo project riêng, bật thanh toán, nạp 150.000 đồng và tạo khoá. Vẫn là model `gemini-3.1-flash-lite` trên cùng endpoint, nên không phải chạy lại dev và cache dùng tiếp được. Ước tính chi phí Gemini của tập khoá dưới 2 USD (mục 3, chưa tính token thinking), tức trong mức đã nạp.
+
+### 13.2 Quyết định của tác giả
+
+- Bảng 2.4 ghi đề tài kiểm chứng độc lập "một phần": tra Điều độc lập với đường sinh, nhưng phán xét NLI vẫn do Gemini.
+- Mục DACNTT trong danh mục tài liệu giữ thứ tự tên "Phạm Huỳnh Quốc Đạt & Hoàng Sinh Hùng" và tên báo cáo như PDF.
+- Năm của bài hội nghị giữ theo năm đăng (Self-RAG, CRITIC, tranh luận đa tác nhân: 2024).
+- Để sau: duyệt Chương 1–5 và hình; Chương 6; dựng docx; báo cáo tuần.
+
+### 13.3 Viết khoá luận
+
+- Tra lại các tài liệu Claude từng viết theo trí nhớ: số trang và tác giả của Bowman (2015), Gao (2023), Min (2023), Kamath (2020) trên ACL Anthology; Lewis (2020) trên NeurIPS Proceedings; L. Huang (2025) qua Crossref (tập 43, số 2, tr. 1–55). DOI của Cohen (1960), Dahl (2024), Magesh (2025) qua Crossref. Tất cả khớp; đã thêm DOI hoặc URL vào danh mục.
+- Đối chiếu số liệu Chương 2 với bản gốc trên arXiv: kết quả Self-RAG (Bảng 2 của bài), CRAG (Bảng 1), Bảng 2.2 (CRITIC, Bảng 1), Bảng 2.3 (Du và cộng sự, Bảng 1 và 2), các số của Nguyen và cộng sự (2026). Tất cả khớp. Sửa một chỗ: chênh lệch của CRAG là điểm phần trăm, không phải phần trăm tương đối.
+- Viết nháp phần đầu khoá luận (`docs/thesis/phan_dau.md`) theo thứ tự của Hướng dẫn trình bày: lời cảm ơn, lời cam đoan (Mẫu 4-1, 4-2), tóm tắt, abstract, danh mục hình, bảng, ký hiệu và chữ viết tắt. Kiểm trùng với báo cáo DACNTT: phần tự viết 2,6% (tên đề tài, dòng ký tên, định nghĩa viết tắt); phần cam đoan trùng khoảng 60% vì cả hai dùng chung mẫu bắt buộc của trường.
+

@@ -41,7 +41,7 @@ Yan và cộng sự (2024) tập trung vào trường hợp truy xuất thất b
 - Incorrect, khi mọi tài liệu đều dưới ngưỡng dưới: bỏ các tài liệu đã truy xuất và tìm kiếm trên web. Câu hỏi được viết lại thành từ khoá, ưu tiên trang có thẩm quyền, rồi tinh lọc theo cùng cách trên.
 - Ambiguous, các trường hợp còn lại: kết hợp cả hai nguồn. Theo bài, hành động trung gian này giúp giảm phụ thuộc vào độ chính xác của bộ đánh giá.
 
-Sau đó một bộ sinh bất kỳ dùng tri thức đã tinh lọc, nên CRAG ghép được vào các phương pháp khác. Self-CRAG là CRAG ghép với Self-RAG. Khi dùng mô hình nền SelfRAG-LLaMA2-7b, CRAG hơn RAG 7,0% độ chính xác trên PopQA, 14,9% FactScore trên Biography và 36,6% độ chính xác trên PubHealth. Self-CRAG hơn Self-RAG 6,9% trên PopQA, 5,0% trên Biography và 2,4% trên PubHealth (Yan và cộng sự, 2024, Bảng 1).
+Sau đó một bộ sinh bất kỳ dùng tri thức đã tinh lọc, nên CRAG ghép được vào các phương pháp khác. Self-CRAG là CRAG ghép với Self-RAG. Khi dùng mô hình nền SelfRAG-LLaMA2-7b, CRAG hơn RAG 7,0 điểm phần trăm độ chính xác trên PopQA, 14,9 điểm FactScore trên Biography và 36,6 điểm phần trăm độ chính xác trên PubHealth. Self-CRAG hơn Self-RAG lần lượt 6,9; 5,0 và 2,4 điểm trên ba tập này (Yan và cộng sự, 2024, Bảng 1).
 
 CRAG tinh lọc ngữ cảnh ở cấp dải tri thức nhưng không kiểm tra các mệnh đề trong câu trả lời đã sinh. Tìm kiếm web cũng không phù hợp với đề tài, vì đề tài yêu cầu chỉ trích dẫn trong một kho luật xác định, và bài cũng thừa nhận web có thể đưa vào thông tin không đáng tin. Bài có nêu rằng hệ thống cần biết điều mình không trả lời được, nhưng hướng xử lý là đi tìm thêm tri thức chứ không phải từ chối trả lời.
 
