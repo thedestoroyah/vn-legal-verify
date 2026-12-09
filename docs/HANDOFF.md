@@ -1,12 +1,27 @@
-# HANDOFF — KLTN (cập nhật 09/12/2026)
+# HANDOFF — KLTN (cập nhật 10/12/2026, 03:00)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
-**TRẠNG THÁI TẬP KHOÁ (dừng 09/12 19:40, tác giả về nhà, chạy tiếp ở phiên sau):** tag `locked-v1`, đã xong **B0, B1, B1+ (122/122 mỗi cấu hình)** và **B2 45/122**; chưa chạy B3, B4 và 4 ablation. Tác giả đã dừng tiến trình chủ động, không có tiến trình nào còn chạy. **Chạy tiếp:** `nohup`/nền `results/run_locked_v1.sh >> results/locked-v1-run.log 2>&1` từ `vn-legal-verify/` (script ở `results/`, gitignore; câu đã xong được bỏ qua, tự chờ 300 giây và chạy lại khi Gemini trả lỗi API mã thoát 3, tối đa 48 lần, gặp mã khác thì dừng để kiểm tay). Trước đó chạy `legal_verify.preflight` lại; nếu `git status --porcelain legal_verify` không rỗng thì commit trước. **Còn phải làm sau khi chạy xong:** B0 có 2 dòng `invalid_json` (`cf_L2_1`, `ds_sh_06`): xoá hai dòng đó khỏi `results/locked-v1/b0/answers.jsonl` rồi chạy lại cấu hình b0 cùng tag (README bước 3), rồi kiểm ablation dùng chung vết tranh luận với B4, rồi chấm ngoài giờ cao điểm DeepSeek (README bước 4–5). **Không chạy chấm khi chưa đủ 10 cấu hình.** Chi tiết ở mục 13.4.
+**TRẠNG THÁI TẬP KHOÁ (dừng 10/12 02:52 theo yêu cầu tác giả, chạy tiếp ở phiên sau):** tag `locked-v1`, **đã xong 7/10 cấu hình, mỗi cấu hình 122/122: B0, B1, B1+, B2, B3, B4, `b4_no_debate`**. `b4_no_verify` mới 13/122; chưa chạy `b4_no_hierarchy`, `b4_no_gate`. Không còn tiến trình nào chạy. Kiểm lúc dừng: mọi `answers.jsonl` đọc được, không có `case_id` trùng. 13 dòng `b4_no_verify` dùng chung vết tranh luận với B4 (lệch 0).
+**Chạy tiếp (từ `vn-legal-verify/`):**
+1. Chạy `PYTHONPATH=. $PY -m legal_verify.preflight` (README bước 0; `$PY` ở mục 5).
+2. `git status --porcelain legal_verify` phải rỗng và `git diff --stat 6487420 HEAD -- legal_verify data` phải rỗng. Mã không đổi từ đầu lần chạy, chỉ có commit tài liệu.
+3. Chạy nền `results/run_locked_v1.sh >> results/locked-v1-run.log 2>&1`. Script nằm ở `results/` nên bị gitignore. Nó là vòng lặp của README bước 2, có thêm cơ chế tự chờ 300 giây và chạy lại khi mã thoát là 3 (lỗi API), tối đa 48 lần; gặp mã khác thì dừng để kiểm tay. Câu đã xong được bỏ qua: mỗi cấu hình đã xong mất khoảng 1–2 phút (để nạp mô hình truy xuất), sau đó script chạy tiếp `b4_no_verify` từ câu 14.
+4. Muốn dừng thì dừng tác vụ nền rồi kiểm lại bằng `ps -eo pid,args | grep legal_verify.run`.
 
-**Cập nhật 09/12:** Google gửi mail 07/12 báo ticket `OR_BACR2_59` đang được phân loại, hẹn cập nhật sau 48–72 giờ, chưa gỡ. Theo quyết định 05/12, **đã dùng phương án B**: bạn của tác giả tạo project Google Cloud riêng, bật thanh toán, nạp 150.000 đồng (mức tối thiểu) và tạo khoá mới. **Tác giả sẽ tự điền khoá vào `.env` ở biến `LLM_API_KEY`** (README "Chạy tập khoá" đọc đúng biến này), sau đó chạy bước 9 mục 8, bắt đầu bằng `preflight`. Phiên 09/12 đã tra xong mọi tài liệu còn nghi ngờ của Chương 2 (khớp hết, thêm DOI) và viết nháp phần đầu khoá luận (`docs/thesis/phan_dau.md`); nhật ký ở mục 13. Tác giả để sau: duyệt Chương 1–5 và hình, Chương 6, dựng docx, báo cáo tuần.
+Ước tính còn khoảng 1,5–3 giờ: `b4_no_verify` khoảng 1,2 câu/phút (khoảng 90 phút cho 109 câu còn lại), hai ablation cuối chủ yếu trúng cache của B4.
+**`git_sha` lẫn trong cùng cấu hình là lành tính:** 45 dòng đầu của B2 mang `6487420`, phần còn lại của B2 đến `b4_no_debate` mang `77bd5c4`. Phần còn lại của `b4_no_verify` sẽ mang mã commit của phiên này. `score` sẽ in cảnh báo "lẫn nhiều git_sha" cho B2 và `b4_no_verify`. Cảnh báo này lành tính vì `git diff 6487420 HEAD -- legal_verify` rỗng; khai trong khoá luận là chỉ khác commit tài liệu.
+**Sau khi đủ 10 cấu hình (chưa làm):**
+1. B0 có 2 dòng `invalid_json` (`cf_L2_1`, `ds_sh_06`); các cấu hình khác chưa có dòng nào, kiểm lại `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`. Xoá các dòng đó rồi chạy lại cấu hình tương ứng cùng tag (README bước 3).
+2. Kiểm ablation dùng chung `trace.debate` với B4 (lệnh ở README bước 3).
+3. Chấm cả 10 cấu hình ngoài giờ cao điểm DeepSeek (08–11 và 13–17 giờ thứ Hai–Sáu), theo README bước 4.
+4. Chạy `analysis` (README bước 5), rồi sao lưu `results/` và `.cache/` (bước 6).
 
-**Điểm dừng (cuối phiên 05/12):** mã và dữ liệu sẵn sàng cho tập khoá; **chỉ còn bước 9 (chạy tập khoá), vẫn bị chặn** vì Google chưa gỡ lỗi thanh toán Gemini `OR_BACR2_59` (tác giả đã mở ticket, chờ khoảng 48 giờ). **Hạn chót 09/12:** nếu vẫn lỗi thì dùng khoá của project Google Cloud của người thân/bạn đã bật thanh toán (mục 8). DeepSeek đã nạp (10,9 USD). Script kiểm tra trước khi chạy đã có (`legal_verify/preflight.py`). Khoá luận theo **cấu trúc 6 chương như DACNTT**; đã có nháp Chương 1–4 và khung Chương 5 (05/12), hình 4.1, 4.2 bằng draw.io theo phong cách sơ đồ DACNTT; danh mục tài liệu chung ở `docs/thesis/tai_lieu_tham_khao.md`. **Tác giả chưa duyệt file chương hay hình nào, và chưa quyết các điểm còn mở trong "Chờ tác giả quyết" ở đầu mục 8** (danh sách 05/12 và 17/11; điểm nào đã quyết thì có ghi [Đã quyết]); phiên mới hỏi lại trước khi làm việc phụ thuộc vào chúng. Nhật ký phiên 05/12 cho báo cáo tuần ở mục 12.
+**Không chấm khi chưa đủ 10 cấu hình.** Chi tiết ở mục 13.4.
+
+**Cập nhật 09/12:** Google gửi mail 07/12 báo ticket `OR_BACR2_59` đang được phân loại, hẹn cập nhật sau 48–72 giờ, chưa gỡ. Theo quyết định 05/12, **đã dùng phương án B**: bạn của tác giả tạo project Google Cloud riêng, bật thanh toán, nạp 150.000 đồng (mức tối thiểu) và tạo khoá mới. Tác giả đã điền khoá vào `.env`, biến `LLM_API_KEY`, và tập khoá đã chạy từ 14:28 ngày 09/12 (xem đoạn trên). Phiên 09/12 đã tra xong mọi tài liệu còn nghi ngờ của Chương 2 (khớp hết, thêm DOI) và viết nháp phần đầu khoá luận (`docs/thesis/phan_dau.md`); nhật ký ở mục 13. Tác giả để sau: duyệt Chương 1–5 và hình, Chương 6, dựng docx, báo cáo tuần.
+
+**Điểm dừng (cuối phiên 05/12; cũ, phần chặn thanh toán đã hết từ 09/12):** mã và dữ liệu sẵn sàng cho tập khoá; **chỉ còn bước 9 (chạy tập khoá), vẫn bị chặn** vì Google chưa gỡ lỗi thanh toán Gemini `OR_BACR2_59` (tác giả đã mở ticket, chờ khoảng 48 giờ). **Hạn chót 09/12:** nếu vẫn lỗi thì dùng khoá của project Google Cloud của người thân/bạn đã bật thanh toán (mục 8). DeepSeek đã nạp (10,9 USD). Script kiểm tra trước khi chạy đã có (`legal_verify/preflight.py`). Khoá luận theo **cấu trúc 6 chương như DACNTT**; đã có nháp Chương 1–4 và khung Chương 5 (05/12), hình 4.1, 4.2 bằng draw.io theo phong cách sơ đồ DACNTT; danh mục tài liệu chung ở `docs/thesis/tai_lieu_tham_khao.md`. **Tác giả chưa duyệt file chương hay hình nào, và chưa quyết các điểm còn mở trong "Chờ tác giả quyết" ở đầu mục 8** (danh sách 05/12 và 17/11; điểm nào đã quyết thì có ghi [Đã quyết]); phiên mới hỏi lại trước khi làm việc phụ thuộc vào chúng. Nhật ký phiên 05/12 cho báo cáo tuần ở mục 12.
 
 **Trạng thái ngắn:** bộ test **150 case đã duyệt và đóng băng** (28 dev / 122 khoá). Kế hoạch 2 xong Task 1–10, Task 11 bỏ. Kết quả dev cuối cùng: tag `dev-v3`, 28 case, 10 cấu hình, τ = 0 (mục 8 bước 4–5). Đã chốt τ = 0 và `MIN_QUOTE_CHARS` = 0. Mã đã qua review cuối trước tập khoá; phương pháp phân tích đã đăng ký trước (Kế hoạch 3). Báo cáo tuần 02/11–08/11 đã xong và tác giả đã duyệt. Báo cáo tuần 16/11–22/11 đã làm ở phiên 20/11 (mục 6, nhật ký mục 11), chưa rõ tác giả đã duyệt hay nộp. **Báo cáo tuần 09/11–15/11 và từ 23/11 trở đi chưa làm**; không có commit nào từ 18/11 đến trước phiên 05/12. **Việc của tác giả:** xem danh sách đầu mục 8.
 
@@ -176,7 +191,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 
 **Tồn đọng của tác giả (Claude không tự làm được):**
 - Push `main` (`git push origin main`).
-- **Thanh toán Gemini bị chặn (17/11):** bật thanh toán cho project báo lỗi `OR_BACR2_59`; thử nhiều lần nên Google gửi email "Google denied the signup attempt" và đang rà soát tài khoản; tác giả đã xác minh danh tính ở Google Payments, chờ khoảng 48 giờ (đến khoảng 19/11). **Không thử bật lại trong lúc chờ.** Làm theo email: quét mã độc, đổi mật khẩu Google. Nếu được: báo Claude tên biến khoá trong `.env` thuộc project trả phí (không dán giá trị). Nếu vẫn không được: thử thẻ tín dụng (không phải thẻ ghi nợ) hoặc ngân hàng khác, tạo billing account ở `console.cloud.google.com/billing`, mở ticket hỗ trợ; đường cuối là nhà cung cấp khác (cần tác giả quyết, xem dưới). Lỗi này nhiều người gặp, kể cả ở Việt Nam với thẻ ghi nợ Visa và MoMo (diễn đàn discuss.ai.google.dev).
+- **[Đã vượt 09/12 bằng phương án B: khoá của project do bạn tác giả bật thanh toán; ticket Google vẫn mở, không cần chờ nữa]** **Thanh toán Gemini bị chặn (17/11):** bật thanh toán cho project báo lỗi `OR_BACR2_59`; thử nhiều lần nên Google gửi email "Google denied the signup attempt" và đang rà soát tài khoản; tác giả đã xác minh danh tính ở Google Payments, chờ khoảng 48 giờ (đến khoảng 19/11). **Không thử bật lại trong lúc chờ.** Làm theo email: quét mã độc, đổi mật khẩu Google. Nếu được: báo Claude tên biến khoá trong `.env` thuộc project trả phí (không dán giá trị). Nếu vẫn không được: thử thẻ tín dụng (không phải thẻ ghi nợ) hoặc ngân hàng khác, tạo billing account ở `console.cloud.google.com/billing`, mở ticket hỗ trợ; đường cuối là nhà cung cấp khác (cần tác giả quyết, xem dưới). Lỗi này nhiều người gặp, kể cả ở Việt Nam với thẻ ghi nợ Visa và MoMo (diễn đàn discuss.ai.google.dev).
 - ~~Nạp DeepSeek~~ **đã nạp 05/12**, số dư 10,9 USD (preflight đọc qua API). Đủ cho ước tính 7,1 USD ở đơn giá 0,0039 USD/lượt; ở cận trên 0,0061 USD/lượt thì cần 11,2 USD.
 - Thu hồi API key Gemini cũ trên AI Studio nếu chưa làm.
 - Chốt ô tuần 14 trong Excel kế hoạch (đang 50% tạm tính, hạn 11/11 đã qua).
@@ -222,7 +237,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
    (Cũ, bỏ) ~~Sau đó mới xoá workspace `.superpowers/sdd/2026-11-05-...`~~: **không xoá**, sổ giữ P1–P20 cho khoá luận (mục 5).
 8. **Đã xong 17/11 (nhánh `plan3-analysis`):** Kế hoạch 3 `docs/plans/2026-11-17-plan3-analysis.md` (tác giả duyệt, là bản đăng ký trước), cài ở `legal_verify/analysis/`, lệnh `$PY -m legal_verify.analysis --split <split> --tag <tag>` ghi `results/<tag>/analysis/` (analysis.md, analysis.json, 4 PNG). Chạy thử `dev-v3`: H1 ủng hộ (b2 8/0 cụm, p Holm 0,031), H2, H3, H4 chưa đủ bằng chứng (H4.cov không đạt: b4 từ chối nhầm 3/21). Mô tả cũ của bước:
    **Viết Kế hoạch 3: phân tích kết quả, trước khi chạy tập khoá.** Chưa có mã nào cho phần này (không có kiểm định, biểu đồ; Kế hoạch 2 xếp ngoài phạm vi). Chốt trước khi thấy kết quả tập khoá để tránh chọn phép thử theo kết quả, rồi cài và chạy thử trên `dev-v3`. Gồm: ánh xạ chỉ số sang H1–H4 (`docs/background/Đề cương KLTN.md`, phần câu hỏi nghiên cứu và giả thuyết; spec §7); kiểm định cặp giữa cấu hình và khoảng tin cậy (spec §12 để builder chọn; gợi ý McNemar, bootstrap); nhóm xung đột **gộp theo cặp** và tách hai loại đối đầu trực tiếp / dẫn chiếu (mục 4.1); đọc tay các case ở mục 4.3 trước khi tính lỗi; đường cong độ phủ – độ chính xác; bảng ablation; biểu đồ cho Chương 4. Mục này chưa có trong báo cáo tuần và Excel, thêm vào ở lần cập nhật sau.
-9. **Chạy tập khoá một lần (lịch cũ tuần 17, 26/11–02/12; đã trễ, chờ khoá trả phí, hạn chọn phương án B 09/12):** bước 4–8 đã xong; **còn chờ bật thanh toán Gemini** (DeepSeek đã nạp 05/12; Tồn đọng ở trên). **Làm đúng README mục "Chạy tập khoá"** (tag gợi ý `locked-v1`, chạy tuần tự, kiểm `trace.debate`, xoá `invalid_json`, chấm đủ 10 cấu hình, rồi `legal_verify.analysis --split locked`). **Script kiểm tra trước khi chạy đã có (05/12):** `legal_verify/preflight.py`, chạy là bước 0 của README. Lần chạy 05/12: freeze đạt (122 case), `.env` đạt, Gemini gọi được (khoá hiện tại chưa phải project trả phí), giám khảo đúng `bc19ba97…`, DeepSeek 10,9 USD. Gemini tối đa 8.479 lượt logic (là cận trên, lượt thật ít hơn nhờ cache); ở `LLM_MIN_INTERVAL` 4,2 giây là ≥ 9,9 giờ nếu mọi lượt đều thật. Khoá trả phí cho phép giảm giãn cách, nhưng nhớ đổi biến này trước khi chạy. 10 cấu hình × 122 case, `--split locked --allow-locked --tau 0`; `LLM_API_KEY` phải là khoá của project trả phí, không dùng `run_rotate.sh`; ước tính Gemini khoảng 2.700 lượt, khoảng 7,5 giờ ở tốc độ hiện tại. Chấm ngoài giờ cao điểm, khoảng 13 giờ, chạy nối tiếp được khi dừng. Xong thì sao lưu (mục 5).
+9. **Chạy tập khoá một lần (lịch cũ tuần 17, 26/11–02/12; đang chạy, `locked-v1`):** đã có khoá trả phí. Đến 10/12 02:52 xong 7/10 cấu hình; cách chạy tiếp và việc sau chạy ở đoạn TRẠNG THÁI TẬP KHOÁ đầu file, nhật ký ở mục 13.4. Phần dưới là mô tả lúc chuẩn bị, giữ làm vết. **Làm đúng README mục "Chạy tập khoá"** (tag gợi ý `locked-v1`, chạy tuần tự, kiểm `trace.debate`, xoá `invalid_json`, chấm đủ 10 cấu hình, rồi `legal_verify.analysis --split locked`). **Script kiểm tra trước khi chạy đã có (05/12):** `legal_verify/preflight.py`, chạy là bước 0 của README. Lần chạy 05/12: freeze đạt (122 case), `.env` đạt, Gemini gọi được (khoá hiện tại chưa phải project trả phí), giám khảo đúng `bc19ba97…`, DeepSeek 10,9 USD. Gemini tối đa 8.479 lượt logic (là cận trên, lượt thật ít hơn nhờ cache); ở `LLM_MIN_INTERVAL` 4,2 giây là ≥ 9,9 giờ nếu mọi lượt đều thật. Khoá trả phí cho phép giảm giãn cách, nhưng nhớ đổi biến này trước khi chạy. 10 cấu hình × 122 case, `--split locked --allow-locked --tau 0`; `LLM_API_KEY` phải là khoá của project trả phí, không dùng `run_rotate.sh`; ước tính Gemini khoảng 2.700 lượt, khoảng 7,5 giờ ở tốc độ hiện tại. Chấm ngoài giờ cao điểm, khoảng 13 giờ, chạy nối tiếp được khi dừng. Xong thì sao lưu (mục 5).
 10. **Viết khoá luận (spec §10):** **Cập nhật 05/12: tác giả chọn cấu trúc 6 chương như báo cáo DACNTT** (Tổng quan đề tài / Tổng quan tài liệu / Cơ sở lý thuyết / Phân tích và thiết kế khung / Thực nghiệm và đánh giá / Kết luận; quy định trường cho phép số chương linh hoạt). Ánh xạ: mục 2.4–2.6 và 2.10 của `chuong2.md` sang Chương 2, mục 2.1–2.3 và 2.7–2.9 sang Chương 3, thêm phần thống kê; chưa tách vì tác giả đang duyệt `chuong2.md`. **Nháp Chương 4 xong 05/12 (`docs/thesis/chuong4.md`)**, chờ duyệt; hai hình 4.1, 4.2 chưa vẽ; các tham chiếu `mục 2.x`, `3.x` sẽ điền khi tách chương. **DACNTT đã nộp Turnitin 27/11** (có thể còn trong kho): không chép câu chữ; trước khi giao mỗi chương chạy `docs/thesis/check_overlap.py` với văn bản PDF DACNTT (Chương 4: 0%, `chuong2.md`: 3,4%, toàn bộ ở danh mục tài liệu). Nội dung cũ của bước: **Chương 2 có nháp 17/11 ở `docs/thesis/chuong2.md`** (chờ tác giả duyệt; `chuong2_draft.md` là bản 05/11, giữ làm vết). Quy định của trường ở `docs/HƯỚNG DẪN BÁO CÁO/2. Quy định và hướng dẫn/` (Times New Roman 13, nội dung 30–80 trang, tiểu mục tối đa 3 cấp, mỗi nhóm ít nhất 2 tiểu mục, trích dẫn APA, danh mục chia A văn bản quy phạm pháp luật / B tài liệu); template chương ở `docs/HƯỚNG DẪN BÁO CÁO/3. Template báo cáo/` (Chương 1 Mở đầu và tổng quan, 2 Cơ sở lý thuyết, 3 Mô hình đề xuất, 4 Thực nghiệm, 5 Kết luận). Kế tiếp: dàn ý Chương 1 và 3; Chương 1–3 từ 31/12, Chương 4–5 trước 13/01. Chưa dựng file docx khoá luận (bìa theo `mau+bia+khoa+luan+tot+nghiep` trong thư mục template; báo cáo giữa kỳ dùng `Mid_Term/Bao_cao_giua_ky_KLTN.docx`) và chưa có danh mục tài liệu hoàn chỉnh (nguồn: cuối `chuong2.md`, mục 7). Phải khai các điểm ở mục 7, ghi công DACNTT (mục 1), Turnitin, đóng gói `source_code` + `readme.txt`.
 11. **Rủi ro cuối kỳ:** Thầy khó gặp mà phải ký xác nhận trong 18–22/01/2027. Gửi bản thảo sớm, hẹn lịch ký từ đầu tháng 1.
 
@@ -230,13 +245,14 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 
 Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt sau.
 
-- **Chạy tiếp tập khoá `locked-v1` (đã dừng ở B2 45/122, xem đầu file):** gợi ý: "Tiếp tục KLTN, đọc HANDOFF, chạy tiếp tập khoá theo đoạn TRẠNG THÁI TẬP KHOÁ".
-- **Chạy tập khoá từ đầu (khi đã có khoá trả phí và nạp DeepSeek):**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Đã điền khoá Gemini trả phí (project của bạn) vào `LLM_API_KEY` trong `.env`, DeepSeek đã nạp. Làm mục 8 bước 9 theo README "Chạy tập khoá", bắt đầu bằng preflight. Không push.
+- **Chạy tiếp tập khoá `locked-v1` (đã dừng ở `b4_no_verify` 13/122, 7/10 cấu hình xong):**
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`, chạy tiếp tập khoá theo đoạn TRẠNG THÁI TẬP KHOÁ đầu file (preflight, kiểm cây mã, chạy nền `results/run_locked_v1.sh`). Không sửa `legal_verify` và không commit trong lúc chạy. Chạy xong thì báo tôi trước khi chấm DeepSeek. Không push.
+- **Sau khi đủ 10 cấu hình (dọn, chấm, phân tích):**
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Tập khoá `locked-v1` đã đủ 10 cấu hình. Làm phần "Sau khi đủ 10 cấu hình" ở đầu file (xoá `invalid_json` và chạy lại, kiểm `trace.debate`, chấm ngoài giờ cao điểm DeepSeek, `analysis`, sao lưu). Không push.
 - **Trong lúc chờ khoá:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Hỏi tôi các điểm "Chờ tác giả quyết" ở mục 8 (danh sách 05/12 và 17/11), rồi làm <sửa Chương 1–5 theo góp ý: ... | phần đầu khoá luận | dựng docx theo template Khoa>. Trước khi giao chương chạy `docs/thesis/check_overlap.py`; hình vẽ bằng draw.io. Không push.
 - **Báo cáo tuần sau:**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Làm báo cáo tuần 30/11–06/12 (docx, pdf, pptx) trong `vn-legal-verify/docs/managements/Week 30.11-06.12/`, theo cách làm ở HANDOFF mục 6 (chép `_build/` của `Week 16.11-22.11/`), nội dung lấy từ nhật ký mục 12, số liệu kiểm lại bằng git log và file trong `docs/thesis/`. (Tuần 09/11–15/11 và 23/11–29/11 không có phiên làm việc.)
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Làm báo cáo tuần 30/11–06/12 (docx, pdf, pptx) trong `vn-legal-verify/docs/managements/Week 30.11-06.12/`, theo cách làm ở HANDOFF mục 6 (chép `_build/` của `Week 16.11-22.11/`), nội dung lấy từ nhật ký mục 12, số liệu kiểm lại bằng git log và file trong `docs/thesis/`. (Tuần 09/11–15/11 và 23/11–29/11 không có phiên làm việc.) Tuần 07/12–13/12 lấy từ nhật ký mục 13.
 - **Ghi phản hồi của GVHD:**
   > Thầy trả lời: <...>. Cập nhật HANDOFF, spec và file Excel kế hoạch cho phù hợp.
 
@@ -389,9 +405,9 @@ Trước khi tốn quota, chạy một lượt review toàn nhánh (Opus) có d�
 
 - Trễ: chạy tập khoá (tuần 17) chưa làm được do phụ thuộc bên ngoài. Sớm: Chương 1–4 và khung Chương 5 đã có nháp, trong khi lịch đặt việc viết từ 31/12. Việc còn lại theo thứ tự: chạy tập khoá; điền Chương 5; Chương 6; phần đầu (lời cảm ơn, tóm tắt, abstract, danh mục); dựng file docx theo template.
 
-## 13. Nhật ký phiên 09/12/2026 (tuần đề tài 18: 03/12–09/12; tuần lịch 07/12–13/12)
+## 13. Nhật ký phiên 09/12 – 10/12/2026 (tuần đề tài 18: 03/12–09/12, phần sau nửa đêm thuộc tuần đề tài 19; tuần lịch 07/12–13/12)
 
-**Chưa đưa vào báo cáo tuần nào.**
+**Chưa đưa vào báo cáo tuần nào.** Phiên kéo dài từ chiều 09/12 đến 02:52 ngày 10/12, có nghỉ từ 19:40 đến 20:45 khi tác giả về nhà. Commit của phiên: `6487420`, `77bd5c4` và commit HANDOFF cuối phiên.
 
 ### 13.1 Thanh toán Gemini
 
@@ -411,7 +427,37 @@ Trước khi tốn quota, chạy một lượt review toàn nhánh (Opus) có d�
 - Đối chiếu số liệu Chương 2 với bản gốc trên arXiv: kết quả Self-RAG (Bảng 2 của bài), CRAG (Bảng 1), Bảng 2.2 (CRITIC, Bảng 1), Bảng 2.3 (Du và cộng sự, Bảng 1 và 2), các số của Nguyen và cộng sự (2026). Tất cả khớp. Sửa một chỗ: chênh lệch của CRAG là điểm phần trăm, không phải phần trăm tương đối.
 - Viết nháp phần đầu khoá luận (`docs/thesis/phan_dau.md`) theo thứ tự của Hướng dẫn trình bày: lời cảm ơn, lời cam đoan (Mẫu 4-1, 4-2), tóm tắt, abstract, danh mục hình, bảng, ký hiệu và chữ viết tắt. Kiểm trùng với báo cáo DACNTT: phần tự viết 2,6% (tên đề tài, dòng ký tên, định nghĩa viết tắt); phần cam đoan trùng khoảng 60% vì cả hai dùng chung mẫu bắt buộc của trường.
 
-### 13.4 Chạy tập khoá `locked-v1` (14:28–19:40, chưa xong)
+### 13.4 Chạy tập khoá `locked-v1` (09/12 14:28 – 10/12 02:52, xong 7/10 cấu hình)
+
+**Tóm tắt (đọc trước; các gạch đầu dòng bên dưới là ghi chép lúc dừng 19:40, giữ làm vết):**
+
+| Cấu hình | Thời gian chạy | Số câu | `git_sha` trong vết | Lượt LLM (trường `llm_requests`, gồm cả lượt trúng cache) |
+|---|---|---|---|---|
+| B0 | 09/12 14:29–14:37 | 122/122 | `6487420` | 124 |
+| B1 | 14:37–15:32 | 122/122 | `6487420` | 122 |
+| B1+ | 15:32–17:15 | 122/122 | `6487420` | 359 |
+| B2 | 17:15–19:28 (45 câu, dừng vì 503); 20:48–23:06 (77 câu) | 122/122 | 45 `6487420`, 77 `77bd5c4` | 1.223 |
+| B3 | 23:06–23:53 | 122/122 | `77bd5c4` | 312 |
+| B4 | 23:53 – 10/12 01:51 | 122/122 | `77bd5c4` | 1.584 |
+| `b4_no_debate` | 01:51–02:42 | 122/122 | `77bd5c4` | 450 |
+| `b4_no_verify` | 02:42–02:52 (tác giả dừng) | 13/122 | `77bd5c4` | 146 |
+| `b4_no_hierarchy`, `b4_no_gate` | chưa chạy | 0 | | |
+
+- **Tổng:** khoảng 11 giờ chạy thực (14:29–19:28 và 20:48–02:52), 867/1.220 câu, 4.320 lượt LLM theo `llm_requests`. Số lượt thật thấp hơn, nhưng chưa đếm riêng được vì `llm_requests` gồm cả lượt trúng cache.
+- **Tốc độ:**
+  - B4 (khoảng 2 giờ) nhanh hơn B2 (khoảng 4,5 giờ) dù nhiều lượt hơn. Lý do: phần tranh luận của B4 trúng cache của B2, nên `trace.debate` của B4 trùng B2 ở 118/122 case.
+  - `b4_no_debate` dùng lại cache bản nháp và tự kiểm, nên chỉ mất khoảng 50 phút.
+  - Ước tính ban đầu "tổng còn khoảng 10 giờ trở lên" lúc 19:40 là quá cao: phần còn lại sau đó chạy hết khoảng 6 giờ cho B2 (phần còn lại), B3, B4 và `b4_no_debate`.
+- **Lỗi 503 hết sau giờ nghỉ:** script có vòng chờ được chạy lại lúc 20:45. Từ đó đến 02:52 không có lỗi API nào, vòng chờ chưa phải dùng lần nào.
+- **Kiểm toàn vẹn lúc dừng (02:52):**
+  - Mọi `answers.jsonl` đọc được, không có dòng hỏng hay `case_id` trùng.
+  - Chỉ có 2 dòng `invalid_json` của B0 (đã biết từ trước).
+  - 13 dòng `b4_no_verify` có `trace.debate` trùng B4 (lệch 0).
+  - `git diff 6487420 HEAD -- legal_verify data` rỗng: các commit trong phiên chỉ sửa tài liệu, nên `git_sha` lẫn trong B2 và `b4_no_verify` không ảnh hưởng kết quả.
+- **Dừng:** 02:52, tác giả yêu cầu. Dừng tác vụ nền thì tiến trình Python cũng dừng theo (đã kiểm `ps`).
+- **Chưa tốn tiền DeepSeek**, vì chưa chấm.
+
+**Ghi chép lúc dừng 19:40 (vết):**
 
 - **Khoá Gemini:** bạn của tác giả tạo project riêng, bật thanh toán, nạp 150.000 đồng; tác giả điền khoá vào `LLM_API_KEY` (khoá free tier cũ chuyển sang `LLM_API_KEY_OLD`, hai khoá dự phòng `LLM_API_KEY1/2` giữ nguyên). Preflight đạt 6/6 (HEAD `6487420`, freeze 122 case, giám khảo `bc19ba97…`, DeepSeek 10,9 USD). Thử 25 lượt gọi song song: cả 25 trả 200, nhất quán với khoá trả phí (preflight không kiểm được tier).
 - **`LLM_MIN_INTERVAL`** trong `.env` hạ từ 4,2 xuống 0,5 giây vì đã là khoá trả phí (ghi lại vì README mục 9 nhắc phải nhớ đổi).
@@ -421,5 +467,29 @@ Trước khi tốn quota, chạy một lượt review toàn nhánh (Opus) có d�
 - **Toàn vẹn dữ liệu:** kiểm 19:40: các `answers.jsonl` của b0, b1, b1plus, b2 không có dòng JSON hỏng hay `case_id` trùng (b0 122, b1 122, b1plus 122, b2 45). Cây mã `legal_verify` sạch, `git_sha` trong vết là `6487420`. **Không sửa mã `legal_verify` trước khi chạy xong**, nếu không `git_sha` của các cấu hình trong cùng tag sẽ khác nhau.
 - **Việc dọn sau chạy:** B0 có 2 dòng `invalid_json` (`cf_L2_1`, `ds_sh_06`); B1, B1+, B2 chưa có dòng nào.
 - **Lưu ý khi dừng tiến trình:** `pkill -f` khớp luôn shell của lệnh nên có thể báo mã 144 mà tiến trình Python vẫn sống; dừng theo PID (`ps -eo pid,args | grep legal_verify.run`, rồi `kill <PID>`).
-- **Chưa làm:** chưa chấm DeepSeek (chưa tốn tiền DeepSeek), chưa commit gì thêm sau `6487420`; `results/` và `.env` không vào git.
+- **Chưa làm (lúc 19:40):** chưa chấm DeepSeek (chưa tốn tiền DeepSeek), chưa commit gì thêm sau `6487420`; `results/` và `.env` không vào git.
+
+### 13.5 Khó khăn
+
+- Gemini trả lỗi `503 UNAVAILABLE` (quá tải phía Google) từ 19:28 ngày 09/12, làm B2 dừng hai lần. Lỗi tự hết sau khoảng 1 giờ. Đã thêm cơ chế tự chờ và chạy lại vào script chạy, nên lần sau gặp lỗi tạm thời thì không cần người theo dõi.
+- Commit tài liệu giữa chừng làm `git_sha` trong vết khác nhau trong cùng một cấu hình. Mã không đổi, nên không ảnh hưởng kết quả, nhưng phải giải thích khi `score` in cảnh báo. Bài học: chỉ commit sau khi chạy xong một cấu hình hoặc sau khi chạy xong cả tập.
+- Tập khoá chạy chậm hơn lịch (tuần 17: 26/11–02/12) khoảng 1–2 tuần, vì thanh toán Gemini bị chặn từ 17/11 đến 09/12.
+
+### 13.6 So với kế hoạch
+
+- **Đã xong:**
+  - Vượt được chặn thanh toán Gemini.
+  - Chạy được 7/10 cấu hình của tập khoá, gồm toàn bộ các cấu hình chính B0–B4 và một ablation.
+  - Tra xong tài liệu Chương 2.
+  - Có nháp phần đầu khoá luận.
+- **Còn lại theo thứ tự:**
+  1. Ba ablation (khoảng 1,5–3 giờ).
+  2. Dọn `invalid_json`.
+  3. Chấm DeepSeek ngoài giờ cao điểm (khoảng 13 giờ, chạy nối tiếp được).
+  4. `analysis`.
+  5. Điền Chương 5 và các chỗ `[TODO-khoá]` trong `phan_dau.md`, `chuong5.md`.
+  6. Viết Chương 6.
+  7. Dựng docx.
+  8. Làm báo cáo tuần.
+- Vẫn kịp hạn nộp 23/01/2027 nếu chấm xong trong tuần 10/12–16/12.
 
