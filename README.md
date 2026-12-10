@@ -49,7 +49,7 @@ $PY -m legal_verify.analysis --split dev --tag <tag>    # bảng, kiểm định
    ```
    Mã thoát 3 (hết quota, lỗi API): chạy lại đúng lệnh in ra, câu đã xong được bỏ qua.
 3. Trước khi chấm, kiểm:
-   - câu hỏng JSON: `grep -c '"error": "invalid_json"' results/locked-v1/*/answers.jsonl`; có thì xoá các dòng đó và chạy lại cùng tag (phần còn lại phát lại từ cache);
+   - câu hỏng JSON: `grep -c '"error": "invalid_json"' results/locked-v1/*/answers.jsonl`; có thì xoá các dòng đó và chạy lại cùng tag (phần còn lại phát lại từ cache). Chỉ chạy lại một lần: nếu vẫn lỗi thì thường là Gemini trả nội dung rỗng do bộ lọc (`finish_reason` dạng `content_filter: RECITATION`), lặp lại ở temperature 0; giữ dòng đó (bộ chấm tính là đã trả lời, nhãn OTHER) và khai nguyên nhân, không sửa prompt của riêng cấu hình đó. `locked-v1`: B0 bị 2/122 câu;
    - các ablation dùng chung tranh luận với B4 ở mọi case (in `0` là đúng):
      ```bash
      $PY -c "import json;L=lambda c:{(r:=json.loads(l))['case_id']:r['trace'].get('debate') for l in open(f'results/locked-v1/{c}/answers.jsonl')};b=L('b4');print(sum(L(c).get(i)!=d for c in ('b4_no_verify','b4_no_hierarchy','b4_no_gate') for i,d in b.items()))"
