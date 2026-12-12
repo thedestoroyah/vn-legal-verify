@@ -1,17 +1,38 @@
-# HANDOFF — KLTN (cập nhật 11/12/2026, 03:20)
+# HANDOFF — KLTN (cập nhật 13/12/2026, 03:00)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
-**TRẠNG THÁI TẬP KHOÁ (11/12 03:20): ĐÃ CHẠY XONG 10/10 cấu hình, 1.220/1.220 câu (tag `locked-v1`), CHƯA CHẤM.** Không còn tiến trình nào chạy. Việc tiếp theo là chấm (tác giả muốn "từ từ", chưa định ngày).
+**TRẠNG THÁI CHẤM (13/12 03:00): ĐÃ CHẤM XONG 10/10 cấu hình `locked-v1`, `judge_failures` = 0 ở cả 10, giám khảo `deepseek-flash@bc19ba97…` ở mọi dòng. CHƯA chạy `legal_verify.analysis`, chờ tác giả quyết cách xử lý dòng chấm trùng dưới đây.**
+- **Chạy:** 12/12 22:25 – 13/12 02:40 (thứ Bảy đêm, ngoài giờ cao điểm), lệnh ở bước 2 dưới, log `results/locked-v1/score-20261212.log`. Số dư DeepSeek 12,9 USD (tác giả nạp thêm) → 7,4 USD, tức tốn 5,5 USD.
+- **Sự cố: hai tiến trình `score` chạy song song.** Một phiên Claude khác (bắt đầu 22:26, cùng thư mục) chạy đúng lệnh đó cùng lúc; hai tiến trình ghi nối tiếp xen kẽ vào cùng `scores.jsonl` (lượt gọi logic 528 + 540). Kết quả: 1.058/1.220 case có 2 dòng chấm (`b4_no_debate` không trùng; `b4_no_verify` 36 case trùng), 669 cặp giống hệt (thường do trúng cache), phần còn lại khác nhau do giám khảo không tất định giữa hai lượt gọi thật. `summary.json` và `summary.md` lấy **dòng mới nhất** mỗi case (quy tắc có sẵn của `current_rows`). Đo độ lệch nếu lấy dòng đầu thay dòng cuối: B0, B1, B1+ lệch Selective Acc và Reasoning Acc khoảng 0,01 (≈ 1 câu); F_claim lệch ≤ 0,013; B2, B3, B4 và ablation không đổi Coverage, FAR, FRR, Selective Acc, Reasoning Acc. **Chờ tác giả quyết:** (a) giữ dòng mới nhất như hiện tại và khai trong Chương 5 (Claude đề nghị; các cặp khác nhau còn cho số liệu độ ổn định của giám khảo khi chấm lại), (b) lọc giữ dòng đầu mỗi case rồi chạy lại `score` (không tốn lượt gọi) để có quy tắc tất định, hoặc (c) xoá `scores.jsonl` và chấm lại từ đầu (khoảng 5 USD, số dư 7,4 USD đủ). Quyết xong mới chạy bước 4 (analysis).
+- **Sao lưu sau chấm:** `~/backups/locked-v1-scored-20261213/` (`results/` và `.cache/`, `diff -rq` khớp), giữ nguyên trạng thái có dòng trùng. Bản trước khi chấm vẫn ở `~/backups/locked-v1-20261211/`.
+- **Bài học:** không chạy `score` (hay `run`) từ hai phiên cùng lúc; `score` không khoá file. Trước khi chạy nền, kiểm `pgrep -af legal_verify`.
+
+**Bảng `results/locked-v1/summary.md` (dòng mới nhất mỗi case, chưa qua phân tích đăng ký trước):**
+
+| Config | Coverage | FAR | FRR | Selective Acc | Reasoning Acc | F_claim | E1–E5 |
+|---|---|---|---|---|---|---|---|
+| b0 | 0,951 | 0,879 | 0,022 | 0,276 | 0,360 | 0,609 | 22/16/10/11/29 |
+| b1 | 0,836 | 0,667 | 0,101 | 0,559 | 0,640 | 0,894 | 8/6/8/6/22 |
+| b1plus | 0,820 | 0,636 | 0,112 | 0,600 | 0,674 | 0,919 | 4/4/8/4/21 |
+| b2 | 0,861 | 0,545 | 0,022 | 0,752 | 0,888 | 0,918 | 10/4/5/2/18 |
+| b3 | 0,803 | 0,636 | 0,135 | 0,592 | 0,652 | 0,938 | 2/2/10/4/21 |
+| **b4** | 0,721 | **0,273** | 0,112 | **0,841** | 0,831 | 0,944 | 1/3/4/1/9 |
+| b4_no_debate | 0,795 | 0,636 | 0,146 | 0,598 | 0,652 | 0,939 | 2/2/10/3/21 |
+| b4_no_verify | 0,656 | 0,273 | 0,202 | 0,838 | 0,753 | 0,925 | 8/3/3/0/9 |
+| b4_no_hierarchy | 0,721 | 0,273 | 0,112 | 0,852 | 0,843 | 0,950 | 1/2/4/0/9 |
+| b4_no_gate | 0,844 | 0,515 | 0,034 | 0,767 | 0,888 | 0,941 | 1/2/5/2/17 |
+
+**TRẠNG THÁI TẬP KHOÁ (11/12 03:20, cũ): ĐÃ CHẠY XONG 10/10 cấu hình, 1.220/1.220 câu (tag `locked-v1`).** Không còn tiến trình nào chạy.
 - **Mốc:** bắt đầu 09/12 14:28, xong 11/12 02:59. Hai lần Gemini báo `503 UNAVAILABLE` (quá tải phía Google): 09/12 19:28 khoảng 1 giờ; 10/12 15:42 đến khoảng 00:50 ngày 11/12 (khoá trả phí vẫn 503 lúc 00:38; khoá free tier cũ `LLM_API_KEY_OLD` gọi được lúc 00:41, nhưng không dùng; khoá trả phí gọi lại được lúc 00:49). Mọi câu đều chạy bằng khoá trả phí; `.env` không đổi. Nhật ký chi tiết ở mục 13.4 và 14 (không ghi nhật ký riêng cho phiên 10/12 tối – 11/12 vì báo cáo tuần đã làm).
 - **Sao lưu:** `results/` và `.cache/` ở `~/backups/locked-v1-20261211/` (chép lúc 03:00 ngày 11/12, `diff -rq` khớp từng file), tức **trước** khi xoá và chạy lại hai dòng B0 dưới đây. Sau khi chấm thì sao lưu lại lần nữa (README bước 6).
 - **B0 `cf_L2_1`, `ds_sh_06` (`error=invalid_json`) [Đã quyết 11/12: giữ như hiện tại]:** không phải JSON hỏng. Gọi thẳng API: Gemini trả nội dung rỗng, `finish_reason = content_filter: RECITATION`, 0 token đầu ra (bộ lọc chép nguyên văn chặn khi B0, không có văn bản tham chiếu, đọc lại điều luật từ trí nhớ). Lặp lại ở temperature 0; B1, B2, B4 không bị ở chính hai case đó. Đã xoá hai dòng và chạy lại B0 cùng tag theo README bước 3 (4 lượt thật), vẫn bị chặn; `chat()` không cache phản hồi rỗng nên chạy lại lần nữa cũng chỉ gọi API và bị chặn lại. Không sửa prompt hay tham số của riêng B0 (chỉnh theo kết quả). Bộ chấm tính hai dòng là đã trả lời, nhãn lỗi OTHER. **Chương 5 phải mô tả đúng nguyên nhân** ("bộ lọc RECITATION của Gemini chặn 2/122 câu của B0"), không gọi là JSON hỏng. Các cấu hình khác không có dòng lỗi nào.
 - **Kiểm toàn vẹn (11/12 03:05):** 10 file đọc được, không dòng hỏng, không `case_id` trùng; `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate` có `trace.debate` trùng B4 ở mọi case (lệch 0; `b4_no_debate` không có tranh luận nên không so).
 - **`git_sha` lẫn là lành tính** (`git diff 6487420 HEAD -- legal_verify data` rỗng; các commit giữa chừng chỉ sửa tài liệu). Phân bố cuối: B0 120 `6487420` + 2 `1480f0e` (hai dòng chạy lại); B1, B1+ `6487420`; B2 45 `6487420` + 77 `77bd5c4`; B3, B4, `b4_no_debate` `77bd5c4`; `b4_no_verify` 13 `77bd5c4` + 109 `63e1e74`; `b4_no_hierarchy` 65 `63e1e74` + 57 `1480f0e`; `b4_no_gate` `1480f0e`. `score` sẽ in cảnh báo "lẫn nhiều git_sha" cho B0, B2, `b4_no_verify`, `b4_no_hierarchy`: bình thường, khai trong khoá luận là chỉ khác commit tài liệu.
 
-**Chấm (chưa làm; từ `vn-legal-verify/`, `$PY` ở mục 5):**
+**Chấm (bước 1–3 và 5 đã xong 13/12; bước 4 chờ quyết định về dòng trùng ở trên; từ `vn-legal-verify/`, `$PY` ở mục 5):**
 1. `PYTHONPATH=. $PY -m legal_verify.preflight`: các mục giám khảo (phiên bản `bc19ba97…`) và số dư DeepSeek phải đạt. Mục Gemini không liên quan đến chấm (lỗi 503 lúc đó không chặn việc chấm).
-2. **Chỉ chạy ngoài giờ cao điểm DeepSeek** (giá gấp đôi 08–11 và 13–17 giờ Việt Nam, thứ Hai–Sáu): tối, đêm hoặc cuối tuần. Chạy nền: `PYTHONPATH=. $PY -m legal_verify.score --split locked --tag locked-v1 --configs b0,b1,b1plus,b2,b3,b4,b4_no_debate,b4_no_verify,b4_no_hierarchy,b4_no_gate` (README bước 4; mặc định `--configs` chỉ là B0–B1+). Tối đa 1.830 lượt, ước tính 7,1–11,2 USD, khoảng 13 giờ; dừng giữa chừng thì chạy lại, câu đã chấm được giữ, câu `judge_error` được chấm lại. Số dư 10,9 USD: nếu đơn giá ở cận trên thì có thể thiếu khoảng 0,3 USD, theo dõi và nạp thêm nếu `score` dừng vì hết tiền.
+2. **Chỉ chạy ngoài giờ cao điểm DeepSeek** (giá gấp đôi 08–11 và 13–17 giờ Việt Nam, thứ Hai–Sáu): tối, đêm hoặc cuối tuần. Chạy nền: `PYTHONPATH=. $PY -m legal_verify.score --split locked --tag locked-v1 --configs b0,b1,b1plus,b2,b3,b4,b4_no_debate,b4_no_verify,b4_no_hierarchy,b4_no_gate` (README bước 4; mặc định `--configs` chỉ là B0–B1+). Tối đa 1.830 lượt, ước tính 7,1–11,2 USD, khoảng 13 giờ; dừng giữa chừng thì chạy lại, câu đã chấm được giữ, câu `judge_error` được chấm lại. Số dư 10,9 USD: nếu đơn giá ở cận trên thì có thể thiếu khoảng 0,3 USD, theo dõi và nạp thêm nếu `score` dừng vì hết tiền. **12/12: tác giả nạp thêm, số dư 12,9 USD; bắt đầu chấm 22:15 thứ Bảy 12/12, log ở `results/locked-v1/score-20261212.log`.**
 3. Kiểm `judge_failures` = 0 và `judge_model` đúng `bc19ba97…` trong `results/locked-v1/<cấu hình>/summary.json` của cả 10 cấu hình (bảng tổng ở `results/locked-v1/summary.md`); `score` in cảnh báo nếu một cấu hình lẫn phiên bản giám khảo.
 4. `PYTHONPATH=. $PY -m legal_verify.analysis --split locked --tag locked-v1` (README bước 5): phân tích đăng ký trước (Kế hoạch 3), ghi `results/locked-v1/analysis/`.
 5. Sao lưu lại `results/` và `.cache/` ra ngoài repo.
@@ -179,6 +200,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
   - **Kết quả sơ bộ:** bảng từ chối đúng, từ chối nhầm, FAR và FRR của 8 cấu hình. Tính bằng `scoring.metrics.abstention_outcome` trên `answers.jsonl`, không cần giám khảo.
   - **[Đã quyết 11/12] Không sửa số liệu của báo cáo này:** tập khoá chạy xong 10/10 lúc 02:59 ngày 11/12, sau khi báo cáo đã làm; tác giả sẽ nói trực tiếp với Thầy trong buổi họp 11/12 là đã chạy xong. Nếu sau này cần sửa: số liệu ở `week_content.py` và phần viết cứng trong `make_week_pptx.js` (slide 2, 3, 4, 5, 10), rồi build lại cả ba file. Báo cáo tuần sau nên ghi đủ 10/10 và bảng từ chối của 10 cấu hình.
   - **Môi trường build:** máy không có `npm`, nên cài `pptxgenjs` bằng `bun add pptxgenjs@3.12.0` trong scratchpad. `render.sh` chạy được, nhúng đủ Times New Roman, không cần sửa `AllFonts.js`.
+- **Slide tổng hợp cho buổi họp 11/12** (`Week 05.12-10.12/Slide báo cáo tổng hợp tiến độ KLTN - 11.12.2026.pptx`, 15 slide, có lời nói trong speaker notes): tác giả cho biết buổi họp 11/12 gần như là báo cáo tổng hợp từ đầu đề tài, vì chưa có buổi báo cáo nào trước đó. Nội dung: bài toán và H1–H4, 6 cấu hình và B4, bộ dữ liệu, bộ chấm, hành trình, kết quả dev-v3 và ablation, **tập kiểm thử cuối đã chạy xong 10/10** và kết quả sơ bộ về từ chối của đủ 10 cấu hình (tính bằng `abstention_outcome`, chưa chấm giám khảo), khoá luận, tiến độ so với Khoa, việc còn lại, rủi ro. Script `_build/make_tong_hop_pptx.js` (dùng chung phần đầu với `make_week_pptx.js`; chạy: `NODE_PATH=<node_modules> node make_tong_hop_pptx.js <out.pptx>`). Hình 4.2 lấy từ `docs/thesis/figures/`. Sau khi chấm xong, cập nhật slide 11 (bổ sung độ chính xác, kết quả H1–H4) và slide 13–14.
 - **Báo cáo tuần sau (cũ):** tuần 09/11–15/11 không có phiên làm việc; việc của 17/11 thuộc tuần lịch 16/11–22/11 (nhật ký mục 11). Tạo `Week 16.11-22.11/` (hoặc `Week 09.11-15.11/` nếu Khoa cần báo cáo tuần đó) (chỉ docx, pdf, pptx; **không** chép xlsx), chép `_build/` của `Week 02.11-08.11/`. Sửa `PERIOD`, `REPORT_DATE`, `CURRENT_WEEK`, `WEEK_PLAN`, các bảng số liệu và `COVER_LINE`; số liệu và nội dung slide trong `make_week_pptx.js` viết cứng, phải sửa riêng. Báo cáo chỉ nói về Thầy những việc có thật, không ghi Thầy đã đồng ý; rà soát do AI thì ghi là AI.
 - **Tạo lại file:** venv có `openpyxl python-docx python-pptx` và `npm i pptxgenjs@3.12.0` (venv đặt trong scratchpad nên mất sau mỗi phiên: `python3 -m venv <dir> && <dir>/bin/pip install openpyxl python-docx python-pptx`). PDF: `Mid_Term/_build/render.sh in out.pdf` (x2t của OnlyOffice). docx: `python make_week_docx.py ../../Mid_Term/Bao_cao_giua_ky_KLTN.docx <out.docx>` (trong `_build/`). pptx: `NODE_PATH=<node_modules> node make_week_pptx.js <out.pptx>`.
 - **Lưu ý kỹ thuật:** bìa docx chỉ đủ một dòng cho `COVER_LINE`; x2t hiện nhãn "0" trên biểu đồ số case (PowerPoint ẩn được nhờ định dạng `0;-0;;`); không dùng `null` trong dữ liệu chart của pptxgenjs.
@@ -224,6 +246,18 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 2. **[Đã quyết 05/12: giữ nguyên, khai trong khoá luận]** **Hai điểm reviewer để tác giả quyết** (bước 7): cổng ⑥ không chặn câu còn lỗi trích dẫn chưa sửa (spec §5⑥ không nêu); E4 gán cho mọi ca xung đột suy luận sai, không xét chiều. Claude đề nghị giữ nguyên và khai trong khoá luận.
 3. **[Đã quyết 05/12: project của người thân/bạn, cùng model và endpoint; xem "Cập nhật 05/12" ở trên]** **Nếu Google vẫn không cho bật thanh toán:** chạy tập khoá qua đâu (nhà cung cấp khác như OpenRouter đổi điều khoản dữ liệu; mục 3 ghi "đổi model thì chạy lại toàn bộ", nên phải xác định đổi nơi gọi có tính là đổi model không). Free tier không dùng được cho tập khoá.
 
+**[Đã quyết 12/12] Việc làm thêm nếu khoá luận xong sớm 2–3 tuần trước hạn** (tác giả đồng ý đề xuất). Nguyên tắc: `locked-v1` chỉ chạy một lần và phân tích đã đăng ký trước, nên mọi phần dưới đây là **thực nghiệm bổ sung, khai riêng trong khoá luận, không thay số của `locked-v1`**; không sửa B4 rồi chạy lại trên 122 case khoá. Thứ tự Claude đề nghị: 1 → 2 → 6; mục 5 chỉ làm khi còn dư nhiều thời gian (dễ kéo trễ việc viết).
+- *Dư 1–2 tuần (rẻ, không đụng kết quả chính):*
+  1. **Chi phí và độ trễ** từng cấu hình (lượt gọi, token, thời gian) từ trace có sẵn: trả lời câu "B4 tốn gấp mấy lần B1 để được bao nhiêu".
+  2. **Độ vững của giám khảo trên tập khoá:** tác giả chấm tay một mẫu nhỏ của `locked-v1`, hoặc chấm lại khoảng 100 câu bằng giám khảo thứ hai, xem kết luận H1–H4 có đổi không (độ khớp người–máy hiện chỉ đo trên dev).
+  3. **Phân tích lỗi định tính:** đọc tay các case B4 sai hoặc từ chối nhầm, làm sâu Chương 5.
+- *Dư khoảng 3 tuần:*
+  4. **Mô hình sinh thứ hai** cho B0, B1, B4 trên tập khoá (khung có phụ thuộc Gemini không); tốn thêm API, ghi là ngoài phần đăng ký trước.
+  5. **B4 v2** sửa điểm yếu đã biết (③ model tự kiểm, ④ không tác dụng, phản biện từ chối nhầm `cf_D5_2`, `cf_L8_1`, `tm_in_04` lọt cổng); muốn đánh giá công bằng phải có **case mới chưa ai thấy** (tác giả và người học Luật soạn, duyệt). Không kịp thì đưa vào hướng phát triển ở Chương 6.
+- *Sau khi nộp (23/01) đến bảo vệ (01–06/03):*
+  6. **Demo** một case chạy qua B4 (tranh luận → kiểm trích dẫn → cổng) cho hội đồng; không đổi bản đã nộp.
+  7. **Bài báo** gửi hội nghị trong nước (RIVF, KSE, SoICT…), kèm công bố bộ 150 case (bỏ `notes`, mục 4.2).
+
 **Các bước:**
 
 1. **Đã xong:** push các commit tuần 14 (PR #4 đã merge).
@@ -258,8 +292,8 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 
 Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt sau.
 
-- **Chấm tập khoá `locked-v1` (đã chạy xong 10/10, chưa chấm; chỉ ngoài giờ cao điểm DeepSeek):**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Chấm tập khoá theo mục "Chấm" trong đoạn TRẠNG THÁI TẬP KHOÁ đầu file: preflight, chạy nền `legal_verify.score` đủ 10 cấu hình, kiểm `judge_failures`, rồi `legal_verify.analysis`, sao lưu. Không sửa `legal_verify`. Báo tôi bảng kết quả trước khi viết vào khoá luận. Không push.
+- **Phân tích tập khoá `locked-v1` (đã chấm xong 13/12, còn dòng chấm trùng):**
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Về dòng chấm trùng ở đầu file, tôi chọn <(a) giữ dòng mới nhất | (b) giữ dòng đầu | (c) chấm lại>. Làm theo lựa chọn đó, rồi chạy `legal_verify.analysis --split locked --tag locked-v1`, sao lưu, báo tôi bảng kết quả H1–H4 trước khi viết vào khoá luận. Không sửa `legal_verify`. Không push.
 - **Trong lúc chờ khoá:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Hỏi tôi các điểm "Chờ tác giả quyết" ở mục 8 (danh sách 05/12 và 17/11), rồi làm <sửa Chương 1–5 theo góp ý: ... | phần đầu khoá luận | dựng docx theo template Khoa>. Trước khi giao chương chạy `docs/thesis/check_overlap.py`; hình vẽ bằng draw.io. Không push.
 - **Báo cáo tuần sau:**
