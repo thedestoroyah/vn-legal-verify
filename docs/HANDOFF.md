@@ -234,7 +234,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 ## 8. Việc tiếp theo (theo thứ tự đề xuất)
 
 **Tồn đọng của tác giả (Claude không tự làm được):**
-- Push `main` (`git push origin main`); các commit từ `b67ff90` (13/12) đến commit cuối phiên 14/12 chưa push.
+- Push `main` (`git push origin main`). Lúc 14/12 05:10, `origin/main` (ref ở máy) ở `0120a1a`; các commit từ `03b394f` đến commit cuối phiên chưa push.
 - **[Đã vượt 09/12 bằng phương án B: khoá của project do bạn tác giả bật thanh toán; ticket Google vẫn mở, không cần chờ nữa]** **Thanh toán Gemini bị chặn (17/11):** bật thanh toán cho project báo lỗi `OR_BACR2_59`; thử nhiều lần nên Google gửi email "Google denied the signup attempt" và đang rà soát tài khoản; tác giả đã xác minh danh tính ở Google Payments, chờ khoảng 48 giờ (đến khoảng 19/11). **Không thử bật lại trong lúc chờ.** Làm theo email: quét mã độc, đổi mật khẩu Google. Nếu được: báo Claude tên biến khoá trong `.env` thuộc project trả phí (không dán giá trị). Nếu vẫn không được: thử thẻ tín dụng (không phải thẻ ghi nợ) hoặc ngân hàng khác, tạo billing account ở `console.cloud.google.com/billing`, mở ticket hỗ trợ; đường cuối là nhà cung cấp khác (cần tác giả quyết, xem dưới). Lỗi này nhiều người gặp, kể cả ở Việt Nam với thẻ ghi nợ Visa và MoMo (diễn đàn discuss.ai.google.dev).
 - ~~Nạp DeepSeek~~ **đã nạp 05/12**, số dư 10,9 USD (preflight đọc qua API). Đủ cho ước tính 7,1 USD ở đơn giá 0,0039 USD/lượt; ở cận trên 0,0061 USD/lượt thì cần 11,2 USD.
 - Thu hồi API key Gemini cũ trên AI Studio nếu chưa làm.
