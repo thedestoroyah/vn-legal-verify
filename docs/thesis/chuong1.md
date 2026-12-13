@@ -45,7 +45,7 @@ Câu hỏi nghiên cứu chính của đề tài là: trong suy luận trên vă
 Câu hỏi chính được tách thành bốn câu hỏi thành phần:
 
 - **RQ1.** Trích dẫn đúng và suy luận đúng lệch nhau đến mức nào trong câu trả lời của LLM cho các tình huống pháp lý Việt Nam?
-- **RQ2.** Tranh luận đa tác nhân đóng góp gì vào việc giảm lỗi suy luận so với RAG một tác nhân, và các tác nhân có củng cố sai lầm của nhau khi dùng chung ngữ cảnh truy xuất không?
+- **RQ2.** Tranh luận đa tác nhân đóng góp gì vào việc giảm lỗi suy luận so với RAG một tác nhân, và khi mỗi tác nhân tự truy xuất căn cứ riêng, các tác nhân có vẫn cùng sai và củng cố sai lầm của nhau không?
 - **RQ3.** Kiểm chứng ở cấp mệnh đề bằng công cụ, kết hợp kiểm tra thứ bậc luật, phát hiện và sửa được lỗi suy luận, nhất là lỗi áp dụng sai giữa luật chung và luật chuyên ngành, ở mức nào?
 - **RQ4.** Cổng quyết định có giảm được tỉ lệ trả lời ở các tình huống thiếu căn cứ mà vẫn giữ được độ phủ hợp lý không?
 
