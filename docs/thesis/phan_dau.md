@@ -90,7 +90,7 @@ On the locked test set, the framework handles 80.3% of cases correctly, against 
 
 - Hình 4.1. Kiến trúc tổng thể của khung thực nghiệm
 - Hình 4.2. Luồng xử lý sáu khối của B4
-- Hình 5.1. Độ phủ và độ chính xác chọn lọc của B4 theo τ trên tập phát triển
+- Hình 5.1. Tỉ lệ xử lý đúng, độ phủ và Selective Accuracy của B4 theo ngưỡng τ trên tập phát triển
 - Hình 5.2. Tỉ lệ xử lý đúng của mười cấu hình trên tập kiểm thử
 - Hình 5.3. Tỉ lệ xử lý đúng của sáu cấu hình chính theo nhóm tình huống
 - Hình 5.4. Độ phủ và Selective Accuracy của mười cấu hình

@@ -77,7 +77,7 @@ Các tham số được chọn trên tập phát triển và giữ cố định 
 
 Ngưỡng τ được dò trên các giá trị 0; 0,5; 0,6; 0,7; 0,8; 0,9 và 1. Trên tập phát triển, τ = 0 cho tỉ lệ xử lý đúng cao nhất (0,857). Các giá trị τ > 0 chỉ chặn thêm câu trả lời đúng (tối đa ba câu, có F_claim nội bộ 0,33; 0,67 và 0,8) và không chặn được câu sai nào; tỉ lệ chấp nhận sai giữ nguyên 0,143 ở mọi τ. Trước đó, trên phiên bản prompt cũ, τ = 0,7 từng được chọn; sau đợt chỉnh prompt của khối kiểm chứng và phản biện, đường cong đổi chiều và τ được chốt lại bằng 0.
 
-> **[Hình 5.1 — từ `results/dev-v3/b4_tau_curve.md`]** Độ phủ và độ chính xác chọn lọc của B4 theo τ trên tập phát triển.
+> **[Hình 5.1 — `figures/hinh_5_1_tau.png`]** Tỉ lệ xử lý đúng, độ phủ và Selective Accuracy của B4 theo ngưỡng τ trên tập phát triển (vẽ bằng `docs/thesis/hinh_5_1_tau.py` từ `results/dev-v3/b4_tau_curve.md`).
 
 ### 5.1.5 Độ tin cậy của bộ chấm
 

@@ -1,4 +1,4 @@
-# HANDOFF — KLTN (cập nhật 13/12/2026, 23:30)
+# HANDOFF — KLTN (cập nhật 14/12/2026)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
@@ -13,6 +13,7 @@
 - **Độ nhạy** (bỏ 9 case đọc tay, mục 4.3): kết luận H1–H4 không đổi. **Đã đọc tay 13/12:** không case nào cần sửa nhãn hay điểm (Chương 5 mục 5.7.3).
 
 **ĐÃ VIẾT KẾT QUẢ VÀO KHOÁ LUẬN (13/12 tối):** `chuong5.md` hết `[TODO-khoá]` (mục 5.1.6, 5.3–5.8, 5.9.1, 5.10, thêm Bảng 5.6–5.16, Hình 5.2–5.5 chép vào `docs/thesis/figures/hinh_5_*.png`); `phan_dau.md` có câu kết quả ở tóm tắt và abstract, danh mục hình, bảng; mục 1.6.1 Chương 1 có câu tóm tắt. Số liệu bổ sung tính bằng `docs/thesis/locked_stats.py` (chỉ đọc `results/`, chạy từ `vn-legal-verify/`). Kiểm trùng 8 từ: Chương 5 0,1%, Chương 1 3,6%, phần đầu 10,9% (toàn bộ ở lời cam đoan theo mẫu Khoa). **Tác giả chưa duyệt.** Còn một chỗ cho tác giả: chi phí Gemini thực tế ở mục 5.1.6 (xem trang thanh toán của project bạn tác giả).
+- **14/12: viết xong nháp Chương 6** (`docs/thesis/chuong6.md`: 6.1.1 kết quả theo 5 mục tiêu, 6.1.2 trả lời RQ1–RQ4, 6.2 hạn chế, 6.3 bảy hướng phát triển; kiểm trùng 1,9%, chỉ tiêu đề) và **Hình 5.1** (`figures/hinh_5_1_tau.png`, matplotlib theo phong cách Hình 5.2–5.5, vẽ bằng `docs/thesis/hinh_5_1_tau.py` từ `results/dev-v3/b4_tau_curve.md`; biểu đồ số liệu không thuộc quy tắc draw.io). Lưu ý cho tác giả khi duyệt: RQ2 ở mục 1.3.1 hỏi tác nhân "dùng chung ngữ cảnh truy xuất", nhưng cài đặt cho mỗi tác nhân tự truy xuất; Chương 6 đã nói rõ, có thể sửa câu chữ RQ2 ở Chương 1 cho khớp. **Còn lại để nộp:** duyệt Chương 1–6 và phần đầu, dựng docx theo template Khoa (kiểm 30–80 trang), gói `source_code` + `readme.txt`, Turnitin, hẹn Thầy ký 18–22/01.
 - **[Đã quyết 13/12] Tên tập:** "tập kiểm thử" (122 case) và "tập phát triển" (28 case) trong khoá luận; đã đổi ở Chương 1–5 và phần đầu (`tập khoá`, `tập dev`, `tình huống khoá` không còn). Trong mã, tài liệu kỹ thuật và HANDOFF vẫn gọi `locked`/`dev`.
 - **Phát hiện mới đưa vào Chương 5:** giám khảo chấm lại cùng câu lệch nhãn suy luận 3/639 cặp, F_claim 119/639 (từ dòng chấm trùng); B4 thua B2 ở nhóm xung đột do 5/6 case sai là từ chối nhầm; khối ④ báo xung đột 10/122 case (5 thuộc nhóm xung đột, 5 báo nhầm), lượt sửa gỡ hết; `b4_no_verify` từ chối nhầm vì xung đột chưa giải quyết ở đúng 10 case đó, nên đóng góp +0,057 của ③⑤ phần lớn là gỡ báo động của ④; mọi E1 ngoài B0 là trích cấp Điểm (B0 có 6 câu trích Khoản không tồn tại); B3 có vòng sửa ở 27/122 câu, sửa đúng 1; lỗi B2 phần lớn do tổng hợp chọn sai khi các tác nhân bất đồng (1/8 đồng thuận sai); phản biện B4 vẫn liệt kê quy định pháp luật như dữ kiện thiếu (`cf_L8_2`, `ld_mh_01`).
 - **Sao lưu:** thư mục `analysis/` đã chép thêm vào `~/backups/locked-v1-scored-20261213/` (`diff -rq` khớp).
@@ -92,7 +93,8 @@
 | `docs/thesis/chuong2.md` | **Nháp Chương 2** (17/11), chờ tác giả duyệt (mục 8). `chuong2_draft.md` là bản 05/11, giữ làm vết |
 | `docs/thesis/chuong1.md` | **Nháp Chương 1** Tổng quan đề tài (05/12). Mục 1.6.1 còn chỗ tóm tắt kết quả tập khoá |
 | `docs/thesis/chuong2.md`, `chuong3.md` | **Chương 2 Tổng quan tài liệu, Chương 3 Cơ sở lý thuyết** (05/12): tách từ nháp Chương 2 cũ (17/11, bản gốc ở commit `06e9f76`), đánh số lại, sửa dẫn chéo; thêm mục 2.4.3 (DACNTT), 3.7 (kiểm định thống kê), hai tiểu kết mới |
-| `docs/thesis/chuong5.md` | **Chương 5 đủ kết quả tập kiểm thử** (13/12): 5.1–5.10, Bảng 5.1–5.16, Hình 5.1 (chưa vẽ, từ `results/dev-v3/b4_tau_curve.md`), 5.2–5.5 (`figures/hinh_5_*.png`, chép từ `results/locked-v1/analysis/`). Số liệu bổ sung: `docs/thesis/locked_stats.py`. Chờ tác giả duyệt |
+| `docs/thesis/chuong6.md` | **Nháp Chương 6** Kết luận và hướng phát triển (14/12). Chờ tác giả duyệt |
+| `docs/thesis/chuong5.md` | **Chương 5 đủ kết quả tập kiểm thử** (13/12): 5.1–5.10, Bảng 5.1–5.16, Hình 5.1 (14/12, `figures/hinh_5_1_tau.png`, script `docs/thesis/hinh_5_1_tau.py`), 5.2–5.5 (`figures/hinh_5_*.png`, chép từ `results/locked-v1/analysis/`). Số liệu bổ sung: `docs/thesis/locked_stats.py`. Chờ tác giả duyệt |
 | `docs/thesis/tai_lieu_tham_khao.md` | Danh mục tài liệu chung (A văn bản luật theo năm, B APA theo ABC); phần B đã tra lại toàn bộ (09/12) |
 | `docs/thesis/phan_dau.md` | **Nháp phần đầu** (09/12): lời cảm ơn (chỗ `[Tác giả: ...]` để điền tên người học Luật), lời cam đoan theo Mẫu 4-1, 4-2, tóm tắt, abstract (kết quả để `[TODO-khoá]`), danh mục hình, bảng, ký hiệu và chữ viết tắt. Chờ tác giả duyệt |
 | `docs/thesis/figures/` | Hình 4.1, 4.2: file `.drawio` (nguồn, tác giả sửa bằng draw.io) và `.png` xuất bằng `drawio -x -f png -s 1.5 -o <png> <drawio> --no-sandbox`. Tác giả muốn mọi hình, sơ đồ vẽ bằng draw.io, **theo phong cách sơ đồ DACNTT** (`../IT_Project/vn-legal-qa/assets/diagrams/`): thanh tiêu đề xanh đậm `#1f3a5f` có biểu tượng cán cân, nhóm dạng swimlane có dải màu (xanh dương, xanh lá, vàng, xám, tím, cam), ô trắng bo góc có biểu tượng SVG phía trên, font Arial, mũi tên xanh đậm, vòng lặp cam, nhánh từ chối đỏ. Biểu tượng lấy từ file drawio của DACNTT (SVG base64, đổi màu theo nhóm) |
@@ -307,7 +309,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt sau.
 
 - **Duyệt và hoàn thiện khoá luận (Chương 5 đã có kết quả 13/12):**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Tôi góp ý Chương <...>: <...>. Sửa theo góp ý, chạy `docs/thesis/check_overlap.py`, rồi <viết Chương 6 | vẽ Hình 5.1 bằng draw.io | dựng docx theo template Khoa>. Không sửa `legal_verify`. Không push.
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Tôi góp ý Chương <...>: <...>. Sửa theo góp ý, chạy `docs/thesis/check_overlap.py`, rồi <dựng docx theo template Khoa | sửa RQ2 ở Chương 1>. Không sửa `legal_verify`. Không push.
 - **Trong lúc chờ khoá:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Hỏi tôi các điểm "Chờ tác giả quyết" ở mục 8 (danh sách 05/12 và 17/11), rồi làm <sửa Chương 1–5 theo góp ý: ... | phần đầu khoá luận | dựng docx theo template Khoa>. Trước khi giao chương chạy `docs/thesis/check_overlap.py`; hình vẽ bằng draw.io. Không push.
 - **Báo cáo tuần sau:**
