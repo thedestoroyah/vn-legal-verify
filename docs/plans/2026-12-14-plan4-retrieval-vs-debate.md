@@ -1,6 +1,8 @@
 # Kế hoạch 4: Tách tranh luận khỏi truy xuất (thực nghiệm bổ sung sau tập kiểm thử)
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
+
+> **Tiến độ (14/12 05:10):** Task 1–5 xong (`c9bf1d7`, `eb21f93`; tag `dev-x`, `locked-v1-x`; sao lưu `~/backups/locked-v1-x-20261214/`). Kết quả: X1 B2 vs `b1_wide` 0,888 vs 0,843, +0,045 [0,011; 0,091], cụm 4/0, p Holm 0,125 (không đạt, chênh < 0,05 → không phát hiện đóng góp riêng của tranh luận ở ca trả lời được); X2 `b1_wide` vs B1 0,843 vs 0,640, +0,202 [0,092; 0,310], 22/5, p Holm 0,003 (đạt). Bảng ở `results/locked-v1-x/extra.md`, mô tả thêm ở HANDOFF mục 0.1. **Task 6 chờ tác giả xem kết quả.** Ghi chú cài đặt: `run` dùng `--config` (một cấu hình), không phải `--configs` như viết ở Task 4–5.
 
 **Goal:** Trả lời câu hỏi B2, B4 hơn B1 nhờ tranh luận hay nhờ đọc gấp đôi số Điều (7,8 so với 3,6 trên `locked-v1`). Thêm cấu hình `b1_wide`: RAG một tác nhân, một lượt trả lời, nhưng đọc đúng tập đoạn trích mà ba tác nhân của B2 đã truy xuất.
 
@@ -44,34 +46,34 @@ Cùng phương pháp Kế hoạch 3: chênh lệch trung bình theo case, CI 95%
 
 ### Task 1: Tách `agent_retrieval` khỏi `debate` (không đổi hành vi)
 
-- [ ] Viết test mới trong `tests/test_debate.py`: `agent_retrieval` trả đúng 3 truy vấn, `own` theo bộ lọc luật của từng tác nhân, `chunks` gộp không trùng theo thứ tự thấy đầu.
-- [ ] Chạy test, phải đỏ (hàm chưa có).
-- [ ] Cài `agent_retrieval`, cho `debate` gọi nó.
-- [ ] Chạy toàn bộ `tests/test_debate.py`, `tests/test_b4.py` và cả bộ test: phải xanh như trước.
+- [x] Viết test mới trong `tests/test_debate.py`: `agent_retrieval` trả đúng 3 truy vấn, `own` theo bộ lọc luật của từng tác nhân, `chunks` gộp không trùng theo thứ tự thấy đầu.
+- [x] Chạy test, phải đỏ (hàm chưa có).
+- [x] Cài `agent_retrieval`, cho `debate` gọi nó.
+- [x] Chạy toàn bộ `tests/test_debate.py`, `tests/test_b4.py` và cả bộ test: phải xanh như trước.
 
 ### Task 2: Cấu hình `b1_wide`
 
-- [ ] Test trong `tests/test_b1_wide.py` (theo mẫu `test_b1.py`, dùng `fakes`): system prompt là prompt B1; user prompt chứa mọi đoạn trích gộp; `seen_articles` là Điều của tập gộp; `first_retrieval` từ truy vấn chuẩn; `llm_requests` = 4 (3 truy vấn + 1 trả lời) khi không trúng cache; JSON hỏng → `error="invalid_json"`; `build_pipeline("b1_wide", ...)` dựng được.
-- [ ] Chạy test, phải đỏ.
-- [ ] Cài `pipelines/b1_wide.py`, thêm vào `registry.CONFIGS`.
-- [ ] Chạy cả bộ test, phải xanh. Commit.
+- [x] Test trong `tests/test_b1_wide.py` (theo mẫu `test_b1.py`, dùng `fakes`): system prompt là prompt B1; user prompt chứa mọi đoạn trích gộp; `seen_articles` là Điều của tập gộp; `first_retrieval` từ truy vấn chuẩn; `llm_requests` = 4 (3 truy vấn + 1 trả lời) khi không trúng cache; JSON hỏng → `error="invalid_json"`; `build_pipeline("b1_wide", ...)` dựng được.
+- [x] Chạy test, phải đỏ.
+- [x] Cài `pipelines/b1_wide.py`, thêm vào `registry.CONFIGS`.
+- [x] Chạy cả bộ test, phải xanh. Commit.
 
 ### Task 3: So sánh bổ sung
 
-- [ ] Thêm `legal_verify/analysis/extra.py` (CLI `python -m legal_verify.analysis.extra --split <split> --main-tag <tag> --extra-tag <tag>`): đọc `b1`, `b2` từ tag chính và `b1_wide` từ tag phụ bằng `outcomes.load_rows`, chạy X1, X2 bằng `paired_compare`, Holm trên 2 p, in bảng Markdown và ghi `results/<extra-tag>/extra.md`.
-- [ ] Test nhỏ với dữ liệu giả (một trường hợp A hơn B rõ, một trường hợp bằng nhau). Commit.
+- [x] Thêm `legal_verify/analysis/extra.py` (CLI `python -m legal_verify.analysis.extra --split <split> --main-tag <tag> --extra-tag <tag>`): đọc `b1`, `b2` từ tag chính và `b1_wide` từ tag phụ bằng `outcomes.load_rows`, chạy X1, X2 bằng `paired_compare`, Holm trên 2 p, in bảng Markdown và ghi `results/<extra-tag>/extra.md`.
+- [x] Test nhỏ với dữ liệu giả (một trường hợp A hơn B rõ, một trường hợp bằng nhau). Commit.
 
 ### Task 4: Chạy thử trên tập phát triển (`dev-x`)
 
-- [ ] `run --split dev --tag dev-x --configs b1_wide`; kiểm: 28/28 câu, không `invalid_json`, `seen_articles` của `b1_wide` trùng `seen_articles` của B2 `dev-v3` ở mọi case, số lượt gọi thật khoảng 1 mỗi case (3 lượt truy vấn trúng cache).
-- [ ] Chấm `dev-x` ngoài giờ cao điểm, chạy `analysis.extra` trên `dev-v3`/`dev-x`. Chỉ để kiểm công cụ; không chỉnh prompt theo kết quả.
+- [x] `run --split dev --tag dev-x --configs b1_wide`; kiểm: 28/28 câu, không `invalid_json`, `seen_articles` của `b1_wide` trùng `seen_articles` của B2 `dev-v3` ở mọi case, số lượt gọi thật khoảng 1 mỗi case (3 lượt truy vấn trúng cache).
+- [x] Chấm `dev-x` ngoài giờ cao điểm, chạy `analysis.extra` trên `dev-v3`/`dev-x`. Chỉ để kiểm công cụ; không chỉnh prompt theo kết quả.
 
 ### Task 5: Chạy tập kiểm thử (`locked-v1-x`)
 
-- [ ] `preflight`; `run --split locked --allow-locked --tag locked-v1-x --configs b1_wide`; kiểm như Task 4 (so `seen_articles` với B2 `locked-v1`, 122/122).
-- [ ] Chấm ngoài giờ cao điểm (`score --split locked --tag locked-v1-x --configs b1_wide`), kiểm `judge_failures` = 0 và phiên bản giám khảo `bc19ba97…`. **Chỉ một tiến trình** (kiểm `pgrep -af legal_verify` trước khi chạy).
-- [ ] `analysis.extra --split locked --main-tag locked-v1 --extra-tag locked-v1-x`; sao lưu `results/locked-v1-x/` và `.cache/`.
-- [ ] Báo tác giả bảng kết quả trước khi viết vào khoá luận.
+- [x] `preflight`; `run --split locked --allow-locked --tag locked-v1-x --configs b1_wide`; kiểm như Task 4 (so `seen_articles` với B2 `locked-v1`, 122/122).
+- [x] Chấm ngoài giờ cao điểm (`score --split locked --tag locked-v1-x --configs b1_wide`), kiểm `judge_failures` = 0 và phiên bản giám khảo `bc19ba97…`. **Chỉ một tiến trình** (kiểm `pgrep -af legal_verify` trước khi chạy).
+- [x] `analysis.extra --split locked --main-tag locked-v1 --extra-tag locked-v1-x`; sao lưu `results/locked-v1-x/` và `.cache/`.
+- [x] Báo tác giả bảng kết quả trước khi viết vào khoá luận.
 
 ### Task 6: Viết vào khoá luận (sau khi tác giả xem kết quả)
 

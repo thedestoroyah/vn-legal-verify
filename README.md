@@ -22,7 +22,7 @@ $PY -m pytest
 
 ## Chạy thực nghiệm
 
-Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`.
+Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`. Ngoài 10 cấu hình đăng ký trước còn `b1_wide` (Kế hoạch 4, mục cuối).
 
 ```fish
 $PY -m legal_verify.run --config b4 --split dev --tag <tag> --tau 0       # τ chốt 17/11 trên dev-v3; đổi prompt, mã pipeline, --k hoặc --tau thì dùng --tag mới
@@ -57,3 +57,15 @@ $PY -m legal_verify.analysis --split dev --tag <tag>    # bảng, kiểm định
 4. Chấm đủ 10 cấu hình (mặc định của `--configs` chỉ là B0–B1+): `PYTHONPATH=. $PY -m legal_verify.score --split locked --tag locked-v1 --configs b0,b1,b1plus,b2,b3,b4,b4_no_debate,b4_no_verify,b4_no_hierarchy,b4_no_gate`. Dừng giữa chừng thì chạy lại; câu giám khảo hỏng được chấm lại.
 5. Phân tích: `PYTHONPATH=. $PY -m legal_verify.analysis --split locked --tag locked-v1` (cảnh báo nếu cấu hình nào chấm thiếu case).
 6. Sao lưu `results/` và `.cache/` ra ngoài repo.
+
+## Thực nghiệm bổ sung: tách tranh luận khỏi truy xuất (Kế hoạch 4)
+
+`b1_wide`: RAG một lượt bằng prompt B1, đọc đúng tập đoạn trích gộp của ba tác nhân B2 (ba truy vấn trúng cache của B2). Chạy dưới tag riêng, không ghi vào `locked-v1`. Kế hoạch và quy tắc đọc kết quả: `docs/plans/2026-12-14-plan4-retrieval-vs-debate.md`.
+
+```bash
+PYTHONPATH=. $PY -m legal_verify.run --config b1_wide --split locked --allow-locked --tag locked-v1-x
+PYTHONPATH=. $PY -m legal_verify.score --split locked --tag locked-v1-x --configs b1_wide      # ngoài giờ cao điểm DeepSeek, một tiến trình
+PYTHONPATH=. $PY -m legal_verify.analysis.extra --split locked --main-tag locked-v1 --extra-tag locked-v1-x   # X1, X2 → results/locked-v1-x/extra.md
+```
+
+Kiểm sau khi chạy: `seen_articles` của `b1_wide` phải trùng của B2 cùng split ở mọi case.
