@@ -77,6 +77,23 @@ def _missing_facts(*positions):
     return ()
 
 
+def agent_retrieval(llm, retriever, case, k, analysis=None):
+    """Ba truy vấn theo vai rồi truy xuất riêng cho từng tác nhân (bước đầu của tranh luận, dùng lại ở `b1_wide`).
+
+    Args:
+        như `debate`.
+    Returns:
+        (queries, own, chunks): queries {tác nhân: truy vấn}; own {tác nhân: list chunk đã lọc theo luật};
+        chunks là hợp các chunk, bỏ trùng chunk_id, giữ thứ tự thấy đầu (đúng tập bước tổng hợp nhận).
+    Raises:
+        openai.APIError: lỗi API nổi lên.
+    """
+    queries = {a: _query(llm, a, case) for a in AGENTS}
+    own = {a: search_laws(retriever, queries[a], k, case.event_date, _law_filter(a, analysis), POOL) for a in AGENTS}
+    chunks = list({c["chunk_id"]: c for a in AGENTS for c in own[a]}.values())  # dict giữ thứ tự thấy đầu
+    return queries, own, chunks
+
+
 def debate(llm, retriever, case, k, analysis=None):
     """Chạy tranh luận 10 lượt: 3 truy vấn, 3 tác nhân vòng 1, 3 tác nhân vòng 2, 1 tổng hợp.
 
@@ -88,9 +105,7 @@ def debate(llm, retriever, case, k, analysis=None):
     Raises:
         openai.APIError: lỗi API nổi lên; chỉ ValueError (JSON hỏng) được xử lý.
     """
-    queries = {a: _query(llm, a, case) for a in AGENTS}
-    own = {a: search_laws(retriever, queries[a], k, case.event_date, _law_filter(a, analysis), POOL) for a in AGENTS}
-    chunks = list({c["chunk_id"]: c for a in AGENTS for c in own[a]}.values())  # dict giữ thứ tự thấy đầu
+    queries, own, chunks = agent_retrieval(llm, retriever, case, k, analysis)
     base = case_prompt(case)
 
     def position(agent, extra=""):
