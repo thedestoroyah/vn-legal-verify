@@ -3,6 +3,7 @@ from functools import partial
 
 from legal_verify.pipelines.b0_direct import DirectPipeline
 from legal_verify.pipelines.b1_rag import NaiveRagPipeline
+from legal_verify.pipelines.b1_wide import WideRagPipeline
 from legal_verify.pipelines.b1plus_reflect import SelfReflectPipeline
 from legal_verify.pipelines.b2_debate import DebatePipeline
 from legal_verify.pipelines.b3_tools import ToolVerifyPipeline
@@ -12,6 +13,7 @@ from legal_verify.pipelines.b4_framework import FrameworkPipeline
 B4_FLAGS = {"b4": {}, "b4_no_debate": {"debate": False}, "b4_no_verify": {"verify": False},
             "b4_no_hierarchy": {"hierarchy": False}, "b4_no_gate": {"gate": False}}
 CONFIGS = {"b0": DirectPipeline, "b1": NaiveRagPipeline, "b1plus": SelfReflectPipeline, "b2": DebatePipeline,
+           "b1_wide": WideRagPipeline,  # Kế hoạch 4: thực nghiệm bổ sung, không thuộc 10 cấu hình đăng ký trước
            "b3": ToolVerifyPipeline,
            **{n: partial(FrameworkPipeline, name=n, **flags) for n, flags in B4_FLAGS.items()}}
 NEEDS_STORE = frozenset({"b3", *B4_FLAGS})  # cấu hình cần ArticleStore để kiểm chứng bằng công cụ

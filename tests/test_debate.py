@@ -4,7 +4,7 @@ import openai
 import pytest
 
 from fakes import ANSWER_OK, CRIT, POS, Q, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
-from legal_verify.debate import debate
+from legal_verify.debate import agent_retrieval, debate
 from legal_verify.pipelines.registry import build_pipeline
 from legal_verify.pipelines.b2_debate import DebatePipeline
 from legal_verify.prompts import AGENT_RULES, BASE_RULES, ROLES
@@ -176,3 +176,15 @@ def test_critic_rules_require_situational_facts_not_legal_provisions():
     for phrase in ("sự việc cụ thể của tình huống", "không phải tên hay nội dung của một quy định pháp luật",
                    "khả năng ngoại lệ mà dữ kiện không gợi ra"):
         assert phrase in CRITIC_RULES
+
+
+def test_agent_retrieval_returns_queries_per_agent_filtered_chunks_and_union(tmp_path):
+    llm = make_llm(tmp_path, query=[Q, Q, Q])
+    r = FakeRetriever([[chunk("BLDS2015_Dieu468_Khoan1"), chunk("LTM2005_Dieu306")],
+                       [chunk("LTM2005_Dieu306"), chunk("BLDS2015_Dieu357")], [chunk("BLDS2015_Dieu357")]])
+    queries, own, chunks = agent_retrieval(llm, r, make_case(), 5)
+    assert llm.requests == 3 and set(queries) == {"general", "special", "critic"}
+    assert [c["chunk_id"] for c in own["general"]] == ["BLDS2015_Dieu468_Khoan1"]
+    assert [c["chunk_id"] for c in own["special"]] == ["LTM2005_Dieu306"]
+    assert [c["chunk_id"] for c in own["critic"]] == ["BLDS2015_Dieu357"]
+    assert [c["chunk_id"] for c in chunks] == ["BLDS2015_Dieu468_Khoan1", "LTM2005_Dieu306", "BLDS2015_Dieu357"]
