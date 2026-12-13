@@ -34,7 +34,7 @@ Các nghiên cứu gần đây đề xuất nhiều cách để mô hình tự k
 2. Cài đặt khung đề xuất (cấu hình B4) đủ sáu khối, mỗi khối tắt được độc lập.
 3. Cài đặt năm cấu hình đối chứng trên cùng mô hình nền: trả lời trực tiếp (B0), RAG cơ bản (B1), và ba cấu hình mô phỏng tự phản tỉnh (B1+), tranh luận đa tác nhân (B2), kiểm chứng bằng công cụ (B3).
 4. Xây dựng bộ chấm bốn tầng (truy xuất, trích dẫn và căn cứ, suy luận, từ chối) cùng hệ thống phân loại lỗi, và đo độ tin cậy của bộ chấm so với người chấm.
-5. Chạy thực nghiệm một lần trên tập khoá, phân tích kết quả theo phương pháp thống kê đã đăng ký trước, làm thực nghiệm loại bỏ từng khối và phân tích lỗi.
+5. Chạy thực nghiệm một lần trên tập kiểm thử, phân tích kết quả theo phương pháp thống kê đã đăng ký trước, làm thực nghiệm loại bỏ từng khối và phân tích lỗi.
 
 ## 1.3 Câu hỏi nghiên cứu và giả thuyết
 
@@ -58,7 +58,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 - **H3.** Khối kiểm tra thứ bậc luật làm tăng tỉ lệ xử lý đúng trên các tình huống xung đột (B4 so với B4 bỏ khối thứ bậc).
 - **H4.** Cổng quyết định làm giảm tỉ lệ trả lời trên các tình huống thiếu căn cứ (B4 so với B4 bỏ cổng), mà độ phủ trên các tình huống trả lời được không giảm quá 10 điểm phần trăm.
 
-Đề tài không đặt mục tiêu chứng minh các giả thuyết này đúng. Kết quả được báo cáo theo dạng dữ liệu ủng hộ, chưa đủ bằng chứng, hoặc ngược với từng giả thuyết. Phép thử, ngưỡng và cách xử lý các tình huống dễ tranh cãi được chốt trước khi chạy tập khoá (mục 5.1.3).
+Đề tài không đặt mục tiêu chứng minh các giả thuyết này đúng. Kết quả được báo cáo theo dạng dữ liệu ủng hộ, chưa đủ bằng chứng, hoặc ngược với từng giả thuyết. Phép thử, ngưỡng và cách xử lý các tình huống dễ tranh cãi được chốt trước khi chạy tập kiểm thử (mục 5.1.3).
 
 ## 1.4 Đối tượng và phạm vi nghiên cứu
 
@@ -69,7 +69,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 ### 1.4.2 Phạm vi dữ liệu và thực nghiệm
 
 - **Văn bản pháp luật.** Bộ luật Dân sự 2015, Luật Thương mại 2005, Luật Doanh nghiệp 2020 và Bộ luật Lao động 2019, ở dạng văn bản gốc tách đến cấp Khoản. Bộ luật Lao động 2012, hết hiệu lực từ ngày 01/01/2021, cũng nằm trong kho để kiểm tra trích dẫn theo thời điểm.
-- **Bộ dữ liệu kiểm thử.** 150 tình huống chia thành 28 tình huống phát triển (tập dev, dùng để chỉnh prompt và tham số) và 122 tình huống khoá (tập khoá, đóng băng trước khi xem kết quả của các cấu hình chính và chỉ chạy một lần).
+- **Bộ dữ liệu kiểm thử.** 150 tình huống chia thành tập phát triển 28 tình huống, dùng để chỉnh prompt và tham số, và tập kiểm thử 122 tình huống, đóng băng trước khi xem kết quả của các cấu hình chính và chỉ chạy một lần.
 - **Mô hình.** Mô hình chính là `gemini-3.1-flash-lite`, dùng chung cho mọi cấu hình. Mô hình giám khảo là DeepSeek V4.1 Flash, khác họ với mô hình chính. Không tinh chỉnh hay huấn luyện mô hình nào.
 - **Phương pháp đối chứng.** Self-RAG, CRAG, CRITIC và tranh luận đa tác nhân được mô phỏng bằng prompt trên cùng mô hình nền, không cài lại mã gốc.
 
@@ -89,7 +89,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 2. **Xây dựng bộ dữ liệu kiểm thử.** Tình huống một bước được viết lại từ câu hỏi của các bộ dữ liệu công khai (ALQAC, Zalo); tình huống nhiều bước ghép các Điều có dẫn chiếu chéo; tình huống xung đột được soạn từ các cặp quy định giữa Bộ luật Dân sự và luật chuyên ngành; tình huống thiếu căn cứ được tạo bằng cách xoá dữ kiện quyết định của một tình huống có sẵn. Nguồn được chọn bằng rút ngẫu nhiên có hạt giống cố định. Mọi tình huống được tác giả đối chiếu với văn bản gốc và được một người học Luật kiểm tra độc lập trước khi đóng băng (mục 5.1.1).
 3. **Thiết kế và cài đặt** khung đề xuất cùng năm cấu hình đối chứng và bốn biến thể loại bỏ khối, trên cùng hạ tầng và cùng mô hình (Chương 4).
 4. **Xây dựng bộ chấm và kiểm tra độ tin cậy.** Bộ chấm bốn tầng dùng mã cho các chỉ số trích dẫn, truy xuất, từ chối và dùng mô hình giám khảo cho nhãn mệnh đề và suy luận. Tác giả chấm mù một mẫu để đo độ khớp giữa giám khảo và người.
-5. **Thực nghiệm và phân tích.** Chỉnh prompt và chốt tham số trên tập dev; chốt phương pháp thống kê trước khi chạy tập khoá; chạy tập khoá một lần; kiểm định giả thuyết, phân tích loại bỏ khối và phân tích lỗi (Chương 5).
+5. **Thực nghiệm và phân tích.** Chỉnh prompt và chốt tham số trên tập phát triển; chốt phương pháp thống kê trước khi chạy tập kiểm thử; chạy tập kiểm thử một lần; kiểm định giả thuyết, phân tích loại bỏ khối và phân tích lỗi (Chương 5).
 
 ## 1.6 Đóng góp của đề tài
 
@@ -98,7 +98,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 - **Bộ dữ liệu kiểm thử** 150 tình huống pháp lý tiếng Việt trên bốn lĩnh vực, có nhóm xung đột giữa luật chung và luật chuyên ngành (21 cặp quy định, xét cả hai chiều áp dụng) và nhóm thiếu căn cứ được tạo có kiểm soát. Mỗi tình huống có căn cứ bắt buộc ở cấp Điều, kết luận chấp nhận được và nhãn từ chối, đã được người học Luật kiểm tra.
 - **Khung tự kiểm chứng đa tác nhân** sáu khối cho pháp luật Việt Nam, trong đó khối kiểm tra thứ bậc luật không dựa vào bảng cặp xung đột viết tay và cổng quyết định từ chối dựa trên nhiều tín hiệu (mức hỗ trợ của mệnh đề, xung đột chưa giải quyết, dữ kiện còn thiếu).
 - **Quy trình đánh giá công bằng và tái lập được:** sáu cấu hình và bốn biến thể loại bỏ khối chạy trên cùng mô hình, cùng prompt nền và cùng bộ chấm; bộ chấm tách khỏi pipeline và có đo độ khớp với người; phương pháp thống kê đăng ký trước; mọi lượt gọi mô hình được lưu cache và vết thực thi.
-- **Kết quả thực nghiệm** về mức lệch giữa trích dẫn đúng và suy luận đúng, và về đóng góp của từng khối, kể cả những khối không cải thiện kết quả. *[Tóm tắt sau khi có kết quả tập khoá.]*
+- **Kết quả thực nghiệm** về mức lệch giữa trích dẫn đúng và suy luận đúng, và về đóng góp của từng khối, kể cả những khối không cải thiện kết quả. Trên tập kiểm thử, tranh luận đa tác nhân đóng góp gần như toàn bộ mức tăng của khung đề xuất, cổng từ chối giảm một nửa số câu trả lời sai ở tình huống thiếu căn cứ với cái giá là từ chối nhầm, còn kiểm chứng bằng công cụ và kiểm tra thứ bậc luật gần như không có tác dụng (Chương 5).
 
 ### 1.6.2 Phần kế thừa từ dự án công nghệ thông tin
 

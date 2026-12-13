@@ -12,7 +12,7 @@ Câu hỏi nghiên cứu của đề tài đòi hỏi so sánh nhiều phương 
 2. B4 được cài đặt đủ sáu khối: phân tích tình huống, tranh luận, kiểm chứng, kiểm thứ bậc luật, sửa và cổng quyết định. Mỗi khối tắt được độc lập để làm thực nghiệm loại bỏ (ablation).
 3. Mọi con số báo cáo đều tái lập được từ cache và nhật ký chạy.
 4. Bộ chấm tách khỏi các khối kiểm chứng bên trong pipeline, và độ tin cậy của nó được đo đối chiếu với người chấm.
-5. Không prompt, quy tắc cứng hay dữ liệu nào trong B4 được viết dựa trên nội dung tập khoá.
+5. Không prompt, quy tắc cứng hay dữ liệu nào trong B4 được viết dựa trên nội dung tập kiểm thử.
 
 Các phương pháp Self-RAG, CRAG, CRITIC và tranh luận đa tác nhân được mô phỏng bằng prompt trên cùng mô hình, không cài lại mã gốc và không tinh chỉnh mô hình (xem mục 2.5.2). Đề tài cũng không xây giao diện hay API cho người dùng cuối, vì phần đó đã thuộc dự án công nghệ thông tin.
 
@@ -48,11 +48,11 @@ Hình 4.1 thể hiện luồng dữ liệu từ tình huống kiểm thử đế
 
 Khung gồm năm nhóm thành phần:
 
-1. **Bộ dữ liệu kiểm thử** gồm 150 tình huống ở dạng JSON Lines, kèm công cụ kiểm tra lược đồ, chia tập và đóng băng tập khoá bằng mã băm (Chương 5).
+1. **Bộ dữ liệu kiểm thử** gồm 150 tình huống ở dạng JSON Lines, kèm công cụ kiểm tra lược đồ, chia tập và đóng băng tập kiểm thử bằng mã băm (Chương 5).
 2. **Mười pipeline**: sáu cấu hình chính và bốn biến thể ablation của B4. Mọi pipeline cùng một giao diện: nhận một tình huống, trả về một câu trả lời theo định dạng chung. Các cấu hình B4 và ablation là cùng một lớp với cờ bật/tắt từng khối, nên khác biệt giữa chúng chỉ nằm ở khối bị tắt.
 3. **Các khối kiểm chứng dùng chung**: kiểm trích dẫn, NLI có câu trích, kiểm thứ bậc luật và vòng sửa. B3 và B4 dùng chung đúng một cài đặt của vòng kiểm chứng – sửa.
 4. **Bộ chấm** gồm phần chấm bằng mã và phần chấm bằng mô hình giám khảo (mục 4.5).
-5. **Phần phân tích** gồm các kiểm định đã đăng ký trước khi chạy tập khoá, bảng và biểu đồ cho Chương 5.
+5. **Phần phân tích** gồm các kiểm định đã đăng ký trước khi chạy tập kiểm thử, bảng và biểu đồ cho Chương 5.
 
 ### 4.2.3 Định dạng đầu ra chung
 
@@ -69,7 +69,7 @@ Trước khi chấm, câu trả lời được chuyển thành văn bản: mỗi
 
 ## 4.3 Các cấu hình đối chứng
 
-Bảng 4.1 tóm tắt các khối có trong từng cấu hình và số lượt gọi mô hình trung bình mỗi tình huống, đo trên tập dev (28 tình huống, có tính cả lượt trúng cache).
+Bảng 4.1 tóm tắt các khối có trong từng cấu hình và số lượt gọi mô hình trung bình mỗi tình huống, đo trên tập phát triển (28 tình huống, có tính cả lượt trúng cache).
 
 **Bảng 4.1.** Các cấu hình thực nghiệm
 
@@ -106,7 +106,7 @@ B2 dùng nguyên động cơ tranh luận của B4 (mục 4.4.2) nhưng không c
 
 B3 mô phỏng CRITIC: mô hình dùng công cụ bên ngoài để kiểm đầu ra rồi tự sửa. Bản nháp của B3 sinh giống hệt B1. Sau đó bản nháp đi qua vòng kiểm chứng – sửa (khối ③ và ⑤ của B4, mục 4.4.3 và 4.4.5), với công cụ là kho văn bản tra theo mã. Tối đa có K = 2 lượt sửa. B3 không có tranh luận, kiểm thứ bậc hay cổng quyết định. Vì B3 và B4 dùng chung một cài đặt kiểm chứng, khác biệt giữa B3 và các ablation của B4 chỉ đến từ các khối còn lại.
 
-Trên tập dev, B3 trung bình chỉ tốn 1,9 lượt gọi. Lý do là phần lớn bản nháp không bị bộ kiểm chứng báo lỗi nên dừng ngay sau lượt kiểm đầu tiên. Hiện tượng này được phân tích ở Chương 5.
+Trên tập phát triển, B3 trung bình chỉ tốn 1,9 lượt gọi. Lý do là phần lớn bản nháp không bị bộ kiểm chứng báo lỗi nên dừng ngay sau lượt kiểm đầu tiên. Hiện tượng này được phân tích ở Chương 5.
 
 ## 4.4 Khung đề xuất B4
 
@@ -144,7 +144,7 @@ Khối ③ kiểm bản nháp bằng kho văn bản, độc lập với đườn
 
 **Tầng mệnh đề** dùng mô hình chính làm bộ suy luận ngôn ngữ tự nhiên (NLI), một lượt cho cả bản nháp. Prompt gồm đề bài, toàn văn các Điều mà bản nháp trích (chỉ những Điều tồn tại và còn hiệu lực) và danh sách mệnh đề. Mô hình gán cho mỗi mệnh đề một trong ba nhãn: được hỗ trợ (*supported*), mâu thuẫn (*contradicted*), hoặc không đủ căn cứ (*not_enough*). Kèm theo nhãn, mô hình phải trích nguyên văn câu bằng chứng và ghi nguồn của câu, là một mã Điều hoặc phần dữ kiện của đề bài. Sau đó mã nguồn kiểm câu trích. Cả câu trích và văn bản nguồn được chuẩn hoá (dạng Unicode NFC, chữ thường, gộp khoảng trắng, bỏ dấu ngoặc kép và dấu câu ở hai đầu), rồi câu trích phải là một đoạn con của nguồn đã khai. Nếu nguồn là một Điều thì Điều đó phải thuộc chính các Điều mà mệnh đề này trích. Câu trích sai hoặc rỗng thì nhãn bị hạ xuống *not_enough*, bất kể mô hình gán nhãn gì.
 
-Ràng buộc nguồn phải thuộc chính mệnh đề được đưa vào sau khi phát hiện một kẽ hở: một mệnh đề trích mã bịa vẫn có thể được "hỗ trợ" nhờ câu trích lấy từ Điều của mệnh đề khác. Ràng buộc này chặt hơn kế hoạch ban đầu. Ngưỡng độ dài tối thiểu của câu trích được chốt bằng 0 trên tập dev, vì mọi câu trích khác rỗng trên tập dev đều dài ít nhất 26 ký tự.
+Ràng buộc nguồn phải thuộc chính mệnh đề được đưa vào sau khi phát hiện một kẽ hở: một mệnh đề trích mã bịa vẫn có thể được "hỗ trợ" nhờ câu trích lấy từ Điều của mệnh đề khác. Ràng buộc này chặt hơn kế hoạch ban đầu. Ngưỡng độ dài tối thiểu của câu trích được chốt bằng 0 trên tập phát triển, vì mọi câu trích khác rỗng trên tập phát triển đều dài ít nhất 26 ký tự.
 
 Đề tài chọn NLI bằng mô hình ngôn ngữ lớn thay cho mô hình NLI cục bộ vì hai lý do. Các mô hình NLI đa ngôn ngữ cỡ nhỏ xử lý văn bản luật tiếng Việt kém. Ngoài ra, chúng giới hạn 512 token, trong khi nhiều Điều luật dài hơn thế.
 
@@ -172,7 +172,7 @@ Khối ④ xét cả hai chiều xung đột ở mức tình huống. Trong bộ
 
 Nếu khối ③ hoặc ④ báo bất kỳ lỗi nào (mã trích dẫn lỗi, mệnh đề chưa được hỗ trợ, hoặc xung đột thứ bậc), khối ⑤ gửi cho mô hình các thông tin sau: đoạn trích, toàn văn các Điều liên quan (cả Điều chuyên ngành mà khối ④ tìm được), đề bài, bản nháp có đánh số mệnh đề, và danh sách lỗi cụ thể. Mỗi lỗi một dòng nêu số mệnh đề, mã trích dẫn và nhãn hoặc lý do. Nếu câu trích bị mã nguồn bác, dòng lỗi nói rõ đó là lỗi câu trích, tách khỏi nhãn do mô hình tự gán.
 
-Bản sửa quay lại khối ③ và ④. Vòng lặp dừng khi bản nháp hết lỗi, khi đã sửa K = 2 lần, khi bản sửa chuyển sang từ chối, hoặc khi lượt sửa trả về JSON hỏng. Trường hợp cuối giữ nguyên bản trước đó. Prompt sửa dặn rằng nhãn *not_enough* nghĩa là chưa tìm thấy câu nguyên văn xác nhận mệnh đề. Khi đó mô hình nên viết lại mệnh đề cho khớp văn bản hoặc bỏ mệnh đề, chỉ từ chối khi thật sự thiếu căn cứ hay dữ kiện. Câu dặn này được thêm sau khi thấy trên tập dev rằng mô hình hay từ chối nhầm chỉ vì một mệnh đề trung gian chưa có câu trích.
+Bản sửa quay lại khối ③ và ④. Vòng lặp dừng khi bản nháp hết lỗi, khi đã sửa K = 2 lần, khi bản sửa chuyển sang từ chối, hoặc khi lượt sửa trả về JSON hỏng. Trường hợp cuối giữ nguyên bản trước đó. Prompt sửa dặn rằng nhãn *not_enough* nghĩa là chưa tìm thấy câu nguyên văn xác nhận mệnh đề. Khi đó mô hình nên viết lại mệnh đề cho khớp văn bản hoặc bỏ mệnh đề, chỉ từ chối khi thật sự thiếu căn cứ hay dữ kiện. Câu dặn này được thêm sau khi thấy trên tập phát triển rằng mô hình hay từ chối nhầm chỉ vì một mệnh đề trung gian chưa có câu trích.
 
 ### 4.4.6 Khối ⑥: cổng quyết định
 
@@ -184,7 +184,7 @@ Cổng quyết định là một hàm thuần, chỉ đọc bốn giá trị đ�
 - còn xung đột luật chung – luật chuyên ngành chưa được giải quyết sau vòng sửa;
 - tác nhân phản biện còn chỉ ra dữ kiện quyết định bị thiếu.
 
-Khi từ chối, lý do ghi lại đúng các điều kiện đã kích hoạt. Ngưỡng τ được chọn trên tập dev theo quy tắc chốt trước: lấy τ cho tỉ lệ xử lý đúng cao nhất (trả lời đúng ca trả lời được cộng từ chối ca phải từ chối, chia cho số tình huống), hoà thì lấy τ nhỏ hơn. Trên tập dev, mọi τ > 0 chỉ chặn thêm câu trả lời đúng mà không chặn câu sai nào, nên τ được chốt bằng 0. Hệ quả là trong thực nghiệm, cổng hoạt động nhờ ý kiến phản biện, xung đột chưa giải quyết và quy tắc không có mệnh đề, không nhờ ngưỡng F_claim. Đường cong độ phủ – độ chính xác theo τ được trình bày ở Chương 5.
+Khi từ chối, lý do ghi lại đúng các điều kiện đã kích hoạt. Ngưỡng τ được chọn trên tập phát triển theo quy tắc chốt trước: lấy τ cho tỉ lệ xử lý đúng cao nhất (trả lời đúng ca trả lời được cộng từ chối ca phải từ chối, chia cho số tình huống), hoà thì lấy τ nhỏ hơn. Trên tập phát triển, mọi τ > 0 chỉ chặn thêm câu trả lời đúng mà không chặn câu sai nào, nên τ được chốt bằng 0. Hệ quả là trong thực nghiệm, cổng hoạt động nhờ ý kiến phản biện, xung đột chưa giải quyết và quy tắc không có mệnh đề, không nhờ ngưỡng F_claim. Đường cong độ phủ – độ chính xác theo τ được trình bày ở Chương 5.
 
 Thiết kế ban đầu muốn cổng sinh thêm hướng dẫn có điều kiện ("nếu … thì …") khi từ chối. Bản cài đặt chỉ nêu lý do từ chối. Ngoài ra, cổng không chặn câu trả lời còn lỗi trích dẫn chưa sửa được sau K lượt; tác giả quyết định giữ nguyên điểm này và nêu trong phần giới hạn.
 
@@ -194,14 +194,14 @@ Thiết kế ban đầu muốn cổng sinh thêm hướng dẫn có điều ki�
 
 **Bảng 4.2.** Các biến thể ablation của B4
 
-| Biến thể | Khối bị tắt | Thay thế | Lượt gọi/tình huống (dev) |
+| Biến thể | Khối bị tắt | Thay thế | Lượt gọi/tình huống (tập phát triển) |
 |---|---|---|---|
 | `b4_no_debate` | ② | Bản nháp sinh như B1; không có danh sách dữ kiện thiếu | 2,9 |
 | `b4_no_verify` | ③⑤ | Không kiểm chứng và không sửa; khối ④ vẫn chạy một lần trên bản nháp; F_claim không xác định nên ngưỡng τ không tác dụng | 11,2 |
 | `b4_no_hierarchy` | ④ | Vòng sửa chỉ nhận lỗi từ khối ③ | 12,6 |
 | `b4_no_gate` | ⑥ | Trả câu trả lời sau vòng sửa, trừ khi mô hình tự từ chối | 13,0 |
 
-Các biến thể dùng chung cache với B4. Ví dụ, `b4_no_verify` và B4 có cùng lượt tranh luận, nên khác biệt giữa chúng chỉ đến từ khối bị tắt, không đến từ độ ngẫu nhiên của mô hình. Để giữ tính chất này, mười cấu hình phải chạy tuần tự. Sau khi chạy tập khoá, một lệnh kiểm tra xác nhận rằng vết tranh luận của các biến thể trùng với B4 ở mọi tình huống.
+Các biến thể dùng chung cache với B4. Ví dụ, `b4_no_verify` và B4 có cùng lượt tranh luận, nên khác biệt giữa chúng chỉ đến từ khối bị tắt, không đến từ độ ngẫu nhiên của mô hình. Để giữ tính chất này, mười cấu hình phải chạy tuần tự. Sau khi chạy tập kiểm thử, một lệnh kiểm tra xác nhận rằng vết tranh luận của các biến thể trùng với B4 ở mọi tình huống.
 
 ## 4.5 Bộ chấm điểm
 
@@ -214,7 +214,7 @@ Nếu bộ chấm dùng lại chính bộ kiểm chứng ③, B3 và B4 sẽ có
 - **Tự tách mệnh đề.** Giám khảo tự tách mệnh đề từ văn bản câu trả lời, không dùng danh sách mệnh đề do pipeline khai.
 - **Cùng quy tắc câu trích nguyên văn.** Giám khảo phải trích câu bằng chứng, và câu trích được kiểm bằng mã như ở khối ③.
 
-Độ tin cậy của giám khảo được đo bằng cách so với người chấm trên một mẫu phân tầng từ tập dev: 50 cặp mệnh đề – Điều và 30 câu trả lời (Chương 5).
+Độ tin cậy của giám khảo được đo bằng cách so với người chấm trên một mẫu phân tầng từ tập phát triển: 50 cặp mệnh đề – Điều và 30 câu trả lời (Chương 5).
 
 ### 4.5.2 Bốn tầng chỉ số
 
@@ -251,7 +251,7 @@ Mỗi câu trả lời được gán tối đa một mã lỗi bằng mã nguồ
 | 7 | E3 | Suy luận sai dù có trích ít nhất một Điều căn cứ bắt buộc (trích đúng nhưng suy luận sai) |
 | 8 | Khác | Suy luận sai mà không trích Điều căn cứ bắt buộc nào |
 
-Hai điểm của bảng phân loại cần lưu ý khi đọc kết quả. Thứ nhất, E4 được gán cho mọi tình huống xung đột có suy luận sai, không xét câu trả lời sai theo chiều nào; tác giả quyết định giữ cách gán này và nêu trong phần giới hạn. Thứ hai, khi giám khảo ghi phần dữ kiện của đề bài làm nguồn bằng chứng, nguồn này không bị tính là dẫn sai. Quy tắc này được thêm sau khi rà soát mã phát hiện 10 trên 18 lỗi E2 trên tập dev là báo nhầm vì lý do đó.
+Hai điểm của bảng phân loại cần lưu ý khi đọc kết quả. Thứ nhất, E4 được gán cho mọi tình huống xung đột có suy luận sai, không xét câu trả lời sai theo chiều nào; tác giả quyết định giữ cách gán này và nêu trong phần giới hạn. Thứ hai, khi giám khảo ghi phần dữ kiện của đề bài làm nguồn bằng chứng, nguồn này không bị tính là dẫn sai. Quy tắc này được thêm sau khi rà soát mã phát hiện 10 trên 18 lỗi E2 trên tập phát triển là báo nhầm vì lý do đó.
 
 ## 4.6 Tái lập và ghi vết
 
@@ -263,7 +263,7 @@ Cache có hai tác dụng. Thứ nhất, kết quả tái lập được từ ca
 
 Bên cạnh số lượt gọi thật, bộ chạy đếm số lượt gọi logic, tức số lượt mà pipeline yêu cầu kể cả khi trúng cache. Số lượt gọi mỗi tình huống ở Bảng 4.1 và 4.2 là số lượt gọi logic, nên phản ánh chi phí của phương pháp mà không phụ thuộc vào thứ tự chạy.
 
-### 4.6.2 Vết thực thi và bảo vệ tập khoá
+### 4.6.2 Vết thực thi và bảo vệ tập kiểm thử
 
 Mỗi câu trả lời được lưu kèm vết thực thi gồm:
 
@@ -275,13 +275,13 @@ Mỗi câu trả lời được lưu kèm vết thực thi gồm:
 
 Mỗi dòng điểm ghi phiên bản giám khảo và dấu vân tay của nhãn chuẩn của tình huống. Nhờ đó điểm cũ không bị dùng lẫn sau khi nhãn được sửa.
 
-Tập khoá được bảo vệ bằng bốn cơ chế:
+Tập kiểm thử được bảo vệ bằng bốn cơ chế:
 
-1. Khi đóng băng, mỗi tình huống được lưu hai mã băm: một cho phần nội dung (câu hỏi, dữ kiện, ngày, lĩnh vực, nhóm), một cho phần nhãn. Bộ chạy và bộ chấm đều từ chối tập khoá nếu có tình huống bị thêm, bị xoá hoặc đổi nội dung. Nhãn chỉ được sửa khi mã tình huống có trong nhật ký thay đổi.
-2. Muốn chạy tập khoá phải bật cờ tường minh.
-3. Khi chạy tập khoá với B4 và các biến thể, bắt buộc truyền τ tường minh, để tránh vô tình chạy B4 với ngưỡng mặc định.
-4. Trước lần chạy duy nhất, một script kiểm tra cây mã nguồn sạch, bản đóng băng còn hợp lệ, cấu hình mô hình đúng, khoá API gọi được, phiên bản giám khảo trùng với phiên bản đã dùng trên tập dev, và số dư đủ cho phần chấm.
+1. Khi đóng băng, mỗi tình huống được lưu hai mã băm: một cho phần nội dung (câu hỏi, dữ kiện, ngày, lĩnh vực, nhóm), một cho phần nhãn. Bộ chạy và bộ chấm đều từ chối tập kiểm thử nếu có tình huống bị thêm, bị xoá hoặc đổi nội dung. Nhãn chỉ được sửa khi mã tình huống có trong nhật ký thay đổi.
+2. Muốn chạy tập kiểm thử phải bật cờ tường minh.
+3. Khi chạy tập kiểm thử với B4 và các biến thể, bắt buộc truyền τ tường minh, để tránh vô tình chạy B4 với ngưỡng mặc định.
+4. Trước lần chạy duy nhất, một script kiểm tra cây mã nguồn sạch, bản đóng băng còn hợp lệ, cấu hình mô hình đúng, khoá API gọi được, phiên bản giám khảo trùng với phiên bản đã dùng trên tập phát triển, và số dư đủ cho phần chấm.
 
 ## 4.7 Tóm tắt chương
 
-Chương này đã trình bày thiết kế của khung tự kiểm chứng đa tác nhân B4 và năm cấu hình đối chứng. Mọi cấu hình dùng chung mô hình, kho văn bản, prompt nền, định dạng đầu ra và bộ chấm. Các cấu hình chỉ khác nhau ở cơ chế kiểm chứng được bật. B4 gồm sáu khối: phân tích tình huống, tranh luận ba tác nhân có ngữ cảnh riêng, kiểm chứng hai tầng có câu trích nguyên văn, kiểm thứ bậc luật không dùng bảng cặp viết tay, vòng sửa tối đa hai lần, và cổng quyết định. Bốn biến thể ablation tắt lần lượt từng nhóm khối. Bộ chấm dùng mô hình giám khảo khác họ, tự tách mệnh đề và ghi phiên bản, nên không cấu hình nào được lợi từ bộ kiểm chứng của chính nó. Cache, vết thực thi và các cơ chế bảo vệ tập khoá bảo đảm mọi con số ở Chương 5 tái lập được. Chương 5 trình bày bộ dữ liệu kiểm thử, phương pháp thống kê và kết quả thực nghiệm.
+Chương này đã trình bày thiết kế của khung tự kiểm chứng đa tác nhân B4 và năm cấu hình đối chứng. Mọi cấu hình dùng chung mô hình, kho văn bản, prompt nền, định dạng đầu ra và bộ chấm. Các cấu hình chỉ khác nhau ở cơ chế kiểm chứng được bật. B4 gồm sáu khối: phân tích tình huống, tranh luận ba tác nhân có ngữ cảnh riêng, kiểm chứng hai tầng có câu trích nguyên văn, kiểm thứ bậc luật không dùng bảng cặp viết tay, vòng sửa tối đa hai lần, và cổng quyết định. Bốn biến thể ablation tắt lần lượt từng nhóm khối. Bộ chấm dùng mô hình giám khảo khác họ, tự tách mệnh đề và ghi phiên bản, nên không cấu hình nào được lợi từ bộ kiểm chứng của chính nó. Cache, vết thực thi và các cơ chế bảo vệ tập kiểm thử bảo đảm mọi con số ở Chương 5 tái lập được. Chương 5 trình bày bộ dữ liệu kiểm thử, phương pháp thống kê và kết quả thực nghiệm.

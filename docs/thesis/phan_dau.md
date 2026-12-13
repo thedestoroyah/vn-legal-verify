@@ -1,6 +1,6 @@
 # PHẦN ĐẦU KHOÁ LUẬN
 
-> **Trạng thái (09/12/2026):** nháp, chờ tác giả duyệt. Thứ tự theo Hướng dẫn trình bày của Khoa (mục "Quyển Khóa luận bao gồm"): bìa chính, bìa phụ, lời cảm ơn, lời cam đoan, tóm tắt/abstract, mục lục, danh mục hình, danh mục bảng, danh mục ký hiệu và chữ viết tắt. Bìa và mục lục làm khi dựng file docx theo template. Chỗ đánh dấu `[TODO-khoá]` điền sau khi có kết quả tập khoá; chỗ `[Tác giả: ...]` do tác giả điền.
+> **Trạng thái (13/12/2026):** nháp, chờ tác giả duyệt; đã điền kết quả tập kiểm thử (13/12). Thứ tự theo Hướng dẫn trình bày của Khoa (mục "Quyển Khóa luận bao gồm"): bìa chính, bìa phụ, lời cảm ơn, lời cam đoan, tóm tắt/abstract, mục lục, danh mục hình, danh mục bảng, danh mục ký hiệu và chữ viết tắt. Bìa và mục lục làm khi dựng file docx theo template. Chỗ `[Tác giả: ...]` do tác giả điền.
 
 ---
 
@@ -66,9 +66,9 @@ Phạm Huỳnh Quốc Đạt
 
 Khi giải quyết một tình huống pháp lý, mô hình ngôn ngữ lớn có thể trích đúng Điều luật mà vẫn kết luận sai. Mô hình có thể bỏ sót điều kiện áp dụng, dùng Bộ luật Dân sự trong khi luật chuyên ngành có quy định riêng, hoặc vẫn kết luận khi tình huống thiếu dữ kiện quyết định. Đề tài đề xuất một khung tự kiểm chứng đa tác nhân cho văn bản quy phạm pháp luật Việt Nam. Sau bước phân tích tình huống, ba tác nhân theo góc nhìn luật chung, luật chuyên ngành và phản biện tranh luận để đưa ra câu trả lời. Từng mệnh đề của câu trả lời được kiểm chứng với kho văn bản luật, quan hệ thứ bậc giữa luật chung và luật chuyên ngành được kiểm tra riêng, rồi câu trả lời được sửa theo danh sách lỗi. Cuối cùng, một cổng quyết định từ chối trả lời khi không đủ căn cứ.
 
-Khung được so với năm cấu hình đối chứng chạy trên cùng mô hình `gemini-3.1-flash-lite`: trả lời trực tiếp, RAG cơ bản, và ba cấu hình mô phỏng Self-RAG/CRAG, tranh luận đa tác nhân và CRITIC; kèm bốn biến thể bỏ từng khối của khung. Bộ dữ liệu kiểm thử gồm 150 tình huống thuộc bốn lĩnh vực dân sự, thương mại, doanh nghiệp và lao động, chia thành bốn nhóm: một bước, nhiều bước, xung đột giữa luật chung và luật chuyên ngành, và thiếu căn cứ. Mọi tình huống đã được một người học Luật kiểm tra; 122 tình huống được đóng băng làm tập khoá và chỉ chạy một lần. Bộ chấm bốn tầng (truy xuất, trích dẫn và căn cứ, suy luận, từ chối) dùng mô hình giám khảo DeepSeek, khác họ với mô hình chính. So với người chấm, giám khảo đạt κ = 1,00 trên 50 cặp mệnh đề và κ = 0,64 trên 30 câu trả lời. Phép thử thống kê được chốt trước khi chạy tập khoá.
+Khung được so với năm cấu hình đối chứng chạy trên cùng mô hình `gemini-3.1-flash-lite`: trả lời trực tiếp, RAG cơ bản, và ba cấu hình mô phỏng Self-RAG/CRAG, tranh luận đa tác nhân và CRITIC; kèm bốn biến thể bỏ từng khối của khung. Bộ dữ liệu kiểm thử gồm 150 tình huống thuộc bốn lĩnh vực dân sự, thương mại, doanh nghiệp và lao động, chia thành bốn nhóm: một bước, nhiều bước, xung đột giữa luật chung và luật chuyên ngành, và thiếu căn cứ. Mọi tình huống đã được một người học Luật kiểm tra; 122 tình huống được đóng băng làm tập kiểm thử và chỉ chạy một lần. Bộ chấm bốn tầng (truy xuất, trích dẫn và căn cứ, suy luận, từ chối) dùng mô hình giám khảo DeepSeek, khác họ với mô hình chính. So với người chấm, giám khảo đạt κ = 1,00 trên 50 cặp mệnh đề và κ = 0,64 trên 30 câu trả lời. Phép thử thống kê được chốt trước khi chạy tập kiểm thử.
 
-[TODO-khoá: hai đến bốn câu kết quả chính: tỉ lệ xử lý đúng của B4 so với B1 và B2; kết luận H1–H4 (ủng hộ, chưa đủ bằng chứng hay ngược); mức lệch giữa trích dẫn đúng và suy luận đúng (RQ1); khối nào đóng góp, khối nào không; đánh đổi giữa tỉ lệ chấp nhận sai và độ phủ của cổng từ chối.] Hạn chế chính là bộ dữ liệu nhỏ, kho văn bản không có văn bản dưới luật, và bước phán xét mệnh đề bên trong khung vẫn do chính mô hình nền thực hiện.
+Trên tập kiểm thử, khung đề xuất xử lý đúng 80,3% tình huống, so với 55,7% của RAG cơ bản và 77,0% của tranh luận đa tác nhân; ưu thế so với tranh luận nằm ở nhóm thiếu căn cứ, nơi cổng từ chối giảm tỉ lệ trả lời sai từ 51,5% xuống 27,3% nhưng từ chối nhầm 11% tình huống trả lời được. Giả thuyết về tranh luận được ủng hộ, giả thuyết về cổng được ủng hộ một phần; kiểm chứng bằng công cụ và kiểm tra thứ bậc luật chưa cho thấy tác dụng, và thực nghiệm loại bỏ khối cho thấy tranh luận đóng góp gần như toàn bộ mức tăng. Khi mô hình trả lời từ trí nhớ, 37% số câu trích đủ căn cứ vẫn kết luận sai; có văn bản luật trong prompt thì tỉ lệ này còn dưới 10%. Hạn chế chính là bộ dữ liệu nhỏ, kho văn bản không có văn bản dưới luật, và bước phán xét mệnh đề bên trong khung vẫn do chính mô hình nền thực hiện.
 
 ---
 
@@ -80,7 +80,7 @@ When resolving a legal case, a large language model may cite the right article a
 
 The framework is compared with five baselines that run on the same model, `gemini-3.1-flash-lite`: direct answering, naive RAG, and prompt-based simulations of Self-RAG/CRAG, multi-agent debate and CRITIC, together with four ablations that each remove one component. The benchmark contains 150 cases across civil, commercial, enterprise and labour law, in four groups: single-step, multi-step, general–specialised law conflict, and insufficient basis. Every case was checked by a law student, and 122 cases were frozen as a locked test set that is run only once. A four-tier scorer (retrieval, citation and grounding, reasoning, abstention) relies on a DeepSeek judge from a different model family than the main model. Against human grading, the judge reaches κ = 1.00 on 50 claim pairs and κ = 0.64 on 30 answers. All statistical tests were pre-registered before the locked run.
 
-[TODO-locked: two to four sentences of main results.] The main limitations are the small benchmark, a corpus without sub-statutory documents, and the fact that claim judgement inside the framework is still made by the base model itself.
+On the locked test set, the framework handles 80.3% of cases correctly, against 55.7% for naive RAG and 77.0% for multi-agent debate; its advantage over debate comes from the insufficient-basis group, where the abstention gate cuts wrong answers from 51.5% to 27.3% while wrongly refusing 11% of answerable cases. The debate hypothesis is supported and the gate hypothesis partly supported; tool-based verification and the legal hierarchy check show no measurable effect, and the ablations attribute almost all of the gain to debate. When the model answers from memory, 37% of answers that cite every required article still reach a wrong conclusion; with statute text in the prompt this falls below 10%. The main limitations are the small benchmark, a corpus without sub-statutory documents, and the fact that claim judgement inside the framework is still made by the base model itself.
 
 ---
 
@@ -90,7 +90,11 @@ The framework is compared with five baselines that run on the same model, `gemin
 
 - Hình 4.1. Kiến trúc tổng thể của khung thực nghiệm
 - Hình 4.2. Luồng xử lý sáu khối của B4
-- [TODO-khoá: các hình của Chương 5 (độ phủ, kết quả theo nhóm, kết quả tổng quát).]
+- Hình 5.1. Độ phủ và độ chính xác chọn lọc của B4 theo τ trên tập phát triển
+- Hình 5.2. Tỉ lệ xử lý đúng của mười cấu hình trên tập kiểm thử
+- Hình 5.3. Tỉ lệ xử lý đúng của sáu cấu hình chính theo nhóm tình huống
+- Hình 5.4. Độ phủ và Selective Accuracy của mười cấu hình
+- Hình 5.5. Chênh lệch tỉ lệ xử lý đúng giữa B4 và từng biến thể loại bỏ khối
 
 ## DANH MỤC BẢNG BIỂU
 
@@ -107,8 +111,18 @@ The framework is compared with five baselines that run on the same model, `gemin
 - Bảng 5.2. Bốn phép thử chính
 - Bảng 5.3. Tham số của thực nghiệm
 - Bảng 5.4. Độ khớp giữa giám khảo và người chấm
-- Bảng 5.5. Kết quả trên tập dev
-- [TODO-khoá: Bảng 5.6 trở đi.]
+- Bảng 5.5. Kết quả trên tập phát triển
+- Bảng 5.6. Kết quả tổng quát trên tập kiểm thử
+- Bảng 5.7. Tỉ lệ xử lý đúng theo nhóm và theo lĩnh vực
+- Bảng 5.8. Bốn phép thử chính trên tập kiểm thử
+- Bảng 5.9. Các phép thử thăm dò
+- Bảng 5.10. Lý do từ chối của B4 trên tập kiểm thử
+- Bảng 5.11. B4 so với từng biến thể loại bỏ khối
+- Bảng 5.12. Trích dẫn đủ căn cứ và suy luận đúng
+- Bảng 5.13. Số lỗi E1–E5 theo cấu hình
+- Bảng 5.14. Kết quả trên chín tình huống dễ tranh cãi
+- Bảng 5.15. Tỉ lệ xử lý đúng trung bình theo cặp quy định xung đột
+- Bảng 5.16. Chi phí mỗi tình huống
 
 ## DANH MỤC CÁC KÝ HIỆU VÀ CHỮ VIẾT TẮT
 
