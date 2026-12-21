@@ -1,6 +1,6 @@
 # Kế hoạch 5: lặp lại trên mô hình sinh thứ hai
 
-> **Trạng thái (21/12/2026):** bản nháp, **chờ tác giả duyệt** (mục "Điểm tác giả cần duyệt" ở cuối). Chưa sửa mã, chưa chạy gì.
+> **Trạng thái (21/12/2026):** tác giả **đồng ý dùng `openai/gpt-oss-120b` qua Groq** và đã tạo khoá, nhưng chưa bật thanh toán theo token vì Groq báo "high demand" (không phải lỗi thẻ). Gói miễn phí chỉ đủ chạy thử vài case (xem Chi phí), nên tập kiểm thử **cần gói trả phí** hoặc cùng model ở nhà cung cấp khác. Các điểm 2–5 ở cuối file chưa duyệt. Chưa sửa mã, chưa chạy gì.
 
 **Goal:** Trả lời câu hỏi "kết quả có phụ thuộc Gemini không" cho các kết luận chính: tranh luận hơn RAG (H1), phân vai tạo phần lớn mức tăng (X1, X2 của Kế hoạch 4), và khung từ chối ít hơn ở ca thiếu căn cứ. Chạy B1, `b1_wide`, B2, B4 trên 122 case tập kiểm thử bằng một mô hình sinh khác họ với cả Gemini (mô hình chính) lẫn DeepSeek (giám khảo).
 
@@ -12,7 +12,7 @@
 - Khác họ với Gemini và DeepSeek, nên giám khảo không chấm đầu ra của chính họ mình.
 - Trọng số mở, nên người khác tải về chạy lại được, kể cả khi nhà cung cấp đổi phiên bản.
 - Endpoint chuẩn OpenAI (`https://api.groq.com/openai/v1`), nên client hiện có dùng được, không sửa mã gọi model.
-- Rẻ: giá tra ngày 21/12 qua trang tổng hợp bên thứ ba là khoảng 0,15 USD vào và 0,60 USD ra mỗi 1 triệu token (kiểm lại trên console.groq.com trước khi nạp tiền).
+- Rẻ: theo tài liệu Groq (console.groq.com/docs/models, tra 21/12), 0,33 USD vào và 0,71 USD ra mỗi 1 triệu token ở gói Developer.
 - Groq trả phần suy luận ở trường `reasoning` riêng, còn `content` chỉ chứa câu trả lời, nên không phải sửa bộ đọc JSON.
 - Bất lợi: đây là mô hình suy luận (reasoning), khác kiểu với `gemini-3.1-flash-lite`. Token suy luận tính vào phần ra, và kết quả có thể tốt hơn chỉ vì mô hình mạnh hơn. Kế hoạch so các cấu hình với nhau trên cùng một mô hình, không so hai mô hình với nhau, nên điều này không làm hỏng phép so sánh.
 - Phương án khác nếu Groq không thanh toán được: Qwen3-32B (Groq; chế độ suy nghĩ cần thêm tham số, phải sửa mã), hoặc cùng `gpt-oss-120b` qua nhà cung cấp khác chuẩn OpenAI. OpenRouter đã bị loại ngày 05/12 cho lần chạy Gemini vì điều khoản dữ liệu; với mô hình thứ hai, tác giả quyết lại.
@@ -52,7 +52,7 @@ LLM_BASE_URL=$M2_BASE_URL LLM_API_KEY=$M2_API_KEY LLM_MODEL=$M2_MODEL LLM_MIN_IN
 **Không làm:** không chạy lại hay chỉnh gì trên Gemini; không chấm tập phát triển (tiết kiệm khoảng 170 lượt chấm); không so trực tiếp hai mô hình bằng kiểm định.
 
 **Chi phí và thời gian (ước lượng, chỉ biết chính xác sau khi chạy):**
-- Mô hình sinh, tập kiểm thử: theo `locked-v1` khoảng 2.000 lượt thật (B2 khoảng 1.220, B4 khoảng 540 vì trùng cache tranh luận, B1 122, `b1_wide` 122), khoảng 2,7 triệu token vào và 0,45 triệu token ra, chưa tính token suy luận. Nếu mỗi lượt có thêm 500–1.500 token suy luận thì tổng khoảng **1,2–2,3 USD**; tập phát triển thêm khoảng 25%. Hạn mức miễn phí của Groq có giới hạn token mỗi ngày nên chỉ đủ cho tập phát triển; tập kiểm thử cần tài khoản trả phí (tác giả kiểm hạn mức trên console).
+- Mô hình sinh, tập kiểm thử: theo `locked-v1` khoảng 2.000 lượt thật (B2 khoảng 1.220, B4 khoảng 540 vì trùng cache tranh luận, B1 122, `b1_wide` 122), khoảng 2,7 triệu token vào và 0,45 triệu token ra, chưa tính token suy luận. Nếu mỗi lượt có thêm 500–1.500 token suy luận thì cả tập kiểm thử và tập phát triển tốn khoảng **2,3–4,1 USD**. **Gói miễn phí** của Groq cho model này giới hạn 10 lượt/phút, 100 lượt/ngày, 8K token/phút, 200K token/ngày (tài liệu Groq, tra 21/12). Với khoảng 2.460 lượt và hơn 3 triệu token, chạy hết phải mất khoảng 25 ngày, quá hạn nộp. Gói miễn phí chỉ đủ chạy thử khoảng 5 case mỗi ngày (một case qua bốn cấu hình tốn khoảng 16 lượt). Gói Developer cho 1K lượt/phút, 250K token/phút.
 - Giám khảo: khoảng 1,5 lượt chấm mỗi câu × 4 × 122 ≈ 730 lượt, khoảng **2,8–4,5 USD** ở đơn giá 0,0039–0,0061 USD/lượt. Số dư DeepSeek ước khoảng 6 USD (chưa đọc lại sau `locked-v1-x`), nên có thể phải nạp thêm. `preflight` đọc số dư trước khi chấm.
 - Thời gian: chạy sinh khoảng 1–3 giờ tuỳ giãn cách. Chấm khoảng 4 giờ (`locked-v1-x`: 176 lượt mất khoảng 1 giờ), chỉ chấm ngoài 08–11 và 13–17 giờ, thứ Hai–Sáu.
 
@@ -72,7 +72,12 @@ LLM_BASE_URL=$M2_BASE_URL LLM_API_KEY=$M2_API_KEY LLM_MODEL=$M2_MODEL LLM_MIN_IN
 - [ ] Cài `legal_verify/analysis/model2.py` (CLI `python -m legal_verify.analysis.model2 --split locked --tag locked-m2 --ref-tags locked-v1,locked-v1-x`). Module dùng lại `load_rows`, `case_ok`, `answered`, `cluster_of`, `paired_compare`, `holm`, ghi `results/locked-m2/model2.md`: bảng M1–M4 và bảng mô tả đặt cạnh số Gemini.
 - [ ] Chạy cả bộ test. Commit.
 
-### Task 3: Tập phát triển (`dev-m2`), chỉ kiểm công cụ
+### Task 3a: Chạy thử 5 case bằng gói miễn phí (`smoke-m2`), làm được trong lúc chờ thanh toán
+
+- [ ] Lấy 5 case dev, mỗi nhóm ít nhất một case, ghi vào `results/smoke-m2/cases.jsonl`. Chạy bốn cấu hình với `--split dev --cases results/smoke-m2/cases.jsonl --tag smoke-m2`, `M2_MIN_INTERVAL=20`.
+- [ ] Kiểm: JSON đọc được, nội dung không lẫn phần suy luận, `b1_wide` trùng tập Điều của B2, lượt gọi thật, token mỗi lượt (ước từ trace). Không chấm. Nếu hỏng thì dừng và báo tác giả trước khi trả tiền.
+
+### Task 3: Tập phát triển (`dev-m2`), chỉ kiểm công cụ (cần gói trả phí)
 
 - [ ] Tác giả lấy khoá, thêm `M2_*` vào `.env` và báo Claude tên biến (không dán giá trị).
 - [ ] `preflight --model … --host …`; chạy bốn cấu hình theo thứ tự trên, chạy nền, ghi log ra `results/dev-m2-run.log`.
@@ -93,8 +98,8 @@ LLM_BASE_URL=$M2_BASE_URL LLM_API_KEY=$M2_API_KEY LLM_MODEL=$M2_MODEL LLM_MIN_IN
 
 ## Điểm tác giả cần duyệt
 
-1. **Mô hình và nhà cung cấp:** `openai/gpt-oss-120b` qua Groq (đề nghị), hay phương án khác. Việc thanh toán do tác giả lo.
+1. **[Đã quyết 21/12: `openai/gpt-oss-120b` qua Groq]** Mô hình và nhà cung cấp. Thanh toán do tác giả lo; Groq chưa cho bật gói trả phí ("high demand"). Nếu kéo dài, có thể dùng cùng model ở nhà cung cấp khác có endpoint chuẩn OpenAI; khi đó ghi rõ nhà cung cấp trong khoá luận và giữ một nhà cung cấp cho cả lần chạy.
 2. Bốn cấu hình B1, `b1_wide`, B2, B4 (không chạy biến thể loại bỏ khối) và thứ tự chạy.
 3. Bốn phép so sánh M1–M4 (Holm trên 4 p) và cách đọc kết quả ở trên.
 4. Không chấm tập phát triển; ngưỡng dừng 5% `invalid_json`.
-5. Ngân sách: khoảng 1,5–3 USD Groq và 3–4,5 USD DeepSeek (có thể phải nạp thêm DeepSeek).
+5. Ngân sách: khoảng 2,3–4,1 USD Groq và 2,8–4,5 USD DeepSeek (có thể phải nạp thêm DeepSeek).
