@@ -1,6 +1,6 @@
 # Kế hoạch 5: lặp lại trên mô hình sinh thứ hai
 
-> **Trạng thái (21/12/2026):** tác giả **đồng ý dùng `openai/gpt-oss-120b` qua Groq** và đã tạo khoá, nhưng chưa bật thanh toán theo token vì Groq báo "high demand" (không phải lỗi thẻ). Gói miễn phí chỉ đủ chạy thử vài case (xem Chi phí), nên tập kiểm thử **cần gói trả phí** hoặc cùng model ở nhà cung cấp khác. Các điểm 2–5 ở cuối file chưa duyệt. Chưa sửa mã, chưa chạy gì.
+> **Trạng thái (21/12/2026):** tác giả duyệt, model `openai/gpt-oss-120b`, **nhà cung cấp DeepInfra** (`https://api.deepinfra.com/v1/openai`, đã nạp 5 USD) vì Groq không cho bật gói trả phí ("high demand" kéo dài). Lượt gọi thử: `content` là JSON sạch, phần suy luận ở trường riêng `reasoning_content`, phản hồi có `estimated_cost`. Task 1–2 xong; Task 3a bỏ (đã có gói trả phí). Mọi chỗ ghi Groq bên dưới đọc là DeepInfra, trừ phần nói về hạn mức Groq.
 
 **Goal:** Trả lời câu hỏi "kết quả có phụ thuộc Gemini không" cho các kết luận chính: tranh luận hơn RAG (H1), phân vai tạo phần lớn mức tăng (X1, X2 của Kế hoạch 4), và khung từ chối ít hơn ở ca thiếu căn cứ. Chạy B1, `b1_wide`, B2, B4 trên 122 case tập kiểm thử bằng một mô hình sinh khác họ với cả Gemini (mô hình chính) lẫn DeepSeek (giám khảo).
 
@@ -58,21 +58,21 @@ LLM_BASE_URL=$M2_BASE_URL LLM_API_KEY=$M2_API_KEY LLM_MODEL=$M2_MODEL LLM_MIN_IN
 
 ## Các bước
 
-### Task 1: `preflight` nhận mô hình thứ hai
+### Task 1: `preflight` nhận mô hình thứ hai (xong 21/12)
 
-- [ ] Test trong `tests/test_preflight.py`: mặc định vẫn đòi `gemini-3.1-flash-lite` và host Gemini (hành vi cũ); với `--model openai/gpt-oss-120b --host api.groq.com` thì nhận đúng model, host đó và báo lỗi nếu `LLM_MODEL` khác.
-- [ ] Chạy test, phải đỏ.
-- [ ] Thêm hai tham số `--model`, `--host` vào `preflight.py`, mặc định bằng hằng hiện có.
-- [ ] Chạy cả bộ test, phải xanh (hiện 358). Commit.
+- [x] Test trong `tests/test_preflight.py`: mặc định vẫn đòi `gemini-3.1-flash-lite` và host Gemini (hành vi cũ); với `--model openai/gpt-oss-120b --host api.groq.com` thì nhận đúng model, host đó và báo lỗi nếu `LLM_MODEL` khác.
+- [x] Chạy test, phải đỏ.
+- [x] Thêm hai tham số `--model`, `--host` vào `preflight.py`, mặc định bằng hằng hiện có.
+- [x] Chạy cả bộ test, phải xanh (hiện 358). Commit.
 
-### Task 2: Phân tích M1–M4
+### Task 2: Phân tích M1–M4 (xong 21/12; chạy thử trên số Gemini ra đúng H1, X1, X2, H4.a)
 
-- [ ] Test `tests/test_analysis_model2.py` với dữ liệu giả: một phép so sánh A hơn B rõ; M4 dùng `answered` trên ca thiếu căn cứ; thiếu file thì trả mã 2.
-- [ ] Chạy test, phải đỏ.
-- [ ] Cài `legal_verify/analysis/model2.py` (CLI `python -m legal_verify.analysis.model2 --split locked --tag locked-m2 --ref-tags locked-v1,locked-v1-x`). Module dùng lại `load_rows`, `case_ok`, `answered`, `cluster_of`, `paired_compare`, `holm`, ghi `results/locked-m2/model2.md`: bảng M1–M4 và bảng mô tả đặt cạnh số Gemini.
-- [ ] Chạy cả bộ test. Commit.
+- [x] Test `tests/test_analysis_model2.py` với dữ liệu giả: một phép so sánh A hơn B rõ; M4 dùng `answered` trên ca thiếu căn cứ; thiếu file thì trả mã 2.
+- [x] Chạy test, phải đỏ.
+- [x] Cài `legal_verify/analysis/model2.py` (CLI `python -m legal_verify.analysis.model2 --split locked --tag locked-m2 --ref-tags locked-v1,locked-v1-x`). Module dùng lại `load_rows`, `case_ok`, `answered`, `cluster_of`, `paired_compare`, `holm`, ghi `results/locked-m2/model2.md`: bảng M1–M4 và bảng mô tả đặt cạnh số Gemini.
+- [x] Chạy cả bộ test. Commit.
 
-### Task 3a: Chạy thử 5 case bằng gói miễn phí (`smoke-m2`), làm được trong lúc chờ thanh toán
+### Task 3a: ~~Chạy thử 5 case bằng gói miễn phí~~ (bỏ 21/12: đã có gói trả phí ở DeepInfra)
 
 - [ ] Lấy 5 case dev, mỗi nhóm ít nhất một case, ghi vào `results/smoke-m2/cases.jsonl`. Chạy bốn cấu hình với `--split dev --cases results/smoke-m2/cases.jsonl --tag smoke-m2`, `M2_MIN_INTERVAL=20`.
 - [ ] Kiểm: JSON đọc được, nội dung không lẫn phần suy luận, `b1_wide` trùng tập Điều của B2, lượt gọi thật, token mỗi lượt (ước từ trace). Không chấm. Nếu hỏng thì dừng và báo tác giả trước khi trả tiền.

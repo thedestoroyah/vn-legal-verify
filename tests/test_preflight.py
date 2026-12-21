@@ -38,3 +38,20 @@ def test_usd_balance_picks_usd_entry():
                                                         {"currency": "USD", "total_balance": "10.93"}]}
     assert usd_balance(payload) == 10.93
     assert usd_balance({"balance_infos": [{"currency": "CNY", "total_balance": "1"}]}) is None
+
+
+def test_check_env_accepts_second_generator_when_named():
+    env = {**GOOD_ENV, "LLM_MODEL": "openai/gpt-oss-120b", "LLM_BASE_URL": "https://api.deepinfra.com/v1/openai"}
+    assert len(check_env(env)) == 2  # mặc định vẫn đòi Gemini
+    assert check_env(env, model="openai/gpt-oss-120b", host="api.deepinfra.com") == []
+    assert len(check_env(GOOD_ENV, model="openai/gpt-oss-120b", host="api.deepinfra.com")) == 2
+
+
+def test_main_parses_model_host_configs(monkeypatch):
+    from legal_verify import preflight
+    seen = {}
+    monkeypatch.setattr(preflight, "offline_checks", lambda args: (seen.update(vars(args)) or [], 0))
+    monkeypatch.setattr(preflight, "estimate", lambda d, n, configs: seen.update(configs=configs) or
+                        {"gemini_requests": 0, "judge_calls": 0, "judge_usd": (0, 0), "missing": []})
+    preflight.main(["--offline", "--model", "m", "--host", "h", "--configs", "b1,b2"])
+    assert (seen["model"], seen["host"], seen["configs"]) == ("m", "h", ["b1", "b2"])
