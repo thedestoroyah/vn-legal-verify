@@ -1,6 +1,7 @@
 """Kiểm tra trước khi chạy tập khoá: cây mã, freeze, .env, khoá gọi được, giám khảo, số dư DeepSeek, ước tính chi phí.
 
 Chạy: python -m legal_verify.preflight [--tag locked-v1] [--dev-tag dev-v3] [--offline]
+Mô hình sinh thứ hai (Kế hoạch 5): thêm --model openai/gpt-oss-120b --host api.deepinfra.com --configs b1,b1_wide,b2,b4
 Mã thoát 0 nếu mọi mục đạt, 1 nếu có mục không đạt. Không in giá trị khoá.
 """
 import argparse
@@ -26,13 +27,16 @@ JUDGE_USD_PER_CALL = (0.0039, 0.0061)
 DEEPSEEK_BALANCE_URL = "https://api.deepseek.com/user/balance"
 
 
-def check_env(env):
-    """Kiểm biến môi trường của tập khoá; trả danh sách lỗi (rỗng là đạt)."""
+def check_env(env, model=EXPECTED_MODEL, host=GEMINI_HOST):
+    """Kiểm biến môi trường của tập khoá; trả danh sách lỗi (rỗng là đạt).
+
+    model, host: model chính và host endpoint cần có; mặc định là Gemini của locked-v1.
+    """
     errors = []
-    if env.get("LLM_MODEL") != EXPECTED_MODEL:
-        errors.append(f"LLM_MODEL là {env.get('LLM_MODEL')!r}, cần {EXPECTED_MODEL!r}")
-    if GEMINI_HOST not in env.get("LLM_BASE_URL", ""):
-        errors.append(f"LLM_BASE_URL không trỏ tới {GEMINI_HOST} (đổi nơi gọi phải quyết lại, HANDOFF mục 8)")
+    if env.get("LLM_MODEL") != model:
+        errors.append(f"LLM_MODEL là {env.get('LLM_MODEL')!r}, cần {model!r}")
+    if host not in env.get("LLM_BASE_URL", ""):
+        errors.append(f"LLM_BASE_URL không trỏ tới {host} (đổi nơi gọi phải quyết lại, HANDOFF mục 8)")
     key = env.get("LLM_API_KEY")
     if not key:
         errors.append("thiếu LLM_API_KEY")
@@ -91,10 +95,10 @@ def offline_checks(args):
     results.append(("freeze tập locked hợp lệ", not violations, f"{len(locked)} case locked" if not violations else "; ".join(violations)))
     try:
         qa_bridge.load_llm("LLM")  # nạp .env vào os.environ, không gọi mạng
-        env_errors = check_env(os.environ)
+        env_errors = check_env(os.environ, args.model, args.host)
     except RuntimeError as e:
         env_errors = [str(e)]
-    results.append((".env đúng model, endpoint và khoá", not env_errors, "; ".join(env_errors) or EXPECTED_MODEL))
+    results.append((".env đúng model, endpoint và khoá", not env_errors, "; ".join(env_errors) or args.model))
     return results, len(locked)
 
 
@@ -106,9 +110,9 @@ def online_checks(min_balance):
     results = []
     try:
         name = model_version(qa_bridge.load_llm("LLM"))
-        results.append(("Gemini gọi được bằng LLM_API_KEY", True, name))
+        results.append(("mô hình chính gọi được bằng LLM_API_KEY", True, name))
     except (openai.APIError, RuntimeError) as e:
-        results.append(("Gemini gọi được bằng LLM_API_KEY", False, f"{type(e).__name__}: {e}"))
+        results.append(("mô hình chính gọi được bằng LLM_API_KEY", False, f"{type(e).__name__}: {e}"))
     try:
         name = model_version(qa_bridge.load_llm("JUDGE"))
         results.append(("giám khảo đúng phiên bản dev-v3", name == EXPECTED_JUDGE, name))
@@ -133,18 +137,22 @@ def main(argv=None):
     p.add_argument("--tag", default="locked-v1")
     p.add_argument("--dev-tag", default="dev-v3", help="tag dev dùng để ước tính lượt gọi")
     p.add_argument("--offline", action="store_true", help="bỏ các mục gọi mạng")
+    p.add_argument("--model", default=EXPECTED_MODEL, help="LLM_MODEL cần có (mặc định Gemini của locked-v1)")
+    p.add_argument("--host", default=GEMINI_HOST, help="host phải có trong LLM_BASE_URL")
+    p.add_argument("--configs", default=",".join(LOCKED_CONFIGS), help="các cấu hình sẽ chạy, cách nhau bằng dấu phẩy")
     args = p.parse_args(argv)
+    configs = args.configs.split(",")
 
     results, n_locked = offline_checks(args)
-    est = estimate(ROOT / "results" / args.dev_tag, n_locked)
+    est = estimate(ROOT / "results" / args.dev_tag, n_locked, configs)
     if not args.offline:
         results += online_checks(min_balance=est["judge_usd"][0])  # ngưỡng theo đơn giá đo gần nhất; cận trên chỉ in ra
     for name, ok, detail in results:
         print(f"[{'ĐẠT' if ok else 'LỖI'}] {name}: {detail}")
 
     interval = float(os.environ.get("LLM_MIN_INTERVAL") or 0)
-    print(f"\nƯớc tính ({n_locked} case × {len(LOCKED_CONFIGS)} cấu hình, từ {args.dev_tag}):")
-    print(f"  Gemini: ≤ {est['gemini_requests']} lượt logic (lượt thật ít hơn nhờ cache; HANDOFF ước ~2.700); "
+    print(f"\nƯớc tính ({n_locked} case × {len(configs)} cấu hình, từ {args.dev_tag}):")
+    print(f"  Mô hình chính: ≤ {est['gemini_requests']} lượt logic (lượt thật ít hơn nhờ cache; HANDOFF ước ~2.700); "
           f"giãn cách LLM_MIN_INTERVAL={interval}s → ≥ {est['gemini_requests'] * interval / 3600:.1f} giờ nếu mọi lượt là thật")
     print(f"  Giám khảo: ≤ {est['judge_calls']} lượt, {est['judge_usd'][0]}–{est['judge_usd'][1]} USD; chấm ngoài 08–11 và 13–17 giờ VN thứ Hai–Sáu")
     if est["missing"]:
