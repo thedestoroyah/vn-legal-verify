@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
-> **Tiến độ (14/12 05:10):** Task 1–5 xong (`c9bf1d7`, `eb21f93`; tag `dev-x`, `locked-v1-x`; sao lưu `~/backups/locked-v1-x-20261214/`). Kết quả: X1 B2 vs `b1_wide` 0,888 vs 0,843, +0,045 [0,011; 0,091], cụm 4/0, p Holm 0,125 (không đạt, chênh < 0,05 → không phát hiện đóng góp riêng của tranh luận ở ca trả lời được); X2 `b1_wide` vs B1 0,843 vs 0,640, +0,202 [0,092; 0,310], 22/5, p Holm 0,003 (đạt). Bảng ở `results/locked-v1-x/extra.md`, mô tả thêm ở HANDOFF mục 0.1. **Task 6 chờ tác giả xem kết quả.** Ghi chú cài đặt: `run` dùng `--config` (một cấu hình), không phải `--configs` như viết ở Task 4–5.
+> **Tiến độ (14/12 05:10):** Task 1–5 xong (`c9bf1d7`, `eb21f93`; tag `dev-x`, `locked-v1-x`; sao lưu `~/backups/locked-v1-x-20261214/`). Kết quả: X1 B2 vs `b1_wide` 0,888 vs 0,843, +0,045 [0,011; 0,091], cụm 4/0, p Holm 0,125 (không đạt, chênh < 0,05 → không phát hiện đóng góp riêng của tranh luận ở ca trả lời được); X2 `b1_wide` vs B1 0,843 vs 0,640, +0,202 [0,092; 0,310], 22/5, p Holm 0,003 (đạt). Bảng ở `results/locked-v1-x/extra.md`, mô tả thêm ở HANDOFF mục 0.1. **Task 6 xong 21/12** (tác giả đồng ý cách diễn giải; HANDOFF mục 17). Ghi chú cài đặt: `run` dùng `--config` (một cấu hình), không phải `--configs` như viết ở Task 4–5.
 
 **Goal:** Trả lời câu hỏi B2, B4 hơn B1 nhờ tranh luận hay nhờ đọc gấp đôi số Điều (7,8 so với 3,6 trên `locked-v1`). Thêm cấu hình `b1_wide`: RAG một tác nhân, một lượt trả lời, nhưng đọc đúng tập đoạn trích mà ba tác nhân của B2 đã truy xuất.
 
@@ -77,9 +77,9 @@ Cùng phương pháp Kế hoạch 3: chênh lệch trung bình theo case, CI 95%
 
 ### Task 6: Viết vào khoá luận (sau khi tác giả xem kết quả)
 
-- [ ] Chương 5: thêm mục phân tích bổ sung (ghi rõ chạy sau khi thấy kết quả tập kiểm thử, theo Kế hoạch 4), cập nhật 5.9.1 và giới hạn ở 5.9.2.
-- [ ] Chương 6: sửa đoạn RQ2 ở 6.1.2, hạn chế ở 6.2 và hướng 1 ở 6.3 theo kết quả.
-- [ ] Kiểm trùng 8 từ, cập nhật HANDOFF, commit.
+- [x] Chương 5: thêm mục phân tích bổ sung (ghi rõ chạy sau khi thấy kết quả tập kiểm thử, theo Kế hoạch 4), cập nhật 5.9.1 và giới hạn ở 5.9.2.
+- [x] Chương 6: sửa đoạn RQ2 ở 6.1.2, hạn chế ở 6.2 và hướng 1 ở 6.3 theo kết quả.
+- [x] Kiểm trùng 8 từ, cập nhật HANDOFF, commit. (21/12: mục 5.9 mới, Bảng 5.17–5.18; mục cũ 5.9 → 5.10, 5.10 → 5.11; HANDOFF mục 17.)
 
 ## Điểm tác giả cần duyệt
 
