@@ -125,6 +125,8 @@ On the locked test set, the framework handles 80.3% of cases correctly, against 
 - Bảng 5.16. Chi phí mỗi tình huống
 - Bảng 5.17. Hai phép so sánh bổ sung trên tình huống trả lời được
 - Bảng 5.18. B1 đọc rộng so với B1 và B2 trên tập kiểm thử
+- Bảng 5.19. Bốn phép so sánh trên mô hình sinh thứ hai
+- Bảng 5.20. Tỉ lệ xử lý đúng của bốn cấu hình trên hai mô hình
 
 ## DANH MỤC CÁC KÝ HIỆU VÀ CHỮ VIẾT TẮT
 

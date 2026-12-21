@@ -1,8 +1,8 @@
 # CHƯƠNG 5. THỰC NGHIỆM VÀ ĐÁNH GIÁ
 
-> **Trạng thái (21/12/2026):** đã điền kết quả tập kiểm thử (tag `locked-v1`, chấm xong 13/12, phân tích ở `results/locked-v1/analysis/`) và phân tích bổ sung của Kế hoạch 4 ở mục 5.9 (tag `locked-v1-x`, `results/locked-v1-x/extra.md`). Số liệu bổ sung (lý do từ chối, bước sửa của B3, khối thứ bậc, bảng chéo trích dẫn – suy luận, token) tính bằng `docs/thesis/locked_stats.py`. Số liệu tập phát triển lấy từ `results/dev-v3/` (số lỗi E2 theo bản sau khi sửa ở commit `4aaa36f`). Chờ tác giả duyệt; còn một chỗ `[Tác giả: ...]` ở mục 5.1.6.
+> **Trạng thái (21/12/2026):** đã điền kết quả tập kiểm thử (tag `locked-v1`, chấm xong 13/12, phân tích ở `results/locked-v1/analysis/`) và phân tích bổ sung của Kế hoạch 4 ở mục 5.9 (tag `locked-v1-x`, `results/locked-v1-x/extra.md`). Mục 5.10 (Kế hoạch 5, mô hình sinh thứ hai) mới có phần thiết lập, kết quả còn `[TODO-M2]`. Số liệu bổ sung (lý do từ chối, bước sửa của B3, khối thứ bậc, bảng chéo trích dẫn – suy luận, token) tính bằng `docs/thesis/locked_stats.py`. Số liệu tập phát triển lấy từ `results/dev-v3/` (số lỗi E2 theo bản sau khi sửa ở commit `4aaa36f`). Chờ tác giả duyệt; còn một chỗ `[Tác giả: ...]` ở mục 5.1.6.
 
-Chương này trình bày thiết lập và kết quả thực nghiệm. Mục 5.1 mô tả bộ dữ liệu kiểm thử, chỉ số, phương pháp thống kê đã đăng ký trước, cách chọn tham số trên tập phát triển và độ tin cậy của bộ chấm. Mục 5.2 tóm tắt kết quả trên tập phát triển, chỉ để tham khảo. Mục 5.3 đến 5.8 trình bày kết quả trên tập kiểm thử: kết quả tổng quát, kiểm định bốn giả thuyết, thực nghiệm loại bỏ khối, quan hệ giữa trích dẫn và suy luận, phân tích lỗi và chi phí. Mục 5.9 là phân tích bổ sung, chạy sau khi đã thấy kết quả tập kiểm thử, nhằm tách tranh luận khỏi truy xuất. Mục 5.10 thảo luận và nêu các giới hạn.
+Chương này trình bày thiết lập và kết quả thực nghiệm. Mục 5.1 mô tả bộ dữ liệu kiểm thử, chỉ số, phương pháp thống kê đã đăng ký trước, cách chọn tham số trên tập phát triển và độ tin cậy của bộ chấm. Mục 5.2 tóm tắt kết quả trên tập phát triển, chỉ để tham khảo. Mục 5.3 đến 5.8 trình bày kết quả trên tập kiểm thử: kết quả tổng quát, kiểm định bốn giả thuyết, thực nghiệm loại bỏ khối, quan hệ giữa trích dẫn và suy luận, phân tích lỗi và chi phí. Mục 5.9 và 5.10 là hai thực nghiệm bổ sung, chạy sau khi đã thấy kết quả tập kiểm thử: mục 5.9 tách tranh luận khỏi truy xuất, mục 5.10 lặp lại bốn cấu hình trên một mô hình sinh thứ hai. Mục 5.11 thảo luận và nêu các giới hạn.
 
 ## 5.1 Thiết lập thực nghiệm
 
@@ -69,7 +69,7 @@ Các tham số được chọn trên tập phát triển và giữ cố định 
 | Tham số | Giá trị | Cách chọn |
 |---|---|---|
 | Mô hình chính | `gemini-3.1-flash-lite`, temperature 0 | Cố định từ đầu |
-| Giám khảo | DeepSeek V4.1 Flash, phiên bản `bc19ba97…` | Cố định từ đầu; phiên bản kiểm trước mỗi đợt chấm |
+| Giám khảo | DeepSeek V4.1 Flash, phiên bản `bc19ba97…` | Cố định từ đầu; phiên bản kiểm trước mỗi đợt chấm. Mục 5.10 chấm bằng phiên bản mới `73542ed2…` vì nhà cung cấp đã cập nhật mô hình |
 | Số đoạn mỗi lượt truy xuất k | 5 | Theo dự án công nghệ thông tin |
 | Số lượt sửa tối đa K | 2 | Theo thiết kế |
 | Độ dài tối thiểu của câu trích | 0 ký tự | Chốt trên tập phát triển: mọi câu trích khác rỗng đều dài ít nhất 26 ký tự, mọi ngưỡng từ 1 đến 26 cho cùng kết quả |
@@ -312,7 +312,7 @@ Lỗi E3 (trích đúng mà suy luận sai) và E4 (suy luận sai ở tình hu�
 | B4 bỏ thứ bậc | 1 | 2 | 4 | 0 | 9 | 0 | 16 |
 | B4 bỏ cổng | 1 | 2 | 5 | 2 | 17 | 0 | 27 |
 
-E5 (trả lời ở tình huống phải từ chối) là loại lỗi nhiều nhất ở mọi cấu hình không có cổng. Ngoài B0, mọi lỗi E1 trên tập kiểm thử đều là trích dẫn đến cấp Điểm (ví dụ `BLLD2019_Dieu35_Khoan1_Diemd`), không phải Điều không tồn tại; quy tắc trích dẫn chỉ cho phép cấp Điều và Khoản nên các mã này bị tính là bịa (mục 5.10.3). Riêng B0 có thêm 6 câu trích Khoản không có trong Điều, ví dụ Khoản 3 và Khoản 4 của Điều 230 BLDS 2015, là trích dẫn bịa thật. Mười lỗi E1 của B2 đều ở cấp Điểm. Khối kiểm chứng của B4 sửa phần lớn các mã cấp Điểm: bỏ khối này, E1 của B4 tăng từ 1 lên 8. Nhóm Khác của B0 gồm hai câu bị chặn bởi bộ lọc RECITATION và bảy câu suy luận sai mà không trích Điều căn cứ bắt buộc nào.
+E5 (trả lời ở tình huống phải từ chối) là loại lỗi nhiều nhất ở mọi cấu hình không có cổng. Ngoài B0, mọi lỗi E1 trên tập kiểm thử đều là trích dẫn đến cấp Điểm (ví dụ `BLLD2019_Dieu35_Khoan1_Diemd`), không phải Điều không tồn tại; quy tắc trích dẫn chỉ cho phép cấp Điều và Khoản nên các mã này bị tính là bịa (mục 5.11.3). Riêng B0 có thêm 6 câu trích Khoản không có trong Điều, ví dụ Khoản 3 và Khoản 4 của Điều 230 BLDS 2015, là trích dẫn bịa thật. Mười lỗi E1 của B2 đều ở cấp Điểm. Khối kiểm chứng của B4 sửa phần lớn các mã cấp Điểm: bỏ khối này, E1 của B4 tăng từ 1 lên 8. Nhóm Khác của B0 gồm hai câu bị chặn bởi bộ lọc RECITATION và bảy câu suy luận sai mà không trích Điều căn cứ bắt buộc nào.
 
 ### 5.7.2 Ví dụ từng loại lỗi
 
@@ -405,9 +405,54 @@ Trong B2, mỗi tác nhân tự truy xuất, nên B2 vừa có tranh luận vừ
 
 **Hệ quả cho cách đọc H1 và thực nghiệm loại bỏ khối.** Kết luận của H1 giữ nguyên: B2 hơn B1 rõ trên tình huống trả lời được. Phân tích này cho biết thêm phần nào của thiết kế đa tác nhân tạo ra chênh lệch đó. Thiết kế có hai phần: phân vai, tức ba tác nhân tự truy xuất theo ba góc nhìn luật chung, luật chuyên ngành và phản biện, và các vòng trao đổi lập luận giữa các tác nhân. Ở tình huống trả lời được, phân vai tạo ra phần lớn mức tăng; ở tình huống thiếu căn cứ, các vòng trao đổi giúp mô hình nhận ra dữ kiện còn thiếu và từ chối. Dòng bỏ tranh luận ở Bảng 5.11 cũng cần đọc theo cách này: biến thể đó bỏ cả hai phần và chỉ đọc 3,7 Điều so với 8,2 Điều của B4, nên mức +0,230 là đóng góp chung của cả hai. Đề tài không chạy biến thể B4 bỏ tranh luận nhưng giữ truy xuất rộng, nên chưa tách được hai phần này bên trong B4. Ngoài ra, "đọc rộng" ở đây là ba truy vấn do mô hình viết theo ba góc nhìn, với ba bộ lọc luật khác nhau. Đề tài chưa thử tăng k cho một truy vấn duy nhất, nên chưa biết lợi ích đến từ số đoạn nhiều hơn hay từ sự đa dạng của truy vấn.
 
-## 5.10 Thảo luận và giới hạn
+## 5.10 Lặp lại trên mô hình sinh thứ hai
 
-### 5.10.1 Thảo luận
+> **[TODO-M2]** Mục này soạn trước phần thiết lập (21/12/2026). Kết quả điền sau khi chạy và chấm `locked-m2` (`results/locked-m2/model2.md`); tác giả chưa xem kết quả.
+
+Mọi kết quả từ mục 5.2 đến 5.9 dùng một mô hình chính. Để biết các kết luận chính có phụ thuộc vào Gemini hay không, đề tài chạy lại bốn cấu hình B1, B1 đọc rộng, B2 và B4 trên 122 tình huống của tập kiểm thử bằng một mô hình sinh thứ hai. Cũng như mục 5.9, đây là thực nghiệm bổ sung, chạy sau khi đã thấy kết quả tập kiểm thử. Cấu hình, phép so sánh và cách đọc được chốt trong một kế hoạch riêng trước khi chạy mô hình thứ hai. Thực nghiệm này không thay số liệu và kết luận của các mục trước.
+
+**Mô hình và nơi chạy.** Mô hình sinh thứ hai là `gpt-oss-120b` của OpenAI, một mô hình có trọng số mở, gọi qua dịch vụ DeepInfra với giao diện chuẩn OpenAI. Có ba lý do chọn mô hình này. Thứ nhất, nó khác họ với cả mô hình chính lẫn mô hình giám khảo, nên giám khảo không chấm đầu ra của họ mô hình mình. Thứ hai, trọng số công khai nên người khác chạy lại được. Thứ ba, mã gọi mô hình hiện có dùng được mà không phải sửa. Dự định ban đầu là dịch vụ Groq, nhưng trong thời gian thực hiện, Groq không cho mở gói trả phí, còn hạn mức miễn phí (100 lượt gọi mỗi ngày) không đủ cho khoảng 2.000 lượt cần dùng. Khác với `gemini-3.1-flash-lite`, `gpt-oss-120b` là mô hình suy luận: nó sinh một đoạn suy luận trước câu trả lời. Dịch vụ trả đoạn suy luận ở một trường riêng, và pipeline chỉ đọc phần câu trả lời. Mô hình này cũng có thể mạnh hơn mô hình chính. Vì vậy thực nghiệm chỉ so các cấu hình với nhau trên cùng một mô hình, không dùng kiểm định để so hai mô hình.
+
+**Những gì giữ nguyên.** Prompt, bộ truy xuất, k = 5, τ = 0, temperature 0 và tập tình huống giống hệt lần chạy chính. Mô hình mới không nhận tham số riêng nào, và prompt không được chỉnh theo mô hình mới. B2 chạy trước, để B1 đọc rộng và B4 dùng lại đúng các truy vấn và các lượt tranh luận của B2 trên cùng mô hình, như ở lần chạy chính. Tập phát triển chỉ dùng để kiểm lỗi cài đặt và không được chấm.
+
+**Giám khảo.** Giữa lần chấm chính và lần chấm này, DeepSeek đã cập nhật mô hình phía sau tên `deepseek-flash`. Dấu vân tay hệ thống đổi từ `bc19ba97…` sang `73542ed2…`, và phiên bản cũ không còn chọn được. Bốn cấu hình của mô hình thứ hai đều được chấm bằng phiên bản mới, nên các phép so sánh bên trong mô hình thứ hai không bị ảnh hưởng. Riêng số liệu của hai mô hình đặt cạnh nhau ở Bảng 5.20 được chấm bằng hai phiên bản giám khảo khác nhau, nên bảng này chỉ để mô tả.
+
+**Phép so sánh và cách đọc.** Có bốn phép so sánh, cùng phương pháp của mục 5.1.3, hiệu chỉnh Holm trên đúng bốn giá trị p:
+
+- **M1:** B2 với B1, chỉ số `ok` trên 89 tình huống trả lời được, để xem H1 có lặp lại không.
+- **M2:** B2 với B1 đọc rộng, cùng chỉ số và tập, để xem các vòng trao đổi có thêm gì ngoài phân vai (như X1).
+- **M3:** B1 đọc rộng với B1, cùng chỉ số và tập, để xem phân vai có giúp không (như X2).
+- **M4:** B4 với B2, tỉ lệ trả lời trên 33 tình huống thiếu căn cứ, để xem khung có từ chối nhiều hơn tranh luận đa tác nhân không (như H4.a).
+
+Quy tắc chốt trước như sau. M1 hoặc M3 đạt và cùng chiều với kết quả trên Gemini thì kết luận tương ứng lặp lại trên mô hình thứ hai. Không đạt thì ghi là chưa lặp lại được, không coi kết luận trên Gemini là sai. M2 đọc như X1: không đạt và chênh lệch nhỏ hơn 0,05 thì không phát hiện đóng góp riêng của các vòng trao đổi; đạt thì kết luận của X1 phụ thuộc mô hình. M4 đạt thì cơ chế từ chối của khung không chỉ có trên Gemini. Nếu một cấu hình còn hơn 5% số câu hỏng định dạng sau một lần chạy lại thì dừng thực nghiệm, không sửa prompt.
+
+**Bảng 5.19.** Bốn phép so sánh trên mô hình sinh thứ hai (tập kiểm thử)
+
+| Mã | So sánh (A với B) | Chỉ số, tập | A | B | A − B [CI 95%] | Cụm A/B | p Holm | Kết luận | Trên Gemini |
+|---|---|---|---|---|---|---|---|---|---|
+| M1 | B2 với B1 | `ok`, trả lời được | [TODO-M2] | | | | | | +0,247 (H1, ủng hộ) |
+| M2 | B2 với B1 đọc rộng | `ok`, trả lời được | [TODO-M2] | | | | | | +0,045 (X1, không đạt) |
+| M3 | B1 đọc rộng với B1 | `ok`, trả lời được | [TODO-M2] | | | | | | +0,202 (X2, đạt) |
+| M4 | B4 với B2 | tỉ lệ trả lời, thiếu căn cứ | [TODO-M2] | | | | | | −0,273 (H4.a) |
+
+**Bảng 5.20.** Tỉ lệ xử lý đúng của bốn cấu hình trên hai mô hình (mô tả; hai phiên bản giám khảo khác nhau)
+
+| Cấu hình | Toàn tập (122) | Một bước (24) | Nhiều bước (32) | Xung đột (33) | Thiếu căn cứ (33) | Câu hỏng định dạng | Lượt gọi |
+|---|---|---|---|---|---|---|---|
+| B1 | [TODO-M2] / 0,557 | / 0,792 | / 0,594 | / 0,576 | / 0,333 | | |
+| B1 đọc rộng | [TODO-M2] / 0,680 | / 0,958 | / 0,719 | / 0,879 | / 0,242 | | |
+| B2 | [TODO-M2] / 0,770 | / 0,958 | / 0,781 | / 0,939 | / 0,455 | | |
+| B4 | [TODO-M2] / 0,803 | / 1,000 | / 0,719 | / 0,818 | / 0,727 | | |
+
+*Ghi chú:* Mỗi ô ghi `gpt-oss-120b` / `gemini-3.1-flash-lite`.
+
+**Kết quả.** [TODO-M2]
+
+**Chi phí và thời gian chạy.** [TODO-M2: số lượt gọi thật, chi phí DeepInfra, thời gian chạy; chi phí chấm.]
+
+## 5.11 Thảo luận và giới hạn
+
+### 5.11.1 Thảo luận
 
 **Kết quả theo bốn giả thuyết.** Trong bốn giả thuyết, H1 được ủng hộ, H4 được ủng hộ một phần, H2 và H3 chưa đủ bằng chứng. Không giả thuyết nào ngược chiều. Kết luận giữ nguyên khi bỏ chín tình huống dễ tranh cãi, và khớp hướng với kết quả trên tập phát triển.
 
@@ -421,7 +466,7 @@ Trong B2, mỗi tác nhân tự truy xuất, nên B2 vừa có tranh luận vừ
 
 **Trích dẫn đúng chưa đủ để kết luận đúng.** Khi trả lời từ trí nhớ, hơn một phần ba số câu trích đủ căn cứ vẫn suy luận sai. Có văn bản luật trong prompt thì khoảng cách này thu hẹp còn vài phần trăm. Đánh giá chỉ dựa trên trích dẫn sẽ đánh giá quá cao mô hình không có truy xuất và không đo được loại lỗi phổ biến nhất trên tập kiểm thử: trả lời khi thiếu dữ kiện (E5).
 
-### 5.10.2 Giới hạn về thiết kế và cài đặt
+### 5.11.2 Giới hạn về thiết kế và cài đặt
 
 - **Bộ kiểm chứng của B3 và B4 là mô hình tự kiểm đầu ra của chính nó.** Công cụ tra Điều độc lập với đường sinh, nhưng nhãn NLI bên trong pipeline vẫn do mô hình chính gán. Trên tập phát triển, khi thử cùng prompt tách mệnh đề, mô hình chính chỉ bắt được 1 trong 4 câu sai có mệnh đề được chấm, còn mô hình giám khảo bắt được 3 (nhãn đúng/sai cũng do giám khảo chấm nên hai số này không hoàn toàn độc lập). Đề tài không đổi sang mô hình giám khảo cho khối này để giữ bộ chấm tách khỏi pipeline.
 - **Kết luận không đi qua NLI và mệnh đề không có trường phân loại** như thiết kế ban đầu (mục 4.4.3).
@@ -433,7 +478,7 @@ Trong B2, mỗi tác nhân tự truy xuất, nên B2 vừa có tranh luận vừ
 - **Tranh luận và truy xuất của từng tác nhân gắn với nhau.** Phân tích bổ sung ở mục 5.9 tách được hai phần này cho B2, nhưng chạy sau khi đã thấy kết quả tập kiểm thử và nằm ngoài phần đăng ký trước. Bên trong B4 thì chưa tách được, vì không có biến thể bỏ tranh luận mà giữ truy xuất rộng.
 - **Các phương pháp đối chứng là bản mô phỏng bằng prompt**, không phải bản tái tạo; kết quả không dùng để kết luận về hiệu năng của các phương pháp gốc (mục 2.5.2).
 
-### 5.10.3 Giới hạn về đánh giá
+### 5.11.3 Giới hạn về đánh giá
 
 - **Trích dẫn đến cấp Điểm bị tính là trích dẫn bịa (E1)**, vì quy tắc trích dẫn và kho chỉ có cấp Điều và Khoản. Trên tập kiểm thử, mọi lỗi E1 ngoài B0 thuộc loại này (mục 5.7.1).
 - **Lỗi E4 được gán cho mọi tình huống xung đột có suy luận sai**, không xét câu trả lời sai theo chiều nào.
@@ -442,14 +487,14 @@ Trong B2, mỗi tác nhân tự truy xuất, nên B2 vừa có tranh luận vừ
 - **Nhãn mệnh đề của giám khảo dao động khi chấm lại**: F_claim khác nhau ở 18,6% số cặp chấm hai lần (mục 5.1.5), nên chênh lệch nhỏ về F_claim và về `claim_problem` (H2) cần đọc thận trọng.
 - **Hai lần chấm chồng nhau** ở 976/1.220 câu do sự cố vận hành (mục 5.1.6); bảng dùng lần chấm sau, độ lệch so với lần đầu dưới 0,015.
 
-### 5.10.4 Giới hạn về dữ liệu
+### 5.11.4 Giới hạn về dữ liệu
 
 - **Quy mô nhỏ:** 122 tình huống kiểm thử, gồm 24 tình huống một bước, 32 nhiều bước, 33 xung đột trên 21 cặp và 33 thiếu căn cứ, nên chỉ chênh lệch lớn mới đạt ý nghĩa thống kê.
 - **Kho là văn bản gốc, không có Nghị định, Thông tư**; tỉ lệ tình huống tự soạn ở Luật Thương mại cao nhất.
 - **Tình huống là tình huống soạn**, dựa trên câu hỏi của bộ dữ liệu công khai hoặc trên các Điều luật, không phải câu hỏi thật của người dùng; cách diễn đạt có thể khác câu hỏi thực tế.
 - **Một mô hình chính duy nhất**; kết quả có thể khác với mô hình mạnh hơn hoặc yếu hơn.
 
-## 5.11 Tiểu kết
+## 5.12 Tiểu kết
 
 Trên 122 tình huống kiểm thử chạy một lần, khung đề xuất B4 đạt tỉ lệ xử lý đúng 0,803, cao nhất trong mười cấu hình, so với 0,557 của RAG cơ bản và 0,770 của tranh luận đa tác nhân B2. Ưu thế của B4 so với B2 nằm ở nhóm thiếu căn cứ, nơi cổng quyết định giảm một nửa số câu trả lời sai. Ở tình huống trả lời được, B4 không hơn B2 vì cổng từ chối nhầm khoảng một phần chín số tình huống.
 

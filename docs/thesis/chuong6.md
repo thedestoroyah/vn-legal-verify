@@ -30,7 +30,7 @@ Tóm lại, câu hỏi nghiên cứu chính có hai phần trả lời. Cung c�
 
 ## 6.2 Hạn chế
 
-Các hạn chế đã được nêu chi tiết ở mục 5.10.2–5.10.4. Những hạn chế ảnh hưởng nhiều nhất đến cách đọc kết quả gồm:
+Các hạn chế đã được nêu chi tiết ở mục 5.11.2–5.11.4. Những hạn chế ảnh hưởng nhiều nhất đến cách đọc kết quả gồm:
 
 - **Quy mô dữ liệu nhỏ.** 122 tình huống kiểm thử, trong đó mỗi nhóm khoảng 24–33 tình huống, nên chỉ các chênh lệch lớn đạt ý nghĩa thống kê. Kết luận "chưa đủ bằng chứng" của H2 và H3 không đồng nghĩa với không có tác dụng.
 - **Một mô hình chính duy nhất** (`gemini-3.1-flash-lite`). Chưa biết các kết luận có giữ nguyên với mô hình mạnh hơn hoặc yếu hơn hay không.
