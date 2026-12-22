@@ -6,19 +6,19 @@
 
 Người dân và doanh nghiệp thường gặp các câu hỏi pháp lý gắn với tình huống cụ thể: hợp đồng mua bán bị giao hàng trễ thì được phạt bao nhiêu, người lao động nghỉ việc không báo trước thì phải bồi thường gì, thành viên công ty muốn rút vốn thì làm theo thủ tục nào. Trả lời những câu hỏi này cần hai việc: tìm đúng Điều, Khoản điều chỉnh, rồi áp dụng quy định đó vào dữ kiện của tình huống. Mô hình ngôn ngữ lớn (LLM) làm được cả hai việc ở mức đủ trôi chảy để người không học Luật tin là đúng, và vì vậy đang được đưa vào các công cụ tra cứu, trợ lý pháp lý.
 
-Điểm yếu của LLM là ảo giác: mô hình sinh ra nội dung nghe hợp lý nhưng sai hoặc không có căn cứ. Các nghiên cứu trên pháp luật Hoa Kỳ cho thấy tỉ lệ ảo giác của LLM khi trả lời câu hỏi về án lệ rất cao, và ngay cả các công cụ thương mại đã có truy xuất tài liệu vẫn trả lời sai một phần đáng kể số câu hỏi (mục 2.1). Trong miền pháp lý, một câu trả lời sai mà tự tin có thể khiến người dùng mất quyền lợi, và người cần công cụ này nhất lại là người khó tự phát hiện sai sót nhất.
+Điểm yếu của LLM là ảo giác: mô hình sinh ra nội dung nghe hợp lý nhưng sai hoặc không có căn cứ. Các nghiên cứu trên pháp luật Hoa Kỳ cho thấy tỉ lệ ảo giác của LLM khi trả lời câu hỏi về án lệ rất cao, và ngay cả các công cụ thương mại đã có truy xuất tài liệu vẫn trả lời sai một phần đáng kể số câu hỏi (Dahl và cộng sự, 2024; Magesh và cộng sự, 2025; mục 2.1). Trong miền pháp lý, một câu trả lời sai mà tự tin có thể khiến người dùng mất quyền lợi, và người cần công cụ này nhất lại là người khó tự phát hiện sai sót nhất.
 
 ### 1.1.2 Trích dẫn đúng chưa đủ để suy luận đúng
 
 Hướng giảm ảo giác phổ biến là truy xuất tăng cường sinh văn bản (RAG): tìm các đoạn văn bản luật liên quan rồi yêu cầu mô hình trả lời dựa trên đó, kèm trích dẫn. RAG giúp câu trả lời có căn cứ hơn, nhưng không bảo đảm suy luận đúng. Một câu trả lời có thể trích đúng Điều luật mà vẫn kết luận sai, vì mô hình bỏ sót điều kiện áp dụng, hiểu sai phạm vi của quy định, hoặc dùng một quy định trong khi có quy định khác được ưu tiên áp dụng.
 
-Với pháp luật Việt Nam, dạng lỗi cuối có ý nghĩa riêng. Bộ luật Dân sự là luật chung cho các quan hệ dân sự, còn Luật Thương mại, Luật Doanh nghiệp và Bộ luật Lao động là luật chuyên ngành cho các quan hệ tương ứng. Khi luật chuyên ngành có quy định riêng, quy định đó được áp dụng; khi luật chuyên ngành không quy định, Bộ luật Dân sự lấp chỗ trống (mục 3.4). Chẳng hạn, mức phạt vi phạm hợp đồng giữa hai thương nhân bị Luật Thương mại giới hạn, trong khi Bộ luật Dân sự để các bên tự thoả thuận. Một câu trả lời trích đúng Điều của Bộ luật Dân sự trong tình huống thương mại vẫn là câu trả lời sai. Các bộ chấm chỉ đo trích dẫn không phát hiện được lỗi này.
+Với pháp luật Việt Nam, dạng lỗi cuối có ý nghĩa riêng. Bộ luật Dân sự là luật chung cho các quan hệ dân sự, còn Luật Thương mại, Luật Doanh nghiệp và Bộ luật Lao động là luật chuyên ngành cho các quan hệ tương ứng. Khi luật chuyên ngành có quy định riêng, quy định đó được áp dụng; khi luật chuyên ngành không quy định, Bộ luật Dân sự lấp chỗ trống (mục 3.4). Chẳng hạn, mức phạt vi phạm hợp đồng giữa hai thương nhân bị Luật Thương mại giới hạn, trong khi Bộ luật Dân sự để các bên tự thoả thuận. Một câu trả lời trích đúng Điều của Bộ luật Dân sự trong tình huống thương mại vẫn là câu trả lời sai. Bộ chấm chỉ kiểm trích dẫn có thật và có hỗ trợ mệnh đề hay không thì không phát hiện được lỗi này.
 
 Một dạng lỗi khác là trả lời khi tình huống thiếu dữ kiện quyết định. Nếu đề bài không cho biết hai bên có thoả thuận về một điểm then chốt hay không, câu trả lời đúng là chỉ ra dữ kiện còn thiếu và từ chối kết luận, thay vì đoán. LLM có xu hướng trả lời trong mọi trường hợp.
 
 ### 1.1.3 Hướng tiếp cận tự kiểm chứng đa tác nhân
 
-Các nghiên cứu gần đây đề xuất nhiều cách để mô hình tự kiểm tra câu trả lời của mình: tự đánh giá ngữ cảnh và đầu ra (Self-RAG, CRAG), dùng công cụ ngoài để kiểm rồi sửa (CRITIC), hoặc cho nhiều thể hiện của mô hình tranh luận với nhau (tranh luận đa tác nhân). Mỗi hướng xử lý một phần của vấn đề, nhưng chưa hướng nào xét quan hệ thứ bậc giữa các văn bản pháp luật, và hầu hết không coi từ chối là một đầu ra được thiết kế (mục 2.5).
+Các nghiên cứu gần đây đề xuất nhiều cách để mô hình tự kiểm tra câu trả lời của mình: tự đánh giá ngữ cảnh và đầu ra (Self-RAG của Asai và cộng sự, 2024; CRAG của Yan và cộng sự, 2024), dùng công cụ ngoài để kiểm rồi sửa (CRITIC của Gou và cộng sự, 2024), hoặc cho nhiều thể hiện của mô hình tranh luận với nhau (Du và cộng sự, 2024). Mỗi hướng xử lý một phần của vấn đề, nhưng chưa hướng nào xét quan hệ thứ bậc giữa các văn bản pháp luật, và hầu hết không coi từ chối là một đầu ra được thiết kế (mục 2.5).
 
 Đề tài kết hợp các hướng trên thành một khung tự kiểm chứng đa tác nhân cho pháp luật Việt Nam. Khung gồm sáu khối: phân tích tình huống; tranh luận giữa ba tác nhân với ba góc nhìn (luật chung, luật chuyên ngành, phản biện); kiểm chứng câu trả lời bằng kho văn bản luật độc lập với đường sinh; kiểm tra thứ bậc giữa luật chung và luật chuyên ngành; sửa theo danh sách lỗi; và cổng quyết định từ chối khi không đủ căn cứ. Đề tài đo ba điều: khung có tốt hơn RAG cơ bản không, từng khối đóng góp gì, và trích dẫn đúng có thật sự đi kèm suy luận đúng không.
 
@@ -49,6 +49,8 @@ Câu hỏi chính được tách thành bốn câu hỏi thành phần:
 - **RQ3.** Kiểm chứng ở cấp mệnh đề bằng công cụ, kết hợp kiểm tra thứ bậc luật, phát hiện và sửa được lỗi suy luận, nhất là lỗi áp dụng sai giữa luật chung và luật chuyên ngành, ở mức nào?
 - **RQ4.** Cổng quyết định có giảm được tỉ lệ trả lời ở các tình huống thiếu căn cứ mà vẫn giữ được độ phủ hợp lý không?
 
+So với đề cương, RQ2 được viết lại theo cài đặt cuối cùng, trong đó mỗi tác nhân tự truy xuất thay vì dùng chung một ngữ cảnh. Phép thử của các giả thuyết dưới đây không đổi theo câu chữ này.
+
 ### 1.3.2 Giả thuyết
 
 Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được trả lời bằng phân tích mô tả và phân loại lỗi, không có giả thuyết kiểm định riêng.
@@ -69,15 +71,15 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 ### 1.4.2 Phạm vi dữ liệu và thực nghiệm
 
 - **Văn bản pháp luật.** Bộ luật Dân sự 2015, Luật Thương mại 2005, Luật Doanh nghiệp 2020 và Bộ luật Lao động 2019, ở dạng văn bản gốc tách đến cấp Khoản. Bộ luật Lao động 2012, hết hiệu lực từ ngày 01/01/2021, cũng nằm trong kho để kiểm tra trích dẫn theo thời điểm.
-- **Bộ dữ liệu kiểm thử.** 150 tình huống chia thành tập phát triển 28 tình huống, dùng để chỉnh prompt và tham số, và tập kiểm thử 122 tình huống, đóng băng trước khi xem kết quả của các cấu hình chính và chỉ chạy một lần.
-- **Mô hình.** Mô hình chính là `gemini-3.1-flash-lite`, dùng chung cho mọi cấu hình. Mô hình giám khảo là DeepSeek V4.1 Flash, khác họ với mô hình chính. Không tinh chỉnh hay huấn luyện mô hình nào.
+- **Bộ dữ liệu kiểm thử.** 150 tình huống chia thành tập phát triển 28 tình huống, dùng để chỉnh prompt và tham số, và tập kiểm thử 122 tình huống, đóng băng trước khi chạy bất kỳ cấu hình nào trên tập này. Mỗi cấu hình chạy một lần trên tập kiểm thử với mỗi mô hình.
+- **Mô hình.** Mô hình chính là `gemini-3.1-flash-lite`, dùng chung cho mọi cấu hình. Bốn cấu hình được chạy lại trên một mô hình sinh thứ hai, `gpt-oss-120b`, để xem kết luận nào lặp lại (mục 5.10). Mô hình giám khảo là DeepSeek V4.1 Flash, khác họ với cả hai mô hình sinh. Không tinh chỉnh hay huấn luyện mô hình nào.
 - **Phương pháp đối chứng.** Self-RAG, CRAG, CRITIC và tranh luận đa tác nhân được mô phỏng bằng prompt trên cùng mô hình nền, không cài lại mã gốc.
 
 ### 1.4.3 Giới hạn
 
 - Kho văn bản không có Nghị định, Thông tư. Bộ dữ liệu được thiết kế không phụ thuộc văn bản dưới luật; số liệu cần thiết (ví dụ mức lương tối thiểu vùng) được ghi sẵn trong dữ kiện.
 - Kho là văn bản gốc, chưa hợp nhất các lần sửa đổi. Ngày xảy ra của các tình huống được đặt trước ngày có hiệu lực của các văn bản sửa đổi liên quan.
-- Luật Thương mại không có nguồn câu hỏi công khai nào, nên tỉ lệ tình huống tự soạn ở lĩnh vực này cao nhất.
+- Luật Thương mại không có nguồn câu hỏi công khai nào, nên mọi tình huống ở lĩnh vực này được soạn mới từ Điều luật.
 - Quy mô bộ dữ liệu nhỏ, nên sai khác giữa các cấu hình phải đủ lớn mới đạt ý nghĩa thống kê.
 - Đề tài không xây giao diện hay dịch vụ cho người dùng cuối.
 
@@ -86,10 +88,10 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 Đề tài được thực hiện theo năm bước.
 
 1. **Nghiên cứu tài liệu** về ảo giác của LLM trong miền pháp lý, các phương pháp tự kiểm chứng và tranh luận đa tác nhân, cách đánh giá trích dẫn và từ chối có chọn lọc (Chương 2 và 3).
-2. **Xây dựng bộ dữ liệu kiểm thử.** Tình huống một bước được viết lại từ câu hỏi của các bộ dữ liệu công khai (ALQAC, Zalo); tình huống nhiều bước ghép các Điều có dẫn chiếu chéo; tình huống xung đột được soạn từ các cặp quy định giữa Bộ luật Dân sự và luật chuyên ngành; tình huống thiếu căn cứ được tạo bằng cách xoá dữ kiện quyết định của một tình huống có sẵn. Nguồn được chọn bằng rút ngẫu nhiên có hạt giống cố định. Mọi tình huống được tác giả đối chiếu với văn bản gốc và được một người học Luật kiểm tra độc lập trước khi đóng băng (mục 5.1.1).
+2. **Xây dựng bộ dữ liệu kiểm thử.** Tình huống một bước được viết lại từ câu hỏi của các bộ dữ liệu công khai (ALQAC, Zalo); tình huống nhiều bước ghép các Điều có dẫn chiếu chéo; tình huống xung đột được soạn từ các cặp quy định giữa Bộ luật Dân sự và luật chuyên ngành; tình huống thiếu căn cứ được tạo bằng cách xoá dữ kiện quyết định của một tình huống có sẵn. Nguồn được chọn bằng rút ngẫu nhiên có hạt giống cố định. Mọi tình huống được tác giả đối chiếu với văn bản gốc và được một người học Luật xem lại cùng nhãn (mục 5.1.1).
 3. **Thiết kế và cài đặt** khung đề xuất cùng năm cấu hình đối chứng và bốn biến thể loại bỏ khối, trên cùng hạ tầng và cùng mô hình (Chương 4).
 4. **Xây dựng bộ chấm và kiểm tra độ tin cậy.** Bộ chấm bốn tầng dùng mã cho các chỉ số trích dẫn, truy xuất, từ chối và dùng mô hình giám khảo cho nhãn mệnh đề và suy luận. Tác giả chấm mù một mẫu để đo độ khớp giữa giám khảo và người.
-5. **Thực nghiệm và phân tích.** Chỉnh prompt và chốt tham số trên tập phát triển; chốt phương pháp thống kê trước khi chạy tập kiểm thử; chạy tập kiểm thử một lần; kiểm định giả thuyết, phân tích loại bỏ khối và phân tích lỗi (Chương 5).
+5. **Thực nghiệm và phân tích.** Chỉnh prompt và chốt tham số trên tập phát triển; chốt phương pháp thống kê trước khi chạy tập kiểm thử; chạy tập kiểm thử một lần; kiểm định giả thuyết, phân tích loại bỏ khối, phân tích lỗi, và chạy hai thực nghiệm bổ sung có cách đọc chốt trước (Chương 5).
 
 ## 1.6 Đóng góp của đề tài
 
@@ -98,7 +100,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 - **Bộ dữ liệu kiểm thử** 150 tình huống pháp lý tiếng Việt trên bốn lĩnh vực, có nhóm xung đột giữa luật chung và luật chuyên ngành (21 cặp quy định, xét cả hai chiều áp dụng) và nhóm thiếu căn cứ được tạo có kiểm soát. Mỗi tình huống có căn cứ bắt buộc ở cấp Điều, kết luận chấp nhận được và nhãn từ chối, đã được người học Luật kiểm tra.
 - **Khung tự kiểm chứng đa tác nhân** sáu khối cho pháp luật Việt Nam, trong đó khối kiểm tra thứ bậc luật không dựa vào bảng cặp xung đột viết tay và cổng quyết định từ chối dựa trên nhiều tín hiệu (mức hỗ trợ của mệnh đề, xung đột chưa giải quyết, dữ kiện còn thiếu).
 - **Quy trình đánh giá công bằng và tái lập được:** sáu cấu hình và bốn biến thể loại bỏ khối chạy trên cùng mô hình, cùng prompt nền và cùng bộ chấm; bộ chấm tách khỏi pipeline và có đo độ khớp với người; phương pháp thống kê đăng ký trước; mọi lượt gọi mô hình được lưu cache và vết thực thi.
-- **Kết quả thực nghiệm** về mức lệch giữa trích dẫn đúng và suy luận đúng, và về đóng góp của từng khối, kể cả những khối không cải thiện kết quả. Trên tập kiểm thử, tranh luận đa tác nhân đóng góp gần như toàn bộ mức tăng của khung đề xuất, cổng từ chối giảm một nửa số câu trả lời sai ở tình huống thiếu căn cứ với cái giá là từ chối nhầm, còn kiểm chứng bằng công cụ và kiểm tra thứ bậc luật gần như không có tác dụng (Chương 5).
+- **Kết quả thực nghiệm** về đóng góp của từng cơ chế, kể cả những cơ chế không cải thiện kết quả (Chương 5). Kết quả chắc nhất là khung giảm việc trả lời khi thiếu căn cứ trên cả hai mô hình sinh, đổi bằng một phần độ phủ. Trên mô hình chính, phần lớn lợi ích của tranh luận đến từ việc mỗi tác nhân tự truy xuất; lợi ích về độ đúng này chưa lặp lại được trên mô hình thứ hai. Chưa đủ bằng chứng về tác dụng của kiểm chứng bằng công cụ và kiểm tra thứ bậc luật.
 
 ### 1.6.2 Phần kế thừa từ dự án công nghệ thông tin
 
@@ -106,7 +108,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 
 ## 1.7 Ý nghĩa khoa học và thực tiễn
 
-Về khoa học, đề tài đo trực tiếp khoảng cách giữa trích dẫn đúng và suy luận đúng trên pháp luật Việt Nam, một hệ thống pháp luật thành văn có thứ bậc rõ giữa các văn bản, khác với hệ thống án lệ mà phần lớn nghiên cứu về ảo giác pháp lý đang dùng. Thiết kế thực nghiệm cho phép tách đóng góp của từng cơ chế tự kiểm chứng trên cùng mô hình, nên kết quả, kể cả kết quả không ủng hộ giả thuyết, có giá trị tham khảo cho các nghiên cứu sau.
+Về khoa học, đề tài đo trực tiếp khoảng cách giữa trích dẫn đúng và suy luận đúng trên pháp luật Việt Nam, một hệ thống pháp luật thành văn có thứ bậc rõ giữa các văn bản, khác với hệ thống án lệ mà các nghiên cứu về ảo giác pháp lý ở mục 2.1 đang dùng. Thiết kế thực nghiệm cho phép tách đóng góp của từng cơ chế tự kiểm chứng trên cùng mô hình, nên kết quả, kể cả kết quả không ủng hộ giả thuyết, có giá trị tham khảo cho các nghiên cứu sau.
 
 Về thực tiễn, kết quả cho biết những cơ chế nào đáng đưa vào các công cụ trợ lý pháp lý tiếng Việt và những cơ chế nào chỉ làm tăng chi phí. Cổng từ chối và nhóm tình huống thiếu căn cứ hướng tới một yêu cầu thực tế: công cụ nên chỉ ra dữ kiện còn thiếu thay vì đoán. Bộ dữ liệu kiểm thử dùng lại được để đánh giá các hệ thống khác trên cùng bốn lĩnh vực.
 
