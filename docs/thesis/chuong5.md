@@ -125,7 +125,7 @@ Kết quả trên tập phát triển được dùng để chỉnh prompt và ch
 | B4 bỏ thứ bậc | 24 | 0,679 | 0,143 | 0,143 | 0,947 |
 | B4 bỏ cổng | 23 | 0,857 | 0,429 | 0,000 | 0,792 |
 
-Kết quả này định hướng cho việc đọc tập kiểm thử. Bỏ tranh luận, B4 về đúng mức của B1. So với B1, bước sửa của B3 chỉ thay đổi một câu trả lời, và câu đó vẫn sai. Khối thứ bậc không làm đổi kết quả của tình huống nào. Cổng giảm FAR từ 0,429 xuống 0,143 nhưng từ chối nhầm ba tình huống. Khi chạy thử phần phân tích, H1 ở mức ủng hộ (8/0 cụm, p sau hiệu chỉnh 0,031), H2–H4 chưa đủ bằng chứng; 28 tình huống chỉ đủ để kiểm tra công cụ.
+Kết quả này định hướng cho việc đọc tập kiểm thử. Bỏ tranh luận, B4 về đúng mức của B1. So với B1, bước sửa của B3 chỉ thay đổi một câu trả lời, và câu đó vẫn sai. Khối thứ bậc không làm đổi kết quả của tình huống nào. Cổng giảm tỉ lệ chấp nhận sai từ 0,429 xuống 0,143 nhưng từ chối nhầm ba tình huống. Khi chạy thử phần phân tích, H1 ở mức ủng hộ (8/0 cụm, p sau hiệu chỉnh 0,031), H2–H4 chưa đủ bằng chứng; 28 tình huống chỉ đủ để kiểm tra công cụ.
 
 ## 5.3 Kết quả tổng quát trên tập kiểm thử
 
@@ -179,7 +179,7 @@ B4 và B2 mạnh ở hai chỗ khác nhau. B4 có tỉ lệ chấp nhận sai th
 
 Bảng 5.7 và Hình 5.3 tách kết quả theo nhóm. So với B2, ưu thế của B4 nằm chủ yếu ở nhóm thiếu căn cứ (0,727 so với 0,455); ở nhóm nhiều bước và nhóm xung đột, B2 cao hơn. So với B1, B4 cao hơn ở cả bốn nhóm. Thứ hạng của B4 và B2 vì vậy phụ thuộc cơ cấu tập kiểm thử: với các tỉ lệ đo được, B4 chỉ hơn B2 khi nhóm thiếu căn cứ chiếm trên khoảng 17% số tình huống. Ở tập này nhóm đó chiếm 27%, là con số do tác giả đặt khi thiết kế, không phải tần suất gặp trong thực tế. Nhóm thiếu căn cứ khó nhất với mọi cấu hình không có cổng: B0 đến B3 trả lời 55–88% số tình huống phải từ chối. Giữa bốn lĩnh vực, chênh lệch nhỏ hơn giữa các nhóm và thứ tự các cấu hình gần như giữ nguyên; Thương mại là lĩnh vực B1 làm kém nhất (0,452).
 
-**So với tập phát triển.** Thứ tự chung giữ nguyên: B0 thấp nhất; B1, B1+, B3 xấp xỉ nhau; B2 và B4 cao nhất. FAR trên tập kiểm thử cao hơn: của B4 từ 0,143 lên 0,273, của B2 từ 0,429 lên 0,545.
+**So với tập phát triển.** Thứ tự chung giữ nguyên: B0 thấp nhất; B1, B1+, B3 xấp xỉ nhau; B2 và B4 cao nhất. Tỉ lệ chấp nhận sai trên tập kiểm thử cao hơn: của B4 từ 0,143 lên 0,273, của B2 từ 0,429 lên 0,545.
 
 ## 5.4 Kiểm định các giả thuyết
 
@@ -242,7 +242,7 @@ H3 chưa đủ bằng chứng. Trên 33 tình huống xung đột, bỏ khối t
 
 Phép thử này còn ít chỗ để phát hiện cải thiện, vì hai lý do. Thứ nhất là hiệu ứng trần: biến thể bỏ thứ bậc chỉ xử lý sai 5 tình huống xung đột, đều do từ chối, nên dù khối thứ bậc sửa được cả năm thì p cũng không xuống dưới 0,0625. Thứ hai, tám trong 33 tình huống thuộc cặp dẫn chiếu, nơi đáp án đúng là áp dụng Bộ luật Dân sự, trong khi khối chỉ phát hiện chiều ngược lại (mục 4.4.4). Phép thử trên 25 tình huống đối đầu (H3.b) phản ánh đúng mục đích của khối hơn, và ở đó cũng chưa đủ bằng chứng.
 
-Đọc vết cho thấy thêm lý do. Khối thứ bậc chỉ gọi mô hình ở 9/33 tình huống xung đột: 19 bản nháp không có mệnh đề nào trích Bộ luật Dân sự, bốn tình huống bị khối phân tích xếp nhầm vào quan hệ dân sự, và một tình huống không truy xuất được Điều chuyên ngành. Trên cả 122 tình huống, khối này báo xung đột ở 10: năm thuộc nhóm xung đột và năm ngoài nhóm đó (hai một bước, hai nhiều bước, một thiếu căn cứ). Đề tài chưa phân loại năm lần báo ngoài nhóm là đúng hay nhầm. Lượt sửa giải quyết cả 10 xung đột trước khi đến cổng. Khi không có lượt sửa (B4 bỏ kiểm chứng), cổng từ chối cả 10 tình huống này, trong đó 9 tình huống trả lời được. Tranh luận đã làm phần lớn việc chọn luật nhờ tác nhân luật chuyên ngành: B2, không có khối thứ bậc, đạt 0,939 ở nhóm xung đột.
+Đọc vết cho thấy thêm lý do. Khối thứ bậc chỉ gọi mô hình ở 9/33 tình huống xung đột: 19 bản nháp không có mệnh đề nào trích Bộ luật Dân sự, bốn tình huống bị khối phân tích xếp nhầm vào quan hệ dân sự, và một tình huống không truy xuất được Điều chuyên ngành. Trên cả 122 tình huống, khối này báo xung đột ở 10: năm thuộc nhóm xung đột và năm ngoài nhóm đó (hai một bước, hai nhiều bước, một thiếu căn cứ). Đề tài chưa phân loại năm lần báo ngoài nhóm là đúng hay nhầm. Lượt sửa giải quyết cả 10 xung đột trước khi đến cổng. Khi không có lượt sửa (B4 bỏ kiểm chứng), cổng từ chối cả 10 tình huống này, trong đó 9 tình huống trả lời được. B2, không có khối thứ bậc, đã đạt 0,939 ở nhóm xung đột; phần lớn mức này có ngay khi một lượt RAG đọc đúng tập đoạn trích của B2 (B1 đọc rộng đạt 0,879, B1 đạt 0,576, mục 5.9).
 
 Ở nhóm xung đột, B4 thấp hơn B2 (H3.a, 0,818 so với 0,939, 0/4 cụm, phép thử thăm dò). B2 đúng mà B4 sai ở năm tình huống: ba do cổng chặn theo danh sách của phản biện, một do bản sửa chuyển sang từ chối, một do suy luận sai sau khi sửa. Khoảng cách này vì vậy chủ yếu do cổng (B4 bỏ cổng đạt 0,909), phần còn lại do lượt sửa.
 
@@ -269,7 +269,7 @@ Phản biện báo thiếu dữ kiện ở 22/24 lần từ chối đúng và 9/
 
 **Hình 5.4.** Độ phủ và Selective Accuracy của mười cấu hình.
 
-Hình 5.4 đặt mười cấu hình trên mặt phẳng độ phủ – Selective Accuracy. B4 và hai biến thể có cả tranh luận lẫn cổng (bỏ thứ bậc, bỏ kiểm chứng) nằm ở góc độ phủ thấp, độ chính xác cao; B2 và B4 bỏ cổng ở độ phủ khoảng 0,85, độ chính xác khoảng 0,76. Cổng làm độ phủ giảm khoảng 0,12 và độ chính xác chọn lọc tăng khoảng 0,07.
+Hình 5.4 đặt mười cấu hình trên mặt phẳng độ phủ – độ chính xác chọn lọc. B4 và hai biến thể có cả tranh luận lẫn cổng (bỏ thứ bậc, bỏ kiểm chứng) nằm ở góc độ phủ thấp, độ chính xác cao; B2 và B4 bỏ cổng ở độ phủ khoảng 0,85, độ chính xác khoảng 0,76. Cổng làm độ phủ giảm khoảng 0,12 và độ chính xác chọn lọc tăng khoảng 0,07.
 
 ## 5.5 Thực nghiệm loại bỏ khối
 
@@ -376,7 +376,7 @@ E5 (trả lời ở tình huống phải từ chối) là loại lỗi nhiều n
 | Đối đầu trực tiếp | 14 | 0,429 | 0,679 | 0,714 | 0,964 | 0,714 | 0,857 | 0,893 | 0,929 |
 | Dẫn chiếu hoặc lấp chỗ trống | 7 | 0,571 | 0,214 | 0,357 | 0,857 | 0,214 | 0,714 | 0,714 | 0,857 |
 
-Theo Bảng 5.15, ở cặp dẫn chiếu, B1 (0,214) kém cả B0 (0,571). Một lý do là truy xuất theo câu hỏi thường kéo về Điều của luật chuyên ngành, trong khi đáp án nằm ở Bộ luật Dân sự mà luật chuyên ngành dẫn sang; B0 không bị giới hạn bởi đoạn truy xuất nên đôi khi nhớ đúng Điều của Bộ luật Dân sự. Lý do này không đúng cho mọi cặp: ở `cf_T7_1`, B1 chỉ đọc Điều của Bộ luật Dân sự nhưng thiếu đúng Điều căn cứ. Tranh luận, với một tác nhân riêng cho luật chung, khắc phục được phần lớn (B2 0,857).
+Theo Bảng 5.15, ở cặp dẫn chiếu, B1 (0,214) kém cả B0 (0,571). Một lý do là truy xuất theo câu hỏi thường kéo về Điều của luật chuyên ngành, trong khi đáp án nằm ở Bộ luật Dân sự mà luật chuyên ngành dẫn sang; B0 không bị giới hạn bởi đoạn truy xuất nên đôi khi nhớ đúng Điều của Bộ luật Dân sự. Lý do này không đúng cho mọi cặp: ở `cf_T7_1`, B1 chỉ đọc Điều của Bộ luật Dân sự nhưng thiếu đúng Điều căn cứ. Tranh luận khắc phục được phần lớn (B2 0,857); đề tài chưa tách phần của tác nhân luật chung với phần của việc đọc nhiều đoạn hơn.
 
 Cặp L8 (Điều 597 BLDS 2015 và Điều 129 BLLĐ 2019 về bồi thường thiệt hại do người lao động gây ra cho bên thứ ba) là cặp duy nhất mọi cấu hình trừ B0 đều xử lý sai. Tuy vậy, B2 và B4 bỏ cổng kết luận đúng rằng công ty phải bồi thường toàn bộ rồi yêu cầu người lao động hoàn trả. Hai câu này bị chấm sai vì dẫn Điều 600 (người làm công) thay cho Điều 597 (người của pháp nhân); ở tình huống này hai Điều cho cùng hệ quả. B4 xử lý sai ở các cặp D3, D5, L1, L8, T3, T4, chủ yếu do từ chối nhầm (mục 5.4.3).
 
@@ -401,7 +401,7 @@ Bảng 5.16 cho chi phí trung bình của mỗi cấu hình.
 
 *Ghi chú:* Vết thực thi không lưu số token. Token được ước lượng từ độ dài văn bản của mọi lượt gọi trong vết, với 1 token khoảng 3 ký tự tiếng Việt. B0 và B1+ không lưu nội dung lượt gọi trong vết; số của B1 lấy từ lượt gọi đầu của B3, vốn dùng cùng prompt với B1.
 
-B4 tốn khoảng 13 lượt gọi và 15 lần lượng token vào của B1 để tăng tỉ lệ xử lý đúng từ 0,557 lên 0,803. Phần lớn mức tăng có ngay ở B2 (10 lượt, 0,770). So với B2, B4 thêm khoảng 30% lượt gọi, +0,033 tỉ lệ xử lý đúng (chưa có ý nghĩa thống kê) và có FAR chỉ bằng một nửa. B1+ và B3 tốn gấp 2,6–2,9 lần B1 mà không cải thiện đáng kể. Với 122 tình huống, B0 chạy khoảng 8 phút, B1 54 phút, B1+ 1 giờ 43 phút, B2 4,5 giờ; B4 thêm khoảng 2 giờ nhờ dùng lại cache của B2. Thời gian này chủ yếu là giãn cách bắt buộc giữa các lượt gọi.
+B4 tốn khoảng 13 lượt gọi và 15 lần lượng token vào của B1 để tăng tỉ lệ xử lý đúng từ 0,557 lên 0,803. Phần lớn mức tăng có ngay ở B2 (10 lượt, 0,770). So với B2, B4 thêm khoảng 30% lượt gọi, +0,033 tỉ lệ xử lý đúng (chưa có ý nghĩa thống kê) và có tỉ lệ chấp nhận sai chỉ bằng một nửa. B1+ và B3 tốn gấp 2,6–2,9 lần B1 mà không cải thiện đáng kể. Với 122 tình huống, B0 chạy khoảng 8 phút, B1 54 phút, B1+ 1 giờ 43 phút, B2 4,5 giờ; B4 thêm khoảng 2 giờ nhờ dùng lại cache của B2. Thời gian này chủ yếu là giãn cách bắt buộc giữa các lượt gọi.
 
 ## 5.9 Phân tích bổ sung: tách tranh luận khỏi truy xuất
 
@@ -432,7 +432,7 @@ Trong B2, mỗi tác nhân tự truy xuất, nên B2 vừa có tranh luận vừ
 
 **Ở tình huống phải từ chối, đọc rộng làm mô hình trả lời nhiều hơn.** B1 đọc rộng trả lời 25/33 tình huống thiếu căn cứ (FAR 0,758), nhiều hơn B1 (0,667) và B2 (0,545). B2 từ chối thêm 7 tình huống ngay trong bản tổng hợp, 5 lần nêu đúng dữ kiện còn thiếu; không có tình huống nào theo chiều ngược lại. Ở 6 trong 7 lần, phản biện đã nêu dữ kiện thiếu ngay ở vòng một, nên khả năng từ chối gắn với vai phản biện hơn là với việc trao đổi. Một phần khác biệt là hình thức trả lời: ở `dn_in_01`, `dn_in_10` và `tm_in_07`, B1 đọc rộng trả lời có điều kiện và nêu đúng dữ kiện quyết định, nhưng quy ước chấm vẫn tính là đã trả lời. Trên cả tập, B2 hơn B1 đọc rộng 11 tình huống, 7 trong số đó thuộc nhóm thiếu căn cứ.
 
-**Hệ quả.** Kết luận của H1 giữ nguyên trên mô hình chính, nhưng phần lớn chênh lệch đến từ tập đoạn trích rộng hơn do ba truy vấn mang lại. B1 đọc rộng đạt mức đó với 4 lượt gọi và khoảng một phần năm số token vào của B2. Dòng bỏ tranh luận ở Bảng 5.11 cũng cần đọc theo cách này: biến thể đó chỉ đọc 3,7 Điều so với 8,2 Điều của B4. Đề tài chưa chạy biến thể B4 bỏ tranh luận mà giữ truy xuất rộng, và chưa thử tăng k cho một truy vấn duy nhất, nên chưa biết lợi ích đến từ số đoạn nhiều hơn hay từ ba góc nhìn khác nhau.
+**Hệ quả.** Kết luận của H1 giữ nguyên trên mô hình chính, nhưng phần lớn chênh lệch đến từ tập đoạn trích rộng hơn do ba truy vấn mang lại. Trên tình huống trả lời được, B1 đọc rộng đạt 0,843 với 4 lượt gọi và khoảng một phần năm số token vào của B2. Dòng bỏ tranh luận ở Bảng 5.11 cũng cần đọc theo cách này: biến thể đó chỉ đọc 3,7 Điều so với 8,2 Điều của B4. Đề tài chưa chạy biến thể B4 bỏ tranh luận mà giữ truy xuất rộng, và chưa thử tăng k cho một truy vấn duy nhất, nên chưa biết lợi ích đến từ số đoạn nhiều hơn hay từ ba góc nhìn khác nhau.
 
 ## 5.10 Lặp lại trên mô hình sinh thứ hai
 
@@ -495,9 +495,9 @@ Cái giá của việc từ chối là độ phủ. B4 từ chối nhầm 12/89 
 
 **Tự kiểm chứng ít tác dụng trong cấu hình đã thử.** B1+ tăng rất ít so với B1 (suy luận đúng 0,674 so với 0,640), cùng chiều với nhận xét của J. Huang và cộng sự (2024) rằng mô hình khó tự sửa suy luận khi không có phản hồi từ bên ngoài. Bước sửa của B3 chỉ chuyển hai câu từ sai thành đúng, cùng chiều với Nguyen và cộng sự (2026), trong đó bước sửa chỉ cải thiện rất ít trên luật lao động Việt Nam. Một cách giải thích là nhãn NLI vẫn do chính mô hình nền gán (mục 5.11.2). Đề tài chưa thử bộ kiểm chứng dùng mô hình khác nên chưa kiểm được cách giải thích này.
 
-**Chưa thấy tác dụng của khối thứ bậc khi đã có tranh luận.** Tác nhân luật chuyên ngành đã làm phần lớn việc chọn luật (mục 5.4.3). Khối này có thể có ích hơn với pipeline không có tranh luận hoặc với kho có thêm văn bản dưới luật; đề tài chưa kiểm chứng điều đó.
+**Chưa thấy tác dụng của khối thứ bậc khi đã có tranh luận.** Tập đoạn trích rộng hơn của ba tác nhân đã giải quyết phần lớn việc chọn luật (mục 5.4.3). Khối này có thể có ích hơn với pipeline không có tranh luận hoặc với kho có thêm văn bản dưới luật; đề tài chưa kiểm chứng điều đó.
 
-**Trích dẫn đúng chưa đủ để kết luận đúng.** Tỉ lệ câu trích đủ Điều mà bị chấm sai suy luận là 37% ở B0, 2–9% khi có truy xuất trên Gemini và 22–29% trên `gpt-oss-120b`. Đánh giá chỉ dựa trên trích dẫn cũng không đo được loại lỗi phổ biến nhất trên tập kiểm thử: trả lời khi thiếu dữ kiện (E5).
+**Trích dẫn đúng chưa đủ để kết luận đúng.** Tỉ lệ câu trích đủ Điều mà bị chấm sai suy luận là 37% ở B0 (chín trong 16 câu này có kết luận đúng nhưng dẫn sai Khoản, Điểm hoặc thiếu căn cứ), 2–9% khi có truy xuất trên Gemini và 22–29% trên `gpt-oss-120b`. Đánh giá chỉ dựa trên trích dẫn cũng không đo được loại lỗi phổ biến nhất trên tập kiểm thử: trả lời khi thiếu dữ kiện (E5).
 
 ### 5.11.2 Giới hạn về thiết kế và cài đặt
 
