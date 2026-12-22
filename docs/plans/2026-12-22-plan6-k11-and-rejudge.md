@@ -1,6 +1,6 @@
 # Kế hoạch 6: RAG một truy vấn k = 11 và chấm lại bằng giám khảo mới — Implementation Plan
 
-> **Trạng thái (23/12/2026): TÁC GIẢ ĐÃ DUYỆT phương án đủ lúc 01:20 ngày 23/12, trước khi có kết quả nào trên tập kiểm thử.** Bản 23/12 viết lại theo skill `writing-plans`, thay bản 22/12; các điểm đã sửa so với bản cũ ở cuối file.
+> **Trạng thái (23/12/2026): TÁC GIẢ ĐÃ DUYỆT phương án đủ lúc 01:20 ngày 23/12, trước khi có kết quả nào trên tập kiểm thử.** Task 1–4 xong 04:24 cùng ngày, kết quả ở `2026-12-23-plan6-ket-qua.md`; Task 5 chờ tác giả. Bản 23/12 viết lại theo skill `writing-plans`, thay bản 22/12; các điểm đã sửa so với bản cũ ở cuối file.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 

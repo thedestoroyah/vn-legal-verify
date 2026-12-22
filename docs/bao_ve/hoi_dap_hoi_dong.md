@@ -1,6 +1,6 @@
 # Hỏi đáp trước hội đồng
 
-Tài liệu ôn riêng, không nộp. Số liệu theo khoá luận bản 23/12/2026; số trong ngoặc là mục cần mở nếu bị hỏi sâu. Câu có dấu ★ là câu dễ bị hỏi nhất hoặc khó nhất. Câu có dấu ◆ phải cập nhật khi có kết quả Kế hoạch 6.
+Tài liệu ôn riêng, không nộp. Số liệu theo khoá luận bản 23/12/2026; số trong ngoặc là mục cần mở nếu bị hỏi sâu. Câu có dấu ★ là câu dễ bị hỏi nhất hoặc khó nhất. Câu có dấu ◆ dùng số của Kế hoạch 6 (23/12), chưa có trong khoá luận cho tới khi tác giả duyệt.
 
 **Ba câu phải thuộc**
 
@@ -30,11 +30,11 @@ Tự kiểm chứng trong khung gồm phản biện, kiểm mệnh đề và c�
 
 ## B. Thiết kế thực nghiệm
 
-**7. ★◆ Tranh luận có ích thật, hay chỉ vì đọc nhiều hơn?**
+**7. ★ Tranh luận có ích thật, hay chỉ vì đọc nhiều hơn?**
 Ở tình huống trả lời được trên Gemini: RAG cơ bản 0,640, RAG đọc đúng tập đoạn trích của ba tác nhân 0,843, tranh luận 0,888. Vậy phần lớn mức tăng đến từ tập đoạn trích đó. Phần còn lại +0,045 chưa có ý nghĩa thống kê. Em tự chạy phép kiểm này và báo cáo dù nó làm yếu giả thuyết của mình. (5.9)
 
 **8. ★◆ Sao không so với RAG k = 10 hay 15?**
-Em đã đo truy xuất trên tập phát triển: một truy vấn với k = 5, 11, 15 cùng cho độ phủ căn cứ 0,714, còn ba truy vấn cho 0,881. Vì vậy có vẻ lợi ích đến từ cách tìm chứ không từ số đoạn. *[Thêm kết quả k = 11 trên tập kiểm thử khi có.]* (5.9)
+Em đã chạy k = 11 trên tập kiểm thử, xấp xỉ số đoạn của ba tác nhân. Kết quả đi từ 0,640 (k = 5) lên 0,719 (k = 11) rồi 0,831 (ba truy vấn), nhưng cả hai bước đều chưa có ý nghĩa thống kê (p Holm 0,186). Vì vậy em không khẳng định lợi ích đến từ số đoạn hay từ cách tìm. Phần thấy được là truy xuất: cùng khoảng 8 Điều, ba truy vấn đưa được 91% Điều căn cứ vào prompt, một truy vấn được 77%. (5.9)
 
 **9. Đã thấy kết quả rồi mới chạy thêm. Có phải chọn kết quả không?**
 Các thực nghiệm thêm được ghi rõ là bổ sung. Phép so và cách đọc được chốt bằng văn bản trước khi chạy. Kết quả của chúng phần lớn làm yếu kết luận của em, và em vẫn báo. (5.9, 5.10)
@@ -60,7 +60,7 @@ Không kết luận gì về bản gốc. Mục đích là so cơ chế trên c�
 κ = 0,64 đo trên 30 câu của tập phát triển; cả bốn câu lệch đều là câu của B0 và giám khảo khắt khe hơn em. Kết quả chính về từ chối không dùng giám khảo, vì chỉ đếm có trả lời hay không. Điểm yếu là em chưa đo lại độ khớp trên tập kiểm thử. (5.1.5, 5.11.3)
 
 **16. ◆ Giám khảo đổi phiên bản giữa chừng thì sao?**
-Nhà cung cấp cập nhật mô hình trong khoảng 14/12 đến 21/12. Mười cấu hình chính cùng được chấm bằng phiên bản cũ, bốn cấu hình của mô hình thứ hai cùng được chấm bằng phiên bản mới, nên không phép so nào trộn hai phiên bản. *[Thêm kết quả chấm lại Gemini khi có.]* (5.1.5, 5.10)
+Nhà cung cấp cập nhật mô hình trong khoảng 14/12 đến 21/12. Mười cấu hình chính cùng được chấm bằng phiên bản cũ, bốn cấu hình của mô hình thứ hai cùng được chấm bằng phiên bản mới, nên không phép so nào trộn hai phiên bản. Em còn chấm lại bốn cấu hình Gemini bằng phiên bản mới: nhãn đổi 9/334 lượt, tranh luận vẫn hơn RAG cơ bản +0,247, khung vẫn hơn RAG cơ bản +0,246. H2 và H3 thì chưa kiểm lại. (5.4, 5.10)
 
 **17. ★ 37% câu trích đúng mà suy luận sai: sai kết luận hay chỉ sai số Khoản?**
 Trong 16/43 câu đó, chín câu có kết luận đúng nhưng dẫn sai Khoản, Điểm hoặc thiếu căn cứ; bảy câu sai ở kết luận hoặc áp dụng nhầm. Vậy sai thật ở kết luận là khoảng 16%. Cả hai loại đều là lỗi mà chấm theo trích dẫn không thấy được. (5.6, 6.1.2)

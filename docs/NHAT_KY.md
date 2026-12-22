@@ -414,3 +414,22 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Viết lại Kế hoạch 6** theo skill `writing-plans` (tác giả yêu cầu; bản 22/12 viết tay): 5 task, test viết sẵn, số kỳ vọng cho lượt chạy khô, điểm dừng chờ tác giả ở cuối Task 4. Chưa cài mã, chưa chạy gì.
 - **Lỗi của bản cũ đã sửa:** định kiểm H4.a bằng cách chấm lại dù chỉ số này không dùng giám khảo; cho viết "phân vai là đóng góp" nếu K2 đạt, rộng hơn phép đo; chưa kiểm Gemini có đổi từ 09/12; chưa ghi giới hạn bộ xếp hạng lại chỉ sắp 10 ứng viên đầu (`RERANK_TOP = 10` ở `vn-legal-qa`).
 - **Đã thử trước khi ghi vào kế hoạch:** bản nháp của module phân tích chạy trên số liệu cũ ra đúng H1, X1, X2, B4 với B2, B4 với B1; 5 trong 7 test của Task 1 đạt trên bản nháp; script kiểm k và vòng lặp chấm chạy đúng với dữ liệu giả; `results/locked-v1`, `locked-v1-x` khớp bản sao lưu.
+
+## 20. Nhật ký phiên 23/12/2026, 01:20 – 04:30 (tuần đề tài 20)
+
+### 20.1 Việc đã làm
+
+- **Tác giả trả lời sáu câu chờ quyết** (HANDOFF 0.00): duyệt Kế hoạch 6 phương án đủ; đổi tên nhóm "thiếu căn cứ" thành "thiếu dữ kiện"; cho số chi phí và cách ghi lời cảm ơn; gửi trả lời của người học Luật; để sau việc đọc khoá luận.
+- **Kế hoạch 6, Task 1–4:** module `analysis/k11.py` (`6b2cdcc`), công cụ kiểm lệch phiên bản mô hình sinh `drift.py` (`305d0b7`), sửa thêm một lỗi sau khi review (bản chấm gốc chưa được kiểm đủ dòng). Chạy khô khớp mọi số đã công bố. Test 364 → 376 đạt.
+- **Chạy:** kiểm Gemini 0/28 tình huống lệch so với 17/11; B1 k = 11 đủ 122 câu (xong 02:10); chấm 610 câu bằng giám khảo mới 01:22 – 04:24, 2,07 USD, không lỗi.
+- **Kết quả:** K1 +0,079 và K2 +0,112, cả hai p Holm 0,186 (không đạt); J1–J5 giữ nguyên kết luận, nhãn đổi 9/334. Bảng ở `docs/plans/2026-12-23-plan6-ket-qua.md`.
+- **Khoá luận** (`48a44ba` và lượt đọc Chương 2, 3): đổi tên nhóm ở mọi chương và Hình 5.3; điền chi phí Gemini (khoảng 82.000 đồng) và DeepInfra (khoảng 0,34 USD); lời cảm ơn; đưa ý kiến người học Luật vào 5.1.1, 5.4, 5.7.4, 5.11.4; sửa sáu chỗ nhỏ ở Chương 2, 3. Dựng lại docx, PDF 107 trang, 0 cảnh báo. Trùng 8 từ với DACNTT không đổi (thân bài cao nhất 3,4%).
+- **Chuẩn bị bảo vệ:** 29 câu hỏi đáp và dàn ý 13 slide ở `docs/bao_ve/`.
+- **Phiếu chấm mù 30 câu** của tập kiểm thử ở `data/agreement/locked/`, chưa chấm.
+
+### 20.2 Quyết định, khó khăn, so với kế hoạch
+
+- Chấm lại Gemini được chạy trước khi có câu trả lời k = 11, để kịp khung giờ giá thấp; thiết kế và cách đọc đã chốt từ trước nên không ảnh hưởng.
+- **Dự đoán ghi trước sai một nửa:** đã đoán K2 đạt, thực tế không đạt. Gợi ý từ tập phát triển (tăng k không thêm căn cứ) không giữ trên tập kiểm thử, nên đoạn cuối mục 5.9 phải viết lại.
+- Người học Luật không đồng ý nhãn ở cặp L8 (Điều 600 trực tiếp hơn 597) và cặp hội chợ (phải xét Điều 134 khoản 3 Luật Thương mại). Nhãn giữ nguyên vì đã đóng băng, khai ở 5.11.4.
+- **So với kế hoạch:** Kế hoạch 6 là việc thêm, xong phần chạy; còn Task 5 chờ tác giả.

@@ -13,7 +13,7 @@ Giả định trình bày khoảng 15 phút, 13 slide chính và 5 slide dự ph
 | 7 | Phép thử được chốt trước khi mở tập kiểm thử | H1–H4, cách so theo cụm, Holm | Bảng 5.2 | 1 |
 | 8 | Khung ít trả lời bừa hơn khi thiếu dữ kiện, trên cả hai mô hình | 27,3% và 54,5%; 42,4% và 72,7%; cái giá 10/89 và 12/89 | Biểu đồ mới: hai cặp cột | 2 |
 | 9 | Trên cả tập, khung hơn RAG cơ bản nhưng chưa hơn tranh luận | 80,3%; 55,7%; 77,0%; khoảng tin cậy | Hình 5.2 hoặc 5.3 | 1 |
-| 10 | Phần lớn lợi ích của tranh luận đến từ đoạn trích tìm được | 0,640 → 0,843 → 0,888 (cập nhật sau Kế hoạch 6) | Bảng 5.17 | 1 |
+| 10 | Phần lớn lợi ích của tranh luận đến từ đoạn trích tìm được | 0,640 → 0,843 → 0,888; ghi chú: chưa tách được số đoạn với cách tìm (Kế hoạch 6) | Bảng 5.17 | 1 |
 | 11 | Kiểm chứng và thứ bậc luật: chưa đủ bằng chứng | H2, H3; nói rõ "chưa đủ bằng chứng" khác "không có tác dụng" | Hình 5.5 | 1 |
 | 12 | Hạn chế | Quy mô nhỏ, một người kiểm nhãn, một mô hình giám khảo, kho là bản gốc | Mục 6.2 | 1 |
 | 13 | Kết luận và hướng phát triển | Ba câu phải thuộc trong bộ hỏi đáp; cải tiến phản biện và cổng | Mục 6.1, 6.3 | 1 |

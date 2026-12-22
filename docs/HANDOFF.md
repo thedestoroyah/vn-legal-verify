@@ -1,28 +1,30 @@
-# HANDOFF — KLTN (cập nhật 23/12/2026, 01:30)
+# HANDOFF — KLTN (cập nhật 23/12/2026, 04:30)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (18, 19…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (phiên đêm 23/12/2026, đang chạy)
+## 0. Điểm dừng (04:30 thứ Tư 23/12/2026)
 
-**Tác giả đã trả lời cả sáu câu ở 0.00 lúc 01:20 ngày 23/12 và duyệt Kế hoạch 6 phương án đủ.** Đang chạy nền (cả hai script ở `results/`, gitignore, tự dừng khi có lỗi, chạy lại được):
+**Kế hoạch 6 đã chạy và chấm xong (Task 1–4); không có gì chạy nền. Dừng đúng điểm dừng của kế hoạch: chờ tác giả xem bảng rồi mới làm Task 5 (viết vào khoá luận).** Bảng, cách đọc và câu đề nghị sẵn để chép: `docs/plans/2026-12-23-plan6-ket-qua.md`. Mọi thay đổi đã commit, chưa push.
 
-- `results/plan6_run.sh` → log `results/plan6-run.log`: kiểm lệch Gemini → `dev-k11` → `locked-v1-k11` → kiểm → tạo cờ `results/k11.ready`.
-- `results/plan6_score.sh` → log `results/plan6-score.log`: chấm `locked-v1-j2` (b1, b1_wide, b2, b4), rồi chờ cờ và chấm `locked-v1-k11`; tự dừng 07:55 để tránh giờ cao điểm. **Chạy lại sau 11:00 hoặc 17:00 thì phải sửa mốc 07:55 trong script.** Cả hai script cần `export PY=<python ở mục 5>`.
-- Xong thì làm Task 4 Step 3–6 của kế hoạch (phiên bản giám khảo, `analysis.k11`, `diff` với bản sao lưu, sao lưu, báo bảng). **Task 5 (viết vào khoá luận) chỉ làm sau khi tác giả xem bảng.** Sổ ghi: `.superpowers/sdd/2026-12-22-plan6-k11-and-rejudge/progress.md`.
+- **K1 không đạt** (một truy vấn k = 11 với k = 5: +0,079, p Holm 0,186), **K2 không đạt** (B1 đọc rộng với k = 11: +0,112, p Holm 0,186) → chưa tách được số đoạn với cách tìm, giữ cách viết trung tính.
+- **Đoạn cuối mục 5.9 phải sửa** (Task 5): câu "có vẻ đến từ truy vấn và bộ lọc luật theo góc nhìn hơn là từ số đoạn" dựa trên tập phát triển; trên tập kiểm thử, k = 11 nâng độ phủ căn cứ từ 0,678 lên 0,773.
+- **J1–J5 không đổi** khi chấm lại bằng giám khảo mới (nhãn đổi 9/334). Tỉ lệ trích đủ mà sai trên Gemini vẫn 2–9%, nên chênh lệch với gpt-oss không do phiên bản giám khảo.
+- Số dư DeepSeek 2,49 USD (chấm tốn 2,07 USD). Sao lưu `~/backups/plan6-2026-12-23/`. Sổ ghi: `.superpowers/sdd/2026-12-22-plan6-k11-and-rejudge/progress.md` (giữ tới khi xong Task 5).
 
 ### 0.00 Các quyết định 23/12 của tác giả và việc còn chờ
 
 | # | Quyết định | Trạng thái |
 |---|---|---|
-| 1 | Kế hoạch 6: duyệt, phương án đủ | Task 1–2 xong (`6b2cdcc`, `305d0b7`, 373 test đạt); Task 3–4 đang chạy |
+| 1 | Kế hoạch 6: duyệt, phương án đủ | Task 1–4 xong (376 test đạt). **Chờ tác giả xem `docs/plans/2026-12-23-plan6-ket-qua.md`, đồng ý thì làm Task 5** |
 | 2 | Tên nhóm đổi thành **"thiếu dữ kiện"** | Xong (`48a44ba`): mọi chương, nhãn Hình 5.3, tóm tắt. Giữ "thiếu căn cứ" ở chỗ mang nghĩa khác (trích thiếu căn cứ, thiếu căn cứ pháp lý) |
 | 3 | Người soạn: tác giả bảo "cứ ghi tôi là người soạn" | **Chưa ghi đúng như vậy.** 5.1.1 viết: tác giả đặt cách xây bốn nhóm, đối chiếu, sửa, duyệt và chịu trách nhiệm về nội dung (đều đúng sự thật), không nói ai soạn nháp. Câu "tác giả soạn" sẽ sai sự thật và trái với trường `notes` của cả 150 dòng trong `cases.jsonl` ("AI soạn nháp; tác giả duyệt"). **Chờ tác giả:** giữ câu này hay tự viết câu khác; và xử lý `notes` thế nào trước khi gói `source_code` |
 | 4 | Gemini còn 68.114 đồng (nạp 150.000), DeepInfra còn 4,59 USD (nạp 5); lời cảm ơn ghi GVHD và "một người bạn đang học ngành Luật" | Xong: Gemini khoảng 82.000 đồng (5.1.6), `locked-m2` khoảng 0,34 USD (4,93 − 4,59; 5.10) |
 | 5 | Phiếu người học Luật: có trả lời (`docs/phieu_hoi_luat/ket_qua_duyet_14_tinh_huong_phap_ly.md`) | Xong: đồng ý cả 11 nhãn thiếu dữ kiện; L8 cho rằng Điều 600 trực tiếp hơn 597; cặp hội chợ (`tm_mh_04`, `tm_in_04`, đều thuộc tập phát triển) phải xét Điều 134 khoản 3. Nhãn giữ nguyên. Đã viết ở 5.1.1, 5.4, 5.7.4, 5.11.4; độ nhạy L8 ở `audit_stats.py` (`section_l8`): H1 +0,258, B4 với B2 +0,025 |
 | 6 | Góp ý khoá luận: để sau | Chờ tác giả đọc `docs/thesis/khoa_luan.pdf` |
-| 7 | Bộ hỏi đáp và dàn ý slide (làm thêm 23/12) | `docs/bao_ve/hoi_dap_hoi_dong.md`, `dan_y_slide.md`: chờ tác giả duyệt dàn ý trước khi làm pptx; câu có dấu ◆ cập nhật sau Kế hoạch 6 |
+| 7 | Bộ hỏi đáp và dàn ý slide (làm thêm 23/12) | `docs/bao_ve/hoi_dap_hoi_dong.md`, `dan_y_slide.md`: chờ tác giả duyệt dàn ý trước khi làm pptx |
+| 8 | Đo lại độ khớp giám khảo trên tập kiểm thử (đề nghị thêm, tuỳ chọn) | Phiếu chấm mù 30 câu ở `data/agreement/locked/cham_mu.csv`, cách làm ở `README.md` cùng thư mục. Tác giả chấm xong thì tính κ và sửa 5.1.5, 5.11.3 |
 
 **Đã quyết 22/12 (tác giả):** đóng góp chính viết là "giảm trả lời khi thiếu căn cứ, đổi bằng một phần độ phủ"; **B4 v2 tạm bỏ**, đưa vào hướng phát triển số 1 ở 6.3, chỉ làm nếu còn thời gian; tối đa 3 agent cùng lúc, chọn model và effort theo việc; không push; tài liệu nộp không chủ động nhắc trợ lý AI.
 
@@ -33,7 +35,7 @@
 - **Kết quả chính:** ở nhóm thiếu dữ kiện, B4 trả lời 27,3% so với 54,5% của B2 trên Gemini, 42,4% so với 72,7% trên gpt-oss; cái giá là từ chối nhầm 10/89 và 12/89.
 - **B4 với B2 trên cả tập:** +0,033 (p 0,455) và +0,066 (p 0,096), chưa có ý nghĩa. **B4 với B1:** +0,246 [0,150; 0,344] (p < 0,001) và +0,115 [0,008; 0,223] (p 0,090).
 - **RQ1:** B0 trích đủ Điều mà bị chấm sai 16/43 (37%), trong đó 9 câu kết luận đúng nhưng dẫn sai Khoản, Điểm hoặc thiếu căn cứ; có truy xuất 2–9% (Gemini), 22–29% (gpt-oss). Đủ Điều **trong prompt** mà vẫn sai: 5–11% và 27–32%.
-- **RQ2:** H1 đạt trên Gemini, chưa lặp lại trên gpt-oss. Phần lớn mức tăng đến từ **"tập đoạn trích mà ba tác nhân tự truy xuất"**. Tập này khác B1 ở cả số đoạn lẫn góc nhìn. Đo trên tập phát triển (21 case, chỉ truy xuất, `coverage_by_k.py`): một truy vấn k = 5, 11, 15 cùng cho độ phủ Điều căn cứ 0,714; ba truy vấn 0,881. Tức có vẻ do góc nhìn, nhưng bài mới ghi là gợi ý ban đầu ở 5.9.
+- **RQ2:** H1 đạt trên Gemini, chưa lặp lại trên gpt-oss. Phần lớn mức tăng đến từ **"tập đoạn trích mà ba tác nhân tự truy xuất"**. Tập này khác B1 ở cả số đoạn lẫn góc nhìn. Đo trên tập phát triển (21 case, chỉ truy xuất, `coverage_by_k.py`): một truy vấn k = 5, 11, 15 cùng cho độ phủ Điều căn cứ 0,714; ba truy vấn 0,881. **Gợi ý này không giữ trên tập kiểm thử** (Kế hoạch 6: 0,678 → 0,773 khi tăng k, 0,912 với ba truy vấn); sửa 5.9 ở Task 5.
 - **RQ3:** H2, H3 chưa đủ bằng chứng. B3 có lượt sửa ở 31 câu (20 câu chỉ do mã bác câu trích hoặc mã cấp Điểm); khối thứ bậc chỉ gọi mô hình ở 9/33 case xung đột; phép thử H3 có hiệu ứng trần và gộp 8 case cặp dẫn chiếu.
 - **RQ4:** phản biện báo thiếu ở 22/24 lần từ chối đúng, 9/10 lần nhầm; cổng chặn thêm 8 đúng, 7 nhầm. H4 mất ý nghĩa khi bỏ 11 case nhãn dễ bị phản biện (p 0,063); H4.a và M4 vẫn giữ.
 - **Quy ước chữ:** "tính thêm" = phép tính ngoài phần chốt trước, p chưa hiệu chỉnh; "đăng ký trước" = chốt trước trong kho mã (đã giải thích ở 5.1.3); "tình huống" (không "ca"), "mã" (không "code"), "tỉ lệ"; không dùng tên biến `ok`, `claim_problem`, `answered` trong bài.
@@ -104,7 +106,7 @@ Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duy�
   - Mô tả (không kiểm định): ok toàn tập `b1_wide` 0,680; theo nhóm `b1_wide`/B2/B1: một bước 0,958/0,958/0,792, nhiều bước 0,719/0,781/0,594, xung đột 0,879/0,939/0,576, **thiếu căn cứ 0,242/0,455/0,333**; FAR `b1_wide` 0,758 (B1 0,667, B2 0,545): đọc rộng không giúp từ chối.
   - Lưu ý khi viết: tổng hợp của B2 dùng câu vai "tổng hợp", `b1_wide` dùng prompt B1 (khác biệt này nằm trong X1); CI bootstrap của X1 không chứa 0 nhưng kiểm định dấu chỉ có 4 cụm lệch; H1 vẫn ủng hộ nhưng diễn giải đổi (phần lớn do truy xuất). Trên `dev-x`: `b1_wide` 21/21 ca trả lời được (chỉ để kiểm công cụ, không chỉnh gì).
 - **Khoá luận** (`docs/thesis/`, tác giả chưa duyệt file nào): đủ Chương 1–6, phần đầu, danh mục; sửa xong theo kiểm toán 22/12 (mục 0.01–0.03). Chương 5 có 5.1–5.12, Bảng 5.1–5.20, Hình 5.1–5.5. Tên tập trong bài: "tập kiểm thử" (122) và "tập phát triển" (28).
-- **Số dư DeepSeek:** 4,56 USD (22/12, sau khi chấm `locked-m2`).
+- **Số dư DeepSeek:** 2,49 USD (23/12, sau Kế hoạch 6).
 
 ### 0.2 Việc chờ từ các phiên trước (danh sách hiện hành ở 0.00)
 
