@@ -21,7 +21,7 @@
 
 ok toàn tập: B1 0,451, `b1_wide` 0,533, B2 0,500, B4 0,566 (Gemini 0,557 / 0,680 / 0,770 / 0,803). Đọc theo quy tắc chốt trước: H1 và X2 **chưa lặp lại được** trên mô hình thứ hai (cùng chiều, không đạt; không viết là kết luận trên Gemini sai); M2 như X1; **cơ chế từ chối của khung lặp lại được**. Đã đọc 7 câu B2 sai một bước: sai thật, không phải lỗi chấm.
 
-**Kiểm toán đợt 1** (`results/audit-2026-12-22/`, gitignore; chỉ đọc). Xong: A1 (số liệu 5.1–5.5), B2 (pipeline so Chương 4), D1, D2 (trích dẫn), E1–E4 (rà nhãn). Đang chạy/chưa xong lúc ghi: A2, C1 (gộp C2), C4; còn C3 (pháp lý), B1 phần sau. Lỗi NẶNG phải sửa (đã tự kiểm lại với mã hoặc số):
+**Kiểm toán đợt 1** (`results/audit-2026-12-22/`, gitignore; chỉ đọc). Xong: A1 (số liệu 5.1–5.5), B2 (pipeline so Chương 4), D1, D2 (trích dẫn), E1–E4 (rà nhãn). **Cập nhật cuối ngày: cả 5 nhóm (A1, A2, B1, B2, C1–C4, D1, D2, E1–E4) đã xong**; mỗi báo cáo có câu thay thế sẵn. Số liệu trong bảng khớp hết, M1–M4 tính lại khớp, τ = 0 vẫn được chọn nếu sửa nhãn `tm_in_04`; vấn đề nằm ở diễn giải và mô tả. Lỗi NẶNG phải sửa (điểm 1–5, 8 đã tự kiểm lại với mã hoặc số; 6, 9 theo báo cáo):
 1. "B4 cao nhất trong **mười** cấu hình" sai: `b4_no_hierarchy` 0,811 > 0,803 → "sáu cấu hình chính" (5.3, 5.12, 6.1.1, tóm tắt).
 2. Mục 2.4.3 mô tả sai DACNTT (đã có kiểm mệnh đề bằng LLM, sinh lại một lần, từ chối) → D1-01 có đoạn thay thế; sửa theo cả 1.6.
 3. Chương 4 dòng 137 (và Hình 4.2): `missing_facts` của phản biện CÓ vào prompt tổng hợp (`debate.py:53`); phản biện có mặt ở 22/24 lần từ chối đúng → viết lại 5.4.4, 5.11.1, RQ4.
@@ -29,6 +29,12 @@ ok toàn tập: B1 0,451, `b1_wide` 0,533, B2 0,500, B4 0,566 (Gemini 0,557 / 0,
 5. `scoring/judge.py:42` không gửi Điều khi mã trích đến cấp Điểm → F_claim bị thấp; H2.b (thăm dò) phần lớn là hiệu ứng định dạng. Khai, không sửa mã đã chấm.
 6. RQ1 "37% kết luận sai": 10/16 câu có kết luận đúng, sai ở Khoản (C2-01). RQ2 "đồng thuận sai hiếm" không khớp vết chạy (A1-03, C2-05). "Các vòng trao đổi giúp từ chối" → vai phản biện (C2-03: 14/15 lần đã nêu ở vòng 1).
 7. Rà nhãn: chỉ cặp `tm_mh_04`/`tm_in_04` (tập phát triển) sai vì bỏ sót LTM Điều 134 khoản 3; 11 case thiếu căn cứ của tập kiểm thử dễ bị phản biện "đề không nhắc thì áp dụng quy tắc chung" (`ds_in_02/03/07/08`, `tm_in_02`, `ld_in_02/05/07/08`, `dn_in_02/03`). Bỏ 11 case: B4 vs bỏ cổng −0,227 (0/5, p 0,063), B4 vs B2 −0,273 (0/6, p 0,031), ok toàn tập 0,838 / 0,829. Nên hỏi lại người học Luật. Nhãn giữ nguyên (đã đóng băng).
+
+8. **B4 không hơn B2 nói chung** (C1-01, C1-02; hậu kiểm, p chưa hiệu chỉnh): ok toàn tập +0,033 (p 0,45) trên Gemini, +0,066 (p 0,10) trên gpt-oss; ca trả lời được −0,056 và −0,022; tỉ lệ trả lời khi thiếu căn cứ −0,273 (p 0,004) và −0,303 (p 0,002), bỏ 11 case vẫn giữ (p 0,031; 0,008). Đóng góp chính đề nghị viết: **giảm trả lời khi thiếu căn cứ, đổi bằng một phần độ phủ**. M4 so với B2 nên không viết "H4 lặp lại". RQ1 phải thêm số gpt-oss (C1-03).
+9. Pháp lý (C3): `chuong3.md:43` "các văn bản này tự quy định thứ tự áp dụng" quá rộng (sai với BLLĐ; đọc lại LDN Điều 3); `chuong5.md:32` lý do mốc 01/01/2025; D1, D2 không phải đối đầu trực tiếp; cặp L8 (Điều 597 hay 600) cần người học Luật xem; tin về luật sửa đổi mới (C3-04, C3-05) **phải kiểm ở văn bản chính thức** trước khi viết.
+10. Trình bày (C4): chú thích màu Hình 4.1 sai; 13 bảng/hình chưa được nhắc số; chữ nội bộ còn sót; "tỷ lệ"/"tỉ lệ"; 18 đoạn nên cắt (~2.100 chữ); thân bài ước 73 trang.
+
+**Thứ tự sửa đề nghị (phiên mới):** (1) tác giả chốt cách phát biểu đóng góp chính ở điểm 8; (2) Chương 5 (gồm điền 5.10) → 6 → 4 → 2 → 1, 3 → phần đầu, mỗi chương mở đúng các báo cáo liên quan, dùng câu thay thế có sẵn, kiểm lại bằng chứng trước khi sửa; (3) cắt 18 đoạn; (4) `check_overlap.py`; (5) phiếu hỏi người học Luật (Điều 134, cặp L8, 11 case). 20 câu hỏi hội đồng ở C1, 10 câu pháp lý ở C3. Tác giả cần chuẩn bị trả lời đúng sự thật câu "ai soạn 150 tình huống".
 
 **Quyết định 22/12:** không chủ động nhắc trợ lý AI trong tài liệu nộp (không viết sai sự thật; `notes` trong `cases.jsonl` ghi "AI soạn", tác giả quyết trước khi đóng gói); không dùng Claude làm giám khảo thứ hai; đề nghị bỏ B4 v2 (60 case không đủ lực thống kê, chờ tác giả chốt); subagent tối đa 2–3 cùng lúc, mặc định Sonnet.
 
