@@ -97,7 +97,7 @@ Tự phản tỉnh không phải lúc nào cũng có lợi: trên MMLU và Toán
 
 Du và cộng sự (2024) cho thấy tranh luận kéo các tác nhân về một đáp án chung nhưng đáp án đó không nhất thiết đúng, trong khi độ tự tin của mô hình tăng theo số vòng. Đồng thuận vì vậy không thay được kiểm chứng. Chi phí cũng cao hơn nhiều so với một lượt sinh, và khi tranh luận dài, mô hình khó xử lý hết ngữ cảnh. Khi so cùng số câu trả lời trên GSM8K, J. Huang và cộng sự (2024) thấy tranh luận (83,0%) kém bỏ phiếu đa số (88,2%).
 
-Thực nghiệm của bài không có bước truy xuất. Đề tài nêu thêm một rủi ro mà bài chưa kiểm tra: khi các tác nhân dùng chung một ngữ cảnh, đồng thuận có thể chỉ củng cố một sai lầm chung. Bản thử trước đó của đề tài đã gặp trường hợp như vậy (tình huống C5): ngữ cảnh chung có đủ hai Điều, nhưng cả ba tác nhân cùng chọn thời hiệu của Bộ luật Dân sự thay vì của Luật Thương mại. Câu hỏi nghiên cứu RQ2 xuất phát từ quan sát này, và thiết kế ở Chương 4 cho mỗi tác nhân tự viết truy vấn và tự truy xuất để giảm rủi ro đó.
+Thực nghiệm của bài không có bước truy xuất. Đề tài nêu thêm một rủi ro mà bài chưa kiểm tra: khi các tác nhân dùng chung một ngữ cảnh, đồng thuận có thể chỉ củng cố một sai lầm chung. Bản thử trước đó của đề tài đã gặp trường hợp như vậy: ngữ cảnh chung có đủ hai Điều, nhưng cả ba tác nhân cùng chọn thời hiệu của Bộ luật Dân sự thay vì của Luật Thương mại. Câu hỏi nghiên cứu RQ2 xuất phát từ quan sát này, và thiết kế ở Chương 4 cho mỗi tác nhân tự viết truy vấn và tự truy xuất để giảm rủi ro đó.
 
 ## 2.4 Nghiên cứu trên pháp luật Việt Nam
 
@@ -110,7 +110,7 @@ Nguyen và cộng sự (2026) nghiên cứu hỏi đáp pháp lý xuyên ngôn n
 3. Kiểm chứng hai tầng trên các mệnh đề đã tách, bằng GPT-4o-mini. Tầng cổng trích dẫn dùng quy tắc: Điều được trích có nằm trong top-k đã truy xuất không, và mệnh đề có bỏ qua tín hiệu nghĩa vụ hoặc ngoại lệ trong đoạn đó không. Tầng suy luận bao hàm (NLI) phân loại mệnh đề là được hỗ trợ, mâu thuẫn hoặc đoạn không đề cập.
 4. Sửa một lượt với lỗi trích dẫn và mệnh đề mâu thuẫn. Bài cố ý không sửa lỗi thiếu điều kiện, vì viết lại khi không có đoạn hỗ trợ trực tiếp có thể tạo ra sai lệch mới.
 
-Truy xuất trực tiếp từ tiếng Anh đạt R@5 = 0,358 với truy xuất dày đặc, trong khi truy xuất thưa chỉ đạt 0,032. Bước sửa tăng độ bảo toàn trích dẫn thêm 0,022–0,034 ở cấp hệ thống nhưng không cải thiện đáng tin cậy ở các chiều còn lại, và độ hỗ trợ của mệnh đề còn hơi giảm trên các hệ thống xuất tiếng Anh. Đánh giá của hai người trên 27 câu không khớp hoàn toàn với điểm tự động: Factual Grounding do người chấm tương quan nghịch với Support Preservation tự động (ρ = −0,345).
+Truy xuất trực tiếp từ câu hỏi tiếng Anh còn yếu (Recall@5 = 0,358 với truy xuất dày đặc, 0,032 với truy xuất thưa). Bước sửa giúp giữ trích dẫn tốt hơn một chút (0,022–0,034) nhưng không cải thiện đáng tin cậy ở các chiều còn lại. Trên 27 câu có hai người chấm, điểm của người về mức bám sát sự thật còn tương quan nghịch với điểm tự động về mức được nguồn hỗ trợ (hệ số tương quan −0,345), nên điểm tự động chưa thay được người chấm.
 
 ### 2.4.2 Giới hạn và khác biệt với đề tài
 
@@ -120,7 +120,7 @@ Trong các giới hạn bài tự nêu, bốn điểm liên quan đến đề t�
 
 ### 2.4.3 Hệ thống hỏi đáp của dự án công nghệ thông tin
 
-Đề tài kế thừa hạ tầng của dự án công nghệ thông tin (Phạm Huỳnh Quốc Đạt & Hoàng Sinh Hùng, 2026). Dự án là một hệ thống tác tử đơn, chú trọng lấy căn cứ đúng thời điểm hiệu lực và soát trích dẫn qua hai bước. Bước thứ nhất dùng mã để loại Điều không có trong ngữ cảnh. Bước thứ hai nhờ LLM xét đoạn được trích có đỡ được câu khẳng định không; câu nào mất hết căn cứ thì hệ thống sinh lại một lần. Hệ thống từ chối câu ngoài phạm vi hoặc câu không tìm được căn cứ. Dự án chưa đo riêng độ lệch giữa trích đúng và suy luận đúng, cũng chưa xử lý quan hệ luật chung và luật chuyên ngành. Khoá luận dùng lại kho văn bản, bộ truy xuất và client gọi mô hình (mục 4.2.1). Phần mới gồm tranh luận, tra Điều độc lập với truy xuất, kiểm thứ bậc luật, cổng từ chối nhiều tín hiệu và bộ kiểm thử có nhóm xung đột, nhóm thiếu căn cứ.
+Đề tài kế thừa hạ tầng của dự án công nghệ thông tin (Phạm Huỳnh Quốc Đạt & Hoàng Sinh Hùng, 2026). Dự án là một hệ thống tác tử đơn, chú trọng lấy căn cứ đúng thời điểm hiệu lực và soát trích dẫn qua hai bước. Bước thứ nhất dùng mã để loại Điều không có trong ngữ cảnh. Bước thứ hai nhờ LLM xét đoạn được trích có đỡ được câu khẳng định không; câu nào mất hết căn cứ thì hệ thống sinh lại một lần. Hệ thống từ chối câu ngoài phạm vi hoặc câu không tìm được căn cứ. Dự án chưa đo riêng độ lệch giữa trích đúng và suy luận đúng, cũng chưa xử lý quan hệ luật chung và luật chuyên ngành. Khoá luận dùng lại kho văn bản, bộ truy xuất và client gọi mô hình (mục 4.2.1). Phần mới gồm tranh luận, tra Điều độc lập với truy xuất, kiểm thứ bậc luật, cổng từ chối nhiều tín hiệu và bộ dữ liệu kiểm thử có nhóm xung đột, nhóm thiếu căn cứ.
 
 ## 2.5 Đối chiếu các công trình và hướng tiếp cận của đề tài
 
