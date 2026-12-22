@@ -13,7 +13,7 @@ MAIN = tuple(SERIES)
 SURFACE, INK, INK_2, MUTED, GRID, AXIS = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9", "#c3c2b7"
 BAR = "#2a78d6"
 BASELINE_COLOR, B4_COLOR = "#2a78d6", "#008300"
-GROUP_LABEL = {"single_hop": "Một bước", "multi_hop": "Nhiều bước", "conflict": "Xung đột", "insufficient": "Thiếu căn cứ"}
+GROUP_LABEL = {"single_hop": "Một bước", "multi_hop": "Nhiều bước", "conflict": "Xung đột", "insufficient": "Thiếu dữ kiện"}
 DPI = 200
 # Tên cấu hình như trong bảng của khoá luận
 LABEL = {"b0": "B0", "b1": "B1", "b1plus": "B1+", "b2": "B2", "b3": "B3", "b4": "B4", "b4_no_debate": "B4 bỏ tranh luận",

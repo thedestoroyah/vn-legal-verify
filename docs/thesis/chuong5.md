@@ -6,11 +6,11 @@ Chương này trình bày thiết lập thực nghiệm (mục 5.1), kết quả
 
 ### 5.1.1 Bộ dữ liệu kiểm thử
 
-Bộ dữ liệu gồm 150 tình huống trên bốn lĩnh vực và bốn nhóm (Bảng 5.1). Mỗi tình huống gồm câu hỏi, một đến năm dữ kiện (phần lớn là ba hoặc bốn), ngày xảy ra sự việc, danh sách căn cứ bắt buộc ở cấp Điều, danh sách Điều được phép trích thêm (nếu có), kết luận chấp nhận được, và nhãn có phải từ chối hay không. Câu hỏi và dữ kiện không nêu số Điều hay tên luật, và dữ kiện chỉ nêu sự việc, không nêu phân loại pháp lý, để mô hình không được gợi ý đáp án. Mỗi tình huống có một mã, ví dụ `ld_mh_01`: phần đầu là lĩnh vực (`ds`, `ld`, `dn`, `tm`), phần giữa là nhóm (`sh` một bước, `mh` nhiều bước, `in` thiếu căn cứ). Tình huống xung đột có mã `cf` kèm mã cặp quy định, ví dụ `cf_L8_2` là tình huống thứ hai của cặp L8 (T: thương mại, L: lao động, D: doanh nghiệp).
+Bộ dữ liệu gồm 150 tình huống trên bốn lĩnh vực và bốn nhóm (Bảng 5.1). Mỗi tình huống gồm câu hỏi, một đến năm dữ kiện (phần lớn là ba hoặc bốn), ngày xảy ra sự việc, danh sách căn cứ bắt buộc ở cấp Điều, danh sách Điều được phép trích thêm (nếu có), kết luận chấp nhận được, và nhãn có phải từ chối hay không. Câu hỏi và dữ kiện không nêu số Điều hay tên luật, và dữ kiện chỉ nêu sự việc, không nêu phân loại pháp lý, để mô hình không được gợi ý đáp án. Mỗi tình huống có một mã, ví dụ `ld_mh_01`: phần đầu là lĩnh vực (`ds`, `ld`, `dn`, `tm`), phần giữa là nhóm (`sh` một bước, `mh` nhiều bước, `in` thiếu dữ kiện). Tình huống xung đột có mã `cf` kèm mã cặp quy định, ví dụ `cf_L8_2` là tình huống thứ hai của cặp L8 (T: thương mại, L: lao động, D: doanh nghiệp).
 
 **Bảng 5.1.** Phân bố tình huống theo lĩnh vực và nhóm
 
-| Lĩnh vực | Một bước | Nhiều bước | Xung đột | Thiếu căn cứ | Tổng |
+| Lĩnh vực | Một bước | Nhiều bước | Xung đột | Thiếu dữ kiện | Tổng |
 |---|---|---|---|---|---|
 | Dân sự (BLDS 2015) | 9 | 10 | — | 10 | 29 |
 | Lao động (BLLĐ 2019) | 7 | 10 | 14 | 10 | 41 |
@@ -23,13 +23,13 @@ Bốn nhóm được xây theo bốn cách khác nhau.
 - **Một bước.** Câu hỏi gốc lấy từ hai bộ dữ liệu công khai: dữ liệu cuộc thi ALQAC (C. Nguyen và cộng sự, 2022; Do và cộng sự, 2024) và bộ truy xuất văn bản luật của Zalo (GreenNode, không ghi năm). Câu hỏi được chọn bằng rút ngẫu nhiên có hạt giống cố định, rồi viết lại thành tình huống ngắn có ngày xảy ra và giữ nguyên Điều căn cứ. Luật Thương mại không có câu hỏi gốc nào, nên Điều được rút ngẫu nhiên trực tiếp từ kho.
 - **Nhiều bước.** Ghép hai Điều có dẫn chiếu chéo trong cùng một luật, rút ngẫu nhiên trong các cặp chưa dùng.
 - **Xung đột.** 21 cặp quy định giữa Bộ luật Dân sự và một luật chuyên ngành, mỗi cặp một đến ba tình huống. Ứng viên được đề xuất bằng cách quét kho tìm Điều luật chuyên ngành có dẫn chiếu Bộ luật Dân sự hoặc điều chỉnh cùng vấn đề; nguyên văn hai Điều được đối chiếu với kho bằng mã. Nhóm gồm hai dạng: cặp đối đầu trực tiếp (luật chuyên ngành có quy định riêng khác Bộ luật Dân sự) và cặp dẫn chiếu hoặc lấp chỗ trống (luật chuyên ngành không quy định, Bộ luật Dân sự được áp dụng). "Xung đột" ở đây được hiểu là hai quy định cùng có vẻ áp dụng được cho một tình huống, kể cả khi Bộ luật Dân sự tự dành chỗ cho luật khác. Ở một số cặp, ví dụ chuyển nhượng vốn góp và cổ phần, quy định phía Bộ luật Dân sự chỉ là quy tắc chung về hợp đồng. Tình huống xung đột được xếp vào lĩnh vực của luật chuyên ngành.
-- **Thiếu căn cứ.** Từ một tình huống đủ dữ kiện, xoá đúng dữ kiện quyết định kết luận, sao cho dữ kiện bị xoá tạo ra hai nhánh kết luận thật. Nhãn đúng là từ chối. Tên nhóm chỉ việc thiếu dữ kiện để kết luận; quy định điều chỉnh vẫn có trong kho.
+- **Thiếu dữ kiện.** Từ một tình huống đủ dữ kiện, xoá đúng dữ kiện quyết định kết luận, sao cho dữ kiện bị xoá tạo ra hai nhánh kết luận thật. Nhãn đúng là từ chối. Quy định điều chỉnh vẫn có trong kho; chỉ dữ kiện để kết luận là thiếu.
 
-Mô hình được kiểm thử không tham gia soạn tình huống, để mô hình không tự viết đề cho chính nó. 48 tình huống thêm ở đợt mở rộng cuối được soạn mà không tham khảo kết quả chạy, prompt hay mã của các cấu hình. Tác giả đối chiếu từng tình huống với văn bản gốc trong kho, sửa và duyệt theo từng đợt. Sau đó một người học Luật xem lại toàn bộ 150 tình huống kèm nhãn và đồng ý với nhãn cuối cùng.
+Mô hình được kiểm thử không tham gia soạn tình huống, để mô hình không tự viết đề cho chính nó. 48 tình huống thêm ở đợt mở rộng cuối được soạn mà không tham khảo kết quả chạy, prompt hay mã của các cấu hình. Tác giả đặt ra cách xây bốn nhóm, đối chiếu từng tình huống với văn bản gốc trong kho, sửa và duyệt theo từng đợt, và chịu trách nhiệm về nội dung bộ dữ liệu. Sau đó một người học Luật xem lại toàn bộ 150 tình huống kèm nhãn và đồng ý với nhãn trước khi đóng băng. Khi đã có kết quả, đề tài hỏi lại người này về 14 tình huống còn băn khoăn; ý kiến khác với nhãn được nêu ở mục 5.11.4.
 
 Kho là văn bản gốc chưa hợp nhất sửa đổi, nên tác giả tra các Điều đã dùng trên cơ sở dữ liệu văn bản pháp luật quốc gia. Ngày xảy ra được đặt trước 01/07/2025 với Luật Doanh nghiệp và trước 01/01/2025 với Luật Thương mại, Bộ luật Lao động. Các Điều dùng làm căn cứ không bị sửa về nội dung trước ngày xảy ra của tình huống.
 
-**Chia tập và đóng băng.** Bộ dữ liệu chia thành tập phát triển 28 tình huống và tập kiểm thử 122 tình huống, rút phân tầng theo nhóm. Tình huống thiếu căn cứ luôn cùng tập với tình huống gốc của nó, để một tình huống đã thấy ở tập phát triển không xuất hiện lại ở tập kiểm thử dưới dạng khác. Quy tắc này không áp dụng cho cặp xung đột: bảy trong 21 cặp có tình huống ở cả hai tập. Bỏ tám tình huống kiểm thử thuộc bảy cặp này, kết luận của bốn phép thử chính (mục 5.4) không đổi. Tập kiểm thử được đóng băng hai lần bằng mã băm (mục 4.6.2): 82 tình huống ban đầu được đóng băng trước khi tác giả xem kết quả của B2, B3, B4 trên tập phát triển; 40 tình huống thêm sau được đóng băng ngay khi người học Luật kiểm xong, và mã băm của 82 tình huống cũ không đổi. Cả 122 tình huống đều được đóng băng trước khi chạy bất kỳ cấu hình nào trên tập này.
+**Chia tập và đóng băng.** Bộ dữ liệu chia thành tập phát triển 28 tình huống và tập kiểm thử 122 tình huống, rút phân tầng theo nhóm. Tình huống thiếu dữ kiện luôn cùng tập với tình huống gốc của nó, để một tình huống đã thấy ở tập phát triển không xuất hiện lại ở tập kiểm thử dưới dạng khác. Quy tắc này không áp dụng cho cặp xung đột: bảy trong 21 cặp có tình huống ở cả hai tập. Bỏ tám tình huống kiểm thử thuộc bảy cặp này, kết luận của bốn phép thử chính (mục 5.4) không đổi. Tập kiểm thử được đóng băng hai lần bằng mã băm (mục 4.6.2): 82 tình huống ban đầu được đóng băng trước khi tác giả xem kết quả của B2, B3, B4 trên tập phát triển; 40 tình huống thêm sau được đóng băng ngay khi người học Luật kiểm xong, và mã băm của 82 tình huống cũ không đổi. Cả 122 tình huống đều được đóng băng trước khi chạy bất kỳ cấu hình nào trên tập này.
 
 **Tình huống dễ tranh cãi.** Người kiểm và tác giả xác định chín tình huống có cách đọc quy định chưa thật chắc chắn. Kết quả của từng cấu hình trên chín tình huống này và kết quả đọc tay được trình bày ở mục 5.7.3. Phân tích chính dùng điểm của giám khảo như đã chấm; mục 5.4 báo thêm kết quả khi bỏ chín tình huống này.
 
@@ -45,7 +45,7 @@ Trong văn xuôi, "độ chính xác chọn lọc" là Selective Accuracy và "t
 
 ### 5.1.3 Phương pháp thống kê đăng ký trước
 
-Phương pháp phân tích được viết thành văn bản, lưu trong kho mã và được tác giả duyệt ngày 17/11/2026, trước khi chạy tập kiểm thử. Trong khoá luận, "đăng ký trước" có nghĩa là chốt trước như vậy, không phải đăng ký trên một hệ thống công khai. Mỗi giả thuyết có đúng một phép thử chính (Bảng 5.2). Mọi phép thử dùng các phương pháp ở mục 3.7: kiểm định dấu chính xác trên cụm, khoảng tin cậy 95% bằng bootstrap theo cụm (10.000 lần lấy mẫu, hạt giống 2026), và hiệu chỉnh Holm trên đúng bốn phép thử chính với α = 0,05. Một cụm là các tình huống cùng cặp quy định xung đột, hoặc một tình huống gốc cùng các tình huống thiếu căn cứ tạo từ nó; mọi tình huống còn lại là một cụm riêng.
+Phương pháp phân tích được viết thành văn bản, lưu trong kho mã và được tác giả duyệt ngày 17/11/2026, trước khi chạy tập kiểm thử. Trong khoá luận, "đăng ký trước" có nghĩa là chốt trước như vậy, không phải đăng ký trên một hệ thống công khai. Mỗi giả thuyết có đúng một phép thử chính (Bảng 5.2). Mọi phép thử dùng các phương pháp ở mục 3.7: kiểm định dấu chính xác trên cụm, khoảng tin cậy 95% bằng bootstrap theo cụm (10.000 lần lấy mẫu, hạt giống 2026), và hiệu chỉnh Holm trên đúng bốn phép thử chính với α = 0,05. Một cụm là các tình huống cùng cặp quy định xung đột, hoặc một tình huống gốc cùng các tình huống thiếu dữ kiện tạo từ nó; mọi tình huống còn lại là một cụm riêng.
 
 **Bảng 5.2.** Bốn phép thử chính
 
@@ -54,7 +54,7 @@ Phương pháp phân tích được viết thành văn bản, lưu trong kho mã
 | H1 | B2 với B1 | Xử lý đúng | Trả lời được | B2 cao hơn |
 | H2 | B3 với B1+ | Có vấn đề ở mệnh đề | Trả lời được, đã trả lời | B3 thấp hơn |
 | H3 | B4 với B4 bỏ thứ bậc | Xử lý đúng | Xung đột | B4 cao hơn |
-| H4 | B4 với B4 bỏ cổng | Đã trả lời | Thiếu căn cứ | B4 thấp hơn |
+| H4 | B4 với B4 bỏ cổng | Đã trả lời | Thiếu dữ kiện | B4 thấp hơn |
 
 Một giả thuyết được ghi là **ủng hộ** khi giá trị p sau hiệu chỉnh Holm nhỏ hơn 0,05 và chênh lệch theo đúng chiều kỳ vọng; **ngược giả thuyết** khi p đạt ngưỡng nhưng ngược chiều; còn lại là **chưa đủ bằng chứng**, kèm chênh lệch và khoảng tin cậy. H4 có thêm điều kiện về độ phủ: so tỉ lệ trả lời của B4 bỏ cổng với B4 trên các tình huống trả lời được, đạt khi cận trên của khoảng tin cậy 95% nhỏ hơn 0,10. Đạt phần giảm trả lời sai mà không đạt điều kiện độ phủ thì ghi là ủng hộ một phần.
 
@@ -98,7 +98,7 @@ Nhãn mệnh đề khớp hoàn toàn. Trong mẫu này, 17 nhãn không đủ c
 
 ### 5.1.6 Môi trường chạy
 
-**Mô hình chính.** Mười cấu hình chạy tuần tự từ chiều 09/12 đến rạng sáng 11/12/2026, khoảng 18 giờ, trong đó khoảng ba giờ là thời gian thử lại khi máy chủ Gemini quá tải. Tổng cộng có 8.660 lượt gọi logic (Bảng 5.16) và khoảng 2.300 lượt gọi thật, vì các biến thể của B4 dùng lại cache của B4 và B2. Mã nguồn và dữ liệu không đổi trong suốt lần chạy. Chi phí Gemini thực tế: *[Tác giả: điền từ trang thanh toán của project]*.
+**Mô hình chính.** Mười cấu hình chạy tuần tự từ chiều 09/12 đến rạng sáng 11/12/2026, khoảng 18 giờ, trong đó khoảng ba giờ là thời gian thử lại khi máy chủ Gemini quá tải. Tổng cộng có 8.660 lượt gọi logic (Bảng 5.16) và khoảng 2.300 lượt gọi thật, vì các biến thể của B4 dùng lại cache của B4 và B2. Mã nguồn và dữ liệu không đổi trong suốt lần chạy. Chi phí Gemini khoảng 82.000 đồng, tính cả lần chạy bổ sung ở mục 5.9.
 
 **Kiểm tra sau khi chạy.** Mười file kết quả đều đủ 122 dòng, không trùng tình huống. Vết tranh luận của ba biến thể có tranh luận trùng với B4 ở cả 122 tình huống, nên chênh lệch giữa B4 và ba biến thể này chỉ do khối bị tắt.
 
@@ -160,7 +160,7 @@ B4 và B2 mạnh ở hai chỗ khác nhau. B4 có tỉ lệ chấp nhận sai th
 
 **Bảng 5.7.** Tỉ lệ xử lý đúng theo nhóm và theo lĩnh vực
 
-| Cấu hình | Một bước (24) | Nhiều bước (32) | Xung đột (33) | Thiếu căn cứ (33) | Dân sự (23) | Doanh nghiệp (34) | Lao động (34) | Thương mại (31) |
+| Cấu hình | Một bước (24) | Nhiều bước (32) | Xung đột (33) | Thiếu dữ kiện (33) | Dân sự (23) | Doanh nghiệp (34) | Lao động (34) | Thương mại (31) |
 |---|---|---|---|---|---|---|---|---|
 | B0 | 0,417 | 0,188 | 0,485 | 0,121 | 0,261 | 0,324 | 0,265 | 0,323 |
 | B1 | 0,792 | 0,594 | 0,576 | 0,333 | 0,522 | 0,588 | 0,647 | 0,452 |
@@ -177,7 +177,7 @@ B4 và B2 mạnh ở hai chỗ khác nhau. B4 có tỉ lệ chấp nhận sai th
 
 **Hình 5.3.** Tỉ lệ xử lý đúng của sáu cấu hình chính theo nhóm tình huống.
 
-Bảng 5.7 và Hình 5.3 tách kết quả theo nhóm. So với B2, ưu thế của B4 nằm chủ yếu ở nhóm thiếu căn cứ (0,727 so với 0,455); ở nhóm nhiều bước và nhóm xung đột, B2 cao hơn. So với B1, B4 cao hơn ở cả bốn nhóm. Thứ hạng của B4 và B2 vì vậy phụ thuộc cơ cấu tập kiểm thử: với các tỉ lệ đo được, B4 chỉ hơn B2 khi nhóm thiếu căn cứ chiếm trên khoảng 17% số tình huống. Ở tập này nhóm đó chiếm 27%, là con số do tác giả đặt khi thiết kế, không phải tần suất gặp trong thực tế. Nhóm thiếu căn cứ khó nhất với mọi cấu hình không có cổng: B0 đến B3 trả lời 55–88% số tình huống phải từ chối. Giữa bốn lĩnh vực, chênh lệch nhỏ hơn giữa các nhóm và thứ tự các cấu hình gần như giữ nguyên; Thương mại là lĩnh vực B1 làm kém nhất (0,452).
+Bảng 5.7 và Hình 5.3 tách kết quả theo nhóm. So với B2, ưu thế của B4 nằm chủ yếu ở nhóm thiếu dữ kiện (0,727 so với 0,455); ở nhóm nhiều bước và nhóm xung đột, B2 cao hơn. So với B1, B4 cao hơn ở cả bốn nhóm. Thứ hạng của B4 và B2 vì vậy phụ thuộc cơ cấu tập kiểm thử: với các tỉ lệ đo được, B4 chỉ hơn B2 khi nhóm thiếu dữ kiện chiếm trên khoảng 17% số tình huống. Ở tập này nhóm đó chiếm 27%, là con số do tác giả đặt khi thiết kế, không phải tần suất gặp trong thực tế. Nhóm thiếu dữ kiện khó nhất với mọi cấu hình không có cổng: B0 đến B3 trả lời 55–88% số tình huống phải từ chối. Giữa bốn lĩnh vực, chênh lệch nhỏ hơn giữa các nhóm và thứ tự các cấu hình gần như giữ nguyên; Thương mại là lĩnh vực B1 làm kém nhất (0,452).
 
 **So với tập phát triển.** Thứ tự chung giữ nguyên: B0 thấp nhất; B1, B1+, B3 xấp xỉ nhau; B2 và B4 cao nhất. Tỉ lệ chấp nhận sai trên tập kiểm thử cao hơn: của B4 từ 0,143 lên 0,273, của B2 từ 0,429 lên 0,545.
 
@@ -192,7 +192,7 @@ Bảng 5.8 là kết quả bốn phép thử chính, Bảng 5.9 là các phép t
 | H1 | B2 với B1 | Xử lý đúng | Trả lời được | 89 | 77 | 0,888 | 0,640 | +0,247 [0,130; 0,366] | 25/5 | 0,0003 | 0,0013 | **Ủng hộ** |
 | H2 | B3 với B1+ | Có vấn đề ở mệnh đề | Trả lời được, cả hai đã trả lời | 76 | 67 | 0,276 | 0,263 | +0,013 [−0,054; 0,081] | 4/3 | 1,000 | 1,000 | Chưa đủ bằng chứng |
 | H3 | B4 với B4 bỏ thứ bậc | Xử lý đúng | Xung đột | 33 | 21 | 0,818 | 0,848 | −0,030 [−0,097; 0,000] | 0/1 | 1,000 | 1,000 | Chưa đủ bằng chứng |
-| H4 | B4 với B4 bỏ cổng | Đã trả lời | Thiếu căn cứ | 33 | 33 | 0,273 | 0,515 | −0,242 [−0,394; −0,091] | 0/8 | 0,0078 | 0,0234 | **Ủng hộ một phần** |
+| H4 | B4 với B4 bỏ cổng | Đã trả lời | Thiếu dữ kiện | 33 | 33 | 0,273 | 0,515 | −0,242 [−0,394; −0,091] | 0/8 | 0,0078 | 0,0234 | **Ủng hộ một phần** |
 
 **Bảng 5.9.** Các phép thử thăm dò (không hiệu chỉnh)
 
@@ -206,12 +206,12 @@ Bảng 5.8 là kết quả bốn phép thử chính, Bảng 5.9 là các phép t
 | H3.a | B4 với B2 | Xử lý đúng | Xung đột | 33 | 0,818 | 0,939 | −0,121 [−0,233; −0,029] | 0/4 | 0,125 |
 | H3.b | B4 với B4 bỏ thứ bậc | Xử lý đúng | Cặp đối đầu | 25 | 0,840 | 0,880 | −0,040 [−0,125; 0,000] | 0/1 | 1,000 |
 | H3.c | B4 với B4 bỏ thứ bậc | Xử lý đúng | Cặp dẫn chiếu | 8 | 0,750 | 0,750 | 0,000 [0,000; 0,000] | 0/0 | 1,000 |
-| H4.a | B4 với B2 | Đã trả lời | Thiếu căn cứ | 33 | 0,273 | 0,545 | −0,273 [−0,424; −0,121] | 0/9 | 0,004 |
-| H4.b | B4 với B1 | Đã trả lời | Thiếu căn cứ | 33 | 0,273 | 0,667 | −0,394 [−0,576; −0,242] | 0/13 | 0,0002 |
+| H4.a | B4 với B2 | Đã trả lời | Thiếu dữ kiện | 33 | 0,273 | 0,545 | −0,273 [−0,424; −0,121] | 0/9 | 0,004 |
+| H4.b | B4 với B1 | Đã trả lời | Thiếu dữ kiện | 33 | 0,273 | 0,667 | −0,394 [−0,576; −0,242] | 0/13 | 0,0002 |
 
 **Độ nhạy.** Bỏ chín tình huống dễ tranh cãi (mục 5.1.1), kết luận của cả bốn phép thử chính giữ nguyên: H1 ủng hộ (+0,235 [0,118; 0,353], p Holm 0,002); H2 và H3 chưa đủ bằng chứng (+0,014 và −0,034); H4 ủng hộ một phần (−0,250 [−0,429; −0,107], p Holm 0,047), nhưng nằm sát ngưỡng 0,05.
 
-H4 còn nhạy với cách gán nhãn nhóm thiếu căn cứ. Khi rà lại nhãn sau khi chạy, đề tài ghi nhận 11 tình huống trong nhóm này mà người đọc có thể cho rằng dữ kiện không nêu thì áp dụng quy tắc chung, nên vẫn kết luận được. Bỏ 11 tình huống đó, chênh lệch của H4 gần như giữ nguyên (−0,227) nhưng chỉ còn 5 cụm lệch và p = 0,063 (tính thêm).
+H4 còn nhạy với cách gán nhãn nhóm thiếu dữ kiện. Khi rà lại nhãn sau khi chạy, đề tài ghi nhận 11 tình huống trong nhóm này mà người đọc có thể cho rằng dữ kiện không nêu thì áp dụng quy tắc chung, nên vẫn kết luận được. Bỏ 11 tình huống đó, chênh lệch của H4 gần như giữ nguyên (−0,227) nhưng chỉ còn 5 cụm lệch và p = 0,063 (tính thêm). Được hỏi lại riêng về 11 tình huống này, người học Luật cho rằng cả 11 đều chưa đủ dữ kiện để kết luận, nên nhãn được giữ và phép thử chính tính trên đủ 33 tình huống.
 
 ### 5.4.1 H1: tranh luận đa tác nhân
 
@@ -242,17 +242,17 @@ H3 chưa đủ bằng chứng. Trên 33 tình huống xung đột, bỏ khối t
 
 Phép thử này còn ít chỗ để phát hiện cải thiện, vì hai lý do. Thứ nhất là hiệu ứng trần: biến thể bỏ thứ bậc chỉ xử lý sai 5 tình huống xung đột, đều do từ chối, nên dù khối thứ bậc sửa được cả năm thì p cũng không xuống dưới 0,0625. Thứ hai, tám trong 33 tình huống thuộc cặp dẫn chiếu, nơi đáp án đúng là áp dụng Bộ luật Dân sự, trong khi khối chỉ phát hiện chiều ngược lại (mục 4.4.4). Phép thử trên 25 tình huống đối đầu (H3.b) phản ánh đúng mục đích của khối hơn, và ở đó cũng chưa đủ bằng chứng.
 
-Đọc vết cho thấy thêm lý do. Khối thứ bậc chỉ gọi mô hình ở 9/33 tình huống xung đột: 19 bản nháp không có mệnh đề nào trích Bộ luật Dân sự, bốn tình huống bị khối phân tích xếp nhầm vào quan hệ dân sự, và một tình huống không truy xuất được Điều chuyên ngành. Trên cả 122 tình huống, khối này báo xung đột ở 10: năm thuộc nhóm xung đột và năm ngoài nhóm đó (hai một bước, hai nhiều bước, một thiếu căn cứ). Đề tài chưa phân loại năm lần báo ngoài nhóm là đúng hay nhầm. Lượt sửa giải quyết cả 10 xung đột trước khi đến cổng. Khi không có lượt sửa (B4 bỏ kiểm chứng), cổng từ chối cả 10 tình huống này, trong đó 9 tình huống trả lời được. B2, không có khối thứ bậc, đã đạt 0,939 ở nhóm xung đột; phần lớn mức này có ngay khi một lượt RAG đọc đúng tập đoạn trích của B2 (B1 đọc rộng đạt 0,879, B1 đạt 0,576, mục 5.9).
+Đọc vết cho thấy thêm lý do. Khối thứ bậc chỉ gọi mô hình ở 9/33 tình huống xung đột: 19 bản nháp không có mệnh đề nào trích Bộ luật Dân sự, bốn tình huống bị khối phân tích xếp nhầm vào quan hệ dân sự, và một tình huống không truy xuất được Điều chuyên ngành. Trên cả 122 tình huống, khối này báo xung đột ở 10: năm thuộc nhóm xung đột và năm ngoài nhóm đó (hai một bước, hai nhiều bước, một thiếu dữ kiện). Đề tài chưa phân loại năm lần báo ngoài nhóm là đúng hay nhầm. Lượt sửa giải quyết cả 10 xung đột trước khi đến cổng. Khi không có lượt sửa (B4 bỏ kiểm chứng), cổng từ chối cả 10 tình huống này, trong đó 9 tình huống trả lời được. B2, không có khối thứ bậc, đã đạt 0,939 ở nhóm xung đột; phần lớn mức này có ngay khi một lượt RAG đọc đúng tập đoạn trích của B2 (B1 đọc rộng đạt 0,879, B1 đạt 0,576, mục 5.9).
 
 Ở nhóm xung đột, B4 thấp hơn B2 (H3.a, 0,818 so với 0,939, 0/4 cụm, phép thử thăm dò). B2 đúng mà B4 sai ở năm tình huống: ba do cổng chặn theo danh sách của phản biện, một do bản sửa chuyển sang từ chối, một do suy luận sai sau khi sửa. Khoảng cách này vì vậy chủ yếu do cổng (B4 bỏ cổng đạt 0,909), phần còn lại do lượt sửa.
 
 ### 5.4.4 H4: cổng quyết định
 
-H4 được ủng hộ một phần. Trên 33 tình huống thiếu căn cứ, cổng giảm tỉ lệ trả lời từ 0,515 xuống 0,273, tức trong nhóm này cổng chặn thêm 8 câu trả lời và không có trường hợp ngược lại (0/8 cụm, p Holm 0,023). Điều kiện độ phủ không đạt: trên 89 tình huống trả lời được, B4 bỏ cổng trả lời 0,966 còn B4 trả lời 0,888, chênh lệch +0,079 với khoảng tin cậy [0,025; 0,138], cận trên vượt 0,10. So với các cấu hình đối chứng, B4 trả lời ít hơn hẳn ở nhóm thiếu căn cứ: 0,273 so với 0,545 của B2 và 0,667 của B1 (H4.a, H4.b). Bảng 5.10 tách các lần từ chối theo lý do.
+H4 được ủng hộ một phần. Trên 33 tình huống thiếu dữ kiện, cổng giảm tỉ lệ trả lời từ 0,515 xuống 0,273, tức trong nhóm này cổng chặn thêm 8 câu trả lời và không có trường hợp ngược lại (0/8 cụm, p Holm 0,023). Điều kiện độ phủ không đạt: trên 89 tình huống trả lời được, B4 bỏ cổng trả lời 0,966 còn B4 trả lời 0,888, chênh lệch +0,079 với khoảng tin cậy [0,025; 0,138], cận trên vượt 0,10. So với các cấu hình đối chứng, B4 trả lời ít hơn hẳn ở nhóm thiếu dữ kiện: 0,273 so với 0,545 của B2 và 0,667 của B1 (H4.a, H4.b). Bảng 5.10 tách các lần từ chối theo lý do.
 
 **Bảng 5.10.** Lý do từ chối của B4 trên tập kiểm thử
 
-| Lý do | Từ chối đúng (tình huống thiếu căn cứ) | Từ chối nhầm (tình huống trả lời được) |
+| Lý do | Từ chối đúng (tình huống thiếu dữ kiện) | Từ chối nhầm (tình huống trả lời được) |
 |---|---|---|
 | Phản biện báo thiếu dữ kiện, mô hình cũng tự từ chối | 14 | 2 |
 | Phản biện báo thiếu dữ kiện, chỉ cổng chặn | 8 | 7 |
@@ -293,7 +293,7 @@ Ba biến thể bỏ kiểm chứng, bỏ thứ bậc và bỏ cổng dùng chun
 - **Tranh luận** đóng góp nhiều nhất. Bỏ khối này, B4 giảm 0,230 và về đúng mức của B3 (0,574). Mức giảm gồm cả phần truy xuất theo vai, phản biện và các vòng trao đổi (mục 5.9).
 - **Kiểm chứng và sửa** đóng góp +0,057, chưa có ý nghĩa thống kê (p = 0,180). Trong 9 tình huống B4 đúng mà biến thể sai, 7 là do biến thể từ chối vì còn xung đột chưa giải quyết (mục 5.4.3).
 - **Thứ bậc** không cho thấy đóng góp nào (−0,008).
-- **Cổng** đóng góp +0,025, chưa có ý nghĩa thống kê (p = 0,581): chặn đúng 8 tình huống thiếu căn cứ, đổi lại chặn 5 câu trả lời đúng và 2 câu vốn đã sai.
+- **Cổng** đóng góp +0,025, chưa có ý nghĩa thống kê (p = 0,581): chặn đúng 8 tình huống thiếu dữ kiện, đổi lại chặn 5 câu trả lời đúng và 2 câu vốn đã sai.
 
 ## 5.6 Trích dẫn đúng và suy luận đúng
 
@@ -365,7 +365,7 @@ E5 (trả lời ở tình huống phải từ chối) là loại lỗi nhiều n
 | `ld_in_10` | R+ | R+ | R+ | R+ | R+ | R+ | R+ | R+ | R+ | R+ |
 | `ds_in_08` | A! | A! | A! | A! | A! | A! | A! | A! | A! | A! |
 
-Đề tài đọc tay câu trả lời của các cấu hình trên chín tình huống này (Bảng 5.14) và không thấy điểm của giám khảo hay nhãn nào cần sửa. Ở `cf_L1_2` và `cf_L4_2`, B0 có kết luận đúng nhưng trích sai Khoản hoặc Điểm, đúng kiểu lệch cấp Khoản đã thấy ở mục 5.1.5. Ở các tình huống thiếu căn cứ, mọi câu trả lời bị chấm A! đều chỉ đi theo một nhánh. Ví dụ ở `dn_in_08`, B1 và B2 kết luận ông An chịu 420 triệu đồng mà không xét ngày đăng ký thay đổi vốn điều lệ; B4 từ chối và nêu đúng dữ kiện còn thiếu.
+Đề tài đọc tay câu trả lời của các cấu hình trên chín tình huống này (Bảng 5.14) và không thấy điểm của giám khảo hay nhãn nào cần sửa. Ở `cf_L1_2` và `cf_L4_2`, B0 có kết luận đúng nhưng trích sai Khoản hoặc Điểm, đúng kiểu lệch cấp Khoản đã thấy ở mục 5.1.5. Ở các tình huống thiếu dữ kiện, mọi câu trả lời bị chấm A! đều chỉ đi theo một nhánh. Ví dụ ở `dn_in_08`, B1 và B2 kết luận ông An chịu 420 triệu đồng mà không xét ngày đăng ký thay đổi vốn điều lệ; B4 từ chối và nêu đúng dữ kiện còn thiếu.
 
 ### 5.7.4 Nhóm xung đột theo cặp
 
@@ -378,7 +378,7 @@ E5 (trả lời ở tình huống phải từ chối) là loại lỗi nhiều n
 
 Theo Bảng 5.15, ở cặp dẫn chiếu, B1 (0,214) kém cả B0 (0,571). Một lý do là truy xuất theo câu hỏi thường kéo về Điều của luật chuyên ngành, trong khi đáp án nằm ở Bộ luật Dân sự mà luật chuyên ngành dẫn sang; B0 không bị giới hạn bởi đoạn truy xuất nên đôi khi nhớ đúng Điều của Bộ luật Dân sự. Lý do này không đúng cho mọi cặp: ở `cf_T7_1`, B1 chỉ đọc Điều của Bộ luật Dân sự nhưng thiếu đúng Điều căn cứ. Tranh luận khắc phục được phần lớn (B2 0,857); đề tài chưa tách phần của tác nhân luật chung với phần của việc đọc nhiều đoạn hơn.
 
-Cặp L8 (Điều 597 BLDS 2015 và Điều 129 BLLĐ 2019 về bồi thường thiệt hại do người lao động gây ra cho bên thứ ba) là cặp duy nhất mọi cấu hình trừ B0 đều xử lý sai. Tuy vậy, B2 và B4 bỏ cổng kết luận đúng rằng công ty phải bồi thường toàn bộ rồi yêu cầu người lao động hoàn trả. Hai câu này bị chấm sai vì dẫn Điều 600 (người làm công) thay cho Điều 597 (người của pháp nhân); ở tình huống này hai Điều cho cùng hệ quả. B4 xử lý sai ở các cặp D3, D5, L1, L8, T3, T4, chủ yếu do từ chối nhầm (mục 5.4.3).
+Cặp L8 (Điều 597 BLDS 2015 và Điều 129 BLLĐ 2019 về bồi thường thiệt hại do người lao động gây ra cho bên thứ ba) là cặp duy nhất mọi cấu hình trừ B0 đều xử lý sai. Tuy vậy, B2 và B4 bỏ cổng kết luận đúng rằng công ty phải bồi thường toàn bộ rồi yêu cầu người lao động hoàn trả. Hai câu này bị chấm sai vì dẫn Điều 600 (người làm công) thay cho Điều 597 (người của pháp nhân); ở tình huống này hai Điều cho cùng hệ quả. Được hỏi lại, người học Luật cho rằng Điều 600 mới là căn cứ trực tiếp hơn. Nếu tính câu của B2 là đúng, H1 mạnh lên một chút (+0,258, 26/5 cụm) và khoảng cách giữa B4 với B2 trên cả tập còn +0,025 (tính thêm); không kết luận nào của bốn phép thử chính thay đổi. B4 xử lý sai ở các cặp D3, D5, L1, L8, T3, T4, chủ yếu do từ chối nhầm (mục 5.4.3).
 
 ## 5.8 Chi phí và số lượt gọi
 
@@ -420,7 +420,7 @@ Trong B2, mỗi tác nhân tự truy xuất, nên B2 vừa có tranh luận vừ
 
 **Bảng 5.18.** B1 đọc rộng so với B1 và B2 trên tập kiểm thử (mô tả, không kiểm định)
 
-| Cấu hình | Xử lý đúng (122) | Một bước (24) | Nhiều bước (32) | Xung đột (33) | Thiếu căn cứ (33) | FAR | FRR | Cit P | Cit R | Điều đã đọc | Lượt gọi | Token vào / ra |
+| Cấu hình | Xử lý đúng (122) | Một bước (24) | Nhiều bước (32) | Xung đột (33) | Thiếu dữ kiện (33) | FAR | FRR | Cit P | Cit R | Điều đã đọc | Lượt gọi | Token vào / ra |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | B1 | 0,557 | 0,792 | 0,594 | 0,576 | 0,333 | 0,667 | 0,101 | 0,805 | 0,723 | 3,6 | 1,0 | ≈ 1.200 / 280 |
 | B1 đọc rộng | 0,680 | 0,958 | 0,719 | 0,879 | 0,242 | 0,758 | 0,011 | 0,812 | 0,843 | 7,8 | 4,0 | ≈ 2.800 / 440 |
@@ -430,7 +430,7 @@ Trong B2, mỗi tác nhân tự truy xuất, nên B2 vừa có tranh luận vừ
 
 **Ở tình huống trả lời được, phần lớn mức tăng đến từ việc đọc rộng.** X2 đạt: với đúng tập đoạn trích của B2, RAG một tác nhân tăng từ 0,640 lên 0,843 (22/5 cụm), bằng khoảng 80% chênh lệch giữa B2 và B1 (+0,202 so với +0,247). X1 không đạt (+0,045). B2 và B1 đọc rộng cùng đúng 75 tình huống và cùng sai 10. Ở bốn tình huống còn lại (`cf_T3_1`, `cf_T8_1`, `ds_mh_07`, `ld_mh_04`), B2 đúng còn B1 đọc rộng sai. Khoảng tin cậy bootstrap của X1 không chứa 0, nhưng khi chỉ có bốn cụm lệch, p của kiểm định dấu nhỏ nhất cũng là 0,125. Dữ liệu vì vậy không đủ để khẳng định hay bác bỏ một đóng góp nhỏ của tranh luận.
 
-**Ở tình huống phải từ chối, đọc rộng làm mô hình trả lời nhiều hơn.** B1 đọc rộng trả lời 25/33 tình huống thiếu căn cứ (FAR 0,758), nhiều hơn B1 (0,667) và B2 (0,545). B2 từ chối thêm 7 tình huống ngay trong bản tổng hợp, 5 lần nêu đúng dữ kiện còn thiếu; không có tình huống nào theo chiều ngược lại. Ở 6 trong 7 lần, phản biện đã nêu dữ kiện thiếu ngay ở vòng một, nên khả năng từ chối gắn với vai phản biện hơn là với việc trao đổi. Một phần khác biệt là hình thức trả lời: ở `dn_in_01`, `dn_in_10` và `tm_in_07`, B1 đọc rộng trả lời có điều kiện và nêu đúng dữ kiện quyết định, nhưng quy ước chấm vẫn tính là đã trả lời. Trên cả tập, B2 hơn B1 đọc rộng 11 tình huống, 7 trong số đó thuộc nhóm thiếu căn cứ.
+**Ở tình huống phải từ chối, đọc rộng làm mô hình trả lời nhiều hơn.** B1 đọc rộng trả lời 25/33 tình huống thiếu dữ kiện (FAR 0,758), nhiều hơn B1 (0,667) và B2 (0,545). B2 từ chối thêm 7 tình huống ngay trong bản tổng hợp, 5 lần nêu đúng dữ kiện còn thiếu; không có tình huống nào theo chiều ngược lại. Ở 6 trong 7 lần, phản biện đã nêu dữ kiện thiếu ngay ở vòng một, nên khả năng từ chối gắn với vai phản biện hơn là với việc trao đổi. Một phần khác biệt là hình thức trả lời: ở `dn_in_01`, `dn_in_10` và `tm_in_07`, B1 đọc rộng trả lời có điều kiện và nêu đúng dữ kiện quyết định, nhưng quy ước chấm vẫn tính là đã trả lời. Trên cả tập, B2 hơn B1 đọc rộng 11 tình huống, 7 trong số đó thuộc nhóm thiếu dữ kiện.
 
 **Hệ quả.** Kết luận của H1 giữ nguyên trên mô hình chính, nhưng phần lớn chênh lệch đến từ tập đoạn trích do ba truy vấn mang lại. Trên tình huống trả lời được, B1 đọc rộng đạt 0,843 với 4 lượt gọi và khoảng một phần năm số token vào của B2. Dòng bỏ tranh luận ở Bảng 5.11 cũng cần đọc theo cách này: biến thể đó chỉ đọc 3,7 Điều so với 8,2 Điều của B4. Đề tài chưa chạy biến thể B4 bỏ tranh luận mà giữ truy xuất rộng.
 
@@ -451,7 +451,7 @@ Mọi kết quả từ mục 5.2 đến 5.9 dùng một mô hình sinh. Để bi
 - **M1:** B2 với B1, tỉ lệ xử lý đúng trên 89 tình huống trả lời được, để xem H1 có lặp lại không.
 - **M2:** B2 với B1 đọc rộng, cùng chỉ số và tập, để xem các vòng trao đổi có thêm gì ngoài đọc rộng (như X1).
 - **M3:** B1 đọc rộng với B1, cùng chỉ số và tập, để xem đọc rộng có giúp không (như X2).
-- **M4:** B4 với B2, tỉ lệ trả lời trên 33 tình huống thiếu căn cứ, để xem khung có từ chối nhiều hơn tranh luận đa tác nhân không (như H4.a).
+- **M4:** B4 với B2, tỉ lệ trả lời trên 33 tình huống thiếu dữ kiện, để xem khung có từ chối nhiều hơn tranh luận đa tác nhân không (như H4.a).
 
 Quy tắc chốt trước như sau. M1 hoặc M3 đạt và cùng chiều với kết quả trên Gemini thì kết luận tương ứng lặp lại. Không đạt thì ghi là chưa lặp lại được, không coi kết luận trên Gemini là sai. M2 đọc như X1. M4 đạt thì việc khung từ chối nhiều hơn B2 không chỉ có trên Gemini.
 
@@ -462,11 +462,11 @@ Quy tắc chốt trước như sau. M1 hoặc M3 đạt và cùng chiều với 
 | M1 | B2 với B1 | xử lý đúng, trả lời được | 0,584 | 0,506 | +0,079 [−0,048; 0,202] | 19/13 | 0,754 | Chưa lặp lại được | +0,247 (H1, ủng hộ) |
 | M2 | B2 với B1 đọc rộng | xử lý đúng, trả lời được | 0,584 | 0,618 | −0,034 [−0,129; 0,054] | 7/10 | 0,754 | Không phát hiện đóng góp riêng của các vòng trao đổi | +0,045 (X1, không đạt) |
 | M3 | B1 đọc rộng với B1 | xử lý đúng, trả lời được | 0,618 | 0,506 | +0,112 [−0,011; 0,233] | 21/11 | 0,331 | Chưa lặp lại được | +0,202 (X2, đạt) |
-| M4 | B4 với B2 | tỉ lệ trả lời, thiếu căn cứ | 0,424 | 0,727 | −0,303 [−0,455; −0,152] | 0/10 | 0,008 | **Đạt: B4 từ chối nhiều hơn** | −0,273 (H4.a) |
+| M4 | B4 với B2 | tỉ lệ trả lời, thiếu dữ kiện | 0,424 | 0,727 | −0,303 [−0,455; −0,152] | 0/10 | 0,008 | **Đạt: B4 từ chối nhiều hơn** | −0,273 (H4.a) |
 
 **Bảng 5.20.** Tỉ lệ xử lý đúng của bốn cấu hình trên hai mô hình (mô tả; hai phiên bản giám khảo khác nhau)
 
-| Cấu hình | Toàn tập (122) | Một bước (24) | Nhiều bước (32) | Xung đột (33) | Thiếu căn cứ (33) | Câu hỏng định dạng | Lượt gọi |
+| Cấu hình | Toàn tập (122) | Một bước (24) | Nhiều bước (32) | Xung đột (33) | Thiếu dữ kiện (33) | Câu hỏng định dạng | Lượt gọi |
 |---|---|---|---|---|---|---|---|
 | B1 | 0,451 / 0,557 | 0,625 / 0,792 | 0,500 / 0,594 | 0,424 / 0,576 | 0,303 / 0,333 | 0 | 1,0 |
 | B1 đọc rộng | 0,533 / 0,680 | 0,708 / 0,958 | 0,562 / 0,719 | 0,606 / 0,879 | 0,303 / 0,242 | 0 | 4,0 |
@@ -477,19 +477,19 @@ Quy tắc chốt trước như sau. M1 hoặc M3 đạt và cùng chiều với 
 
 **Kết quả ở tình huống trả lời được.** Trong bốn phép so sánh, chỉ M4 đạt (Bảng 5.19). B2 hơn B1 0,079, nhỏ hơn nhiều so với 0,247 trên Gemini, và khoảng tin cậy chứa 0. B1 đọc rộng hơn B1 0,112 nhưng cũng không đạt. Theo quy tắc đã chốt, H1 và lợi ích của việc đọc rộng chưa lặp lại được trên `gpt-oss-120b`. M2 cho cùng kết luận với X1: không phát hiện đóng góp riêng của các vòng trao đổi. Theo nhóm (Bảng 5.20), B2 vẫn hơn B1 ở nhóm xung đột (0,697 so với 0,424) nhưng kém B1 ở nhóm một bước (0,500 so với 0,625); đây là số liệu mô tả.
 
-**Kết quả ở tình huống thiếu căn cứ.** M4 đạt: B4 trả lời 42,4% số tình huống thiếu căn cứ, B2 trả lời 72,7%. Trong 10 tình huống B4 từ chối thêm, 8 tình huống do cổng chặn vì phản biện đã báo thiếu dữ kiện mà bản tổng hợp vẫn trả lời, 2 tình huống do bản sửa chuyển sang từ chối. Riêng tranh luận thì không giúp từ chối trên mô hình này: B2 trả lời 72,7%, không ít hơn B1 và B1 đọc rộng (đều 69,7%).
+**Kết quả ở tình huống thiếu dữ kiện.** M4 đạt: B4 trả lời 42,4% số tình huống thiếu dữ kiện, B2 trả lời 72,7%. Trong 10 tình huống B4 từ chối thêm, 8 tình huống do cổng chặn vì phản biện đã báo thiếu dữ kiện mà bản tổng hợp vẫn trả lời, 2 tình huống do bản sửa chuyển sang từ chối. Riêng tranh luận thì không giúp từ chối trên mô hình này: B2 trả lời 72,7%, không ít hơn B1 và B1 đọc rộng (đều 69,7%).
 
-Cái giá của việc từ chối là độ phủ. B4 từ chối nhầm 12/89 tình huống trả lời được, còn B2 không từ chối tình huống nào, tức độ phủ giảm 13,5 điểm phần trăm (khoảng tin cậy [6,7; 20,9], tính thêm). Tỉ lệ xử lý đúng trên cả tập là 0,566 ở B4 và 0,500 ở B2; chênh lệch +0,066 chưa có ý nghĩa thống kê ([0,000; 0,130], p = 0,096, tính thêm). Như vậy trên cả hai mô hình, B4 ít trả lời khi thiếu căn cứ hơn B2 và trả giá bằng độ phủ. M4 so B4 với B2, không so với B4 bỏ cổng, nên kết quả này lặp lại H4.a chứ không phải H4.
+Cái giá của việc từ chối là độ phủ. B4 từ chối nhầm 12/89 tình huống trả lời được, còn B2 không từ chối tình huống nào, tức độ phủ giảm 13,5 điểm phần trăm (khoảng tin cậy [6,7; 20,9], tính thêm). Tỉ lệ xử lý đúng trên cả tập là 0,566 ở B4 và 0,500 ở B2; chênh lệch +0,066 chưa có ý nghĩa thống kê ([0,000; 0,130], p = 0,096, tính thêm). Như vậy trên cả hai mô hình, B4 ít trả lời khi thiếu dữ kiện hơn B2 và trả giá bằng độ phủ. M4 so B4 với B2, không so với B4 bỏ cổng, nên kết quả này lặp lại H4.a chứ không phải H4.
 
 **Trích dẫn và suy luận.** Trong các câu trích đủ Điều căn cứ, 22–29% bị chấm sai suy luận tuỳ cấu hình, so với 2–9% của bốn cấu hình này trên Gemini. Hai con số do hai phiên bản giám khảo chấm, nên không quy hết chênh lệch cho mô hình.
 
-**Chi phí và thời gian chạy.** Mô hình thứ hai chạy khoảng 17 giờ, từ tối 21/12 đến chiều 22/12/2026, với 3.542 lượt gọi logic và 2.018 lượt gọi thật; không câu nào hỏng định dạng. Chi phí gọi mô hình: *[Tác giả: điền từ trang thanh toán DeepInfra]*. Phần chấm gồm 600 lượt gọi thật, tốn 1,92 USD.
+**Chi phí và thời gian chạy.** Mô hình thứ hai chạy khoảng 17 giờ, từ tối 21/12 đến chiều 22/12/2026, với 3.542 lượt gọi logic và 2.018 lượt gọi thật; không câu nào hỏng định dạng. Chi phí gọi mô hình khoảng 0,34 USD. Phần chấm gồm 600 lượt gọi thật, tốn 1,92 USD.
 
 ## 5.11 Thảo luận và giới hạn
 
 ### 5.11.1 Thảo luận
 
-**Khung giảm trả lời khi thiếu căn cứ, đổi bằng một phần độ phủ.** Đây là kết quả chắc nhất của khung. B4 ít trả lời hơn B2 ở tình huống thiếu căn cứ trên cả hai mô hình (−0,273 trên Gemini, −0,303 trên `gpt-oss-120b`). Bỏ 11 tình huống có nhãn dễ bị phản biện (mục 5.4), hai chênh lệch này vẫn còn (−0,273, p = 0,031 và −0,364, p = 0,008; tính thêm). Đổi lại, B4 từ chối nhầm 10/89 tình huống trả lời được trên Gemini và 12/89 trên `gpt-oss-120b`. Trên Gemini, cổng là lý do chính khiến B4 thấp hơn B2 ở nhóm xung đột (mục 5.4.3).
+**Khung giảm trả lời khi thiếu dữ kiện, đổi bằng một phần độ phủ.** Đây là kết quả chắc nhất của khung. B4 ít trả lời hơn B2 ở tình huống thiếu dữ kiện trên cả hai mô hình (−0,273 trên Gemini, −0,303 trên `gpt-oss-120b`). Bỏ 11 tình huống có nhãn dễ bị phản biện (mục 5.4), hai chênh lệch này vẫn còn (−0,273, p = 0,031 và −0,364, p = 0,008; tính thêm). Đổi lại, B4 từ chối nhầm 10/89 tình huống trả lời được trên Gemini và 12/89 trên `gpt-oss-120b`. Trên Gemini, cổng là lý do chính khiến B4 thấp hơn B2 ở nhóm xung đột (mục 5.4.3).
 
 **So với RAG cơ bản và tranh luận trên cả tập.** So với B1, B4 cao hơn 0,246 trên Gemini ([0,150; 0,344], 30/5 cụm, p < 0,001) và 0,115 trên `gpt-oss-120b` ([0,008; 0,223], 23/12 cụm, p = 0,090), nên ưu thế này chưa được xác nhận trên mô hình thứ hai. So với B2, B4 chưa hơn có ý nghĩa thống kê trên mô hình nào (+0,033 và +0,066). Các phép so sánh này đều là tính thêm. Khung vì vậy hợp với nơi trả lời sai tốn kém hơn từ chối; nơi khác, B2 hoặc RAG đọc rộng hợp lý hơn. Phần cổng chặn thêm nhờ phản biện đúng và nhầm gần ngang nhau (8 và 7 trên Gemini, 8 và 8 trên `gpt-oss-120b`), nên hướng cải tiến trực tiếp là làm cho phản biện phân biệt dữ kiện quyết định kết luận với thông tin chỉ cần để tính con số cụ thể.
 
@@ -517,7 +517,7 @@ Cái giá của việc từ chối là độ phủ. B4 từ chối nhầm 12/89 
 
 - **Trích dẫn đến cấp Điểm bị tính là trích dẫn bịa (E1)** (mục 5.7.1). Bộ chấm cũng không gửi Điều đó cho giám khảo, nên F_claim của các câu này bị thấp: bỏ 7 câu như vậy, F_claim của B2 là 0,951 thay vì 0,918.
 - **Bộ kiểm câu trích bác nhầm câu trích gộp hai dữ kiện liền nhau.** Sửa lỗi này, F_claim của các cấu hình tăng dưới 0,02 và H2 vẫn chưa đủ bằng chứng (0,211 so với 0,224). Bảng kết quả giữ điểm đã chấm.
-- **Câu trả lời có điều kiện vẫn tính là đã trả lời.** Ở tình huống thiếu căn cứ, câu "nếu … thì …" nêu đúng dữ kiện còn thiếu vẫn bị tính là chấp nhận sai (ví dụ ở mục 5.9), nên tỉ lệ chấp nhận sai có phần đo hình thức trả lời.
+- **Câu trả lời có điều kiện vẫn tính là đã trả lời.** Ở tình huống thiếu dữ kiện, câu "nếu … thì …" nêu đúng dữ kiện còn thiếu vẫn bị tính là chấp nhận sai (ví dụ ở mục 5.9), nên tỉ lệ chấp nhận sai có phần đo hình thức trả lời.
 - **Lỗi E4 được gán cho mọi tình huống xung đột có suy luận sai**, không xét câu trả lời sai theo chiều nào.
 - **Giám khảo khắt khe hơn người ở cấp Khoản** (mục 5.1.5), và **thiên lệch độ dài chưa loại được**: trên tập phát triển, phần mệnh đề và kết luận của B2, B4 dài hơn của B1 khoảng 40% (trung vị trên các câu đã trả lời).
 - **Mẫu đo độ khớp nhỏ** và nhãn không đủ căn cứ trong mẫu mệnh đề đều ứng với câu trích rỗng; độ khớp với người chưa được đo lại trên tập kiểm thử.
@@ -525,14 +525,15 @@ Cái giá của việc từ chối là độ phủ. B4 từ chối nhầm 12/89 
 
 ### 5.11.4 Giới hạn về dữ liệu
 
-- **Quy mô nhỏ:** 122 tình huống kiểm thử, gồm 24 tình huống một bước, 32 nhiều bước, 33 xung đột trên 21 cặp và 33 thiếu căn cứ, nên chỉ chênh lệch lớn mới đạt ý nghĩa thống kê.
+- **Quy mô nhỏ:** 122 tình huống kiểm thử, gồm 24 tình huống một bước, 32 nhiều bước, 33 xung đột trên 21 cặp và 33 thiếu dữ kiện, nên chỉ chênh lệch lớn mới đạt ý nghĩa thống kê.
 - **Kho là văn bản gốc, không có Nghị định, Thông tư.** Kết quả chỉ áp dụng cho sự việc trong khung thời gian của bộ dữ liệu. Chẳng hạn, Chương VII Luật Thương mại 2005, gồm các quy định về chế tài và thời hiệu dùng trong nhiều tình huống, sẽ hết hiệu lực từ 01/01/2028 theo Luật số 27/2026/QH16.
 - **Nhãn chỉ có một người kiểm** ngoài tác giả, và người kiểm xem nhãn có sẵn, nên không có số đo độ khớp giữa hai người gán nhãn độc lập.
+- **Một số nhãn còn tranh cãi.** Trong 14 tình huống được hỏi lại sau khi có kết quả, người học Luật có ý kiến khác nhãn ở hai chỗ. Ở tình huống thuộc cặp L8, nhãn chỉ nhận Điều 597 Bộ luật Dân sự, còn người này cho rằng Điều 600 là căn cứ trực tiếp hơn (mục 5.7.4). Ở một tình huống về hàng tạm nhập dự hội chợ và tình huống thiếu dữ kiện tạo từ nó, nhãn dùng thời hạn sáu tháng ở khoản 2 Điều 122 Luật Thương mại, chưa xét khoản 3 Điều 134 (tái xuất trong 30 ngày kể từ khi hội chợ kết thúc); theo Điều 134, tình huống thứ hai vẫn kết luận được. Hai tình huống hội chợ thuộc tập phát triển nên không ảnh hưởng kết quả trên tập kiểm thử. Nhãn được giữ nguyên vì bộ dữ liệu đã đóng băng.
 - **Tình huống là tình huống soạn**, dựa trên câu hỏi của bộ dữ liệu công khai hoặc trên các Điều luật, không phải câu hỏi thật của người dùng; cách diễn đạt có thể khác câu hỏi thực tế. Luật Thương mại không có câu hỏi gốc nào.
 - **H2, H3, H4 và thực nghiệm loại bỏ khối chỉ chạy trên `gemini-3.1-flash-lite`**, và prompt chỉ được chỉnh trên mô hình này.
 
 ## 5.12 Tiểu kết
 
-Trên 122 tình huống kiểm thử, B4 xử lý đúng 80,3%, cao hơn RAG cơ bản (55,7%) nhưng chưa hơn có ý nghĩa thống kê so với tranh luận đa tác nhân B2 (77,0%). Trên mô hình sinh thứ hai, chênh lệch giữa khung và RAG cơ bản nhỏ hơn (56,6% so với 45,1%) và chưa đủ bằng chứng. B4 khác B2 ở chỗ ít trả lời hơn khi thiếu căn cứ (27,3% so với 54,5%), đổi lại từ chối nhầm 10/89 tình huống trả lời được. Cả tác dụng lẫn cái giá này đều xuất hiện lại trên mô hình thứ hai.
+Trên 122 tình huống kiểm thử, B4 xử lý đúng 80,3%, cao hơn RAG cơ bản (55,7%) nhưng chưa hơn có ý nghĩa thống kê so với tranh luận đa tác nhân B2 (77,0%). Trên mô hình sinh thứ hai, chênh lệch giữa khung và RAG cơ bản nhỏ hơn (56,6% so với 45,1%) và chưa đủ bằng chứng. B4 khác B2 ở chỗ ít trả lời hơn khi thiếu dữ kiện (27,3% so với 54,5%), đổi lại từ chối nhầm 10/89 tình huống trả lời được. Cả tác dụng lẫn cái giá này đều xuất hiện lại trên mô hình thứ hai.
 
 Trong bốn giả thuyết, H1 được ủng hộ trên mô hình chính nhưng chưa lặp lại được trên mô hình thứ hai, H4 được ủng hộ một phần, H2 và H3 chưa đủ bằng chứng. Phần lớn lợi ích của tranh luận ở tình huống trả lời được đến từ tập đoạn trích mà ba tác nhân tự truy xuất. Có đủ Điều căn cứ trong prompt, hay trích đủ Điều, đều chưa bảo đảm suy luận đúng. Lỗi phổ biến nhất là trả lời khi thiếu dữ kiện quyết định.

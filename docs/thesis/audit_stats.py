@@ -18,7 +18,7 @@ from legal_verify.store import ArticleStore
 
 MAIN = ("b0", "b1", "b1plus", "b2", "b3", "b4", "b4_no_debate", "b4_no_verify", "b4_no_hierarchy", "b4_no_gate")
 SECOND = ("b1", "b1_wide", "b2", "b4")
-# Ca thiếu căn cứ có thể bị phản biện "đề không nhắc thì theo quy tắc chung" (rà nhãn 22/12)
+# Ca thiếu dữ kiện có thể bị phản biện "đề không nhắc thì theo quy tắc chung" (rà nhãn 22/12)
 CONTESTABLE = {"ds_in_02", "ds_in_03", "ds_in_07", "ds_in_08", "tm_in_02", "ld_in_02", "ld_in_05", "ld_in_07",
                "ld_in_08", "dn_in_02", "dn_in_03"}
 RESULTS = Path("results")
@@ -48,7 +48,7 @@ def role_calls(answer, role):
 
 
 def section_overall(rows, wide, second, sets, clusters):
-    """So B4 với các cấu hình khác trên cả tập, và tỉ trọng nhóm thiếu căn cứ làm B4 hoà B2."""
+    """So B4 với các cấu hình khác trên cả tập, và tỉ trọng nhóm thiếu dữ kiện làm B4 hoà B2."""
     print("## ok toàn tập")
     for name, other in (("B2", rows["b2"]), ("B4 bỏ cổng", rows["b4_no_gate"]), ("B1 đọc rộng", wide), ("B1", rows["b1"])):
         print(f"Gemini B4 vs {name}:", compare(rows["b4"], other, "ok", sets["all"], clusters))
@@ -62,7 +62,7 @@ def section_overall(rows, wide, second, sets, clusters):
         return sum(case_ok(r[i]) for i in ids) / len(ids)
     gain_no = rate(rows["b4"], sets["no"]) - rate(rows["b2"], sets["no"])
     loss_yes = rate(rows["b2"], sets["yes"]) - rate(rows["b4"], sets["yes"])
-    print(f"Tỉ trọng thiếu căn cứ để B4 = B2: {loss_yes / (loss_yes + gain_no):.3f}")
+    print(f"Tỉ trọng thiếu dữ kiện để B4 = B2: {loss_yes / (loss_yes + gain_no):.3f}")
     for c in ("b2", "b4"):
         wrong = sum(1 for i in sets["all"] if rows[c][i]["answered"] and not case_ok(rows[c][i]))
         print(f"{c}: trả lời sai {wrong}/122")
@@ -237,6 +237,22 @@ def section_second(second, ans2, ans1, sets, clusters):
     print("câu lỗi:", {c: sum(bool(x["error"]) for x in ans2[c].values()) for c in SECOND})
 
 
+def section_l8(rows, wide, sets, clusters):
+    """Độ nhạy khi nhận Điều 600 BLDS ở `cf_L8_2` (người học Luật đề nghị 12/2026): câu kết luận đúng, chỉ dẫn Điều 600 thành đúng."""
+    case_id = "cf_L8_2"
+
+    def accept(by_id):
+        return {**by_id, case_id: {**by_id[case_id], "reasoning_correct": True}}
+    b2, no_gate = accept(rows["b2"]), accept(rows["b4_no_gate"])
+    conflict = {i for i in sets["yes"] if rows["b2"][i]["group"] == "conflict"}
+    print("## Nhận Điều 600 ở cf_L8_2")
+    for name, a, b, ids in (("H1 B2 vs B1", b2, rows["b1"], sets["yes"]), ("B2 vs B1 đọc rộng", b2, wide, sets["yes"]),
+                            ("B2 vs B1 đọc rộng (nhận cả hai)", b2, accept(wide), sets["yes"]),
+                            ("H1.c B4 vs B2", rows["b4"], b2, sets["yes"]), ("H3.a B4 vs B2", rows["b4"], b2, conflict),
+                            ("B4 vs B2 cả tập", rows["b4"], b2, sets["all"]), ("B4 vs bỏ cổng cả tập", rows["b4"], no_gate, sets["all"])):
+        print(f"{name}:", compare(a, b, "ok", ids, clusters))
+
+
 def main():
     cases_all = {c.id: c for c in load_cases("data/cases/cases.jsonl")}
     cases = {i: c for i, c in cases_all.items() if c.split == "locked"}
@@ -264,6 +280,7 @@ def main():
     section_gold_in_prompt({**rows, "b1_wide": wide}, {**ans, "b1_wide": answers("locked-v1-x", "b1_wide")}, "Gemini", sets, cases)
     section_gold_in_prompt(second, ans2, "gpt-oss", sets, cases)
     section_second(second, ans2, ans, sets, clusters)
+    section_l8(rows, wide, sets, clusters)
 
 
 if __name__ == "__main__":
