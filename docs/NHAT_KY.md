@@ -383,3 +383,18 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Quy định:** QĐ 2284/2020 (bản scan) yêu cầu trùng lặp dưới 20%, dẫn sang Quy định liêm chính học thuật (chưa có văn bản này).
 - **Khó khăn:** kết quả H1 không lặp lại rõ trên mô hình thứ hai, phải viết lại phần diễn giải; phát hiện nhiều chỗ diễn giải trong Chương 4–6 không khớp vết chạy.
 - **So với kế hoạch:** chấm và phân tích Kế hoạch 5 (việc của tuần 21) xong sớm; việc sửa khoá luận theo kiểm toán là việc phát sinh.
+
+## 19. Nhật ký phiên 22/12/2026, đêm (tuần đề tài 20)
+
+- **Sửa khoá luận theo kiểm toán đợt 1**, mỗi chương một commit (`1771253` đến `9528022`), rồi lượt hai sau khi có phản biện mới (`8d667cb` đến `b02369e`). Mọi con số mới đều được tính lại bằng `docs/thesis/audit_stats.py` trước khi viết.
+  - Chương 5: điền mục 5.10; B4 chưa hơn B2 có ý nghĩa thống kê; nguyên nhân thật của H2 (31 câu có lượt sửa, 20 câu chỉ do mã bác câu trích), H3 (khối thứ bậc chỉ chạy 9/33 tình huống, hiệu ứng trần), H4 (phản biện có mặt ở 22/24 lần từ chối đúng); độ ổn định giám khảo 3/72 và 119/300; thêm kết quả "đủ Điều trong prompt mà vẫn sai" (5–11% trên Gemini, 27–32% trên gpt-oss). Sau hai lượt sửa, chương dài hơn bản đầu khoảng 500 chữ.
+  - Chương 6 viết lại quanh đóng góp chính là giảm trả lời khi thiếu căn cứ; phiên bản tiếp theo của khung (B4 v2) là hướng phát triển số 1.
+  - Chương 2: sửa mô tả dự án công nghệ thông tin, thêm LabourCrew. Chương 3: lý do không dùng quy tắc văn bản ban hành sau, thêm Luật 80/2015 và Luật 32/2026. Chương 4: danh sách dữ kiện thiếu có vào khối tổng hợp; sửa Hình 4.1, 4.2.
+  - Danh mục tài liệu: thêm ALQAC 2022, ALQAC 2024, Zalo (bản GreenNode), BGE-M3, BM25, RRF, LabourCrew; tách tiếng Việt và tiếng nước ngoài.
+- **Dựng docx:** `docs/thesis/build_docx.py`, dùng lại bộ dựng của DACNTT; bản đầu 106 trang.
+- **Phiếu hỏi người học Luật:** `docs/phieu_hoi_luat/` (14 tình huống, 11 trang).
+- **Kế hoạch 6** (chờ duyệt): B1 k = 11 và chấm lại bằng giám khảo mới.
+- **Quyết định của tác giả:** đồng ý cách phát biểu đóng góp chính; B4 v2 tạm bỏ, để ở hướng phát triển; tối đa 3 agent.
+- **Khó khăn:** ba lượt phản biện đều thấy bài quy công cho "góc nhìn" của tác nhân trong khi dữ liệu chỉ cho thấy lợi ích của việc đọc rộng; phải sửa ở nhiều chương.
+- **So với kế hoạch:** việc viết của tuần 21 và dựng docx của tuần 22 xong sớm; còn chờ tác giả duyệt nội dung.
+- **Cách làm:** 6 lượt agent (5 Sonnet, 1 Opus effort vừa), nhiều nhất 3 cùng lúc.

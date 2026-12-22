@@ -1,16 +1,32 @@
-# HANDOFF — KLTN (cập nhật 22/12/2026, 22:45)
+# HANDOFF — KLTN (cập nhật 22/12/2026, gần nửa đêm)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (18, 19…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Ba 22/12/2026, 22:45)
+## 0. Điểm dừng (thứ Ba 22/12/2026, gần nửa đêm)
 
-**Kế hoạch 5 đã chấm và phân tích xong; đợt kiểm toán khoá luận (đợt 1) gần xong.** Chưa sửa khoá luận, chờ tác giả xem M1–M4 và danh sách lỗi. **Tác giả push** (chưa push từ `5bab45a`). Tác giả CHƯA duyệt khoá luận (mục 0.2).
+**Khoá luận đã sửa xong theo kiểm toán, gồm kết quả mục 5.10, và dựng được thành docx theo mẫu Khoa (106 trang, thân bài 85 trang kể cả bảng, hình).** Bản đọc: `docs/thesis/khoa_luan.pdf` và `.docx` (gitignore, dựng lại bằng `build_docx.py`, mục 0.01). **Tác giả push** (chưa push từ `5bab45a`). Tác giả CHƯA duyệt khoá luận.
 
-### 0.00 Kết quả M1–M4 và kiểm toán (22/12 tối)
+### 0.00 Chờ tác giả
 
-**M1–M4** (`results/locked-m2/model2.md`; chấm 17:23–22/12 tối, 672 lượt, 1,92 USD, số dư DeepSeek 4,56 USD; `judge_error` 0, một phiên bản giám khảo `73542ed2…`; sao lưu `~/backups/locked-m2-scored-2026-12-22/`):
+1. **Đọc và duyệt khoá luận** (`docs/thesis/khoa_luan.pdf`).
+2. **Duyệt Kế hoạch 6** (`docs/plans/2026-12-22-plan6-k11-and-rejudge.md`): B1 với k = 11 và chấm lại bốn cấu hình Gemini bằng giám khảo mới. Khoảng 2,6 USD DeepSeek (số dư 4,56), chạy qua đêm. Chưa chạy gì.
+3. **Gửi phiếu cho người học Luật:** `docs/phieu_hoi_luat/phieu_y_kien_14_tinh_huong.docx` (11 case thiếu căn cứ, cặp L8, LTM Điều 134). Nhãn giữ nguyên; ý kiến chỉ dùng cho phần giới hạn.
+4. **Tên nhóm "thiếu căn cứ":** thực chất là thiếu **dữ kiện**; bài hiện giữ tên và định nghĩa ở lần dùng đầu (1.1.2, 5.1.1, tóm tắt). Đổi hẳn thành "thiếu dữ kiện" thì sửa cả bài, bảng, hình.
+5. **Câu hỏi "ai soạn 150 tình huống":** mục 5.1.1 chỉ nói mô hình được kiểm thử không tham gia soạn. `notes` trong `cases.jsonl` ghi nguồn nháp, và hướng 7 ở 6.3 định công bố bộ dữ liệu. Tác giả quyết cách khai theo quy định của Khoa.
+6. **Chỗ trống `[Tác giả: ...]`:** chi phí Gemini (5.1.6), chi phí DeepInfra (5.10), lời cảm ơn (hai chỗ ở `phan_dau.md`).
+
+**Đã quyết 22/12 (tác giả):** đóng góp chính viết là "giảm trả lời khi thiếu căn cứ, đổi bằng một phần độ phủ"; **B4 v2 tạm bỏ**, đưa vào hướng phát triển số 1 ở 6.3, chỉ làm nếu còn thời gian; tối đa 3 agent cùng lúc, chọn model và effort theo việc; không push.
+
+### 0.01 Dựng docx và số liệu
+
+- **Dựng:** `PYTHONPATH=. $PY docs/thesis/build_docx.py --out docs/thesis/khoa_luan.docx --pdf docs/thesis/khoa_luan.pdf` (khoảng 15 giây). Dùng lại `build_report.py` của `vn-legal-qa` (chỉ đọc) và mẫu `TemplateCacMonDuAnVaThucTap_KhoaCNTT.dotx`. Markdown là nguồn duy nhất, **không sửa tay docx** trước khi chốt nội dung. Mục lục phải cập nhật trong Word (Ctrl+A, F9). Bảng nhiều cột tự dùng chữ nhỏ hơn.
+- **Số liệu thêm sau kiểm toán** (B4 với B1, đủ Điều trong prompt, độ nhạy, lỗi bộ chấm...): `PYTHONPATH=. $PY docs/thesis/audit_stats.py`. `locked_stats.py` đã sửa cách đếm lượt sửa của B3 (31 câu).
+- **Hình 5.2–5.5** vẽ lại với tên cấu hình như trong bảng (`legal_verify/analysis/figures.py`; `analysis.md` không đổi khi chạy lại).
+- **Báo cáo kiểm** (`results/audit-2026-12-22/`, gitignore): A–E là đợt 1; F1 nguồn tài liệu và luật mới; G1 soát số, G2 đọc phản biện, G3 hình thức, G4 đọc lại lần cuối. 20 câu hỏi hội đồng ở C1, 10 câu pháp lý ở C3 (chưa cập nhật theo bản sửa).
+
+### 0.02 M1–M4 (đã viết vào mục 5.10)
 
 | Mã | So sánh | A | B | A − B [CI 95%] | Cụm | p Holm | Đạt |
 |---|---|---|---|---|---|---|---|
@@ -19,26 +35,11 @@
 | M3 | `b1_wide` vs B1, ok, 89 | 0,618 | 0,506 | +0,112 [−0,011; 0,233] | 21/11 | 0,331 | không |
 | M4 | B4 vs B2, tỉ lệ trả lời, 33 | 0,424 | 0,727 | −0,303 [−0,455; −0,152] | 0/10 | 0,008 | **có** |
 
-ok toàn tập: B1 0,451, `b1_wide` 0,533, B2 0,500, B4 0,566 (Gemini 0,557 / 0,680 / 0,770 / 0,803). Đọc theo quy tắc chốt trước: H1 và X2 **chưa lặp lại được** trên mô hình thứ hai (cùng chiều, không đạt; không viết là kết luận trên Gemini sai); M2 như X1; **cơ chế từ chối của khung lặp lại được**. Đã đọc 7 câu B2 sai một bước: sai thật, không phải lỗi chấm.
+`results/locked-m2/model2.md`; chấm tốn 1,92 USD, số dư DeepSeek 4,56 USD; sao lưu `~/backups/locked-m2-scored-2026-12-22/`. Tính thêm, chưa hiệu chỉnh: B4 với B1 trên cả tập +0,246 (Gemini, p < 0,001) và +0,115 (gpt-oss, p 0,090); B4 với B2 +0,033 (p 0,455) và +0,066 (p 0,096).
 
-**Kiểm toán đợt 1** (`results/audit-2026-12-22/`, gitignore; chỉ đọc). Xong: A1 (số liệu 5.1–5.5), B2 (pipeline so Chương 4), D1, D2 (trích dẫn), E1–E4 (rà nhãn). **Cập nhật cuối ngày: cả 5 nhóm (A1, A2, B1, B2, C1–C4, D1, D2, E1–E4) đã xong**; mỗi báo cáo có câu thay thế sẵn. Số liệu trong bảng khớp hết, M1–M4 tính lại khớp, τ = 0 vẫn được chọn nếu sửa nhãn `tm_in_04`; vấn đề nằm ở diễn giải và mô tả. Lỗi NẶNG phải sửa (điểm 1–5, 8 đã tự kiểm lại với mã hoặc số; 6, 9 theo báo cáo):
-1. "B4 cao nhất trong **mười** cấu hình" sai: `b4_no_hierarchy` 0,811 > 0,803 → "sáu cấu hình chính" (5.3, 5.12, 6.1.1, tóm tắt).
-2. Mục 2.4.3 mô tả sai DACNTT (đã có kiểm mệnh đề bằng LLM, sinh lại một lần, từ chối) → D1-01 có đoạn thay thế; sửa theo cả 1.6.
-3. Chương 4 dòng 137 (và Hình 4.2): `missing_facts` của phản biện CÓ vào prompt tổng hợp (`debate.py:53`); phản biện có mặt ở 22/24 lần từ chối đúng → viết lại 5.4.4, 5.11.1, RQ4.
-4. "Chấm hai lần độc lập" sai: hai tiến trình chung cache; dao động thật khoảng 4,2% (suy luận), 39,7% (F_claim) thay cho 0,5%, 18,6%.
-5. `scoring/judge.py:42` không gửi Điều khi mã trích đến cấp Điểm → F_claim bị thấp; H2.b (thăm dò) phần lớn là hiệu ứng định dạng. Khai, không sửa mã đã chấm.
-6. RQ1 "37% kết luận sai": 10/16 câu có kết luận đúng, sai ở Khoản (C2-01). RQ2 "đồng thuận sai hiếm" không khớp vết chạy (A1-03, C2-05). "Các vòng trao đổi giúp từ chối" → vai phản biện (C2-03: 14/15 lần đã nêu ở vòng 1).
-7. Rà nhãn: chỉ cặp `tm_mh_04`/`tm_in_04` (tập phát triển) sai vì bỏ sót LTM Điều 134 khoản 3; 11 case thiếu căn cứ của tập kiểm thử dễ bị phản biện "đề không nhắc thì áp dụng quy tắc chung" (`ds_in_02/03/07/08`, `tm_in_02`, `ld_in_02/05/07/08`, `dn_in_02/03`). Bỏ 11 case: B4 vs bỏ cổng −0,227 (0/5, p 0,063), B4 vs B2 −0,273 (0/6, p 0,031), ok toàn tập 0,838 / 0,829. Nên hỏi lại người học Luật. Nhãn giữ nguyên (đã đóng băng).
+**Chưa làm, tác giả nên biết:** độ nhạy "chỉ xét kết luận" (C1-04: B1 không còn hơn B0, H1 vẫn giữ) chưa đưa vào bài vì cần tác giả đọc lại các câu bị chấm sai; hai lỗi của bộ chấm (`scoring/judge.py:42`, câu trích gộp hai dữ kiện) đã khai ở 5.11.3, **không sửa mã** để giữ kết quả tái lập.
 
-8. **B4 không hơn B2 nói chung** (C1-01, C1-02; hậu kiểm, p chưa hiệu chỉnh): ok toàn tập +0,033 (p 0,45) trên Gemini, +0,066 (p 0,10) trên gpt-oss; ca trả lời được −0,056 và −0,022; tỉ lệ trả lời khi thiếu căn cứ −0,273 (p 0,004) và −0,303 (p 0,002), bỏ 11 case vẫn giữ (p 0,031; 0,008). Đóng góp chính đề nghị viết: **giảm trả lời khi thiếu căn cứ, đổi bằng một phần độ phủ**. M4 so với B2 nên không viết "H4 lặp lại". RQ1 phải thêm số gpt-oss (C1-03).
-9. Pháp lý (C3): `chuong3.md:43` "các văn bản này tự quy định thứ tự áp dụng" quá rộng (sai với BLLĐ; đọc lại LDN Điều 3); `chuong5.md:32` lý do mốc 01/01/2025; D1, D2 không phải đối đầu trực tiếp; cặp L8 (Điều 597 hay 600) cần người học Luật xem; tin về luật sửa đổi mới (C3-04, C3-05) **phải kiểm ở văn bản chính thức** trước khi viết.
-10. Trình bày (C4): chú thích màu Hình 4.1 sai; 13 bảng/hình chưa được nhắc số; chữ nội bộ còn sót; "tỷ lệ"/"tỉ lệ"; 18 đoạn nên cắt (~2.100 chữ); thân bài ước 73 trang.
-
-**Thứ tự sửa đề nghị (phiên mới):** (1) tác giả chốt cách phát biểu đóng góp chính ở điểm 8; (2) Chương 5 (gồm điền 5.10) → 6 → 4 → 2 → 1, 3 → phần đầu, mỗi chương mở đúng các báo cáo liên quan, dùng câu thay thế có sẵn, kiểm lại bằng chứng trước khi sửa; (3) cắt 18 đoạn; (4) `check_overlap.py`; (5) phiếu hỏi người học Luật (Điều 134, cặp L8, 11 case). 20 câu hỏi hội đồng ở C1, 10 câu pháp lý ở C3. Tác giả cần chuẩn bị trả lời đúng sự thật câu "ai soạn 150 tình huống".
-
-**Quyết định 22/12:** không chủ động nhắc trợ lý AI trong tài liệu nộp (không viết sai sự thật; `notes` trong `cases.jsonl` ghi "AI soạn", tác giả quyết trước khi đóng gói); không dùng Claude làm giám khảo thứ hai; đề nghị bỏ B4 v2 (60 case không đủ lực thống kê, chờ tác giả chốt); subagent tối đa 2–3 cùng lúc, mặc định Sonnet.
-
-### 0.0 Kế hoạch 5: việc phải làm tiếp, theo thứ tự
+### 0.0 Kế hoạch 5 (đã xong cả 5 task, 22/12; giữ để tra cách chạy)
 
 Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duyệt 21/12; Task 1–3 xong, Task 4 còn chấm và phân tích, Task 5 viết khoá luận). Mô hình `openai/gpt-oss-120b` qua **DeepInfra** (`https://api.deepinfra.com/v1/openai`). Bốn cấu hình B1, `b1_wide`, B2, B4; bốn phép so sánh chốt trước M1–M4 (Holm trên 4): M1 B2 vs B1, M2 B2 vs `b1_wide`, M3 `b1_wide` vs B1 (cả ba: `ok`, 89 ca trả lời được, chiều +), M4 B4 vs B2 (tỉ lệ trả lời, 33 ca thiếu căn cứ, chiều −). Quy tắc đọc ở kế hoạch, mục "Cách đọc".
 
@@ -46,7 +47,7 @@ Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duy�
    `PYTHONPATH=. $PY -m legal_verify.score --split locked --tag locked-m2 --configs b1,b1_wide,b2,b4 > results/locked-m2-score.log 2>&1`
    Không cần biến `M2_*` (chấm chỉ gọi DeepSeek). Ước tối đa khoảng 730 lượt chấm, 2,85–4,47 USD; số dư DeepSeek 6,48 USD (21/12), đủ. `score` chạy nối tiếp được nếu dừng giữa chừng. Kiểm: `judge_failures` = 0, giám khảo **`deepseek-flash@73542ed2c8053d571c85d712aa4ac397`** ở mọi dòng (đã quyết, xem dưới). Sao lưu lại `results/locked-m2/` sau khi chấm vào `~/backups/locked-m2-scored-<ngày>/`.
 2. **[Đã xong 22/12, mục 0.00]** **Phân tích:** `PYTHONPATH=. $PY -m legal_verify.analysis.model2 --split locked --tag locked-m2 --ref-tags locked-v1,locked-v1-x` → `results/locked-m2/model2.md` (M1–M4 kèm cột Gemini, mô tả `ok` theo nhóm). Trả mã 2 nếu thiếu cấu hình. **Báo bảng cho tác giả trước khi viết vào khoá luận.**
-3. **Viết vào khoá luận** (Task 5, sau khi tác giả xem): điền mọi ô `[TODO-M2]` ở `docs/thesis/chuong5.md` mục 5.10 (ghi chú đầu mục, Bảng 5.19 M1–M4, Bảng 5.20 `ok` theo nhóm + cột câu hỏng + lượt gọi, đoạn "Kết quả", đoạn "Chi phí và thời gian chạy"; bỏ ghi chú `[TODO-M2]` khi xong); khai việc B4 dùng lại tranh luận B2 ở 107/122 case (mục 0.1); sửa dòng trạng thái đầu Chương 5. Chương 6: 6.1.1, RQ2 (và RQ4 nếu liên quan), hạn chế "một mô hình chính" ở 6.2, hướng 5 ở 6.3. Phần đầu: tóm tắt, abstract (danh mục bảng đã có 5.19, 5.20). Rồi kiểm trùng 8 từ với DACNTT (mục 7, `docs/thesis/check_overlap.py`), cập nhật HANDOFF + `NHAT_KY.md`, commit. **Khoá luận không nhắc Groq** (tác giả yêu cầu 21/12: viết là chọn DeepInfra từ đầu).
+3. **[Đã xong 22/12]** **Viết vào khoá luận** (Task 5): điền mọi ô `[TODO-M2]` ở `docs/thesis/chuong5.md` mục 5.10 (ghi chú đầu mục, Bảng 5.19 M1–M4, Bảng 5.20 `ok` theo nhóm + cột câu hỏng + lượt gọi, đoạn "Kết quả", đoạn "Chi phí và thời gian chạy"; bỏ ghi chú `[TODO-M2]` khi xong); khai việc B4 dùng lại tranh luận B2 ở 107/122 case (mục 0.1); sửa dòng trạng thái đầu Chương 5. Chương 6: 6.1.1, RQ2 (và RQ4 nếu liên quan), hạn chế "một mô hình chính" ở 6.2, hướng 5 ở 6.3. Phần đầu: tóm tắt, abstract (danh mục bảng đã có 5.19, 5.20). Rồi kiểm trùng 8 từ với DACNTT (mục 7, `docs/thesis/check_overlap.py`), cập nhật HANDOFF + `NHAT_KY.md`, commit. **Khoá luận không nhắc Groq** (tác giả yêu cầu 21/12: viết là chọn DeepInfra từ đầu).
 4. Sau Kế hoạch 5: theo mục 8 (duyệt Chương 1–6, dựng docx; B4 v2 chỉ nếu còn thời gian; demo). Lịch đề xuất (NHAT_KY mục 16, 17.2): tuần 21 (24/12–30/12) xong Kế hoạch 5 và gửi Thầy Chương 5–6; tuần 22 duyệt, sửa, dựng docx; bản thảo trước 13/01; hạn nộp 23/01/2027.
 
 **Quyết định đã có cho Kế hoạch 5:**
@@ -361,10 +362,10 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt sau. Mọi prompt: phiên mới hỏi tác giả các điểm ở mục 0.2 liên quan trước khi làm.
 
 - ~~Viết kết quả Kế hoạch 4 vào khoá luận (Task 6)~~: **đã làm 21/12** (NHAT_KY mục 17).
-- **[Việc kế tiếp, 22/12] Chấm và phân tích Kế hoạch 5:**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` (mục 0.0). Chấm `locked-m2` (ngoài giờ cao điểm, một tiến trình), chạy `analysis.model2`, sao lưu, rồi báo tôi bảng M1–M4 trước khi viết vào khoá luận. Không push.
-- **Viết kết quả Kế hoạch 5 vào khoá luận (sau khi đã xem bảng):**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` (mục 0.0 bước 3). Tôi đã xem `results/locked-m2/model2.md`: <ý kiến>. Điền `[TODO-M2]` ở Chương 5 mục 5.10, sửa Chương 6, tóm tắt, abstract, kiểm trùng 8 từ, cập nhật HANDOFF và NHAT_KY. Không push.
+- **[Việc kế tiếp] Chạy Kế hoạch 6 (sau khi tác giả duyệt):**
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. Tôi duyệt Kế hoạch 6. Chạy bước 1–4 (chấm ngoài giờ cao điểm, một tiến trình), báo tôi bảng K1, K2 và phần chấm lại trước khi viết vào khoá luận. Không push.
+- **Sửa khoá luận theo góp ý của tác giả hoặc GVHD:**
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. Góp ý: <...>. Sửa trong `docs/thesis/*.md`, mỗi chương một commit, dựng lại docx. Không push.
 - **Việc làm thêm sau Kế hoạch 5 (B4 v2, demo; mục 8):**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` (mục 0 và 8). Viết kế hoạch cho việc <B4 v2 | demo> để tôi duyệt trước khi sửa mã hay chạy. Không push.
 - **Duyệt và hoàn thiện khoá luận:**
