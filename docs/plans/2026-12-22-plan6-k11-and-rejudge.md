@@ -8,6 +8,20 @@ Ba lượt phản biện độc lập (C1 câu 6, G2 mục 4, G4 mục A1) cùng
 
 B1 k = 11 phải chấm bằng giám khảo hiện tại (`73542ed2…`), còn B1, B1 đọc rộng, B2, B4 trên Gemini đã chấm bằng bản cũ (`bc19ba97…`), nên không so trực tiếp được. Vì vậy phải chấm lại bốn cấu hình này bằng bản mới. Việc chấm lại có thêm hai lợi ích: kiểm được H1 và X1, X2 có đứng vững khi đổi giám khảo không, và Bảng 5.20 hết phải ghi chú "hai phiên bản giám khảo".
 
+## Đo trước trên tập phát triển (22/12, không gọi API)
+
+`docs/thesis/coverage_by_k.py`, 21 tình huống trả lời được:
+
+| Cách truy xuất | Số Điều trung bình | Tỉ lệ Điều căn cứ có trong prompt |
+|---|---|---|
+| Một truy vấn, k = 5 (B1) | 3,9 | 0,714 |
+| Một truy vấn, k = 11 | 7,9 | 0,714 |
+| Một truy vấn, k = 15 | 10,6 | 0,714 |
+| Một truy vấn, k = 50 | 35,0 | 0,810 |
+| Ba truy vấn theo góc nhìn (B2, B1 đọc rộng) | 7,6 | 0,881 |
+
+Các Điều bị thiếu ở k = 5 nằm ở hạng 17–21 hoặc ngoài 50, nên tăng k ít giúp. Dự đoán: K1 không đạt, K2 đạt. Mẫu chỉ có 21 tình huống và chưa xét câu trả lời, nên chưa thay được việc chạy trên tập kiểm thử.
+
 ## Phép so sánh, chốt trước khi chạy
 
 Chỉ số xử lý đúng, 89 tình huống trả lời được, `paired_compare`, Holm trên hai phép:
@@ -42,6 +56,6 @@ k = 11 vì B1 đọc rộng nhận trung bình 10,7 đoạn. Không thử giá t
 ## Rủi ro
 
 - Đây là lần thứ ba dùng tập kiểm thử sau khi đã thấy kết quả. Phải ghi là thực nghiệm bổ sung, như 5.9 và 5.10.
-- Kết quả có thể làm yếu thêm phần "đa tác nhân" (nếu k = 11 đạt ngang B1 đọc rộng). Đóng góp chính (giảm trả lời khi thiếu dữ kiện) không phụ thuộc kết quả này.
+- Kết quả có thể làm yếu thêm phần "đa tác nhân" nếu k = 11 đạt ngang B1 đọc rộng, dù phép đo trên tập phát triển nghiêng về hướng ngược lại. Đóng góp chính (giảm trả lời khi thiếu dữ kiện) không phụ thuộc kết quả này.
 
 **Không làm:** không chỉnh prompt, không thử nhiều k, không chạy trên mô hình thứ hai, chưa làm B4 v2.

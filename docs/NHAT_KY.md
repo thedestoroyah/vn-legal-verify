@@ -393,7 +393,7 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
   - Danh mục tài liệu: thêm ALQAC 2022, ALQAC 2024, Zalo (bản GreenNode), BGE-M3, BM25, RRF, LabourCrew; tách tiếng Việt và tiếng nước ngoài.
 - **Dựng docx:** `docs/thesis/build_docx.py`, dùng lại bộ dựng của DACNTT; bản đầu 106 trang.
 - **Phiếu hỏi người học Luật:** `docs/phieu_hoi_luat/` (14 tình huống, 11 trang).
-- **Kế hoạch 6** (chờ duyệt): B1 k = 11 và chấm lại bằng giám khảo mới.
+- **Kế hoạch 6** (chờ duyệt): B1 k = 11 và chấm lại bằng giám khảo mới. Đo trước trên tập phát triển: k = 5, 11, 15 cùng cho độ phủ Điều căn cứ 0,714, ba truy vấn theo góc nhìn 0,881. Bài sửa cách viết "nhờ đọc nhiều văn bản hơn" thành "nhờ tập đoạn trích mà ba tác nhân tự truy xuất".
 - **Quyết định của tác giả:** đồng ý cách phát biểu đóng góp chính; B4 v2 tạm bỏ, để ở hướng phát triển; tối đa 3 agent.
 - **Khó khăn:** ba lượt phản biện đều thấy bài quy công cho "góc nhìn" của tác nhân trong khi dữ liệu chỉ cho thấy lợi ích của việc đọc rộng; phải sửa ở nhiều chương.
 - **So với kế hoạch:** việc viết của tuần 21 và dựng docx của tuần 22 xong sớm; còn chờ tác giả duyệt nội dung.

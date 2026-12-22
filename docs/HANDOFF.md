@@ -11,7 +11,7 @@
 ### 0.00 Chờ tác giả
 
 1. **Đọc và duyệt khoá luận** (`docs/thesis/khoa_luan.pdf`).
-2. **Duyệt Kế hoạch 6** (`docs/plans/2026-12-22-plan6-k11-and-rejudge.md`): B1 với k = 11 và chấm lại bốn cấu hình Gemini bằng giám khảo mới. Khoảng 2,6 USD DeepSeek (số dư 4,56), chạy qua đêm. Chưa chạy gì.
+2. **Duyệt Kế hoạch 6** (`docs/plans/2026-12-22-plan6-k11-and-rejudge.md`): B1 với k = 11 và chấm lại bốn cấu hình Gemini bằng giám khảo mới. Khoảng 2,6 USD DeepSeek (số dư 4,56), chạy qua đêm. Chưa chạy gì. Đo trước trên tập phát triển (chỉ truy xuất, `docs/thesis/coverage_by_k.py`): tăng k từ 5 lên 11 không thêm Điều căn cứ nào (0,714), ba truy vấn theo góc nhìn đạt 0,881; tức phần giúp có vẻ là góc nhìn, không phải số đoạn (đã ghi ở 5.9 là gợi ý ban đầu).
 3. **Gửi phiếu cho người học Luật:** `docs/phieu_hoi_luat/phieu_y_kien_14_tinh_huong.docx` (11 case thiếu căn cứ, cặp L8, LTM Điều 134). Nhãn giữ nguyên; ý kiến chỉ dùng cho phần giới hạn.
 4. **Tên nhóm "thiếu căn cứ":** thực chất là thiếu **dữ kiện**; bài hiện giữ tên và định nghĩa ở lần dùng đầu (1.1.2, 5.1.1, tóm tắt). Đổi hẳn thành "thiếu dữ kiện" thì sửa cả bài, bảng, hình.
 5. **Câu hỏi "ai soạn 150 tình huống":** mục 5.1.1 chỉ nói mô hình được kiểm thử không tham gia soạn. `notes` trong `cases.jsonl` ghi nguồn nháp, và hướng 7 ở 6.3 định công bố bộ dữ liệu. Tác giả quyết cách khai theo quy định của Khoa.
