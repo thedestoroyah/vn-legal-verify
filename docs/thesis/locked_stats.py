@@ -10,6 +10,7 @@ from pathlib import Path
 
 CONFIGS = ["b0", "b1", "b1plus", "b2", "b3", "b4", "b4_no_debate", "b4_no_verify", "b4_no_hierarchy", "b4_no_gate"]
 CHARS_PER_TOKEN = 3  # HANDOFF mục 3: ước lượng thô 1 token ≈ 3 ký tự tiếng Việt
+FIX_ROLE = "sửa bản nháp theo danh sách lỗi đã kiểm chứng"  # câu vai trò của lượt sửa (legal_verify/prompts.py)
 GEMINI_USD_PER_M = (0.25, 1.50)  # giá vào/ra mỗi 1M token tra 06/11
 
 
@@ -53,8 +54,12 @@ def gate_reasons(answers, scores):
 
 
 def b3_revisions(b3, b3s, b1s):
-    """Số câu B3 có vòng sửa (rounds > 1) và kết quả ok so với B1 trên các câu đó."""
-    revised = [cid for cid, a in b3.items() if len(a["trace"].get("rounds", [])) > 1]
+    """Số câu B3 có lượt sửa và kết quả ok so với B1 trên các câu đó.
+
+    Đếm theo lượt gọi vai sửa, không theo số vòng kiểm: bản sửa chuyển sang từ chối thì vòng kiểm sau không được ghi.
+    """
+    revised = [cid for cid, a in b3.items()
+               if any(FIX_ROLE in c["messages"][0]["content"] for c in a["trace"].get("calls", []))]
     change = Counter((ok(b1s[c]), ok(b3s[c])) for c in revised)
     diff_all = sum(ok(b1s[c]) != ok(b3s[c]) for c in b3s)
     return len(revised), change, diff_all
