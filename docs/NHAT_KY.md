@@ -408,3 +408,9 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Khó khăn:** (a) bản sửa đầu tiên vẫn còn khẳng định rộng hơn phép đo, phải sửa thêm hai lượt; (b) câu "tranh luận hơn nhờ đọc nhiều văn bản hơn" hoá ra nghiêng sai hướng khi đo truy xuất theo k, nên bài chuyển sang cách viết trung tính; (c) nhóm "thiếu căn cứ" thực chất là thiếu dữ kiện, tên dễ gây hiểu nhầm.
 - **So với kế hoạch:** việc viết của tuần 21 và dựng docx của tuần 22 xong sớm; việc sửa theo kiểm toán là phát sinh. Còn lại: tác giả duyệt, gửi Thầy, Kế hoạch 6 nếu duyệt.
 - **Cách làm:** 6 lượt agent (5 Sonnet, 1 Opus effort vừa), nhiều nhất 3 cùng lúc. Lượt đọc phản biện bằng Opus effort vừa tìm ra nhiều lỗi lập luận nhất.
+
+### 19.3 Bổ sung 23/12/2026, 00:50 – 01:10
+
+- **Viết lại Kế hoạch 6** theo skill `writing-plans` (tác giả yêu cầu; bản 22/12 viết tay): 5 task, test viết sẵn, số kỳ vọng cho lượt chạy khô, điểm dừng chờ tác giả ở cuối Task 4. Chưa cài mã, chưa chạy gì.
+- **Lỗi của bản cũ đã sửa:** định kiểm H4.a bằng cách chấm lại dù chỉ số này không dùng giám khảo; cho viết "phân vai là đóng góp" nếu K2 đạt, rộng hơn phép đo; chưa kiểm Gemini có đổi từ 09/12; chưa ghi giới hạn bộ xếp hạng lại chỉ sắp 10 ứng viên đầu (`RERANK_TOP = 10` ở `vn-legal-qa`).
+- **Đã thử trước khi ghi vào kế hoạch:** bản nháp của module phân tích chạy trên số liệu cũ ra đúng H1, X1, X2, B4 với B2, B4 với B1; 5 trong 7 test của Task 1 đạt trên bản nháp; script kiểm k và vòng lặp chấm chạy đúng với dữ liệu giả; `results/locked-v1`, `locked-v1-x` khớp bản sao lưu.

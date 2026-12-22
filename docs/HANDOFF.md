@@ -1,10 +1,10 @@
-# HANDOFF — KLTN (cập nhật 23/12/2026, 00:15)
+# HANDOFF — KLTN (cập nhật 23/12/2026, 01:10)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (18, 19…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (00:15 thứ Tư 23/12/2026)
+## 0. Điểm dừng (01:10 thứ Tư 23/12/2026)
 
 **Khoá luận đã sửa xong theo kiểm toán (đủ 6 chương, phần đầu, danh mục, gồm kết quả mục 5.10) và dựng được docx theo mẫu Khoa.** Không có việc gì đang chạy nền. Mọi thay đổi đã commit, cây git sạch. **Tác giả đã push tới `c162eb1`; các commit từ `d5950d9` trở đi chưa push.**
 
@@ -14,7 +14,7 @@
 
 | # | Câu hỏi | Đề nghị của Claude | Làm gì khi có câu trả lời |
 |---|---|---|---|
-| 1 | **Chạy Kế hoạch 6 không?** (`docs/plans/2026-12-22-plan6-k11-and-rejudge.md`): RAG một truy vấn k = 11 trên tập kiểm thử, và chấm lại B1, `b1_wide`, B2, B4 của Gemini bằng giám khảo mới. Khoảng 2,6 USD (số dư DeepSeek 4,56), qua đêm. **Lưu ý: phần chấm lại thay đổi quyết định 21/12 "không chấm lại Gemini"** (mục 0.0); bản chấm cũ vẫn giữ nguyên, bản mới nằm ở tag riêng | Nên chạy: bịt lỗ hổng mà ba lượt phản biện cùng chỉ ra | Làm bước 1–5 của kế hoạch, báo bảng K1, K2, J, rồi mới viết. Nếu chỉ muốn tiết kiệm: chạy B1 k = 11 và chấm lại riêng `b1`, `b1_wide` (đủ cho K1, K2) |
+| 1 | **Duyệt Kế hoạch 6 không, phương án nào, thực hiện kiểu nào?** (`docs/plans/2026-12-22-plan6-k11-and-rejudge.md`, viết lại 23/12 theo skill `writing-plans`: 5 task, có test và số kỳ vọng). RAG một truy vấn k = 11 trên tập kiểm thử, và chấm lại câu trả lời Gemini cũ bằng giám khảo mới. **Thay đổi quyết định 21/12 "không chấm lại Gemini"**; bản chấm cũ giữ nguyên, bản mới ở tag riêng | Phương án **đủ** (khoảng 2,7 USD, chấm khoảng 5,5 giờ), làm ngay trong phiên chính (native), vì phần mã nhỏ và các task chạy nối tiếp. Rút gọn: 1,6 USD, chỉ K1, K2, J3 | Task 1–4, dừng ở cuối Task 4 báo bảng; Task 5 (viết) chỉ sau khi tác giả xem |
 | 2 | **Đổi tên nhóm "thiếu căn cứ" thành "thiếu dữ kiện"?** Nhóm này có đủ Điều luật trong kho, chỉ thiếu dữ kiện của tình huống; mục 4.4.2 của bài tự phân biệt hai khái niệm | Nên đổi trước khi gửi Thầy; hiện bài giữ tên cũ và định nghĩa ở 1.1.2, 5.1.1, tóm tắt | Đổi trong mọi `.md`, nhãn ở `legal_verify/analysis/figures.py` (`GROUP_LABEL`), vẽ lại Hình 5.3, dựng docx. **Không** đổi mọi chữ "thiếu căn cứ": "trích thiếu căn cứ", "dẫn sai hoặc thiếu căn cứ", "thiếu căn cứ đúng" là nghĩa khác |
 | 3 | **Khai ai soạn nháp 150 tình huống thế nào?** Mục 5.1.1 chỉ nói mô hình được kiểm thử không tham gia soạn. `notes` trong `cases.jsonl` có ghi nguồn nháp, và hướng 7 ở 6.3 định công bố bộ dữ liệu | Hỏi quy định liêm chính học thuật của Khoa, tác giả tự quyết câu chữ | Không tự viết câu khai; không viết câu sai sự thật (bộ nhớ `limit-ai-mentions`) |
 | 4 | **Điền chỗ trống `[Tác giả: ...]`:** chi phí Gemini (5.1.6), chi phí DeepInfra (5.10), hai chỗ ở lời cảm ơn (`phan_dau.md`: điều muốn cảm ơn Thầy, tên người học Luật) | Không tra được chi phí thì bỏ hẳn hai câu đó | Sửa `.md`, dựng lại docx |
@@ -148,7 +148,7 @@ Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duy�
 | `docs/plans/2026-11-17-plan3-analysis.md` | **Kế hoạch 3: phân tích đăng ký trước** (tác giả duyệt 17/11), cài ở `legal_verify/analysis/`. Sửa phép thử sau khi thấy kết quả tập khoá thì phải khai trong khoá luận |
 | `docs/plans/2026-12-14-plan4-retrieval-vs-debate.md` | **Kế hoạch 4: tách tranh luận khỏi truy xuất** (tác giả duyệt 14/12; thực nghiệm bổ sung sau tập kiểm thử, ngoài đăng ký trước). Task 1–5 xong 14/12, Task 6 (viết vào khoá luận) chờ tác giả |
 | `docs/plans/2026-12-21-plan5-second-generator.md` | **Kế hoạch 5: lặp lại trên mô hình sinh thứ hai** (`gpt-oss-120b` qua DeepInfra). Xong cả 5 task 22/12. Mã: `legal_verify/preflight.py` (`--model/--host/--configs`), `legal_verify/analysis/model2.py` |
-| `docs/plans/2026-12-22-plan6-k11-and-rejudge.md` | **Kế hoạch 6 (CHỜ TÁC GIẢ DUYỆT):** B1 k = 11 và chấm lại bốn cấu hình Gemini bằng giám khảo mới. Chưa chạy gì |
+| `docs/plans/2026-12-22-plan6-k11-and-rejudge.md` | **Kế hoạch 6 (CHỜ TÁC GIẢ DUYỆT; viết lại 23/12):** B1 k = 11 và chấm lại câu trả lời Gemini bằng giám khảo mới. Mã sẽ thêm: `legal_verify/analysis/k11.py`, `legal_verify/drift.py`. Chưa cài, chưa chạy gì |
 | `docs/NHAT_KY.md` | **Nhật ký các phiên** (tách khỏi HANDOFF 22/12, giữ số mục 10–17): nguồn cho báo cáo tuần |
 | `.superpowers/sdd/2026-11-05-plan2-b2-b3-b4-ablation/progress.md` | **Sổ ghi Kế hoạch 2** (gitignore, chỉ ở máy): bảng rà soát trước khi chạy, quyết định P1–P20, các lỗi nhỏ đã hoãn, kết quả review từng task, chẩn đoán ③ và kết quả `smoke-v3` ở cuối sổ. **Không xoá** trước lần review cuối. Cùng thư mục có `run_rotate.sh` (mục 5) |
 | `results/verify-replay-2026-11-06/` | Bằng chứng chẩn đoán ③ (gitignore): số liệu, script phát lại. Cần cho phần giới hạn của khoá luận |
@@ -389,7 +389,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt sau. Mọi prompt: phiên mới hỏi tác giả các điểm ở mục 0.2 liên quan trước khi làm.
 
 - **[Mở phiên kế tiếp, khi tác giả đã quyết] Dán và điền:**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0 (0.00–0.04). Quyết định của tôi: (1) Kế hoạch 6: <chạy đủ | chỉ K1, K2 | không chạy>; (2) tên nhóm: <đổi thành "thiếu dữ kiện" | giữ>; (3) khai người soạn nháp: <câu của tôi | để sau>; (4) chi phí Gemini <...>, DeepInfra <...>, lời cảm ơn <...>; (5) phiếu người học Luật: <đã gửi | có trả lời: ...>; (6) góp ý khoá luận: <...>. Không dùng quá 3 agent. Không push.
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0 (0.00–0.04). Quyết định của tôi: (1) Kế hoạch 6: <đủ | rút gọn | không chạy>, thực hiện <native | subagent-driven>; (2) tên nhóm: <đổi thành "thiếu dữ kiện" | giữ>; (3) khai người soạn nháp: <câu của tôi | để sau>; (4) chi phí Gemini <...>, DeepInfra <...>, lời cảm ơn <...>; (5) phiếu người học Luật: <đã gửi | có trả lời: ...>; (6) góp ý khoá luận: <...>. Không dùng quá 3 agent. Không push.
 - **[Chưa quyết, muốn hỏi trước]:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. Giải thích giúp tôi câu <số> ở mục 0.00 trước khi tôi quyết. Chưa chạy gì. Không push.
 - **Sửa khoá luận theo góp ý của tác giả hoặc GVHD:**
