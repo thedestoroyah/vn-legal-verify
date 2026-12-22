@@ -1,5 +1,7 @@
 # Kế hoạch 5: lặp lại trên mô hình sinh thứ hai
 
+> **Tiến độ (22/12/2026 14:30):** Task 1–3 xong; Task 4 chạy và kiểm xong (`locked-m2` 122/122 × 4 cấu hình, 0 `invalid_json`, sao lưu `~/backups/locked-m2-2026-12-22/`), **còn chấm và `analysis.model2`** (chờ tác giả bảo chấm). Giám khảo: chấp nhận `73542ed2…` thay cho `bc19ba97…` (tác giả quyết 21/12; xem HANDOFF mục 0).
+>
 > **Trạng thái (21/12/2026):** tác giả duyệt, model `openai/gpt-oss-120b`, **nhà cung cấp DeepInfra** (`https://api.deepinfra.com/v1/openai`, đã nạp 5 USD) vì Groq không cho bật gói trả phí ("high demand" kéo dài). Lượt gọi thử: `content` là JSON sạch, phần suy luận ở trường riêng `reasoning_content`, phản hồi có `estimated_cost`. Task 1–2 xong; Task 3a bỏ (đã có gói trả phí). Mọi chỗ ghi Groq bên dưới đọc là DeepInfra, trừ phần nói về hạn mức Groq.
 
 **Goal:** Trả lời câu hỏi "kết quả có phụ thuộc Gemini không" cho các kết luận chính: tranh luận hơn RAG (H1), phân vai tạo phần lớn mức tăng (X1, X2 của Kế hoạch 4), và khung từ chối ít hơn ở ca thiếu căn cứ. Chạy B1, `b1_wide`, B2, B4 trên 122 case tập kiểm thử bằng một mô hình sinh khác họ với cả Gemini (mô hình chính) lẫn DeepSeek (giám khảo).
@@ -77,22 +79,22 @@ LLM_BASE_URL=$M2_BASE_URL LLM_API_KEY=$M2_API_KEY LLM_MODEL=$M2_MODEL LLM_MIN_IN
 - [ ] Lấy 5 case dev, mỗi nhóm ít nhất một case, ghi vào `results/smoke-m2/cases.jsonl`. Chạy bốn cấu hình với `--split dev --cases results/smoke-m2/cases.jsonl --tag smoke-m2`, `M2_MIN_INTERVAL=20`.
 - [ ] Kiểm: JSON đọc được, nội dung không lẫn phần suy luận, `b1_wide` trùng tập Điều của B2, lượt gọi thật, token mỗi lượt (ước từ trace). Không chấm. Nếu hỏng thì dừng và báo tác giả trước khi trả tiền.
 
-### Task 3: Tập phát triển (`dev-m2`), chỉ kiểm công cụ (cần gói trả phí)
+### Task 3: Tập phát triển (`dev-m2`), chỉ kiểm công cụ (xong 21/12 18:06: 28/28 × 4, 0 `invalid_json`, `b1_wide` trùng Điều B2 28/28, B4 trùng tranh luận B2 25/28, DeepInfra 0,07 USD)
 
-- [ ] Tác giả lấy khoá, thêm `M2_*` vào `.env` và báo Claude tên biến (không dán giá trị).
-- [ ] `preflight --model … --host …`; chạy bốn cấu hình theo thứ tự trên, chạy nền, ghi log ra `results/dev-m2-run.log`.
-- [ ] Kiểm: 28/28 câu mỗi cấu hình; số câu `invalid_json`; `seen_articles` của `b1_wide` trùng B2 `dev-m2` ở mọi case; `trace.debate` của B4 khớp B2 ở phần dùng chung; lượt gọi thật của `b1_wide` khoảng 1 mỗi case. Không chấm, không chỉnh prompt.
-- [ ] Báo tác giả số `invalid_json`, lượt gọi, chi phí thật trên console trước khi chạy tập kiểm thử.
+- [x] Tác giả lấy khoá, thêm `M2_*` vào `.env` và báo Claude tên biến (không dán giá trị).
+- [x] `preflight --model … --host …`; chạy bốn cấu hình theo thứ tự trên, chạy nền, ghi log ra `results/dev-m2-run.log`.
+- [x] Kiểm: 28/28 câu mỗi cấu hình; số câu `invalid_json`; `seen_articles` của `b1_wide` trùng B2 `dev-m2` ở mọi case; `trace.debate` của B4 khớp B2 ở phần dùng chung; lượt gọi thật của `b1_wide` khoảng 1 mỗi case. Không chấm, không chỉnh prompt.
+- [x] Báo tác giả số `invalid_json`, lượt gọi, chi phí thật trên console trước khi chạy tập kiểm thử.
 
-### Task 4: Tập kiểm thử (`locked-m2`)
+### Task 4: Tập kiểm thử (`locked-m2`) (chạy 21/12 21:23 – 22/12 14:21; kiểm và sao lưu xong; còn chấm)
 
-- [ ] `preflight`; chạy như Task 3 với `--split locked --allow-locked --tau 0 --tag locked-m2`. Xoá dòng `invalid_json` và chạy lại một lần (như README "Chạy tập khoá"), rồi kiểm như Task 3 (122/122). Sao lưu `results/locked-m2/` và `.cache/` vào `~/backups/locked-m2-<ngày>/`.
-- [ ] Chấm ngoài giờ cao điểm, **một tiến trình** (`ps -eo pid,args | grep "[l]egal_verify"` trước khi chạy): `score --split locked --tag locked-m2 --configs b1,b1_wide,b2,b4`. Kiểm `judge_failures` = 0 và giám khảo `bc19ba97…`.
+- [x] `preflight`; chạy như Task 3 với `--split locked --allow-locked --tau 0 --tag locked-m2`. Xoá dòng `invalid_json` và chạy lại một lần (như README "Chạy tập khoá"), rồi kiểm như Task 3 (122/122). Sao lưu `results/locked-m2/` và `.cache/` vào `~/backups/locked-m2-<ngày>/`.
+- [ ] Chấm ngoài giờ cao điểm, **một tiến trình** (`ps -eo pid,args | grep "[l]egal_verify"` trước khi chạy): `score --split locked --tag locked-m2 --configs b1,b1_wide,b2,b4`. Kiểm `judge_failures` = 0 và giám khảo **`73542ed2…`** ở mọi dòng (sửa 21/12: DeepSeek đã đổi phiên bản, tác giả chấp nhận bản mới; `bc19ba97…` không còn gọi được). Preflight sẽ báo [LỖI] ở dòng giám khảo, đó là bình thường.
 - [ ] `analysis.model2`; sao lưu lại sau khi chấm. Báo tác giả bảng kết quả trước khi viết vào khoá luận.
 
 ### Task 5: Viết vào khoá luận (sau khi tác giả xem kết quả)
 
-- [ ] Chương 5: thêm mục "Lặp lại trên mô hình sinh thứ hai" sau mục 5.9 (Thảo luận thành 5.11, Tiểu kết thành 5.12; sửa tham chiếu). Khai rõ đây là thực nghiệm bổ sung có kế hoạch chốt trước, chạy sau khi đã thấy kết quả Gemini. Sửa 5.11 và hạn chế "một mô hình chính".
+- [ ] **[Khung đã soạn 21/12: mục 5.10, Bảng 5.19–5.20, còn các ô `[TODO-M2]`; đã đánh số lại 5.11, 5.12]** Chương 5: thêm mục "Lặp lại trên mô hình sinh thứ hai" sau mục 5.9 (Thảo luận thành 5.11, Tiểu kết thành 5.12; sửa tham chiếu). Khai rõ đây là thực nghiệm bổ sung có kế hoạch chốt trước, chạy sau khi đã thấy kết quả Gemini. Sửa 5.11 và hạn chế "một mô hình chính". **Khai thêm:** B4 dùng lại tranh luận của B2 ở 107/122 case (Gemini 118/122), 15 case lệch ở vòng 1 của một tác nhân vì cache lượt JSON hỏng bị xoá (HANDOFF mục 0.1).
 - [ ] Chương 6: sửa 6.1.1, RQ2 và RQ4 nếu kết quả liên quan, hạn chế 6.2, hướng 5 ở 6.3. Phần đầu: sửa tóm tắt, abstract, danh mục bảng.
 - [ ] Kiểm trùng 8 từ, cập nhật HANDOFF, commit.
 

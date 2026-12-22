@@ -79,7 +79,7 @@ Cùng phương pháp Kế hoạch 3: chênh lệch trung bình theo case, CI 95%
 
 - [x] Chương 5: thêm mục phân tích bổ sung (ghi rõ chạy sau khi thấy kết quả tập kiểm thử, theo Kế hoạch 4), cập nhật 5.9.1 và giới hạn ở 5.9.2.
 - [x] Chương 6: sửa đoạn RQ2 ở 6.1.2, hạn chế ở 6.2 và hướng 1 ở 6.3 theo kết quả.
-- [x] Kiểm trùng 8 từ, cập nhật HANDOFF, commit. (21/12: mục 5.9 mới, Bảng 5.17–5.18; mục cũ 5.9 → 5.10, 5.10 → 5.11; HANDOFF mục 17.)
+- [x] Kiểm trùng 8 từ, cập nhật HANDOFF, commit. (21/12: mục 5.9 mới, Bảng 5.17–5.18; mục cũ 5.9 → 5.10, 5.10 → 5.11; NHAT_KY mục 17.)
 
 ## Điểm tác giả cần duyệt
 
