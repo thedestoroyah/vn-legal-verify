@@ -1,0 +1,112 @@
+# Hỏi đáp trước hội đồng
+
+Tài liệu ôn riêng, không nộp. Số liệu theo khoá luận bản 23/12/2026; số trong ngoặc là mục cần mở nếu bị hỏi sâu. Câu có dấu ★ là câu dễ bị hỏi nhất hoặc khó nhất. Câu có dấu ◆ phải cập nhật khi có kết quả Kế hoạch 6.
+
+**Ba câu phải thuộc**
+
+1. Khung làm mô hình ít trả lời bừa hơn khi tình huống thiếu dữ kiện: 27,3% so với 54,5% của tranh luận trên Gemini, 42,4% so với 72,7% trên gpt-oss.
+2. Cái giá là từ chối nhầm 10/89 và 12/89 tình huống trả lời được.
+3. Trên cả tập, khung hơn RAG cơ bản trên Gemini, nhưng chưa hơn tranh luận có ý nghĩa thống kê trên mô hình nào.
+
+## A. Đóng góp và kết quả chính
+
+**1. ★ Kết quả của tranh luận không lặp lại trên mô hình thứ hai. Vậy đề tài chứng minh được gì?**
+H1 đạt trên Gemini (+0,247, p Holm 0,001) và chưa đạt trên gpt-oss (+0,079, p Holm 0,754). Em báo đúng như vậy vì phép thử đã chốt trước. Phần lặp lại được là từ chối: trên cả hai mô hình, khung trả lời ít hơn tranh luận khoảng 27 đến 30 điểm phần trăm ở nhóm thiếu dữ kiện. Đó là đóng góp em khẳng định; mức tăng độ đúng thì phải kiểm lại với từng mô hình. (5.10, 6.1)
+
+**2. ★ Khung tốn 13 lượt gọi, chỉ hơn tranh luận 3,3 điểm. Có đáng không?**
+Trên cả tập thì chênh lệch đó không có ý nghĩa thống kê: khoảng tin cậy từ −3,3 đến 9,4 điểm, p = 0,455. Hai cấu hình khác nhau ở kiểu lỗi. Khung trả lời sai 14 lần, tranh luận 26 lần; đổi lại khung từ chối nhầm 10 lần, tranh luận 2 lần. Khung hợp với nơi trả lời sai tốn kém hơn từ chối; nơi khác thì dùng tranh luận hoặc RAG đọc rộng. (5.3, 5.11.1)
+
+**3. Nhóm thiếu dữ kiện chiếm 27% là do em đặt. Đổi tỉ lệ thì sao?**
+Khung hơn tranh luận khi nhóm này chiếm trên khoảng 17%; thấp hơn thì tranh luận đứng đầu. Vì vậy nên đọc kết quả theo từng nhóm ở Bảng 5.7 chứ không chỉ đọc số tổng. Tần suất ngoài thực tế em chưa đo. (5.3, 6.2)
+
+**4. ★ H4 ghi "ủng hộ một phần", có phải là không đạt?**
+H4 có hai điều kiện chốt trước. Điều kiện giảm trả lời đạt: từ 51,5% xuống 27,3%, p Holm 0,023. Điều kiện giữ độ phủ không đạt: cận trên là 13,8 điểm, ngưỡng là 10. Nói gọn là cổng có tác dụng, nhưng cái giá cao hơn mức em chấp nhận. (5.4.4)
+
+**5. ★ Hai trong sáu khối không thấy tác dụng. Sao vẫn để trong khung?**
+Khung và phép thử được chốt trước, nên em báo khung như đã thiết kế, không bỏ khối sau khi thấy kết quả. "Chưa đủ bằng chứng" cũng không phải "không có tác dụng": phép thử khối thứ bậc gần chạm trần, còn ít tình huống để cải thiện. Bản tiếp theo nên bỏ khối này nếu vẫn không thấy tác dụng trên kho có văn bản dưới luật. (5.5, 6.3)
+
+**6. Tên đề tài là tự kiểm chứng, mà bước tự kiểm chứng lại không giúp?**
+Tự kiểm chứng trong khung gồm phản biện, kiểm mệnh đề và cổng quyết định. Phần phản biện cùng với cổng là phần có tác dụng. Riêng bước kiểm mệnh đề bằng công cụ thì H2 chưa đủ bằng chứng (0,276 so với 0,263). Một cách giải thích là nhãn vẫn do chính mô hình nền gán; em chưa thử bộ kiểm chứng dùng mô hình khác. (5.4.2, 5.11.1)
+
+## B. Thiết kế thực nghiệm
+
+**7. ★◆ Tranh luận có ích thật, hay chỉ vì đọc nhiều hơn?**
+Ở tình huống trả lời được trên Gemini: RAG cơ bản 0,640, RAG đọc đúng tập đoạn trích của ba tác nhân 0,843, tranh luận 0,888. Vậy phần lớn mức tăng đến từ tập đoạn trích đó. Phần còn lại +0,045 chưa có ý nghĩa thống kê. Em tự chạy phép kiểm này và báo cáo dù nó làm yếu giả thuyết của mình. (5.9)
+
+**8. ★◆ Sao không so với RAG k = 10 hay 15?**
+Em đã đo truy xuất trên tập phát triển: một truy vấn với k = 5, 11, 15 cùng cho độ phủ căn cứ 0,714, còn ba truy vấn cho 0,881. Vì vậy có vẻ lợi ích đến từ cách tìm chứ không từ số đoạn. *[Thêm kết quả k = 11 trên tập kiểm thử khi có.]* (5.9)
+
+**9. Đã thấy kết quả rồi mới chạy thêm. Có phải chọn kết quả không?**
+Các thực nghiệm thêm được ghi rõ là bổ sung. Phép so và cách đọc được chốt bằng văn bản trước khi chạy. Kết quả của chúng phần lớn làm yếu kết luận của em, và em vẫn báo. (5.9, 5.10)
+
+**10. "Đăng ký trước" là đăng ký ở đâu?**
+Không phải trên hệ thống công khai. Phương pháp được viết thành văn bản trong kho mã ngày 17/11/2026, trước khi chạy tập kiểm thử từ 09/12, và lịch sử kho mã kiểm tra được. (5.1.3)
+
+**11. Các tác nhân dùng cùng một mô hình thì có thật là đa tác nhân?**
+Chúng khác nhau ở vai, ở bộ lọc luật và ở đoạn trích đọc được, không khác ở trọng số. Hệ quả là lỗi chung khó được sửa: trong tám câu trả lời sai của tranh luận, lỗi thường gặp nhất là cả ba cùng thiếu căn cứ đúng. Dùng ba mô hình khác nhau là hướng hợp lý, em chưa thử. (5.4.1)
+
+**12. Prompt chỉnh trên Gemini rồi đem sang gpt-oss có công bằng không?**
+Mọi phép so nằm trong cùng một mô hình, nên các cấu hình cùng chịu bất lợi đó. Có thể prompt nhiều bước chịu thiệt hơn prompt một lượt; em không loại được khả năng này. Em cố ý không chỉnh lại, vì chỉnh sau khi đã mở tập kiểm thử sẽ làm hỏng phép kiểm. (5.10)
+
+**13. 122 tình huống có đủ không?**
+Đủ cho chênh lệch lớn như H1 (25 cụm thắng, 5 cụm thua), không đủ cho chênh lệch vài điểm. Vì vậy em dùng kiểm định chính xác theo cụm, báo khoảng tin cậy, và ghi "chưa đủ bằng chứng" khi không đạt. (3.7, 5.11.4)
+
+**14. Mô phỏng Self-RAG, CRITIC bằng prompt thì kết luận gì về các phương pháp đó?**
+Không kết luận gì về bản gốc. Mục đích là so cơ chế trên cùng mô hình, cùng kho, cùng bộ truy xuất. Self-RAG gốc cần huấn luyện lại mô hình, không làm được với mô hình gọi qua API. (2.5.2)
+
+## C. Chấm điểm
+
+**15. ★ Giám khảo là mô hình ngôn ngữ, κ chỉ 0,64. Sao tin được?**
+κ = 0,64 đo trên 30 câu của tập phát triển; cả bốn câu lệch đều là câu của B0 và giám khảo khắt khe hơn em. Kết quả chính về từ chối không dùng giám khảo, vì chỉ đếm có trả lời hay không. Điểm yếu là em chưa đo lại độ khớp trên tập kiểm thử. (5.1.5, 5.11.3)
+
+**16. ◆ Giám khảo đổi phiên bản giữa chừng thì sao?**
+Nhà cung cấp cập nhật mô hình trong khoảng 14/12 đến 21/12. Mười cấu hình chính cùng được chấm bằng phiên bản cũ, bốn cấu hình của mô hình thứ hai cùng được chấm bằng phiên bản mới, nên không phép so nào trộn hai phiên bản. *[Thêm kết quả chấm lại Gemini khi có.]* (5.1.5, 5.10)
+
+**17. ★ 37% câu trích đúng mà suy luận sai: sai kết luận hay chỉ sai số Khoản?**
+Trong 16/43 câu đó, chín câu có kết luận đúng nhưng dẫn sai Khoản, Điểm hoặc thiếu căn cứ; bảy câu sai ở kết luận hoặc áp dụng nhầm. Vậy sai thật ở kết luận là khoảng 16%. Cả hai loại đều là lỗi mà chấm theo trích dẫn không thấy được. (5.6, 6.1.2)
+
+**18. ★ Trả lời "nếu… thì…" là cách luật sư hay làm, sao lại tính là sai?**
+Quy ước này chốt trước và áp cho mọi cấu hình: thiếu dữ kiện quyết định thì phải nêu dữ kiện thiếu và chưa kết luận. Em thừa nhận tỉ lệ chấp nhận sai vì vậy có phần đo hình thức trả lời, và đã khai ở 5.11.3. Hướng tiếp theo là cho cổng sinh câu trả lời có điều kiện. (5.11.3, 6.3)
+
+**19. Có lỗi nào trong bộ chấm không?**
+Có hai lỗi nhỏ em tự tìm ra và đã khai: mã trích đến cấp Điểm bị tính là trích dẫn bịa, và câu trích gộp hai dữ kiện bị bác nhầm. Em tính lại khi sửa thì H2 vẫn chưa đủ bằng chứng. Em giữ điểm gốc để kết quả tái lập được. (5.11.3)
+
+## D. Dữ liệu và pháp lý
+
+**20. ★ Ai soạn 150 tình huống? Sinh viên Công nghệ Thông tin có đủ chuyên môn không?**
+Phải trả lời đúng sự thật. Gợi ý: "Bản nháp có dùng công cụ hỗ trợ soạn; mô hình được kiểm thử không tham gia. Em đặt cách xây bốn nhóm, đối chiếu từng tình huống với văn bản gốc, sửa và duyệt. Một người học Luật xem lại cả 150." Điểm yếu cần nhận: chỉ có một người kiểm và người đó xem nhãn có sẵn. (5.1.1, 5.11.4)
+
+**21. ★ Nhãn sai hoặc còn tranh cãi thì sao?**
+Bỏ chín tình huống dễ tranh cãi, cả bốn kết luận giữ nguyên. Với 11 tình huống thiếu dữ kiện mà em lo bị phản biện, người học Luật được hỏi lại và cho rằng cả 11 đúng là chưa đủ dữ kiện. Nếu vẫn bỏ 11 tình huống đó, phép thử H4 còn −0,227 nhưng p = 0,063. (5.4, 5.11.4)
+
+**22. Tình huống nhân viên làm hỏng máy chủ (cặp L8): sao là Điều 597 mà không phải Điều 600?**
+Người học Luật cho rằng Điều 600 là căn cứ trực tiếp hơn, và em đã ghi điều đó. Hai Điều cho cùng hệ quả: công ty bồi thường rồi yêu cầu nhân viên hoàn trả. Nếu nhận Điều 600, câu của tranh luận thành đúng, H1 tăng từ 0,247 lên 0,258, không kết luận chính nào đổi. (5.7.4)
+
+**23. Luật Thương mại 2005 ban hành trước Bộ luật Dân sự 2015, sao không áp dụng văn bản sau?**
+Vì khoản 2, 3 Điều 4 Bộ luật Dân sự tự dành chỗ cho luật khác: Bộ luật chỉ áp dụng khi luật liên quan không quy định hoặc quy định trái nguyên tắc cơ bản. Từ 01/03/2027, Luật số 32/2026/QH16 còn đặt quy định cụ thể theo ngành lên trước văn bản ban hành sau. (3.4.1)
+
+**24. Bộ luật Lao động không có điều khoản dẫn chiếu, căn cứ nào coi là luật chuyên ngành?**
+Căn cứ vào khoản 1, 2 Điều 4 Bộ luật Dân sự và phạm vi điều chỉnh ở Điều 1 Bộ luật Lao động. "Thứ bậc" trong bài là thứ tự ưu tiên áp dụng, không phải hiệu lực pháp lý. (3.4.1)
+
+**25. Hợp đồng thương mại phạt 15% thì đòi được bao nhiêu, và có đòi thêm bồi thường được không?**
+Tối đa 8% phần nghĩa vụ bị vi phạm (Điều 301 Luật Thương mại), và được đòi cả bồi thường (khoản 2 Điều 307). Bộ luật Dân sự thì khác: chỉ thoả thuận phạt mà không thoả thuận bồi thường thì chỉ được phạt (khoản 3 Điều 418). Đây là ví dụ điển hình của nhóm xung đột. (3.4.2)
+
+**26. Kho chưa có Nghị định, chưa cập nhật sửa đổi. Dùng được trong thực tế không?**
+Chưa. Tình huống được đặt ngày để các Điều dùng làm căn cứ còn nguyên nội dung, nên so sánh các cấu hình vẫn hợp lệ. Nhưng đây là thực nghiệm so cơ chế, không phải công cụ tư vấn; ngay khung tốt nhất vẫn trả lời 27% số tình huống thiếu dữ kiện. (1.4.3, 6.2)
+
+## E. Phần kế thừa và cách làm
+
+**27. Phần nào là của dự án công nghệ thông tin, phần nào là mới?**
+Dùng lại: kho văn bản, bộ truy xuất và client gọi mô hình, làm cùng bạn Hoàng Sinh Hùng. Mới: tranh luận đa tác nhân, tra Điều độc lập với truy xuất, kiểm thứ bậc luật, cổng từ chối, bộ 150 tình huống, bộ chấm bốn tầng và toàn bộ thực nghiệm. (2.4.3, 4.2.1)
+
+**28. Chi phí chạy là bao nhiêu?**
+Gemini khoảng 82.000 đồng cho lần chạy chính và một lần bổ sung; gpt-oss khoảng 0,34 USD. Phần chấm tốn hơn phần sinh: riêng bốn cấu hình của mô hình thứ hai là 1,92 USD. (5.1.6, 5.10)
+
+**29. Nếu làm lại thì em đổi gì?**
+Ba việc: có đối chứng cùng số lượt gọi (lấy đa số nhiều câu của RAG), có hai người gán nhãn độc lập, và dùng một mô hình khác cho bộ kiểm chứng. (5.11.2, 6.3)
+
+## Việc nên làm trước ngày bảo vệ
+
+- Tự đọc lại 16 câu của B0 ở câu 17 để kể được một ví dụ mỗi loại.
+- Mở sẵn Bảng 5.7, 5.8, 5.17, 5.19 và Hình 4.1.
+- Chốt cách trả lời câu 20 cho khớp với quy định của Khoa và với bản nộp.
