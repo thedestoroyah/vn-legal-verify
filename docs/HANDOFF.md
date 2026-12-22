@@ -1,21 +1,45 @@
-# HANDOFF — KLTN (cập nhật 22/12/2026, 14:30)
+# HANDOFF — KLTN (cập nhật 22/12/2026, 22:45)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (18, 19…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Ba 22/12/2026, 14:30)
+## 0. Điểm dừng (thứ Ba 22/12/2026, 22:45)
 
-**Đang làm Kế hoạch 5 (mô hình sinh thứ hai).** `locked-m2` đã chạy, kiểm và sao lưu xong; **bước kế tiếp là chấm bằng DeepSeek, tác giả dặn chờ họ bảo mới chấm** (22/12: "tạm thời dừng ở đây"). Không còn tiến trình nào chạy. Cây git sạch; mọi thay đổi đã commit trên `main`, **tác giả push** (chưa push từ `5bab45a`). Tác giả CHƯA duyệt khoá luận (mục 0.2).
+**Kế hoạch 5 đã chấm và phân tích xong; đợt kiểm toán khoá luận (đợt 1) gần xong.** Chưa sửa khoá luận, chờ tác giả xem M1–M4 và danh sách lỗi. **Tác giả push** (chưa push từ `5bab45a`). Tác giả CHƯA duyệt khoá luận (mục 0.2).
+
+### 0.00 Kết quả M1–M4 và kiểm toán (22/12 tối)
+
+**M1–M4** (`results/locked-m2/model2.md`; chấm 17:23–22/12 tối, 672 lượt, 1,92 USD, số dư DeepSeek 4,56 USD; `judge_error` 0, một phiên bản giám khảo `73542ed2…`; sao lưu `~/backups/locked-m2-scored-2026-12-22/`):
+
+| Mã | So sánh | A | B | A − B [CI 95%] | Cụm | p Holm | Đạt |
+|---|---|---|---|---|---|---|---|
+| M1 | B2 vs B1, ok, 89 | 0,584 | 0,506 | +0,079 [−0,048; 0,202] | 19/13 | 0,754 | không |
+| M2 | B2 vs `b1_wide`, ok, 89 | 0,584 | 0,618 | −0,034 [−0,129; 0,054] | 7/10 | 0,754 | không |
+| M3 | `b1_wide` vs B1, ok, 89 | 0,618 | 0,506 | +0,112 [−0,011; 0,233] | 21/11 | 0,331 | không |
+| M4 | B4 vs B2, tỉ lệ trả lời, 33 | 0,424 | 0,727 | −0,303 [−0,455; −0,152] | 0/10 | 0,008 | **có** |
+
+ok toàn tập: B1 0,451, `b1_wide` 0,533, B2 0,500, B4 0,566 (Gemini 0,557 / 0,680 / 0,770 / 0,803). Đọc theo quy tắc chốt trước: H1 và X2 **chưa lặp lại được** trên mô hình thứ hai (cùng chiều, không đạt; không viết là kết luận trên Gemini sai); M2 như X1; **cơ chế từ chối của khung lặp lại được**. Đã đọc 7 câu B2 sai một bước: sai thật, không phải lỗi chấm.
+
+**Kiểm toán đợt 1** (`results/audit-2026-12-22/`, gitignore; chỉ đọc). Xong: A1 (số liệu 5.1–5.5), B2 (pipeline so Chương 4), D1, D2 (trích dẫn), E1–E4 (rà nhãn). Đang chạy/chưa xong lúc ghi: A2, C1 (gộp C2), C4; còn C3 (pháp lý), B1 phần sau. Lỗi NẶNG phải sửa (đã tự kiểm lại với mã hoặc số):
+1. "B4 cao nhất trong **mười** cấu hình" sai: `b4_no_hierarchy` 0,811 > 0,803 → "sáu cấu hình chính" (5.3, 5.12, 6.1.1, tóm tắt).
+2. Mục 2.4.3 mô tả sai DACNTT (đã có kiểm mệnh đề bằng LLM, sinh lại một lần, từ chối) → D1-01 có đoạn thay thế; sửa theo cả 1.6.
+3. Chương 4 dòng 137 (và Hình 4.2): `missing_facts` của phản biện CÓ vào prompt tổng hợp (`debate.py:53`); phản biện có mặt ở 22/24 lần từ chối đúng → viết lại 5.4.4, 5.11.1, RQ4.
+4. "Chấm hai lần độc lập" sai: hai tiến trình chung cache; dao động thật khoảng 4,2% (suy luận), 39,7% (F_claim) thay cho 0,5%, 18,6%.
+5. `scoring/judge.py:42` không gửi Điều khi mã trích đến cấp Điểm → F_claim bị thấp; H2.b (thăm dò) phần lớn là hiệu ứng định dạng. Khai, không sửa mã đã chấm.
+6. RQ1 "37% kết luận sai": 10/16 câu có kết luận đúng, sai ở Khoản (C2-01). RQ2 "đồng thuận sai hiếm" không khớp vết chạy (A1-03, C2-05). "Các vòng trao đổi giúp từ chối" → vai phản biện (C2-03: 14/15 lần đã nêu ở vòng 1).
+7. Rà nhãn: chỉ cặp `tm_mh_04`/`tm_in_04` (tập phát triển) sai vì bỏ sót LTM Điều 134 khoản 3; 11 case thiếu căn cứ của tập kiểm thử dễ bị phản biện "đề không nhắc thì áp dụng quy tắc chung" (`ds_in_02/03/07/08`, `tm_in_02`, `ld_in_02/05/07/08`, `dn_in_02/03`). Bỏ 11 case: B4 vs bỏ cổng −0,227 (0/5, p 0,063), B4 vs B2 −0,273 (0/6, p 0,031), ok toàn tập 0,838 / 0,829. Nên hỏi lại người học Luật. Nhãn giữ nguyên (đã đóng băng).
+
+**Quyết định 22/12:** không chủ động nhắc trợ lý AI trong tài liệu nộp (không viết sai sự thật; `notes` trong `cases.jsonl` ghi "AI soạn", tác giả quyết trước khi đóng gói); không dùng Claude làm giám khảo thứ hai; đề nghị bỏ B4 v2 (60 case không đủ lực thống kê, chờ tác giả chốt); subagent tối đa 2–3 cùng lúc, mặc định Sonnet.
 
 ### 0.0 Kế hoạch 5: việc phải làm tiếp, theo thứ tự
 
 Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duyệt 21/12; Task 1–3 xong, Task 4 còn chấm và phân tích, Task 5 viết khoá luận). Mô hình `openai/gpt-oss-120b` qua **DeepInfra** (`https://api.deepinfra.com/v1/openai`). Bốn cấu hình B1, `b1_wide`, B2, B4; bốn phép so sánh chốt trước M1–M4 (Holm trên 4): M1 B2 vs B1, M2 B2 vs `b1_wide`, M3 `b1_wide` vs B1 (cả ba: `ok`, 89 ca trả lời được, chiều +), M4 B4 vs B2 (tỉ lệ trả lời, 33 ca thiếu căn cứ, chiều −). Quy tắc đọc ở kế hoạch, mục "Cách đọc".
 
-1. **Chấm** (khi tác giả bảo; chỉ ngoài 08–11 và 13–17 giờ VN thứ Hai–Sáu; **một tiến trình**, kiểm trước `ps -eo pid,args | grep "[l]egal_verify"`; chạy nền, log ra file). Từ `vn-legal-verify/`:
+1. **[Đã xong 22/12]** **Chấm** (khi tác giả bảo; chỉ ngoài 08–11 và 13–17 giờ VN thứ Hai–Sáu; **một tiến trình**, kiểm trước `ps -eo pid,args | grep "[l]egal_verify"`; chạy nền, log ra file). Từ `vn-legal-verify/`:
    `PYTHONPATH=. $PY -m legal_verify.score --split locked --tag locked-m2 --configs b1,b1_wide,b2,b4 > results/locked-m2-score.log 2>&1`
    Không cần biến `M2_*` (chấm chỉ gọi DeepSeek). Ước tối đa khoảng 730 lượt chấm, 2,85–4,47 USD; số dư DeepSeek 6,48 USD (21/12), đủ. `score` chạy nối tiếp được nếu dừng giữa chừng. Kiểm: `judge_failures` = 0, giám khảo **`deepseek-flash@73542ed2c8053d571c85d712aa4ac397`** ở mọi dòng (đã quyết, xem dưới). Sao lưu lại `results/locked-m2/` sau khi chấm vào `~/backups/locked-m2-scored-<ngày>/`.
-2. **Phân tích:** `PYTHONPATH=. $PY -m legal_verify.analysis.model2 --split locked --tag locked-m2 --ref-tags locked-v1,locked-v1-x` → `results/locked-m2/model2.md` (M1–M4 kèm cột Gemini, mô tả `ok` theo nhóm). Trả mã 2 nếu thiếu cấu hình. **Báo bảng cho tác giả trước khi viết vào khoá luận.**
+2. **[Đã xong 22/12, mục 0.00]** **Phân tích:** `PYTHONPATH=. $PY -m legal_verify.analysis.model2 --split locked --tag locked-m2 --ref-tags locked-v1,locked-v1-x` → `results/locked-m2/model2.md` (M1–M4 kèm cột Gemini, mô tả `ok` theo nhóm). Trả mã 2 nếu thiếu cấu hình. **Báo bảng cho tác giả trước khi viết vào khoá luận.**
 3. **Viết vào khoá luận** (Task 5, sau khi tác giả xem): điền mọi ô `[TODO-M2]` ở `docs/thesis/chuong5.md` mục 5.10 (ghi chú đầu mục, Bảng 5.19 M1–M4, Bảng 5.20 `ok` theo nhóm + cột câu hỏng + lượt gọi, đoạn "Kết quả", đoạn "Chi phí và thời gian chạy"; bỏ ghi chú `[TODO-M2]` khi xong); khai việc B4 dùng lại tranh luận B2 ở 107/122 case (mục 0.1); sửa dòng trạng thái đầu Chương 5. Chương 6: 6.1.1, RQ2 (và RQ4 nếu liên quan), hạn chế "một mô hình chính" ở 6.2, hướng 5 ở 6.3. Phần đầu: tóm tắt, abstract (danh mục bảng đã có 5.19, 5.20). Rồi kiểm trùng 8 từ với DACNTT (mục 7, `docs/thesis/check_overlap.py`), cập nhật HANDOFF + `NHAT_KY.md`, commit. **Khoá luận không nhắc Groq** (tác giả yêu cầu 21/12: viết là chọn DeepInfra từ đầu).
 4. Sau Kế hoạch 5: theo mục 8 (duyệt Chương 1–6, dựng docx; B4 v2 chỉ nếu còn thời gian; demo). Lịch đề xuất (NHAT_KY mục 16, 17.2): tuần 21 (24/12–30/12) xong Kế hoạch 5 và gửi Thầy Chương 5–6; tuần 22 duyệt, sửa, dựng docx; bản thảo trước 13/01; hạn nộp 23/01/2027.
 

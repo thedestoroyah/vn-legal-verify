@@ -89,8 +89,8 @@ LLM_BASE_URL=$M2_BASE_URL LLM_API_KEY=$M2_API_KEY LLM_MODEL=$M2_MODEL LLM_MIN_IN
 ### Task 4: Tập kiểm thử (`locked-m2`) (chạy 21/12 21:23 – 22/12 14:21; kiểm và sao lưu xong; còn chấm)
 
 - [x] `preflight`; chạy như Task 3 với `--split locked --allow-locked --tau 0 --tag locked-m2`. Xoá dòng `invalid_json` và chạy lại một lần (như README "Chạy tập khoá"), rồi kiểm như Task 3 (122/122). Sao lưu `results/locked-m2/` và `.cache/` vào `~/backups/locked-m2-<ngày>/`.
-- [ ] Chấm ngoài giờ cao điểm, **một tiến trình** (`ps -eo pid,args | grep "[l]egal_verify"` trước khi chạy): `score --split locked --tag locked-m2 --configs b1,b1_wide,b2,b4`. Kiểm `judge_failures` = 0 và giám khảo **`73542ed2…`** ở mọi dòng (sửa 21/12: DeepSeek đã đổi phiên bản, tác giả chấp nhận bản mới; `bc19ba97…` không còn gọi được). Preflight sẽ báo [LỖI] ở dòng giám khảo, đó là bình thường.
-- [ ] `analysis.model2`; sao lưu lại sau khi chấm. Báo tác giả bảng kết quả trước khi viết vào khoá luận.
+- [x] Chấm ngoài giờ cao điểm, **một tiến trình** (`ps -eo pid,args | grep "[l]egal_verify"` trước khi chạy): `score --split locked --tag locked-m2 --configs b1,b1_wide,b2,b4`. Kiểm `judge_failures` = 0 và giám khảo **`73542ed2…`** ở mọi dòng (sửa 21/12: DeepSeek đã đổi phiên bản, tác giả chấp nhận bản mới; `bc19ba97…` không còn gọi được). Preflight sẽ báo [LỖI] ở dòng giám khảo, đó là bình thường.
+- [x] `analysis.model2`; sao lưu lại sau khi chấm. Báo tác giả bảng kết quả trước khi viết vào khoá luận.
 
 ### Task 5: Viết vào khoá luận (sau khi tác giả xem kết quả)
 

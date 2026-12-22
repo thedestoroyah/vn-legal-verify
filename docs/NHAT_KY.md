@@ -374,3 +374,12 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - Tuần 20 dự kiến: viết Kế hoạch 4 vào Chương 5–6 và lập kế hoạch việc làm thêm. **Đã xong, và làm trước một phần tuần 21:** Kế hoạch 5 đã duyệt, cài mã, chạy xong cả `dev-m2` lẫn `locked-m2` (22/12 14:21), khung mục 5.10 đã soạn.
 - Còn của tuần 21: chấm `locked-m2` (DeepSeek, ngoài giờ cao điểm), phân tích M1–M4, điền `[TODO-M2]` ở Chương 5, sửa Chương 6 / tóm tắt / abstract, gửi Thầy Chương 5–6.
 - Chi phí phiên: DeepInfra 0,07 USD cho `dev-m2` (số dư 4,93 USD trước `locked-m2`; tác giả chưa đọc lại số dư sau `locked-m2`, ước khoảng 0,3 USD). DeepSeek chưa tiêu thêm (số dư 6,48 USD ngày 21/12).
+
+## 18. Nhật ký phiên 22/12/2026, chiều và tối (tuần đề tài 20)
+
+- **Kế hoạch 5, Task 4 xong:** chấm `locked-m2` bằng DeepSeek (17:23, ngoài giờ cao điểm, một tiến trình; 600 lượt logic, 672 yêu cầu; 1,92 USD, số dư còn 4,56 USD), 122/122 × 4, không lỗi giám khảo. `analysis.model2`: M1, M2, M3 không đạt, M4 đạt (p Holm 0,008); bảng ở HANDOFF mục 0.00. Sao lưu `~/backups/locked-m2-scored-2026-12-22/`. Chưa viết vào khoá luận.
+- **Kiểm toán khoá luận đợt 1** (chỉ đọc, báo cáo ở `results/audit-2026-12-22/`): tính lại số liệu, soát mã, đối chiếu trích dẫn với bài gốc, rà nhãn 150 case, phản biện. Các lỗi nặng ở HANDOFF mục 0.00.
+- **Rà nhãn:** nhãn từ chối khớp 147/150 (không phải kiểm độc lập); một cặp ở tập phát triển sai căn cứ (LTM Điều 134 khoản 3).
+- **Quy định:** QĐ 2284/2020 (bản scan) yêu cầu trùng lặp dưới 20%, dẫn sang Quy định liêm chính học thuật (chưa có văn bản này).
+- **Khó khăn:** kết quả H1 không lặp lại rõ trên mô hình thứ hai, phải viết lại phần diễn giải; phát hiện nhiều chỗ diễn giải trong Chương 4–6 không khớp vết chạy.
+- **So với kế hoạch:** chấm và phân tích Kế hoạch 5 (việc của tuần 21) xong sớm; việc sửa khoá luận theo kiểm toán là việc phát sinh.
