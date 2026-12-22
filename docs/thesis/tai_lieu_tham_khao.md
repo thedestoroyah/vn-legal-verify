@@ -4,10 +4,12 @@
 
 1. Luật Thương mại (Luật số 36/2005/QH11) ngày 14/6/2005.
 2. Bộ luật Lao động (Luật số 10/2012/QH13) ngày 18/6/2012.
-3. Bộ luật Dân sự (Luật số 91/2015/QH13) ngày 24/11/2015.
-4. Bộ luật Lao động (Luật số 45/2019/QH14) ngày 20/11/2019.
-5. Luật Doanh nghiệp (Luật số 59/2020/QH14) ngày 17/6/2020.
-6. Luật sửa đổi, bổ sung một số điều của Luật Thương mại, Luật Cạnh tranh, Luật Quản lý ngoại thương và Luật Bảo vệ quyền lợi người tiêu dùng (Luật số 27/2026/QH16) ngày 13/11/2026.
+3. Luật Ban hành văn bản quy phạm pháp luật (Luật số 80/2015/QH13) ngày 22/6/2015.
+4. Bộ luật Dân sự (Luật số 91/2015/QH13) ngày 24/11/2015.
+5. Bộ luật Lao động (Luật số 45/2019/QH14) ngày 20/11/2019.
+6. Luật Doanh nghiệp (Luật số 59/2020/QH14) ngày 17/6/2020.
+7. Luật sửa đổi, bổ sung một số điều của Luật Thương mại, Luật Cạnh tranh, Luật Quản lý ngoại thương và Luật Bảo vệ quyền lợi người tiêu dùng (Luật số 27/2026/QH16) ngày 13/11/2026.
+8. Luật Văn bản quy phạm pháp luật (Luật số 32/2026/QH16) ngày 20/11/2026.
 
 **B. Tài liệu tham khảo**
 
