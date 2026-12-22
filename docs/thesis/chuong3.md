@@ -18,7 +18,7 @@ Truy xuất tăng cường sinh văn bản (Retrieval-Augmented Generation, RAG)
 
 RAG giảm việc mô hình chỉ dựa vào tri thức đã học, nhưng còn hai điểm yếu. Thứ nhất, bộ sinh phụ thuộc chặt vào kết quả truy xuất: truy xuất sai thì một bộ sinh tốt vẫn có thể trả lời sai (Yan và cộng sự, 2024). Thứ hai, RAG cơ bản không kiểm tra câu trả lời có thật sự được tài liệu hỗ trợ hay không (Asai và cộng sự, 2024). Kết quả của Magesh và cộng sự (2025) ở mục 2.1 cho thấy hai điểm yếu này vẫn còn trong các sản phẩm thương mại.
 
-Các công trình ở mục 2.2 đến 2.4 xử lý những điểm yếu đó ở ba vị trí trong quy trình. Ở bước truy xuất, CRAG đánh giá và sửa ngữ cảnh trước khi sinh, còn Self-RAG để mô hình tự quyết định khi nào cần truy xuất. Trong lúc sinh, Self-RAG để mô hình tự chấm từng đoạn rồi chọn đoạn tốt nhất. Sau bước sinh, câu trả lời được kiểm chứng rồi sửa, bằng công cụ ngoài (CRITIC) hoặc bằng một bộ kiểm chứng riêng (Nguyen và cộng sự, 2026). Giữa nhiều lập luận, nhiều tác nhân phản biện lẫn nhau (tranh luận đa tác nhân).
+Các công trình ở mục 2.2 đến 2.4 xử lý những điểm yếu đó ở bốn vị trí trong quy trình. Ở bước truy xuất, CRAG đánh giá và sửa ngữ cảnh trước khi sinh, còn Self-RAG để mô hình tự quyết định khi nào cần truy xuất. Trong lúc sinh, Self-RAG để mô hình tự chấm từng đoạn rồi chọn đoạn tốt nhất. Sau bước sinh, câu trả lời được kiểm chứng rồi sửa, bằng công cụ ngoài (CRITIC) hoặc bằng một bộ kiểm chứng riêng (Nguyen và cộng sự, 2026). Cuối cùng, nhiều tác nhân có thể phản biện lập luận của nhau trước khi chốt câu trả lời (tranh luận đa tác nhân).
 
 ## 3.3 Kiểm chứng mệnh đề và trích dẫn
 
@@ -62,7 +62,7 @@ Trong bài toán dự đoán có chọn lọc (selective prediction), hệ thố
 
 ### 3.5.2 Từ chối trong các công trình nền
 
-Các phương pháp nền không thiết kế và đánh giá riêng đầu ra từ chối (mục 2.2, 2.3), công trình của Nguyen và cộng sự (2026) cũng vậy. Dự án công nghệ thông tin có từ chối, nhưng chủ yếu với câu ngoài phạm vi hoặc không tìm được căn cứ, chưa xét tình huống thiếu dữ kiện quyết định. Trong miền pháp lý, trả lời sai khi thiếu căn cứ gây hại nhiều hơn từ chối. Dahl và cộng sự (2024) nhận định rủi ro của ảo giác pháp lý lớn nhất với người tự tham gia tố tụng hoặc không tiếp cận được dịch vụ pháp lý, vì họ khó tự nhận ra câu trả lời sai. Đề tài vì vậy đưa từ chối thành một khối riêng (khối ⑥) và đo nó bằng các chỉ số ở mục 3.5.1.
+Các phương pháp nền không thiết kế và đánh giá riêng đầu ra từ chối (mục 2.2, 2.3), công trình của Nguyen và cộng sự (2026) cũng vậy. Dự án công nghệ thông tin có từ chối, nhưng chủ yếu với câu ngoài phạm vi hoặc không tìm được căn cứ, chưa xét tình huống thiếu dữ kiện quyết định. Trong miền pháp lý, trả lời khi chưa đủ dữ kiện hoặc căn cứ có thể gây hại hơn từ chối. Dahl và cộng sự (2024) nhận định rủi ro của ảo giác pháp lý lớn nhất với người tự tham gia tố tụng hoặc không tiếp cận được dịch vụ pháp lý, vì họ khó tự nhận ra câu trả lời sai. Đề tài vì vậy đưa từ chối thành một khối riêng (khối ⑥) và đo nó bằng các chỉ số ở mục 3.5.1.
 
 ## 3.6 Mô hình ngôn ngữ làm giám khảo
 
@@ -70,7 +70,7 @@ Các phương pháp nền không thiết kế và đánh giá riêng đầu ra t
 
 Chấm tay mọi câu trả lời của nhiều cấu hình là không khả thi với một người làm đề tài, nên đề tài dùng LLM làm giám khảo. Zheng và cộng sự (2023) cho thấy GPT-4 làm giám khảo đạt mức đồng ý với người chấm trên 80% khi bỏ các trường hợp hoà, ngang mức đồng ý giữa hai người chấm với nhau. Bài cũng xét ba thiên lệch của giám khảo LLM: thiên lệch vị trí (ưu tiên câu trả lời đặt trước), thiên lệch độ dài (ưu tiên câu trả lời dài hơn) và thiên lệch tự đề cao (ưu tiên câu trả lời do chính mô hình đó sinh ra). Riêng thiên lệch cuối, dữ liệu của bài chưa đủ để kết luận.
 
-Thiết kế chấm điểm của đề tài đối phó ba thiên lệch này như sau. Mỗi câu trả lời được chấm riêng so với đáp án chuẩn, không so hai câu trả lời với nhau, nên không có thiên lệch vị trí. Giám khảo (DeepSeek) khác họ với mô hình chính (Gemini), để giảm thiên lệch tự đề cao. Mọi cấu hình đi qua cùng một bước chuẩn hoá đầu ra trước khi chấm, để giám khảo không nhận ra cấu hình qua định dạng. Thiên lệch độ dài thì chưa loại được: trên tập phát triển, phần mệnh đề và kết luận của B2 và B4 dài hơn của B1 khoảng 40% (trung vị 739 và 725 ký tự so với 523). Đề tài kiểm tra ảnh hưởng này gián tiếp qua bước đo độ khớp với người ở mục 3.6.2.
+Thiết kế chấm điểm của đề tài đối phó ba thiên lệch này như sau. Mỗi câu trả lời được chấm riêng so với đáp án chuẩn, không so hai câu trả lời với nhau, nên không có thiên lệch vị trí. Giám khảo (DeepSeek) khác họ với cả hai mô hình sinh (Gemini và gpt-oss), để giảm thiên lệch tự đề cao. Mọi cấu hình đi qua cùng một bước chuẩn hoá đầu ra trước khi chấm, để giám khảo không nhận ra cấu hình qua định dạng. Thiên lệch độ dài thì chưa loại được: trên tập phát triển, phần mệnh đề và kết luận của B2 và B4 dài hơn của B1 khoảng 40% (trung vị 739 và 725 ký tự so với 523). Đề tài kiểm tra ảnh hưởng này gián tiếp qua bước đo độ khớp với người ở mục 3.6.2.
 
 ### 3.6.2 Đo độ khớp giữa giám khảo và người chấm
 
