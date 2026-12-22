@@ -14,7 +14,7 @@ Hướng giảm ảo giác phổ biến là truy xuất tăng cường sinh văn
 
 Với pháp luật Việt Nam, dạng lỗi cuối có ý nghĩa riêng. Bộ luật Dân sự là luật chung cho các quan hệ dân sự, còn Luật Thương mại, Luật Doanh nghiệp và Bộ luật Lao động là luật chuyên ngành cho các quan hệ tương ứng. Khi luật chuyên ngành có quy định riêng, quy định đó được áp dụng; khi luật chuyên ngành không quy định, Bộ luật Dân sự lấp chỗ trống (mục 3.4). Chẳng hạn, mức phạt vi phạm hợp đồng giữa hai thương nhân bị Luật Thương mại giới hạn, trong khi Bộ luật Dân sự để các bên tự thoả thuận. Một câu trả lời trích đúng Điều của Bộ luật Dân sự trong tình huống thương mại vẫn là câu trả lời sai. Bộ chấm chỉ kiểm trích dẫn có thật và có hỗ trợ mệnh đề hay không thì không phát hiện được lỗi này.
 
-Một dạng lỗi khác là trả lời khi tình huống thiếu dữ kiện quyết định. Nếu đề bài không cho biết hai bên có thoả thuận về một điểm then chốt hay không, câu trả lời đúng là chỉ ra dữ kiện còn thiếu và từ chối kết luận, thay vì đoán. LLM có xu hướng trả lời trong mọi trường hợp.
+Một dạng lỗi khác là trả lời khi tình huống thiếu dữ kiện quyết định. Khoá luận gọi đây là trường hợp thiếu căn cứ để kết luận: quy định điều chỉnh vẫn có trong kho, chỉ dữ kiện của tình huống chưa đủ. Nếu đề bài không cho biết hai bên có thoả thuận về một điểm then chốt hay không, câu trả lời đúng là chỉ ra dữ kiện còn thiếu và từ chối kết luận, thay vì đoán. LLM có xu hướng trả lời trong mọi trường hợp.
 
 ### 1.1.3 Hướng tiếp cận tự kiểm chứng đa tác nhân
 
@@ -58,7 +58,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 - **H1.** Tranh luận đa tác nhân (B2) có tỉ lệ xử lý đúng cao hơn RAG một tác nhân (B1) trên các tình huống trả lời được.
 - **H2.** Kiểm chứng bằng công cụ (B3) giảm tỉ lệ câu trả lời có mệnh đề không được căn cứ hỗ trợ so với tự phản tỉnh nội tại (B1+).
 - **H3.** Khối kiểm tra thứ bậc luật làm tăng tỉ lệ xử lý đúng trên các tình huống xung đột (B4 so với B4 bỏ khối thứ bậc).
-- **H4.** Cổng quyết định làm giảm tỉ lệ trả lời trên các tình huống thiếu căn cứ (B4 so với B4 bỏ cổng), mà độ phủ trên các tình huống trả lời được không giảm quá 10 điểm phần trăm.
+- **H4.** Cổng quyết định làm giảm tỉ lệ trả lời trên các tình huống thiếu căn cứ (B4 so với B4 bỏ cổng), mà độ phủ trên các tình huống trả lời được không giảm quá 10 điểm phần trăm. Điều kiện thứ hai chỉ được coi là đạt khi cận trên khoảng tin cậy 95% của mức giảm nhỏ hơn 10 điểm (mục 5.1.3).
 
 Đề tài không đặt mục tiêu chứng minh các giả thuyết này đúng. Kết quả được báo cáo theo dạng dữ liệu ủng hộ, chưa đủ bằng chứng, hoặc ngược với từng giả thuyết. Phép thử, ngưỡng và cách xử lý các tình huống dễ tranh cãi được chốt trước khi chạy tập kiểm thử (mục 5.1.3).
 
@@ -88,7 +88,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 Đề tài được thực hiện theo năm bước.
 
 1. **Nghiên cứu tài liệu** về ảo giác của LLM trong miền pháp lý, các phương pháp tự kiểm chứng và tranh luận đa tác nhân, cách đánh giá trích dẫn và từ chối có chọn lọc (Chương 2 và 3).
-2. **Xây dựng bộ dữ liệu kiểm thử.** Tình huống một bước được viết lại từ câu hỏi của các bộ dữ liệu công khai (ALQAC, Zalo); tình huống nhiều bước ghép các Điều có dẫn chiếu chéo; tình huống xung đột được soạn từ các cặp quy định giữa Bộ luật Dân sự và luật chuyên ngành; tình huống thiếu căn cứ được tạo bằng cách xoá dữ kiện quyết định của một tình huống có sẵn. Nguồn được chọn bằng rút ngẫu nhiên có hạt giống cố định. Mọi tình huống được tác giả đối chiếu với văn bản gốc và được một người học Luật xem lại cùng nhãn (mục 5.1.1).
+2. **Xây dựng bộ dữ liệu kiểm thử.** Tình huống một bước được viết lại từ câu hỏi của các bộ dữ liệu công khai (ALQAC, Zalo); tình huống nhiều bước ghép các Điều có dẫn chiếu chéo; tình huống xung đột được soạn từ các cặp quy định giữa Bộ luật Dân sự và luật chuyên ngành; tình huống thiếu căn cứ được tạo bằng cách xoá dữ kiện quyết định của một tình huống có sẵn. Trừ nhóm xung đột, nguồn được chọn bằng rút ngẫu nhiên có hạt giống cố định. Mọi tình huống được tác giả đối chiếu với văn bản gốc và được một người học Luật xem lại cùng nhãn (mục 5.1.1).
 3. **Thiết kế và cài đặt** khung đề xuất cùng năm cấu hình đối chứng và bốn biến thể loại bỏ khối, trên cùng hạ tầng và cùng mô hình (Chương 4).
 4. **Xây dựng bộ chấm và kiểm tra độ tin cậy.** Bộ chấm bốn tầng dùng mã cho các chỉ số trích dẫn, truy xuất, từ chối và dùng mô hình giám khảo cho nhãn mệnh đề và suy luận. Tác giả chấm mù một mẫu để đo độ khớp giữa giám khảo và người.
 5. **Thực nghiệm và phân tích.** Chỉnh prompt và chốt tham số trên tập phát triển; chốt phương pháp thống kê trước khi chạy tập kiểm thử; chạy tập kiểm thử một lần; kiểm định giả thuyết, phân tích loại bỏ khối, phân tích lỗi, và chạy hai thực nghiệm bổ sung có cách đọc chốt trước (Chương 5).
@@ -100,7 +100,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 - **Bộ dữ liệu kiểm thử** 150 tình huống pháp lý tiếng Việt trên bốn lĩnh vực, có nhóm xung đột giữa luật chung và luật chuyên ngành (21 cặp quy định, xét cả hai chiều áp dụng) và nhóm thiếu căn cứ được tạo có kiểm soát. Mỗi tình huống có căn cứ bắt buộc ở cấp Điều, kết luận chấp nhận được và nhãn từ chối, đã được người học Luật kiểm tra.
 - **Khung tự kiểm chứng đa tác nhân** sáu khối cho pháp luật Việt Nam, trong đó khối kiểm tra thứ bậc luật không dựa vào bảng cặp xung đột viết tay và cổng quyết định từ chối dựa trên nhiều tín hiệu (mức hỗ trợ của mệnh đề, xung đột chưa giải quyết, dữ kiện còn thiếu).
 - **Quy trình đánh giá công bằng và tái lập được:** sáu cấu hình và bốn biến thể loại bỏ khối chạy trên cùng mô hình, cùng prompt nền và cùng bộ chấm; bộ chấm tách khỏi pipeline và có đo độ khớp với người; phương pháp thống kê đăng ký trước; mọi lượt gọi mô hình được lưu cache và vết thực thi.
-- **Kết quả thực nghiệm** về đóng góp của từng cơ chế, kể cả những cơ chế không cải thiện kết quả (Chương 5). Kết quả chắc nhất là khung giảm việc trả lời khi thiếu căn cứ trên cả hai mô hình sinh, đổi bằng một phần độ phủ. Trên mô hình chính, phần lớn lợi ích của tranh luận đến từ việc mỗi tác nhân tự truy xuất; lợi ích về độ đúng này chưa lặp lại được trên mô hình thứ hai. Chưa đủ bằng chứng về tác dụng của kiểm chứng bằng công cụ và kiểm tra thứ bậc luật.
+- **Kết quả thực nghiệm** về đóng góp của từng cơ chế, kể cả những cơ chế không cải thiện kết quả (Chương 5). Kết quả chắc nhất là khung giảm việc trả lời khi thiếu căn cứ trên cả hai mô hình sinh, đổi bằng một phần độ phủ. Trên mô hình chính, phần lớn lợi ích của tranh luận đến từ việc đọc nhiều văn bản hơn; lợi ích về độ đúng này chưa lặp lại được trên mô hình thứ hai. Chưa đủ bằng chứng về tác dụng của kiểm chứng bằng công cụ và kiểm tra thứ bậc luật.
 
 ### 1.6.2 Phần kế thừa từ dự án công nghệ thông tin
 
@@ -108,9 +108,9 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 
 ## 1.7 Ý nghĩa khoa học và thực tiễn
 
-Về khoa học, đề tài đo trực tiếp khoảng cách giữa trích dẫn đúng và suy luận đúng trên pháp luật Việt Nam, một hệ thống pháp luật thành văn có thứ bậc rõ giữa các văn bản, khác với hệ thống án lệ mà các nghiên cứu về ảo giác pháp lý ở mục 2.1 đang dùng. Thiết kế thực nghiệm cho phép tách đóng góp của từng cơ chế tự kiểm chứng trên cùng mô hình, nên kết quả, kể cả kết quả không ủng hộ giả thuyết, có giá trị tham khảo cho các nghiên cứu sau.
+Về khoa học, đề tài đo trực tiếp khoảng cách giữa trích dẫn đúng và suy luận đúng trên pháp luật Việt Nam, một hệ thống pháp luật thành văn có thứ bậc rõ giữa các văn bản, khác với hệ thống án lệ mà các nghiên cứu về ảo giác pháp lý ở mục 2.1 đang dùng. Thiết kế thực nghiệm so các cơ chế tự kiểm chứng trên cùng mô hình và cho biết khung thay đổi thế nào khi tắt từng khối, nên kết quả, kể cả kết quả không ủng hộ giả thuyết, có giá trị tham khảo cho các nghiên cứu sau. Một số cơ chế vẫn gắn với nhau, như tranh luận với truy xuất hay kiểm chứng với bước sửa (mục 5.11.2).
 
-Về thực tiễn, kết quả cho biết những cơ chế nào đáng đưa vào các công cụ trợ lý pháp lý tiếng Việt và những cơ chế nào chỉ làm tăng chi phí. Cổng từ chối và nhóm tình huống thiếu căn cứ hướng tới một yêu cầu thực tế: công cụ nên chỉ ra dữ kiện còn thiếu thay vì đoán. Bộ dữ liệu kiểm thử dùng lại được để đánh giá các hệ thống khác trên cùng bốn lĩnh vực.
+Về thực tiễn, kết quả gợi ý những cơ chế nào đáng ưu tiên khi xây trợ lý pháp lý tiếng Việt, và những cơ chế nào cần thêm bằng chứng trước khi chấp nhận chi phí của chúng. Cổng từ chối và nhóm tình huống thiếu căn cứ hướng tới một yêu cầu thực tế: công cụ nên chỉ ra dữ kiện còn thiếu thay vì đoán. Bộ dữ liệu kiểm thử dùng lại được để đánh giá các hệ thống khác trên cùng bốn lĩnh vực.
 
 ## 1.8 Bố cục báo cáo
 
