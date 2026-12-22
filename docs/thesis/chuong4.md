@@ -8,7 +8,7 @@ Chương này trình bày thiết kế của khung tự kiểm chứng đa tác 
 
 Câu hỏi nghiên cứu của đề tài đòi hỏi so sánh nhiều phương pháp tự kiểm chứng trên cùng một bài toán. Từ đó khung phải đáp ứng năm yêu cầu sau.
 
-1. Sáu cấu hình (B0, B1, B1+, B2, B3, B4) chạy trên cùng mô hình ngôn ngữ, cùng kho văn bản và cùng bộ chấm. Mô hình chính là `gemini-3.1-flash-lite` với temperature 0, cố định cho mọi cấu hình. Nếu đổi mô hình thì phải chạy lại toàn bộ, không trộn kết quả của hai mô hình.
+1. Sáu cấu hình (B0, B1, B1+, B2, B3, B4) chạy trên cùng mô hình ngôn ngữ, cùng kho văn bản và cùng bộ chấm. Mô hình chính là `gemini-3.1-flash-lite` với temperature 0, cố định cho mọi cấu hình. Mọi so sánh chỉ thực hiện giữa các cấu hình chạy trên cùng một mô hình; thực nghiệm lặp lại trên mô hình sinh thứ hai (mục 5.10) theo cùng nguyên tắc này.
 2. B4 được cài đặt đủ sáu khối: phân tích tình huống, tranh luận, kiểm chứng, kiểm thứ bậc luật, sửa và cổng quyết định. Mỗi khối tắt được độc lập để làm thực nghiệm loại bỏ (ablation).
 3. Mọi con số báo cáo đều tái lập được từ cache và nhật ký chạy.
 4. Bộ chấm tách khỏi các khối kiểm chứng bên trong pipeline, và độ tin cậy của nó được đo đối chiếu với người chấm.
@@ -96,7 +96,7 @@ B1+ mô phỏng ý tưởng tự đánh giá ngữ cảnh và đầu ra của Se
 2. Gửi lại bản nháp cùng các đoạn trích để mô hình tự chấm ba điểm: đoạn trích nào không liên quan, mệnh đề nào không được đoạn trích hỗ trợ, và có nên từ chối không.
 3. Nếu bước 2 báo bất kỳ vấn đề nào, mô hình viết lại câu trả lời. Đoạn trích bị đánh giá là không liên quan được bỏ khỏi ngữ cảnh, và nhận xét tự rà soát được đưa vào prompt. Nếu không có vấn đề, bản nháp được giữ nguyên.
 
-Self-RAG gốc dùng các token phản tỉnh do mô hình được huấn luyện riêng sinh ra. CRAG dùng một bộ đánh giá truy xuất riêng và có thể tìm thêm trên web. B1+ chỉ giữ ý tưởng chung là để mô hình tự chấm ngữ cảnh và đầu ra của chính nó. Khoảng cách này đã được nêu ở mục 2.5.2. Cấu hình B1+ được thêm vào để kiểm định H2: kiểm chứng bằng công cụ có tốt hơn tự phản tỉnh nội tại không.
+B1+ chỉ giữ ý tưởng chung là để mô hình tự chấm ngữ cảnh và đầu ra của chính nó. Khoảng cách này đã được nêu ở mục 2.5.2. Cấu hình B1+ được thêm vào để kiểm định H2: kiểm chứng bằng công cụ có tốt hơn tự phản tỉnh nội tại không.
 
 ### 4.3.3 Cấu hình B2: tranh luận đa tác nhân
 
@@ -176,7 +176,7 @@ Bản sửa quay lại khối ③ và ④. Vòng lặp dừng khi bản nháp h�
 
 ### 4.4.6 Khối ⑥: cổng quyết định
 
-Cổng quyết định là một hàm thuần, chỉ đọc bốn giá trị đã ghi trong vết: F_claim nội bộ của vòng kiểm chứng cuối, số xung đột thứ bậc còn lại, danh sách dữ kiện thiếu của tác nhân phản biện, và cờ từ chối của chính mô hình. B4 từ chối nếu có ít nhất một trong các điều kiện sau:
+Cổng quyết định được cài bằng mã, không gọi mô hình, và chỉ đọc bốn giá trị đã ghi trong vết: F_claim nội bộ của vòng kiểm chứng cuối, số xung đột thứ bậc còn lại, danh sách dữ kiện thiếu của tác nhân phản biện, và cờ từ chối của chính mô hình. B4 từ chối nếu có ít nhất một trong các điều kiện sau:
 
 - mô hình tự từ chối (lý do của mô hình được giữ nguyên);
 - câu trả lời không có mệnh đề nào để kiểm chứng;
@@ -248,7 +248,7 @@ Mỗi câu trả lời được gán tối đa một mã lỗi bằng mã nguồ
 | 4 | E1 | Có mã trích dẫn không tồn tại trong kho (trích dẫn bịa) |
 | 5 | E2 | Có mệnh đề không được hỗ trợ mà trích Điều nằm ngoài căn cứ bắt buộc và ngoài các Điều được phép trích (dẫn sai) |
 | 6 | E4 | Suy luận sai ở tình huống thuộc nhóm xung đột |
-| 7 | E3 | Suy luận sai dù có trích ít nhất một Điều căn cứ bắt buộc (trích đúng nhưng suy luận sai) |
+| 7 | E3 | Suy luận sai dù có trích ít nhất một Điều căn cứ bắt buộc (trích đúng ít nhất một phần nhưng suy luận sai) |
 | 8 | Khác | Suy luận sai mà không trích Điều căn cứ bắt buộc nào |
 
 Hai điểm của bảng phân loại cần lưu ý khi đọc kết quả. Thứ nhất, E4 được gán cho mọi tình huống xung đột có suy luận sai, không xét câu trả lời sai theo chiều nào; tác giả quyết định giữ cách gán này và nêu trong phần giới hạn. Thứ hai, khi giám khảo ghi phần dữ kiện của đề bài làm nguồn bằng chứng, nguồn này không bị tính là dẫn sai. Quy tắc này được thêm sau khi rà soát mã phát hiện 10 trên 18 lỗi E2 trên tập phát triển là báo nhầm vì lý do đó.
@@ -284,4 +284,4 @@ Tập kiểm thử được bảo vệ bằng bốn cơ chế:
 
 ## 4.7 Tóm tắt chương
 
-Mọi cấu hình dùng chung mô hình, kho văn bản, prompt nền, định dạng đầu ra và bộ chấm, chỉ khác nhau ở cơ chế kiểm chứng được bật. Bộ chấm tách khỏi pipeline, nên không cấu hình nào được lợi từ bộ kiểm chứng của chính nó. Cache, vết thực thi và các cơ chế bảo vệ tập kiểm thử giúp mọi con số ở Chương 5 tái lập được.
+Mọi cấu hình dùng chung mô hình, kho văn bản, prompt nền, định dạng đầu ra và bộ chấm, chỉ khác nhau ở cơ chế kiểm chứng được bật. Bộ chấm tách khỏi pipeline: mô hình, prompt và cách tách mệnh đề đều khác. B3 và B4 vẫn có một lợi thế ở Tầng 2, vì bước sửa của chúng dùng quy tắc trích dẫn và câu trích gần giống quy tắc của bộ chấm; các phép thử H1, H3 và H4 không dùng chỉ số của tầng này. Cache, vết thực thi và các cơ chế bảo vệ tập kiểm thử giúp mọi con số ở Chương 5 tái lập được.
