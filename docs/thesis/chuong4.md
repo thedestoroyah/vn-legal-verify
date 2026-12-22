@@ -207,12 +207,12 @@ Các biến thể dùng chung cache với B4. Ví dụ, `b4_no_verify` và B4 c�
 
 ### 4.5.1 Tách bộ chấm khỏi pipeline
 
-Nếu bộ chấm dùng lại chính bộ kiểm chứng ③, B3 và B4 sẽ có lợi thế không công bằng: hai cấu hình này đã sửa câu trả lời cho đến khi bộ kiểm chứng hài lòng. Vì vậy bộ chấm được tách khỏi pipeline theo bốn cách.
+Nếu bộ chấm dùng lại chính bộ kiểm chứng ③, B3 và B4 sẽ có lợi thế không công bằng: hai cấu hình này đã sửa câu trả lời cho đến khi bộ kiểm chứng hài lòng. Vì vậy bộ chấm được tách khỏi pipeline theo ba cách đầu dưới đây; cách kiểm câu trích thì dùng chung.
 
 - **Mô hình giám khảo khác họ với mô hình chính.** Đề tài dùng DeepSeek V4.1 Flash cho phần chấm NLI và chấm suy luận, để giảm thiên lệch khi mô hình tự chấm đầu ra của mình. Nhà cung cấp có thể đổi phiên bản phía sau cùng một tên mô hình. Vì vậy trước mỗi đợt chấm, bộ chấm gọi một lượt thử để lấy dấu vân tay hệ thống (*system fingerprint*) và ghi kèm mọi dòng điểm. Cache của giám khảo tách riêng theo phiên bản, để nhận xét của phiên bản cũ không lẫn sang phiên bản mới.
 - **Prompt riêng.** Giám khảo dùng prompt riêng và không được biết câu trả lời do cấu hình nào sinh ra.
 - **Tự tách mệnh đề.** Giám khảo tự tách mệnh đề từ văn bản câu trả lời, không dùng danh sách mệnh đề do pipeline khai.
-- **Cùng quy tắc câu trích nguyên văn.** Giám khảo phải trích câu bằng chứng, và câu trích được kiểm bằng mã tương tự khối ③, nhưng nguồn có thể là bất kỳ Điều nào câu trả lời đã trích.
+- **Cùng quy tắc câu trích nguyên văn.** Giám khảo phải trích câu bằng chứng, và câu trích được kiểm bằng mã tương tự khối ③, nhưng nguồn có thể là bất kỳ Điều nào câu trả lời đã trích. Do đó B3 và B4, vốn đã sửa theo quy tắc gần giống, vẫn có một lợi thế ở Tầng 2.
 
 Độ tin cậy của giám khảo được đo bằng cách so với người chấm trên một mẫu phân tầng từ tập phát triển: 50 cặp mệnh đề – Điều và 30 câu trả lời (Chương 5).
 
