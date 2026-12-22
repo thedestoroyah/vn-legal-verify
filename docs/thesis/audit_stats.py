@@ -53,7 +53,8 @@ def section_overall(rows, wide, second, sets, clusters):
     for name, other in (("B2", rows["b2"]), ("B4 bỏ cổng", rows["b4_no_gate"]), ("B1 đọc rộng", wide), ("B1", rows["b1"])):
         print(f"Gemini B4 vs {name}:", compare(rows["b4"], other, "ok", sets["all"], clusters))
     print("Gemini B2 vs B1 đọc rộng:", compare(rows["b2"], wide, "ok", sets["all"], clusters))
-    print("gpt-oss B4 vs B2:", compare(second["b4"], second["b2"], "ok", sets["all"], clusters))
+    for name in ("b2", "b1_wide", "b1"):
+        print(f"gpt-oss B4 vs {name}:", compare(second["b4"], second[name], "ok", sets["all"], clusters))
     print("gpt-oss B4 vs B2, trả lời được:", compare(second["b4"], second["b2"], "ok", sets["yes"], clusters))
     print("gpt-oss độ phủ B2 vs B4, trả lời được:", compare(second["b2"], second["b4"], "answered", sets["yes"], clusters))
 
@@ -210,6 +211,16 @@ def section_citation(rows, title, configs, sets):
               f"({t[(False, True)] / part:.0%})")
 
 
+def section_gold_in_prompt(rows, ans, title, sets, cases):
+    """Câu hỏi chính: mọi Điều bắt buộc đã có trong prompt và mô hình có trả lời, bao nhiêu câu bị chấm sai suy luận."""
+    print(f"\n## Đủ Điều căn cứ trong prompt mà bị chấm sai ({title})")
+    for c in ("b1", "b1_wide", "b2", "b4"):
+        given = [i for i in sets["yes"] if rows[c][i]["answered"]
+                 and {article_key(g) for g in cases[i].gold_citations} <= {article_key(s) for s in ans[c][i]["seen_articles"]}]
+        wrong = sum(not rows[c][i]["reasoning_correct"] for i in given)
+        print(f"{c}: {wrong}/{len(given)} ({wrong / len(given):.0%})")
+
+
 def section_second(second, ans2, ans1, sets, clusters):
     """Mô hình thứ hai: trùng vết tranh luận, từ chối của B4 so với B2."""
     print("\n## Mô hình thứ hai")
@@ -250,6 +261,8 @@ def main():
     section_blocks(rows, ans, sets, cases)
     section_citation({**rows, "b1_wide": wide}, "Gemini", ("b0", "b1", "b1plus", "b1_wide", "b2", "b3", "b4"), sets)
     section_citation(second, "gpt-oss", SECOND, sets)
+    section_gold_in_prompt({**rows, "b1_wide": wide}, {**ans, "b1_wide": answers("locked-v1-x", "b1_wide")}, "Gemini", sets, cases)
+    section_gold_in_prompt(second, ans2, "gpt-oss", sets, cases)
     section_second(second, ans2, ans, sets, clusters)
 
 
