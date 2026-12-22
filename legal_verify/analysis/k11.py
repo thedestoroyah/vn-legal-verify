@@ -157,7 +157,7 @@ def _seen(tag, config):
 
 
 def main(argv=None):
-    """Điểm vào CLI: in bảng, ghi file khi có --out; trả 0 khi xong, 2 khi thiếu cấu hình hoặc `check_rows` báo lỗi."""
+    """Điểm vào CLI: in bảng, ghi file khi có --out; trả 0 khi xong, 2 khi thiếu cấu hình hoặc `check_rows` báo lỗi ở bản mới hay bản gốc."""
     p = argparse.ArgumentParser(prog="legal_verify.analysis.k11")
     p.add_argument("--split", required=True, choices=["dev", "locked"])
     p.add_argument("--k11-tag", required=True)
@@ -180,6 +180,13 @@ def main(argv=None):
         print(f"Lỗi: {e}", file=sys.stderr)
         return 2
     old, _ = _load_tags(args.ref_tags, cases_by_id)
+    try:  # bản gốc thiếu dòng thì cột "gốc" và số nhãn đổi sẽ tính trên tập con mà không ai thấy
+        if new.keys() - old.keys():
+            raise ValueError(f"thiếu scores.jsonl của {sorted(new.keys() - old.keys())}")
+        check_rows(old, len(cases_by_id))
+    except ValueError as e:
+        print(f"Lỗi ở bản gốc ({args.ref_tags}): {e}", file=sys.stderr)
+        return 2
     seen = {"b1": (source["b1"], "b1"), "b1_k11": (args.k11_tag, "b1"), "b1_wide": (source["b1_wide"], "b1_wide")}
     md = to_markdown(judge, compare_k(rows, cases_by_id), compare_j(new, old, cases_by_id), judge_flips(new, old),
                      {c: coverage(_seen(*where), cases_by_id) for c, where in seen.items()}, describe(rows, cases_by_id))

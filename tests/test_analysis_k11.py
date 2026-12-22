@@ -56,3 +56,19 @@ def test_main_returns_2_when_scores_missing(tmp_path, monkeypatch):
     monkeypatch.setattr(k11.qa_bridge, "ROOT", tmp_path)
     (tmp_path / "results" / "t").mkdir(parents=True)
     assert k11.main(["--split", "locked", "--k11-tag", "t", "--rejudge-tags", "t", "--ref-tags", "t"]) == 2
+
+
+@pytest.mark.parametrize("old", [
+    {"b1": dict(list(_rows(True).items())[:7]), "b1_wide": _rows(True)},  # bản gốc thiếu case
+    {"b1": _rows(True, judge="j@a"), "b1_wide": _rows(True, judge="j@b")},  # bản gốc lẫn giám khảo
+    {"b1": _rows(True)},  # gõ sai tag gốc nên thiếu b1_wide
+])
+def test_main_rejects_incomplete_reference_scores(monkeypatch, capsys, old):
+    cases = [make_case(id=i, split="locked") for i in CASES]
+    monkeypatch.setattr(k11, "load_cases", lambda _: cases)
+    monkeypatch.setattr(k11, "load_rows", lambda *_: {"b1": _rows(True)})
+    monkeypatch.setattr(k11, "_seen", lambda *_: {i: ["BLDS2015_Dieu468"] for i in CASES})
+    new = {"b1": _rows(True), "b1_wide": _rows(True)}
+    monkeypatch.setattr(k11, "_load_tags", lambda tags, _: (new if tags == "n" else old, dict.fromkeys(new, "n")))
+    assert k11.main(["--split", "locked", "--k11-tag", "t", "--rejudge-tags", "n", "--ref-tags", "o"]) == 2
+    assert "bản gốc" in capsys.readouterr().err
