@@ -86,17 +86,17 @@ LLM_BASE_URL=$M2_BASE_URL LLM_API_KEY=$M2_API_KEY LLM_MODEL=$M2_MODEL LLM_MIN_IN
 - [x] Kiểm: 28/28 câu mỗi cấu hình; số câu `invalid_json`; `seen_articles` của `b1_wide` trùng B2 `dev-m2` ở mọi case; `trace.debate` của B4 khớp B2 ở phần dùng chung; lượt gọi thật của `b1_wide` khoảng 1 mỗi case. Không chấm, không chỉnh prompt.
 - [x] Báo tác giả số `invalid_json`, lượt gọi, chi phí thật trên console trước khi chạy tập kiểm thử.
 
-### Task 4: Tập kiểm thử (`locked-m2`) (chạy 21/12 21:23 – 22/12 14:21; kiểm và sao lưu xong; còn chấm)
+### Task 4: Tập kiểm thử (`locked-m2`) (chạy 21/12 21:23 – 22/12 14:21; kiểm, sao lưu, chấm và phân tích xong 22/12)
 
 - [x] `preflight`; chạy như Task 3 với `--split locked --allow-locked --tau 0 --tag locked-m2`. Xoá dòng `invalid_json` và chạy lại một lần (như README "Chạy tập khoá"), rồi kiểm như Task 3 (122/122). Sao lưu `results/locked-m2/` và `.cache/` vào `~/backups/locked-m2-<ngày>/`.
 - [x] Chấm ngoài giờ cao điểm, **một tiến trình** (`ps -eo pid,args | grep "[l]egal_verify"` trước khi chạy): `score --split locked --tag locked-m2 --configs b1,b1_wide,b2,b4`. Kiểm `judge_failures` = 0 và giám khảo **`73542ed2…`** ở mọi dòng (sửa 21/12: DeepSeek đã đổi phiên bản, tác giả chấp nhận bản mới; `bc19ba97…` không còn gọi được). Preflight sẽ báo [LỖI] ở dòng giám khảo, đó là bình thường.
 - [x] `analysis.model2`; sao lưu lại sau khi chấm. Báo tác giả bảng kết quả trước khi viết vào khoá luận.
 
-### Task 5: Viết vào khoá luận (sau khi tác giả xem kết quả)
+### Task 5: Viết vào khoá luận (xong 22/12, commit `1771253` và các commit sau)
 
-- [ ] **[Khung đã soạn 21/12: mục 5.10, Bảng 5.19–5.20, còn các ô `[TODO-M2]`; đã đánh số lại 5.11, 5.12]** Chương 5: thêm mục "Lặp lại trên mô hình sinh thứ hai" sau mục 5.9 (Thảo luận thành 5.11, Tiểu kết thành 5.12; sửa tham chiếu). Khai rõ đây là thực nghiệm bổ sung có kế hoạch chốt trước, chạy sau khi đã thấy kết quả Gemini. Sửa 5.11 và hạn chế "một mô hình chính". **Khai thêm:** B4 dùng lại tranh luận của B2 ở 107/122 case (Gemini 118/122), 15 case lệch ở vòng 1 của một tác nhân vì cache lượt JSON hỏng bị xoá (HANDOFF mục 0.1).
-- [ ] Chương 6: sửa 6.1.1, RQ2 và RQ4 nếu kết quả liên quan, hạn chế 6.2, hướng 5 ở 6.3. Phần đầu: sửa tóm tắt, abstract, danh mục bảng.
-- [ ] Kiểm trùng 8 từ, cập nhật HANDOFF, commit.
+- [x] **[Khung đã soạn 21/12: mục 5.10, Bảng 5.19–5.20, còn các ô `[TODO-M2]`; đã đánh số lại 5.11, 5.12]** Chương 5: thêm mục "Lặp lại trên mô hình sinh thứ hai" sau mục 5.9 (Thảo luận thành 5.11, Tiểu kết thành 5.12; sửa tham chiếu). Khai rõ đây là thực nghiệm bổ sung có kế hoạch chốt trước, chạy sau khi đã thấy kết quả Gemini. Sửa 5.11 và hạn chế "một mô hình chính". **Khai thêm:** B4 dùng lại tranh luận của B2 ở 107/122 case (Gemini 118/122), 15 case lệch ở vòng 1 của một tác nhân vì cache lượt JSON hỏng bị xoá (HANDOFF mục 0.1).
+- [x] Chương 6: sửa 6.1.1, RQ2 và RQ4 nếu kết quả liên quan, hạn chế 6.2, hướng 5 ở 6.3. Phần đầu: sửa tóm tắt, abstract, danh mục bảng.
+- [x] Kiểm trùng 8 từ, cập nhật HANDOFF, commit.
 
 ## Điểm tác giả cần duyệt
 

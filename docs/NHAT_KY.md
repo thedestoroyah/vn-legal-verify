@@ -384,17 +384,27 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Khó khăn:** kết quả H1 không lặp lại rõ trên mô hình thứ hai, phải viết lại phần diễn giải; phát hiện nhiều chỗ diễn giải trong Chương 4–6 không khớp vết chạy.
 - **So với kế hoạch:** chấm và phân tích Kế hoạch 5 (việc của tuần 21) xong sớm; việc sửa khoá luận theo kiểm toán là việc phát sinh.
 
-## 19. Nhật ký phiên 22/12/2026, đêm (tuần đề tài 20)
+## 19. Nhật ký phiên 22/12/2026, 22:59 – 23/12/2026, 00:15 (tuần đề tài 20: 17/12–23/12; tuần lịch 21/12–27/12)
 
-- **Sửa khoá luận theo kiểm toán đợt 1**, mỗi chương một commit (`1771253` đến `9528022`), rồi lượt hai sau khi có phản biện mới (`8d667cb` đến `b02369e`). Mọi con số mới đều được tính lại bằng `docs/thesis/audit_stats.py` trước khi viết.
-  - Chương 5: điền mục 5.10; B4 chưa hơn B2 có ý nghĩa thống kê; nguyên nhân thật của H2 (31 câu có lượt sửa, 20 câu chỉ do mã bác câu trích), H3 (khối thứ bậc chỉ chạy 9/33 tình huống, hiệu ứng trần), H4 (phản biện có mặt ở 22/24 lần từ chối đúng); độ ổn định giám khảo 3/72 và 119/300; thêm kết quả "đủ Điều trong prompt mà vẫn sai" (5–11% trên Gemini, 27–32% trên gpt-oss). Sau hai lượt sửa, chương dài hơn bản đầu khoảng 500 chữ.
-  - Chương 6 viết lại quanh đóng góp chính là giảm trả lời khi thiếu căn cứ; phiên bản tiếp theo của khung (B4 v2) là hướng phát triển số 1.
-  - Chương 2: sửa mô tả dự án công nghệ thông tin, thêm LabourCrew. Chương 3: lý do không dùng quy tắc văn bản ban hành sau, thêm Luật 80/2015 và Luật 32/2026. Chương 4: danh sách dữ kiện thiếu có vào khối tổng hợp; sửa Hình 4.1, 4.2.
-  - Danh mục tài liệu: thêm ALQAC 2022, ALQAC 2024, Zalo (bản GreenNode), BGE-M3, BM25, RRF, LabourCrew; tách tiếng Việt và tiếng nước ngoài.
-- **Dựng docx:** `docs/thesis/build_docx.py`, dùng lại bộ dựng của DACNTT; bản đầu 106 trang.
-- **Phiếu hỏi người học Luật:** `docs/phieu_hoi_luat/` (14 tình huống, 11 trang).
-- **Kế hoạch 6** (chờ duyệt): B1 k = 11 và chấm lại bằng giám khảo mới. Đo trước trên tập phát triển: k = 5, 11, 15 cùng cho độ phủ Điều căn cứ 0,714, ba truy vấn theo góc nhìn 0,881. Bài sửa cách viết "nhờ đọc nhiều văn bản hơn" thành "nhờ tập đoạn trích mà ba tác nhân tự truy xuất".
-- **Quyết định của tác giả:** đồng ý cách phát biểu đóng góp chính; B4 v2 tạm bỏ, để ở hướng phát triển; tối đa 3 agent.
-- **Khó khăn:** ba lượt phản biện đều thấy bài quy công cho "góc nhìn" của tác nhân trong khi dữ liệu chỉ cho thấy lợi ích của việc đọc rộng; phải sửa ở nhiều chương.
-- **So với kế hoạch:** việc viết của tuần 21 và dựng docx của tuần 22 xong sớm; còn chờ tác giả duyệt nội dung.
-- **Cách làm:** 6 lượt agent (5 Sonnet, 1 Opus effort vừa), nhiều nhất 3 cùng lúc.
+### 19.1 Việc đã làm
+
+- **Sửa khoá luận theo kiểm toán đợt 1**, mỗi chương một commit: Chương 5 `1771253`, 2 `825cc47`, 3 `862b08c`, 4 `759b4d6`, 6 `09121ed`, 1 `757a4ca`, phần đầu `9528022`. Trước khi viết, mọi con số được tính lại từ kết quả gốc bằng `docs/thesis/audit_stats.py`; các nhận định định tính được đọc lại từ vết chạy (8 câu B2 trả lời sai, 16 câu B0 trích đủ mà bị chấm sai, 7 câu B2 từ chối thêm so với `b1_wide`).
+- **Lượt sửa hai** sau khi có người đọc phản biện mới (G2) và soát lần cuối (G4): `8d667cb` đến `43dece9`. **Lượt ba**, chỉ một ý, sau khi đo truy xuất: `8a5219c`, `1a9bafa`.
+- **Nội dung đổi nhiều nhất:**
+  - Chương 5: điền mục 5.10 (M1–M4, chi phí, thời gian); B4 chưa hơn B2 có ý nghĩa thống kê; nguyên nhân thật của H2 (31 câu có lượt sửa, 20 câu chỉ do mã bác câu trích), H3 (khối thứ bậc chỉ chạy 9/33 tình huống, hiệu ứng trần, gộp 8 tình huống cặp dẫn chiếu), H4 (phản biện có mặt ở 22/24 lần từ chối đúng); độ ổn định giám khảo 3/72 và 119/300; kết quả mới "đủ Điều trong prompt mà vẫn sai" (5–11% trên Gemini, 27–32% trên gpt-oss). Từ 13.238 chữ lên 14.718 rồi cắt còn khoảng 13.900.
+  - Chương 6 viết lại quanh đóng góp chính; B4 v2 thành hướng phát triển số 1.
+  - Chương 2: sửa mô tả dự án công nghệ thông tin (2.4.3), thêm LabourCrew, tranh luận so với lấy đa số. Chương 3: vì sao không dùng quy tắc văn bản ban hành sau. Chương 4: danh sách dữ kiện thiếu có vào khối tổng hợp; B2 khác Du và cộng sự ở ba điểm; sửa Hình 4.1, 4.2. Chương 1: khai việc viết lại RQ2 so với đề cương, định nghĩa "thiếu căn cứ".
+- **Tài liệu tham khảo:** thêm ALQAC 2022, ALQAC 2024, Zalo (bản GreenNode), BGE-M3, BM25, RRF, LabourCrew; thêm Luật 80/2015, 27/2026, 32/2026; tách tiếng Việt và tiếng nước ngoài.
+- **Hình 5.2–5.5** vẽ lại với tên cấu hình như trong bảng, số thập phân dấu phẩy (`ecd21f3`).
+- **Dựng docx** theo mẫu Khoa: `docs/thesis/build_docx.py` (`b02369e`), 106 trang, 0 cảnh báo.
+- **Phiếu hỏi người học Luật:** `docs/phieu_hoi_luat/` (`d9f12b3`), 14 tình huống, 11 trang, chưa gửi.
+- **Kế hoạch 6** (`dce4129`, chờ duyệt): B1 k = 11 và chấm lại Gemini bằng giám khảo mới.
+- **Đo truy xuất trên tập phát triển** (`docs/thesis/coverage_by_k.py`, 21 tình huống trả lời được, không gọi API): một truy vấn k = 5, 11, 15 cùng cho độ phủ Điều căn cứ 0,714 (số Điều 3,9; 7,9; 10,6), k = 50 cho 0,810; ba truy vấn của B2 cho 0,881 (7,6 Điều).
+- Test 364 đạt. Kiểm trùng 8 từ với DACNTT: cao nhất ở thân bài là Chương 1 với 3,4% (tiêu đề).
+
+### 19.2 Quyết định, khó khăn, so với kế hoạch
+
+- **Tác giả quyết đầu phiên:** đồng ý cách phát biểu đóng góp chính; B4 v2 tạm bỏ, để ở hướng phát triển; tối đa 3 agent, chọn model và effort linh hoạt; không push. **Cuối phiên tác giả chưa quyết câu nào trong danh sách ở HANDOFF 0.00** và chưa đọc bản mới.
+- **Khó khăn:** (a) bản sửa đầu tiên vẫn còn khẳng định rộng hơn phép đo, phải sửa thêm hai lượt; (b) câu "tranh luận hơn nhờ đọc nhiều văn bản hơn" hoá ra nghiêng sai hướng khi đo truy xuất theo k, nên bài chuyển sang cách viết trung tính; (c) nhóm "thiếu căn cứ" thực chất là thiếu dữ kiện, tên dễ gây hiểu nhầm.
+- **So với kế hoạch:** việc viết của tuần 21 và dựng docx của tuần 22 xong sớm; việc sửa theo kiểm toán là phát sinh. Còn lại: tác giả duyệt, gửi Thầy, Kế hoạch 6 nếu duyệt.
+- **Cách làm:** 6 lượt agent (5 Sonnet, 1 Opus effort vừa), nhiều nhất 3 cùng lúc. Lượt đọc phản biện bằng Opus effort vừa tìm ra nhiều lỗi lập luận nhất.

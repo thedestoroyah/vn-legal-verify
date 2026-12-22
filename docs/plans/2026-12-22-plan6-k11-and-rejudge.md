@@ -2,6 +2,10 @@
 
 **Trạng thái: CHỜ TÁC GIẢ DUYỆT (soạn 22/12/2026).** Chưa chạy gì trên tập kiểm thử.
 
+**Cần tác giả lưu ý khi duyệt:** ngày 21/12 tác giả đã quyết *không chấm lại Gemini* (Kế hoạch 5). Kế hoạch này xin thay đổi điểm đó. Bản chấm cũ (`locked-v1`, `locked-v1-x`) giữ nguyên và vẫn là số liệu chính; bản chấm mới nằm ở tag riêng `locked-v1-j2`.
+
+**Phương án rút gọn** nếu muốn tiết kiệm: chỉ chạy B1 k = 11 và chấm lại `b1`, `b1_wide`. Đủ cho K1 và K2, tối đa khoảng 500 lượt, 1,6 USD, 3–4 giờ chấm; bỏ phần kiểm độ nhạy theo giám khảo của H1, H4.a, X1.
+
 ## Vì sao
 
 Ba lượt phản biện độc lập (C1 câu 6, G2 mục 4, G4 mục A1) cùng chỉ ra một lỗ hổng: khoá luận nói phần lớn lợi ích của tranh luận đến từ việc đọc rộng, nhưng chưa biết đó là do **số đoạn nhiều hơn** hay do **ba góc nhìn khác nhau**. Một lượt chạy B1 với k lớn hơn trả lời được câu này.
