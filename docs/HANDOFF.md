@@ -1,12 +1,14 @@
-# HANDOFF — KLTN (cập nhật 23/12/2026, 14:00)
+# HANDOFF — KLTN (cập nhật 23/12/2026, 15:21)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
-**Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (21, 22…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
+**Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (22, 23…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (14:00 thứ Tư 23/12/2026)
+## 0. Điểm dừng (15:21 thứ Tư 23/12/2026)
 
-**Tác giả dừng phiên khi CHƯA QUYẾT câu nào ở mục 0.00.** Không có gì chạy nền, cây git sạch, mọi thay đổi đã commit. Tác giả đã push tới `e6228a2`; các commit từ `2185853` trở đi chưa push.
+**Tác giả dừng phiên khi CHƯA QUYẾT câu nào ở mục 0.00.** Không có gì chạy nền. `origin/main` (ref ở máy) đã ở `7a3652b`; commit báo cáo tuần sau đó chưa push.
+
+**Chiều 23/12 (sau điểm dừng 14:00):** làm xong báo cáo tuần `Week-19.12-25.12/` (docx, pptx) và cập nhật Excel (mục 6; NHAT_KY mục 21). Sáu câu ở 0.00 vẫn chưa quyết. Báo cáo có dùng số Kế hoạch 6 (ghi rõ chưa có trong khoá luận) và ý kiến người học Luật: **nếu câu 1 hoặc câu 3 ở 0.00 được quyết khác đi thì sửa cả báo cáo**.
 
 **Đã xong trong phiên 23/12:** Kế hoạch 6 chạy, chấm, phân tích xong (Task 1–4); đổi tên nhóm; điền chi phí và lời cảm ơn; đưa ý kiến người học Luật vào bài; đọc lại Chương 2, 3; bộ hỏi đáp và dàn ý slide; phiếu chấm mù. Chi tiết ở NHAT_KY mục 20.
 
@@ -89,7 +91,7 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 - [Xong 23/12] Bộ hỏi đáp viết lại theo số liệu hiện hành ở `docs/bao_ve/`; C1 và C3 là bản cũ, không dùng nữa.
 - Độ nhạy "chỉ xét kết luận" (C1-04: B1 0,708 so với B0 0,697; H1 vẫn giữ) chưa đưa vào bài, vì cần tác giả đọc lại các câu bị chấm sai.
 - Hai lỗi của bộ chấm (`scoring/judge.py:42` không gửi Điều khi mã đến cấp Điểm; câu trích gộp hai dữ kiện bị bác) đã khai ở 5.11.3. **Không sửa mã** để giữ kết quả tái lập.
-- Báo cáo tuần 19/12–25/12 và ô tuần 20 trong Excel: chỉ làm khi tác giả yêu cầu; nội dung ở NHAT_KY mục 17–20.
+- [Xong 23/12] Báo cáo tuần 19/12–25/12 và ô tuần 20 trong Excel (mục 6). Tác giả chưa đọc.
 - **Nhãn cần xem lại nếu công bố bộ dữ liệu** (người học Luật, 23/12; nhãn hiện giữ nguyên vì đã đóng băng): cặp L8 nhận cả Điều 600; `tm_mh_04`, `tm_in_04` (tập phát triển) xét khoản 3 Điều 134 Luật Thương mại; `ld_in_05` ghi rõ dữ kiện thiếu là trọng tài lao động có đang giải quyết hay không; `ds_in_03` thêm điều kiện về thủ tục ở khoản 2 Điều 620.
 - README của repo còn là bản tạm; chưa làm `readme.txt` và gói `source_code`. Đã quét phần mã, test, dữ liệu theo dõi trong git: không thấy khoá API.
 
@@ -145,7 +147,7 @@ Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duy�
 ### 0.2 Việc chờ từ các phiên trước (danh sách hiện hành ở 0.00)
 
 - **Excel kế hoạch:** **[Đã làm 18/12]** tuần 19 chốt 100%, kế hoạch tuần 20–22 viết lại (NHAT_KY mục 16). Tác giả còn xem lại các mức % tuần 14–18 Claude đề xuất 10/12 (mục 6) và các ô tuần 20–22 Claude thêm ghi chú "làm trước".
-- **Báo cáo tuần:** **[Đã làm 18/12]** `Week 12.12-18.12/` (docx, pptx; không làm pdf theo ý tác giả). Tuần 19/12–25/12 chưa làm.
+- **Báo cáo tuần:** **[Đã làm 18/12]** `Week 12.12-18.12/` (docx, pptx; không làm pdf theo ý tác giả). **[Đã làm 23/12]** `Week-19.12-25.12/`.
 - **[Đã quyết 14/12]** duyệt nội dung và dựng docx sau các việc làm thêm. Kế hoạch 4, 5 đã xong và docx đã dựng; Kế hoạch 6 còn Task 5 (0.00, 0.05).
 
 ### 0.3 Việc kỹ thuật cần nhớ
@@ -326,7 +328,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 - **Không chạy lại `Week 26.10-01.11/_build/update_xlsx.py`** (`WEEK_UPDATES` cũ sẽ ghi đè phần tác giả sửa tay). Sửa đúng từng ô bằng openpyxl, rồi so trước và sau.
 - **`Mid_Term/`:** báo cáo giữa kỳ (docx, pdf, pptx 13 slide), template, script trong `Mid_Term/_build/`.
 - **`Week 26.10-01.11/`:** báo cáo tuần trước (docx, pdf 12 trang, 4 chương: tiến độ và kết quả, đánh giá so với kế hoạch Khoa, kế hoạch đến khi kết thúc, rủi ro và giải pháp; pptx 10 slide cùng thiết kế deck giữa kỳ, script trong speaker notes). `_build/`: `week_content.py` (số liệu, `WEEK_UPDATES`), `make_week_docx.py` (gọi `Mid_Term/_build/make_docx.py`), `make_week_pptx.js`, `update_xlsx.py`. Khó khăn đã nêu tuần trước gồm "Kho chưa có Nghị định" (xem mục 3 về cách viết tuần này).
-- **`Week 02.11-08.11/`:** báo cáo mới nhất (docx, pdf 13 trang, pptx 10 slide). `_build/` có `week_content.py` (số liệu, `WEEK_PLAN`), `make_week_docx.py`, `make_week_pptx.js`; không có `update_xlsx.py`.
+- **`Week 02.11-08.11/`:** (docx, pdf 13 trang, pptx 10 slide). `_build/` có `week_content.py` (số liệu, `WEEK_PLAN`), `make_week_docx.py`, `make_week_pptx.js`; không có `update_xlsx.py`.
 - **`Week 16.11-22.11/`** (làm ở phiên 20/11, commit 05/12): docx, pdf 12 trang, pptx 11 slide, `_build/` chép từ tuần 02/11–08/11. Theo nhật ký claude-mem phiên 20/11: `Mid_Term/_build/render.sh` hỏng vì font của OnlyOffice (`AllFonts.js` trỏ tên TTF chữ hoa, font hệ thống chữ thường); PDF được render bằng bản `AllFonts.js` đã chữ thường hoá trong thư mục tạm, script dùng chung chưa sửa. Số lượt gọi và chi phí trong báo cáo đó lấy từ HANDOFF, chưa đối chiếu log. Nên mở pptx bằng PowerPoint để kiểm (bản xem trước OnlyOffice hiện ký hiệu τ nhỏ).
 - **`Week 05.12-10.12/`** (làm 10/12 tối, cho buổi họp nhóm KLTN với Thầy ngày 11/12: Thầy dặn "báo cáo kết quả Khóa luận"):
   - Gồm docx, pdf 12 trang, pptx 10 slide. `_build/` chép từ tuần 16.11–22.11, viết lại nội dung theo nhật ký mục 12–14.
@@ -337,6 +339,12 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
   - **Môi trường build:** máy không có `npm`, nên cài `pptxgenjs` bằng `bun add pptxgenjs@3.12.0` trong scratchpad. `render.sh` chạy được, nhúng đủ Times New Roman, không cần sửa `AllFonts.js`.
 - **Slide tổng hợp cho buổi họp 11/12** (`Week 05.12-10.12/Slide báo cáo tổng hợp tiến độ KLTN - 11.12.2026.pptx`, 15 slide, có lời nói trong speaker notes): tác giả cho biết buổi họp 11/12 gần như là báo cáo tổng hợp từ đầu đề tài, vì chưa có buổi báo cáo nào trước đó. Nội dung: bài toán và H1–H4, 6 cấu hình và B4, bộ dữ liệu, bộ chấm, hành trình, kết quả dev-v3 và ablation, **tập kiểm thử cuối đã chạy xong 10/10** và kết quả sơ bộ về từ chối của đủ 10 cấu hình (tính bằng `abstention_outcome`, chưa chấm giám khảo), khoá luận, tiến độ so với Khoa, việc còn lại, rủi ro. Script `_build/make_tong_hop_pptx.js` (dùng chung phần đầu với `make_week_pptx.js`; chạy: `NODE_PATH=<node_modules> node make_tong_hop_pptx.js <out.pptx>`). Hình 4.2 lấy từ `docs/thesis/figures/`. Sau khi chấm xong, cập nhật slide 11 (bổ sung độ chính xác, kết quả H1–H4) và slide 13–14.
 - **`Week 12.12-18.12/`** (làm 18/12, nội dung = tuần 19 của kế hoạch, số liệu đến 14/12): `Báo cáo tiến độ tuần 12.12-18.12 - KLTN.docx` (14 trang, 4 chương), `Slide báo cáo tiến độ tuần 12.12-18.12 - KLTN.pptx` (12 slide, có lời nói), `_build/` (`week_content.py`, `make_week_docx.py`, `make_week_pptx.js`, chép từ tuần 05.12–10.12). Gọi "tập kiểm thử" (122) và "tập phát triển" (28) như khoá luận. `CURRENT_WEEK = 20` (18/12 thuộc tuần 20). Gồm: chạy xong và chấm xong 10/10, H1–H4, ablation, Kế hoạch 4, khoá luận, kế hoạch tuần 20–25, rủi ro. **Không ghi** buổi họp 11/12 diễn ra thế nào hay Thầy nói gì (HANDOFF không có). Tạo lại: venv (openpyxl, python-docx, python-pptx) và `bun add pptxgenjs@3.12.0` trong scratchpad; `python make_week_docx.py ../../Mid_Term/Bao_cao_giua_ky_KLTN.docx <out>`; `NODE_PATH=<node_modules> node make_week_pptx.js <out>`. Khi tái tạo kiểm số liệu với `results/locked-v1/analysis/analysis.md`, `results/locked-v1-x/extra.md`. **Excel 18/12:** E32:F32 chốt 100% (bỏ nền vàng và comment), D33:D35 kế hoạch tuần 20–22 viết lại, E33:E35 ghi "làm trước", B44 thêm đoạn "Cập nhật 18/12"; 6 trang in. **Bẫy openpyxl:** đọc `ws.column_dimensions['E'].width` làm sinh thêm khoá `<col>` chồng và hỏng độ rộng cột D:E; không đụng `column_dimensions`, kiểm bằng `unzip -p ... xl/worksheets/sheet1.xml | grep -o '<cols>.*</cols>'`.
+- **`Week-19.12-25.12/`** (làm 23/12, **báo cáo mới nhất**; tên thư mục có gạch nối do tác giả đặt; nội dung = tuần 20 của kế hoạch, NHAT_KY mục 17–20, số liệu đến 23/12): `Báo cáo tiến độ tuần 19.12-25.12 - KLTN.docx` (13 trang, 4 chương), `Slide báo cáo tiến độ tuần 19.12-25.12 - KLTN.pptx` (12 slide, có lời nói), `_build/` (cách dựng như tuần 12.12–18.12). `CURRENT_WEEK = 21` (25/12 thuộc tuần 21).
+  - **Nội dung:** M1–M4, K1–K2, chấm lại J1–J5, khoá luận, 14 tình huống hỏi lại, kế hoạch tuần 21–25, rủi ro. Dùng từ của khoá luận (tình huống, tỉ lệ xử lý đúng, thiếu dữ kiện, B1 đọc rộng).
+  - **Có mục đính chính năm chỗ của báo cáo 12.12–18.12** (docx 1.4, slide 7): độ ổn định giám khảo 0,5%/18,6% → 4,2%/39,7%; vòng sửa B3 27 → 31 câu, 1 → 2 câu đúng thêm; "80% nhờ đọc gấp đôi số Điều"; "B4 cao nhất"; H3. File báo cáo cũ giữ nguyên.
+  - **Không nêu trong báo cáo:** Groq (tác giả đã bỏ khỏi khoá luận), việc dùng công cụ khi soát bài, việc phiếu người học Luật còn chờ xác nhận.
+  - **Excel 23/12:** E33:F33 chốt 100%; D34:E35 viết lại; B44 thêm "Cập nhật 23/12"; chỉnh chiều cao hàng 32–35. Hàng 44 phải giữ 140, cao hơn thì khung ký tràn sang trang 7. 6 trang in.
+  - **Số liệu slide** viết cứng trong `make_week_pptx.js`, số của docx ở `week_content.py`: sửa thì sửa cả hai.
 - **Báo cáo tuần sau (cũ):** tuần 09/11–15/11 không có phiên làm việc; việc của 17/11 thuộc tuần lịch 16/11–22/11 (nhật ký mục 11). Tạo `Week 16.11-22.11/` (hoặc `Week 09.11-15.11/` nếu Khoa cần báo cáo tuần đó) (chỉ docx, pdf, pptx; **không** chép xlsx), chép `_build/` của `Week 02.11-08.11/`. Sửa `PERIOD`, `REPORT_DATE`, `CURRENT_WEEK`, `WEEK_PLAN`, các bảng số liệu và `COVER_LINE`; số liệu và nội dung slide trong `make_week_pptx.js` viết cứng, phải sửa riêng. Báo cáo chỉ nói về Thầy những việc có thật, không ghi Thầy đã đồng ý; rà soát do AI thì ghi là AI.
 - **Tạo lại file:** venv có `openpyxl python-docx python-pptx` và `npm i pptxgenjs@3.12.0` (venv đặt trong scratchpad nên mất sau mỗi phiên: `python3 -m venv <dir> && <dir>/bin/pip install openpyxl python-docx python-pptx`). PDF: `Mid_Term/_build/render.sh in out.pdf` (x2t của OnlyOffice). docx: `python make_week_docx.py ../../Mid_Term/Bao_cao_giua_ky_KLTN.docx <out.docx>` (trong `_build/`). pptx: `NODE_PATH=<node_modules> node make_week_pptx.js <out.pptx>`.
 - **Lưu ý kỹ thuật:** bìa docx chỉ đủ một dòng cho `COVER_LINE`; x2t hiện nhãn "0" trên biểu đồ số case (PowerPoint ẩn được nhờ định dạng `0;-0;;`); không dùng `null` trong dữ liệu chart của pptxgenjs.
@@ -362,7 +370,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 ## 8. Việc tiếp theo (theo thứ tự đề xuất)
 
 **Tồn đọng của tác giả (Claude không tự làm được):**
-- Push `main` (`git push origin main`). Lúc 23/12 14:00, `origin/main` (ref ở máy) ở `e6228a2`; các commit từ `2185853` đến commit cuối phiên chưa push.
+- Push `main` (`git push origin main`). Chiều 23/12, `origin/main` (ref ở máy) ở `7a3652b`; commit báo cáo tuần chưa push.
 - **[Đã vượt 09/12 bằng phương án B: khoá của project do bạn tác giả bật thanh toán; ticket Google vẫn mở, không cần chờ nữa]** **Thanh toán Gemini bị chặn (17/11):** bật thanh toán cho project báo lỗi `OR_BACR2_59`; thử nhiều lần nên Google gửi email "Google denied the signup attempt" và đang rà soát tài khoản; tác giả đã xác minh danh tính ở Google Payments, chờ khoảng 48 giờ (đến khoảng 19/11). **Không thử bật lại trong lúc chờ.** Làm theo email: quét mã độc, đổi mật khẩu Google. Nếu được: báo Claude tên biến khoá trong `.env` thuộc project trả phí (không dán giá trị). Nếu vẫn không được: thử thẻ tín dụng (không phải thẻ ghi nợ) hoặc ngân hàng khác, tạo billing account ở `console.cloud.google.com/billing`, mở ticket hỗ trợ; đường cuối là nhà cung cấp khác (cần tác giả quyết, xem dưới). Lỗi này nhiều người gặp, kể cả ở Việt Nam với thẻ ghi nợ Visa và MoMo (diễn đàn discuss.ai.google.dev).
 - ~~Nạp DeepSeek~~ **đã nạp 05/12**, số dư 10,9 USD (preflight đọc qua API). Đủ cho ước tính 7,1 USD ở đơn giá 0,0039 USD/lượt; ở cận trên 0,0061 USD/lượt thì cần 11,2 USD.
 - Thu hồi API key Gemini cũ trên AI Studio nếu chưa làm.
@@ -445,7 +453,7 @@ Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt 
 - **Duyệt và hoàn thiện khoá luận:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Tôi góp ý Chương <...>: <...>. Sửa theo góp ý, chạy `docs/thesis/check_overlap.py`, rồi <dựng docx theo template Khoa (kiểm 30–80 trang) | gói `source_code` + `readme.txt`>. Không sửa `legal_verify`. Không push.
 - **Báo cáo tuần:**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` và `vn-legal-verify/docs/NHAT_KY.md`. Làm báo cáo tuần <19.12-25.12 | khoảng ngày khác> (docx, pptx; không pdf) trong `vn-legal-verify/docs/managements/Week <dd.mm-dd.mm>/`, theo cách làm ở HANDOFF mục 6 (chép `_build/` của tuần gần nhất, `Week 12.12-18.12/`), nội dung lấy từ NHAT_KY mục 17–20 (17.1, 19.2, 20.2: khó khăn, so với kế hoạch), số liệu kiểm lại bằng git log, `results/locked-m2*`, `results/locked-v1*` và `docs/thesis/`. Cập nhật luôn ô tuần 20 trong `KẾ HOẠCH - KLTN.xlsx` (mục 6, sửa từng ô bằng openpyxl).
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` và `vn-legal-verify/docs/NHAT_KY.md`. Làm báo cáo tuần <26.12-01.01 | khoảng ngày khác> (docx, pptx; không pdf) trong `vn-legal-verify/docs/managements/Week <dd.mm-dd.mm>/`, theo cách làm ở HANDOFF mục 6 (chép `_build/` của tuần gần nhất, `Week-19.12-25.12/`), nội dung lấy từ NHAT_KY từ mục 21 trở đi, số liệu kiểm lại bằng git log, `results/locked-m2*`, `results/locked-v1*` và `docs/thesis/`. Cập nhật luôn ô tuần 21 trong `KẾ HOẠCH - KLTN.xlsx` (mục 6, sửa từng ô bằng openpyxl).
 - **Ghi phản hồi của GVHD:**
   > Thầy trả lời: <...>. Cập nhật HANDOFF, spec và file Excel kế hoạch cho phù hợp.
 

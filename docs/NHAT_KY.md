@@ -441,3 +441,11 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Tác giả chưa quyết câu nào** trong sáu câu ở HANDOFF 0.00 (đưa Kế hoạch 6 vào bài, câu về người soạn, xác nhận phiếu người học Luật, dàn ý slide, chấm mù 30 câu, đọc khoá luận).
 - Viết lại HANDOFF mục 0 (thêm 0.05: kết quả Kế hoạch 6 và danh sách chỗ sửa cho Task 5), sửa các dòng trạng thái cũ ở mục 0.02, 0.03, 0.2, 2, 5, 8, và các prompt mở phiên ở mục 9.
 - Commit của phiên: `4ece78b` (phiếu người học Luật), `48a44ba` (đổi tên nhóm, chi phí, cảm ơn, độ nhạy L8), `9398e93` (Chương 2, 3), `24309c0` (hỏi đáp, dàn ý slide), `6b2cdcc`, `305d0b7`, `3e72bf9` (mã Kế hoạch 6), `b5b8716` (phiếu chấm mù), `279b845`, `6ccf997` và commit cuối phiên (tài liệu). Chưa push.
+
+## 21. Nhật ký phiên 23/12/2026, chiều (tuần đề tài 20: 17/12–23/12)
+
+- **Báo cáo tuần `Week-19.12-25.12/`** (tác giả yêu cầu): docx 13 trang, pptx 12 slide có lời nói, không pdf; `KẾ HOẠCH - KLTN.xlsx` sửa tại chỗ (tuần 20 = 100%, viết lại kế hoạch tuần 21–22). Chi tiết ở HANDOFF mục 6.
+- **Kiểm trước khi viết:** số liệu đối chiếu với `results/locked-m2/model2.md`, `results/locked-v1-k11/k11.md`, Chương 5 và 6; chạy lại test: 376 đạt; đếm chữ `docs/thesis/*.md` khoảng 37.700 (cách đếm như báo cáo 18/12, không tính `chuong2_draft.md`).
+- **Đính chính báo cáo 12.12–18.12:** năm chỗ đã sai hoặc nói quá so với khoá luận hiện hành được sửa công khai trong báo cáo mới (docx mục 1.4, slide 7).
+- **Claude đề xuất, tác giả chưa xem:** mức 100% của tuần 20; kế hoạch tuần 21–23 (không mở thêm thí nghiệm, gửi Thầy Chương 5–6 trong 24–30/12, chấm tay 30 câu nếu kịp); hai lời xin ý kiến Thầy. Kế hoạch tuần 21 giả định câu 1 ở HANDOFF 0.00 được trả lời là đưa Kế hoạch 6 vào khoá luận.
+- **Chưa làm:** chưa mở docx, pptx bằng Word, PowerPoint thật (mới xem bản render OnlyOffice). Sáu câu ở HANDOFF 0.00 vẫn chờ tác giả.
