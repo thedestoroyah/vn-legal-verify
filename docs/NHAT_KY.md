@@ -415,7 +415,7 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Lỗi của bản cũ đã sửa:** định kiểm H4.a bằng cách chấm lại dù chỉ số này không dùng giám khảo; cho viết "phân vai là đóng góp" nếu K2 đạt, rộng hơn phép đo; chưa kiểm Gemini có đổi từ 09/12; chưa ghi giới hạn bộ xếp hạng lại chỉ sắp 10 ứng viên đầu (`RERANK_TOP = 10` ở `vn-legal-qa`).
 - **Đã thử trước khi ghi vào kế hoạch:** bản nháp của module phân tích chạy trên số liệu cũ ra đúng H1, X1, X2, B4 với B2, B4 với B1; 5 trong 7 test của Task 1 đạt trên bản nháp; script kiểm k và vòng lặp chấm chạy đúng với dữ liệu giả; `results/locked-v1`, `locked-v1-x` khớp bản sao lưu.
 
-## 20. Nhật ký phiên 23/12/2026, 01:20 – 04:30 (tuần đề tài 20)
+## 20. Nhật ký phiên 23/12/2026, 01:20 – 04:30 và 13:55 – 14:10 (tuần đề tài 20: 17/12–23/12)
 
 ### 20.1 Việc đã làm
 
@@ -433,3 +433,11 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Dự đoán ghi trước sai một nửa:** đã đoán K2 đạt, thực tế không đạt. Gợi ý từ tập phát triển (tăng k không thêm căn cứ) không giữ trên tập kiểm thử, nên đoạn cuối mục 5.9 phải viết lại.
 - Người học Luật không đồng ý nhãn ở cặp L8 (Điều 600 trực tiếp hơn 597) và cặp hội chợ (phải xét Điều 134 khoản 3 Luật Thương mại). Nhãn giữ nguyên vì đã đóng băng, khai ở 5.11.4.
 - **So với kế hoạch:** Kế hoạch 6 là việc thêm, xong phần chạy; còn Task 5 chờ tác giả.
+- **Khoá luận hiện chưa có số của Kế hoạch 6**; đoạn cuối mục 5.9 còn câu cũ, phải sửa ở phiên sau.
+- **Cách làm:** chạy qua đêm bằng hai script nền nối tiếp, có hẹn giờ 03:25 để làm tiếp sau khi quota hồi; một lượt agent (Sonnet, review mã phân tích), các việc khác làm ở phiên chính.
+
+### 20.3 Kết phiên, 13:55 – 14:10
+
+- **Tác giả chưa quyết câu nào** trong sáu câu ở HANDOFF 0.00 (đưa Kế hoạch 6 vào bài, câu về người soạn, xác nhận phiếu người học Luật, dàn ý slide, chấm mù 30 câu, đọc khoá luận).
+- Viết lại HANDOFF mục 0 (thêm 0.05: kết quả Kế hoạch 6 và danh sách chỗ sửa cho Task 5), sửa các dòng trạng thái cũ ở mục 0.02, 0.03, 0.2, 2, 5, 8, và các prompt mở phiên ở mục 9.
+- Commit của phiên: `4ece78b` (phiếu người học Luật), `48a44ba` (đổi tên nhóm, chi phí, cảm ơn, độ nhạy L8), `9398e93` (Chương 2, 3), `24309c0` (hỏi đáp, dàn ý slide), `6b2cdcc`, `305d0b7`, `3e72bf9` (mã Kế hoạch 6), `b5b8716` (phiếu chấm mù), `279b845`, `6ccf997` và commit cuối phiên (tài liệu). Chưa push.
