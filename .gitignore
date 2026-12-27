@@ -5,7 +5,16 @@ vendor/vn-legal-qa/chroma_db/
 __pycache__/
 .pytest_cache/
 data/seeds/
-results/
+# results/: chỉ theo dõi bảng tổng hợp và biểu đồ; dữ liệu thô sao lưu ngoài repo
+results/**
+!results/*/
+!results/*/*/
+!results/*/*.md
+!results/*/*/summary.json
+!results/*/analysis/*
+results/audit-*/
+results/smoke*/
+results/examples/
 *.view.md
 graphify-out
 docs/thesis/khoa_luan.*
