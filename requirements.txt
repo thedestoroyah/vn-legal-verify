@@ -1,0 +1,18 @@
+# Phiên bản khớp môi trường đã chạy thực nghiệm (Python 3.14). Cài torch bản CPU trước, bản mặc định kéo theo CUDA nặng vài GB:
+#   uv venv --python 3.14 .venv
+#   uv pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+#   uv pip install -r requirements.txt
+torch==2.14.1
+transformers==5.19.0
+tokenizers==0.23.3
+numpy==2.5.3
+sentence-transformers==6.1.0
+chromadb==1.5.9
+rank-bm25==0.2.2
+underthesea==9.5.0
+openai==3.26.1
+httpx==0.28.1
+requests==2.34.2
+scipy==1.18.1
+matplotlib==3.10.7
+pytest==9.1.1

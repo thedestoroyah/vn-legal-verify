@@ -34,7 +34,7 @@ WIDE_CELL_MARGIN = 45  # twips mỗi bên
 
 
 def load_builder():
-    """Nạp build_report.py của dự án công nghệ thông tin như một module (chỉ đọc, không sửa repo đó)."""
+    """Nạp build_report.py của dự án công nghệ thông tin như một module (bản chép trong vendor/, không sửa)."""
     spec = importlib.util.spec_from_file_location("build_report", QA_DIR / "docs" / "report" / "build_report.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules["build_report"] = module

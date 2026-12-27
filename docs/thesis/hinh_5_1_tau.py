@@ -1,6 +1,6 @@
 """Vẽ Hình 5.1: độ phủ, Selective Accuracy và tỉ lệ xử lý đúng của B4 theo ngưỡng τ trên tập phát triển.
 
-Chạy (từ vn-legal-verify/, cần matplotlib, ví dụ venv của vn-legal-qa):
+Chạy (từ vn-legal-verify/, dùng .venv của repo):
     PYTHONPATH=. $PY docs/thesis/hinh_5_1_tau.py [results/dev-v3/b4_tau_curve.md] [docs/thesis/figures/hinh_5_1_tau.png]
 """
 import sys

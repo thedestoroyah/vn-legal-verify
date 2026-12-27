@@ -287,14 +287,14 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 - **Bẫy:** các commit `51a5705`..`77be429` còn theo dõi `docs/HANDOFF.md`; checkout commit cũ hơn `ac5ea30` sẽ ghi đè HANDOFF ở máy. Chép ra ngoài trước.
 - **Git (05/12):** các thay đổi phiên 05/12 (preflight, README, HANDOFF, Chương 4, script kiểm trùng) và phần còn tồn từ phiên 20/11 (thư mục báo cáo tuần 16/11–22/11, dòng `graphify-out` trong `.gitignore` do tác giả thêm) được commit trên `main` cuối phiên; **tác giả push**.
 - **Test:** 376 test đạt (23/12; Kế hoạch 6 thêm `test_analysis_k11.py` 10, `test_drift.py` 2; `$PY -m pytest -q tests`, khoảng 10 giây). Trước đó 358 (14/12; 353 của 05/12 + 5 của Kế hoạch 4: `test_debate.py` thêm 1, `test_b1_wide.py` 2, `test_analysis_extra.py` 2; `test_pipelines_base.py` sửa danh sách cấu hình).
-- **Ngoài repo, cố ý:** `ALQAC/`, `data/seeds/` (dữ liệu gated), `.env`, `.venv`, `results/`, `.cache/`, `.superpowers/`, `*.view.md`.
+- **Ngoài repo, cố ý:** `ALQAC/`, `data/seeds/` (dữ liệu gated), `.env`, `.venv`, `vendor/vn-legal-qa/chroma_db/` (chép lại từ DACNTT hoặc `chroma_db.zip`), `results/`, `.cache/`, `.superpowers/`, `*.view.md`.
 - **Chỉ có ở máy này:** `results/`, `.cache/`, `.superpowers/` (sổ Kế hoạch 2 giữ quyết định P1–P20 phải khai trong khoá luận, và `run_rotate.sh`; **không xoá**). Sao lưu ngoài repo (`~/backups/`): `locked-v1-20261211/` (trước khi chấm), `locked-v1-scored-20261213/` (sau chấm và phân tích), `locked-v1-x-20261214/` (Kế hoạch 4: `locked-v1-x`, `dev-x`, `.cache`). `.superpowers/` chưa sao lưu.
-- **Python:** `PY="/home/thedestoroyah/0. Ton_Duc_Thang_University/HK7/IT_Project/vn-legal-qa/.venv/bin/python"`. Không sửa repo `vn-legal-qa`.
+- **Python:** `PY=.venv/bin/python` (chạy từ `vn-legal-verify/`; cài theo README, phiên bản ghim ở `requirements.txt`). Từ 28/12 repo **không còn phụ thuộc thư mục DACNTT**: phần dùng lại được chép nguyên văn từ commit `1ee8d55` vào `vendor/vn-legal-qa/`, không sửa file ở đó. `results/run_m2.sh`, `results/run_locked_v1.sh` giữ đường dẫn cũ vì là bản ghi của lần chạy đã xong.
 - **Các module:**
 
   | Module | Vai trò |
   |---|---|
-  | `qa_bridge.py` | Cầu nối sang vn-legal-qa (`load_llm`, `load_retriever`) |
+  | `qa_bridge.py` | Cầu nối sang `vendor/vn-legal-qa` (`load_llm`, `load_retriever`) |
   | `store.py` | `ArticleStore`: tra Điều, kiểm hiệu lực |
   | `cases.py` | Schema, validate, split, freeze, stats, md |
   | `check_quotes.py` | Kiểm mã Điều và câu trích «…» trong Markdown so với kho |
