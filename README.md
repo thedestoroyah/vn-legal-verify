@@ -11,12 +11,23 @@ README đầy đủ sẽ viết khi hoàn thành dự án.
 - `data/cases/`: bộ tình huống kiểm thử
 - `docs/`: thiết kế, kế hoạch, báo cáo cho Khoa, tư liệu
 - `archive/`: demo và pilot cũ, chỉ để tham khảo
+- `vendor/vn-legal-qa/`: phần mã và kho luật của dự án công nghệ thông tin mà khoá luận dùng lại, chép nguyên văn (xem README trong đó)
+
+## Cài đặt
+
+```fish
+uv venv --python 3.14 .venv
+uv pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu    # bản mặc định kéo theo CUDA nặng vài GB
+uv pip install -r requirements.txt
+cp .env.example .env    # điền LLM_API_KEY, JUDGE_API_KEY
+```
+
+Chạy pipeline cần thêm chỉ mục `vendor/vn-legal-qa/chroma_db/` (không có trong git, cách lấy ở `vendor/vn-legal-qa/README.md`).
 
 ## Chạy test
 
 ```fish
-cp .env.example .env    # điền LLM_API_KEY, JUDGE_API_KEY
-set -x PY "/home/thedestoroyah/0. Ton_Duc_Thang_University/HK7/IT_Project/vn-legal-qa/.venv/bin/python"
+set -x PY .venv/bin/python
 $PY -m pytest
 ```
 

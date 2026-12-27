@@ -1,11 +1,10 @@
-"""Cầu nối tới vn-legal-qa: thêm nó vào sys.path và re-export các hàm dùng lại (không sửa vn-legal-qa)."""
+"""Cầu nối tới bản chép vn-legal-qa trong vendor/: thêm nó vào sys.path và re-export các hàm dùng lại (không sửa mã trong đó)."""
 import contextlib
-import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-QA_DIR = Path(os.environ.get("VN_LEGAL_QA_DIR") or ROOT / "../../IT_Project/vn-legal-qa").resolve()
+QA_DIR = ROOT / "vendor" / "vn-legal-qa"
 
 
 def ensure_qa_path():
@@ -15,7 +14,7 @@ def ensure_qa_path():
         RuntimeError: QA_DIR/src không tồn tại.
     """
     if not (QA_DIR / "src").is_dir():
-        raise RuntimeError(f"không thấy vn-legal-qa tại {QA_DIR} (đặt biến VN_LEGAL_QA_DIR)")
+        raise RuntimeError(f"không thấy vn-legal-qa tại {QA_DIR} (xem vendor/vn-legal-qa/README.md)")
     if str(QA_DIR) not in sys.path:
         sys.path.insert(0, str(QA_DIR))
     return QA_DIR
