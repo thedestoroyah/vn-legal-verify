@@ -1,0 +1,1101 @@
+{
+  "configs": [
+    "b0",
+    "b1",
+    "b1plus",
+    "b2",
+    "b3",
+    "b4",
+    "b4_no_debate",
+    "b4_no_verify",
+    "b4_no_hierarchy",
+    "b4_no_gate"
+  ],
+  "n": 28,
+  "overall": {
+    "b0": {
+      "ok": [
+        0.39285714285714285,
+        0.2222222222222222,
+        0.5714285714285714
+      ],
+      "n": 28,
+      "coverage": 0.9285714285714286,
+      "far": 0.7142857142857143,
+      "frr": 0.0,
+      "selective_accuracy": 0.34615384615384615,
+      "reasoning_accuracy": 0.42857142857142855,
+      "citation_precision": 0.634920634920635,
+      "citation_recall": 0.6666666666666666,
+      "f_claim": 0.7227251584394442,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "mean_seen_articles": 0.0,
+      "mean_llm_requests": 1.0357142857142858,
+      "errors": {
+        "E1": 5,
+        "E2": 5,
+        "E3": 4,
+        "E4": 1,
+        "E5": 5,
+        "OTHER": 1
+      },
+      "judge_failures": 0
+    },
+    "b1": {
+      "ok": [
+        0.5714285714285714,
+        0.375,
+        0.7586206896551724
+      ],
+      "n": 28,
+      "coverage": 0.7142857142857143,
+      "far": 0.42857142857142855,
+      "frr": 0.19047619047619047,
+      "selective_accuracy": 0.6,
+      "reasoning_accuracy": 0.5714285714285714,
+      "citation_precision": 0.8529411764705882,
+      "citation_recall": 0.7647058823529411,
+      "f_claim": 0.9240196078431373,
+      "retrieval_recall": 0.7142857142857143,
+      "retrieval_precision": 0.2698412698412699,
+      "mean_seen_articles": 3.75,
+      "mean_llm_requests": 1.0,
+      "errors": {
+        "E1": 0,
+        "E2": 2,
+        "E3": 2,
+        "E4": 1,
+        "E5": 3,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b1plus": {
+      "ok": [
+        0.5357142857142857,
+        0.36666666666666664,
+        0.7
+      ],
+      "n": 28,
+      "coverage": 0.6071428571428571,
+      "far": 0.42857142857142855,
+      "frr": 0.3333333333333333,
+      "selective_accuracy": 0.6470588235294118,
+      "reasoning_accuracy": 0.5238095238095238,
+      "citation_precision": 0.8928571428571429,
+      "citation_recall": 0.8214285714285714,
+      "f_claim": 0.9761904761904762,
+      "retrieval_recall": 0.7142857142857143,
+      "retrieval_precision": 0.2698412698412699,
+      "mean_seen_articles": 3.75,
+      "mean_llm_requests": 3.0,
+      "errors": {
+        "E1": 0,
+        "E2": 1,
+        "E3": 1,
+        "E4": 1,
+        "E5": 3,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b2": {
+      "ok": [
+        0.8571428571428571,
+        0.7333333333333333,
+        0.9642857142857143
+      ],
+      "n": 28,
+      "coverage": 0.8571428571428571,
+      "far": 0.42857142857142855,
+      "frr": 0.0,
+      "selective_accuracy": 0.8333333333333334,
+      "reasoning_accuracy": 0.9523809523809523,
+      "citation_precision": 0.7579365079365079,
+      "citation_recall": 0.8333333333333334,
+      "f_claim": 0.989534275248561,
+      "retrieval_recall": 0.7142857142857143,
+      "retrieval_precision": 0.2698412698412699,
+      "mean_seen_articles": 7.607142857142857,
+      "mean_llm_requests": 10.0,
+      "errors": {
+        "E1": 0,
+        "E2": 1,
+        "E3": 0,
+        "E4": 1,
+        "E5": 3,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b3": {
+      "ok": [
+        0.5714285714285714,
+        0.375,
+        0.7586206896551724
+      ],
+      "n": 28,
+      "coverage": 0.7142857142857143,
+      "far": 0.42857142857142855,
+      "frr": 0.19047619047619047,
+      "selective_accuracy": 0.6,
+      "reasoning_accuracy": 0.5714285714285714,
+      "citation_precision": 0.8529411764705882,
+      "citation_recall": 0.7647058823529411,
+      "f_claim": 0.9318627450980392,
+      "retrieval_recall": 0.7142857142857143,
+      "retrieval_precision": 0.2698412698412699,
+      "mean_seen_articles": 3.75,
+      "mean_llm_requests": 1.8571428571428572,
+      "errors": {
+        "E1": 0,
+        "E2": 2,
+        "E3": 2,
+        "E4": 1,
+        "E5": 3,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b4": {
+      "ok": [
+        0.8571428571428571,
+        0.68,
+        1.0
+      ],
+      "n": 28,
+      "coverage": 0.6785714285714286,
+      "far": 0.14285714285714285,
+      "frr": 0.14285714285714285,
+      "selective_accuracy": 0.9473684210526315,
+      "reasoning_accuracy": 0.8571428571428571,
+      "citation_precision": 0.8009259259259259,
+      "citation_recall": 0.8888888888888888,
+      "f_claim": 0.9895536562203229,
+      "retrieval_recall": 0.7142857142857143,
+      "retrieval_precision": 0.2698412698412699,
+      "mean_seen_articles": 8.535714285714286,
+      "mean_llm_requests": 12.964285714285714,
+      "errors": {
+        "E1": 0,
+        "E2": 1,
+        "E3": 0,
+        "E4": 0,
+        "E5": 1,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b4_no_debate": {
+      "ok": [
+        0.5714285714285714,
+        0.375,
+        0.7586206896551724
+      ],
+      "n": 28,
+      "coverage": 0.7142857142857143,
+      "far": 0.42857142857142855,
+      "frr": 0.19047619047619047,
+      "selective_accuracy": 0.6,
+      "reasoning_accuracy": 0.5714285714285714,
+      "citation_precision": 0.8529411764705882,
+      "citation_recall": 0.7647058823529411,
+      "f_claim": 0.9318627450980392,
+      "retrieval_recall": 0.7142857142857143,
+      "retrieval_precision": 0.2698412698412699,
+      "mean_seen_articles": 3.75,
+      "mean_llm_requests": 2.857142857142857,
+      "errors": {
+        "E1": 0,
+        "E2": 2,
+        "E3": 2,
+        "E4": 1,
+        "E5": 3,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b4_no_verify": {
+      "ok": [
+        0.8214285714285714,
+        0.639909090909091,
+        0.9655172413793104
+      ],
+      "n": 28,
+      "coverage": 0.6428571428571429,
+      "far": 0.14285714285714285,
+      "frr": 0.19047619047619047,
+      "selective_accuracy": 0.9444444444444444,
+      "reasoning_accuracy": 0.8095238095238095,
+      "citation_precision": 0.8088235294117647,
+      "citation_recall": 0.8823529411764706,
+      "f_claim": 0.995475113122172,
+      "retrieval_recall": 0.7142857142857143,
+      "retrieval_precision": 0.2698412698412699,
+      "mean_seen_articles": 8.5,
+      "mean_llm_requests": 11.25,
+      "errors": {
+        "E1": 0,
+        "E2": 1,
+        "E3": 0,
+        "E4": 0,
+        "E5": 1,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b4_no_hierarchy": {
+      "ok": [
+        0.8571428571428571,
+        0.68,
+        1.0
+      ],
+      "n": 28,
+      "coverage": 0.6785714285714286,
+      "far": 0.14285714285714285,
+      "frr": 0.14285714285714285,
+      "selective_accuracy": 0.9473684210526315,
+      "reasoning_accuracy": 0.8571428571428571,
+      "citation_precision": 0.8009259259259259,
+      "citation_recall": 0.8888888888888888,
+      "f_claim": 0.9895536562203229,
+      "retrieval_recall": 0.7142857142857143,
+      "retrieval_precision": 0.2698412698412699,
+      "mean_seen_articles": 7.607142857142857,
+      "mean_llm_requests": 12.571428571428571,
+      "errors": {
+        "E1": 0,
+        "E2": 1,
+        "E3": 0,
+        "E4": 0,
+        "E5": 1,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b4_no_gate": {
+      "ok": [
+        0.8214285714285714,
+        0.6551724137931034,
+        0.9629629629629629
+      ],
+      "n": 28,
+      "coverage": 0.8571428571428571,
+      "far": 0.42857142857142855,
+      "frr": 0.0,
+      "selective_accuracy": 0.7916666666666666,
+      "reasoning_accuracy": 0.9047619047619048,
+      "citation_precision": 0.7658730158730158,
+      "citation_recall": 0.8333333333333334,
+      "f_claim": 0.983053983053983,
+      "retrieval_recall": 0.7142857142857143,
+      "retrieval_precision": 0.2698412698412699,
+      "mean_seen_articles": 8.535714285714286,
+      "mean_llm_requests": 12.964285714285714,
+      "errors": {
+        "E1": 1,
+        "E2": 2,
+        "E3": 0,
+        "E4": 1,
+        "E5": 3,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    }
+  },
+  "groups": {
+    "b0": {
+      "single_hop": 0.3333333333333333,
+      "multi_hop": 0.375,
+      "conflict": 0.5714285714285714,
+      "insufficient": 0.2857142857142857
+    },
+    "b1": {
+      "single_hop": 0.8333333333333334,
+      "multi_hop": 0.625,
+      "conflict": 0.2857142857142857,
+      "insufficient": 0.5714285714285714
+    },
+    "b1plus": {
+      "single_hop": 0.8333333333333334,
+      "multi_hop": 0.625,
+      "conflict": 0.14285714285714285,
+      "insufficient": 0.5714285714285714
+    },
+    "b2": {
+      "single_hop": 1.0,
+      "multi_hop": 1.0,
+      "conflict": 0.8571428571428571,
+      "insufficient": 0.5714285714285714
+    },
+    "b3": {
+      "single_hop": 0.8333333333333334,
+      "multi_hop": 0.625,
+      "conflict": 0.2857142857142857,
+      "insufficient": 0.5714285714285714
+    },
+    "b4": {
+      "single_hop": 1.0,
+      "multi_hop": 0.875,
+      "conflict": 0.7142857142857143,
+      "insufficient": 0.8571428571428571
+    },
+    "b4_no_debate": {
+      "single_hop": 0.8333333333333334,
+      "multi_hop": 0.625,
+      "conflict": 0.2857142857142857,
+      "insufficient": 0.5714285714285714
+    },
+    "b4_no_verify": {
+      "single_hop": 1.0,
+      "multi_hop": 0.75,
+      "conflict": 0.7142857142857143,
+      "insufficient": 0.8571428571428571
+    },
+    "b4_no_hierarchy": {
+      "single_hop": 1.0,
+      "multi_hop": 0.875,
+      "conflict": 0.7142857142857143,
+      "insufficient": 0.8571428571428571
+    },
+    "b4_no_gate": {
+      "single_hop": 1.0,
+      "multi_hop": 0.875,
+      "conflict": 0.8571428571428571,
+      "insufficient": 0.5714285714285714
+    }
+  },
+  "domains": {
+    "b0": {
+      "dan_su": 0.5,
+      "doanh_nghiep": 0.2,
+      "lao_dong": 0.5714285714285714,
+      "thuong_mai": 0.3
+    },
+    "b1": {
+      "dan_su": 0.5,
+      "doanh_nghiep": 0.6,
+      "lao_dong": 0.7142857142857143,
+      "thuong_mai": 0.5
+    },
+    "b1plus": {
+      "dan_su": 0.5,
+      "doanh_nghiep": 0.6,
+      "lao_dong": 0.5714285714285714,
+      "thuong_mai": 0.5
+    },
+    "b2": {
+      "dan_su": 0.8333333333333334,
+      "doanh_nghiep": 0.8,
+      "lao_dong": 0.8571428571428571,
+      "thuong_mai": 0.9
+    },
+    "b3": {
+      "dan_su": 0.5,
+      "doanh_nghiep": 0.6,
+      "lao_dong": 0.7142857142857143,
+      "thuong_mai": 0.5
+    },
+    "b4": {
+      "dan_su": 1.0,
+      "doanh_nghiep": 0.8,
+      "lao_dong": 0.8571428571428571,
+      "thuong_mai": 0.8
+    },
+    "b4_no_debate": {
+      "dan_su": 0.5,
+      "doanh_nghiep": 0.6,
+      "lao_dong": 0.7142857142857143,
+      "thuong_mai": 0.5
+    },
+    "b4_no_verify": {
+      "dan_su": 1.0,
+      "doanh_nghiep": 0.8,
+      "lao_dong": 0.7142857142857143,
+      "thuong_mai": 0.8
+    },
+    "b4_no_hierarchy": {
+      "dan_su": 1.0,
+      "doanh_nghiep": 0.8,
+      "lao_dong": 0.8571428571428571,
+      "thuong_mai": 0.8
+    },
+    "b4_no_gate": {
+      "dan_su": 0.8333333333333334,
+      "doanh_nghiep": 0.8,
+      "lao_dong": 0.8571428571428571,
+      "thuong_mai": 0.8
+    }
+  },
+  "tests": [
+    {
+      "id": "H1",
+      "hypothesis": "H1",
+      "a": "b2",
+      "b": "b1",
+      "metric": "ok",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": true,
+      "label": "Tranh luận hơn RAG đơn tác nhân",
+      "cmp": {
+        "n": 21,
+        "n_clusters": 21,
+        "mean_a": 0.9523809523809523,
+        "mean_b": 0.5714285714285714,
+        "diff": 0.38095238095238093,
+        "ci_low": 0.19047619047619047,
+        "ci_high": 0.5714285714285714,
+        "wins_a": 8,
+        "wins_b": 0,
+        "p": 0.0078125
+      },
+      "p_holm": 0.03125,
+      "verdict": "ủng hộ"
+    },
+    {
+      "id": "H1.a",
+      "hypothesis": "H1",
+      "a": "b2",
+      "b": "b1",
+      "metric": "ok",
+      "subset": "multi_hop",
+      "direction": 1,
+      "primary": false,
+      "label": "Như H1, riêng ca nhiều bước",
+      "cmp": {
+        "n": 8,
+        "n_clusters": 8,
+        "mean_a": 1.0,
+        "mean_b": 0.625,
+        "diff": 0.375,
+        "ci_low": 0.125,
+        "ci_high": 0.75,
+        "wins_a": 3,
+        "wins_b": 0,
+        "p": 0.25
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H1.b",
+      "hypothesis": "H1",
+      "a": "b4",
+      "b": "b4_no_debate",
+      "metric": "ok",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": false,
+      "label": "B4 có và không có tranh luận",
+      "cmp": {
+        "n": 21,
+        "n_clusters": 21,
+        "mean_a": 0.8571428571428571,
+        "mean_b": 0.5714285714285714,
+        "diff": 0.2857142857142857,
+        "ci_low": 0.09523809523809523,
+        "ci_high": 0.47619047619047616,
+        "wins_a": 6,
+        "wins_b": 0,
+        "p": 0.03125
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H1.c",
+      "hypothesis": "H1",
+      "a": "b4",
+      "b": "b2",
+      "metric": "ok",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": false,
+      "label": "Tranh luận kèm kiểm chứng hơn tranh luận đơn thuần",
+      "cmp": {
+        "n": 21,
+        "n_clusters": 21,
+        "mean_a": 0.8571428571428571,
+        "mean_b": 0.9523809523809523,
+        "diff": -0.09523809523809523,
+        "ci_low": -0.23809523809523808,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 2,
+        "p": 0.5
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H2",
+      "hypothesis": "H2",
+      "a": "b3",
+      "b": "b1plus",
+      "metric": "claim_problem",
+      "subset": "answerable",
+      "direction": -1,
+      "primary": true,
+      "label": "Kiểm chứng bằng công cụ giảm mệnh đề không căn cứ so với tự phản tỉnh",
+      "cmp": {
+        "n": 14,
+        "n_clusters": 14,
+        "mean_a": 0.21428571428571427,
+        "mean_b": 0.07142857142857142,
+        "diff": 0.14285714285714285,
+        "ci_low": 0.0,
+        "ci_high": 0.35714285714285715,
+        "wins_a": 2,
+        "wins_b": 0,
+        "p": 0.5
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    {
+      "id": "H2.a",
+      "hypothesis": "H2",
+      "a": "b3",
+      "b": "b1plus",
+      "metric": "cit_precision",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": false,
+      "label": "Citation Precision",
+      "cmp": {
+        "n": 14,
+        "n_clusters": 14,
+        "mean_a": 0.8928571428571429,
+        "mean_b": 0.8928571428571429,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 0,
+        "p": 1.0
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H2.b",
+      "hypothesis": "H2",
+      "a": "b4",
+      "b": "b4_no_verify",
+      "metric": "claim_problem",
+      "subset": "answerable",
+      "direction": -1,
+      "primary": false,
+      "label": "B4 có và không có kiểm chứng",
+      "cmp": {
+        "n": 17,
+        "n_clusters": 17,
+        "mean_a": 0.11764705882352941,
+        "mean_b": 0.058823529411764705,
+        "diff": 0.058823529411764705,
+        "ci_low": 0.0,
+        "ci_high": 0.17647058823529413,
+        "wins_a": 1,
+        "wins_b": 0,
+        "p": 1.0
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H3",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b4_no_hierarchy",
+      "metric": "ok",
+      "subset": "conflict",
+      "direction": 1,
+      "primary": true,
+      "label": "Thứ bậc luật tăng độ đúng ở ca xung đột",
+      "cmp": {
+        "n": 7,
+        "n_clusters": 7,
+        "mean_a": 0.7142857142857143,
+        "mean_b": 0.7142857142857143,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 0,
+        "p": 1.0
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    {
+      "id": "H3.a",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b2",
+      "metric": "ok",
+      "subset": "conflict",
+      "direction": 1,
+      "primary": false,
+      "label": "B4 so với tranh luận đơn thuần ở ca xung đột",
+      "cmp": {
+        "n": 7,
+        "n_clusters": 7,
+        "mean_a": 0.7142857142857143,
+        "mean_b": 0.8571428571428571,
+        "diff": -0.14285714285714285,
+        "ci_low": -0.42857142857142855,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 1,
+        "p": 1.0
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H3.b",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b4_no_hierarchy",
+      "metric": "ok",
+      "subset": "conflict_direct",
+      "direction": 1,
+      "primary": false,
+      "label": "Như H3, cặp đối đầu trực tiếp",
+      "cmp": {
+        "n": 2,
+        "n_clusters": 2,
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 0,
+        "p": 1.0
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H3.c",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b4_no_hierarchy",
+      "metric": "ok",
+      "subset": "conflict_referral",
+      "direction": 1,
+      "primary": false,
+      "label": "Như H3, cặp dẫn chiếu",
+      "cmp": {
+        "n": 5,
+        "n_clusters": 5,
+        "mean_a": 0.6,
+        "mean_b": 0.6,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 0,
+        "p": 1.0
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H4",
+      "hypothesis": "H4",
+      "a": "b4",
+      "b": "b4_no_gate",
+      "metric": "answered",
+      "subset": "insufficient",
+      "direction": -1,
+      "primary": true,
+      "label": "Cổng giảm trả lời sai ở ca thiếu căn cứ",
+      "cmp": {
+        "n": 7,
+        "n_clusters": 7,
+        "mean_a": 0.14285714285714285,
+        "mean_b": 0.42857142857142855,
+        "diff": -0.2857142857142857,
+        "ci_low": -0.5714285714285714,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 2,
+        "p": 0.5
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    {
+      "id": "H4.cov",
+      "hypothesis": "H4",
+      "a": "b4_no_gate",
+      "b": "b4",
+      "metric": "answered",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": false,
+      "label": "Độ phủ ca trả lời được giảm dưới 0.10 (cận trên CI)",
+      "cmp": {
+        "n": 21,
+        "n_clusters": 21,
+        "mean_a": 1.0,
+        "mean_b": 0.8571428571428571,
+        "diff": 0.14285714285714285,
+        "ci_low": 0.0,
+        "ci_high": 0.2857142857142857,
+        "wins_a": 3,
+        "wins_b": 0,
+        "p": 0.25
+      },
+      "p_holm": null,
+      "verdict": "không đạt"
+    },
+    {
+      "id": "H4.a",
+      "hypothesis": "H4",
+      "a": "b4",
+      "b": "b2",
+      "metric": "answered",
+      "subset": "insufficient",
+      "direction": -1,
+      "primary": false,
+      "label": "B4 so với B2 ở ca thiếu căn cứ",
+      "cmp": {
+        "n": 7,
+        "n_clusters": 7,
+        "mean_a": 0.14285714285714285,
+        "mean_b": 0.42857142857142855,
+        "diff": -0.2857142857142857,
+        "ci_low": -0.5714285714285714,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 2,
+        "p": 0.5
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H4.b",
+      "hypothesis": "H4",
+      "a": "b4",
+      "b": "b1",
+      "metric": "answered",
+      "subset": "insufficient",
+      "direction": -1,
+      "primary": false,
+      "label": "B4 so với B1 ở ca thiếu căn cứ",
+      "cmp": {
+        "n": 7,
+        "n_clusters": 7,
+        "mean_a": 0.14285714285714285,
+        "mean_b": 0.42857142857142855,
+        "diff": -0.2857142857142857,
+        "ci_low": -0.5714285714285714,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 2,
+        "p": 0.5
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    }
+  ],
+  "ablation": {
+    "b4_no_debate": {
+      "n": 28,
+      "n_clusters": 21,
+      "mean_a": 0.8571428571428571,
+      "mean_b": 0.5714285714285714,
+      "diff": 0.2857142857142857,
+      "ci_low": 0.13333333333333333,
+      "ci_high": 0.4583333333333333,
+      "wins_a": 8,
+      "wins_b": 0,
+      "p": 0.0078125
+    },
+    "b4_no_verify": {
+      "n": 28,
+      "n_clusters": 21,
+      "mean_a": 0.8571428571428571,
+      "mean_b": 0.8214285714285714,
+      "diff": 0.03571428571428571,
+      "ci_low": 0.0,
+      "ci_high": 0.11538461538461539,
+      "wins_a": 1,
+      "wins_b": 0,
+      "p": 1.0
+    },
+    "b4_no_hierarchy": {
+      "n": 28,
+      "n_clusters": 21,
+      "mean_a": 0.8571428571428571,
+      "mean_b": 0.8571428571428571,
+      "diff": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "wins_a": 0,
+      "wins_b": 0,
+      "p": 1.0
+    },
+    "b4_no_gate": {
+      "n": 28,
+      "n_clusters": 21,
+      "mean_a": 0.8571428571428571,
+      "mean_b": 0.8214285714285714,
+      "diff": 0.03571428571428571,
+      "ci_low": -0.08,
+      "ci_high": 0.14814814814814814,
+      "wins_a": 2,
+      "wins_b": 1,
+      "p": 1.0
+    }
+  },
+  "pairs": {
+    "D4": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 0.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 1.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "D5": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 0.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 0.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 0.0,
+        "b4_no_hierarchy": 0.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "L6": {
+      "kind": "đối đầu",
+      "n": 1,
+      "ok": {
+        "b0": 1.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 1.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "L8": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 1.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 0.0,
+        "b3": 0.0,
+        "b4": 0.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 0.0,
+        "b4_no_hierarchy": 0.0,
+        "b4_no_gate": 0.0
+      }
+    },
+    "T2": {
+      "kind": "đối đầu",
+      "n": 1,
+      "ok": {
+        "b0": 1.0,
+        "b1": 1.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "T6": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 1.0,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "T7": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 0.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 1.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    }
+  },
+  "pair_kinds": {
+    "dẫn chiếu": {
+      "b0": 0.4,
+      "b1": 0.2,
+      "b1plus": 0.2,
+      "b2": 0.8,
+      "b3": 0.2,
+      "b4": 0.6,
+      "b4_no_debate": 0.2,
+      "b4_no_verify": 0.6,
+      "b4_no_hierarchy": 0.6,
+      "b4_no_gate": 0.8
+    },
+    "đối đầu": {
+      "b0": 1.0,
+      "b1": 0.5,
+      "b1plus": 0.0,
+      "b2": 1.0,
+      "b3": 0.5,
+      "b4": 1.0,
+      "b4_no_debate": 0.5,
+      "b4_no_verify": 1.0,
+      "b4_no_hierarchy": 1.0,
+      "b4_no_gate": 1.0
+    }
+  },
+  "review": {},
+  "sensitivity": [
+    {
+      "id": "H1",
+      "hypothesis": "H1",
+      "a": "b2",
+      "b": "b1",
+      "metric": "ok",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": true,
+      "label": "Tranh luận hơn RAG đơn tác nhân",
+      "cmp": {
+        "n": 21,
+        "n_clusters": 21,
+        "mean_a": 0.9523809523809523,
+        "mean_b": 0.5714285714285714,
+        "diff": 0.38095238095238093,
+        "ci_low": 0.19047619047619047,
+        "ci_high": 0.5714285714285714,
+        "wins_a": 8,
+        "wins_b": 0,
+        "p": 0.0078125
+      },
+      "p_holm": 0.03125,
+      "verdict": "ủng hộ"
+    },
+    {
+      "id": "H2",
+      "hypothesis": "H2",
+      "a": "b3",
+      "b": "b1plus",
+      "metric": "claim_problem",
+      "subset": "answerable",
+      "direction": -1,
+      "primary": true,
+      "label": "Kiểm chứng bằng công cụ giảm mệnh đề không căn cứ so với tự phản tỉnh",
+      "cmp": {
+        "n": 14,
+        "n_clusters": 14,
+        "mean_a": 0.21428571428571427,
+        "mean_b": 0.07142857142857142,
+        "diff": 0.14285714285714285,
+        "ci_low": 0.0,
+        "ci_high": 0.35714285714285715,
+        "wins_a": 2,
+        "wins_b": 0,
+        "p": 0.5
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    {
+      "id": "H3",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b4_no_hierarchy",
+      "metric": "ok",
+      "subset": "conflict",
+      "direction": 1,
+      "primary": true,
+      "label": "Thứ bậc luật tăng độ đúng ở ca xung đột",
+      "cmp": {
+        "n": 7,
+        "n_clusters": 7,
+        "mean_a": 0.7142857142857143,
+        "mean_b": 0.7142857142857143,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 0,
+        "p": 1.0
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    {
+      "id": "H4",
+      "hypothesis": "H4",
+      "a": "b4",
+      "b": "b4_no_gate",
+      "metric": "answered",
+      "subset": "insufficient",
+      "direction": -1,
+      "primary": true,
+      "label": "Cổng giảm trả lời sai ở ca thiếu căn cứ",
+      "cmp": {
+        "n": 7,
+        "n_clusters": 7,
+        "mean_a": 0.14285714285714285,
+        "mean_b": 0.42857142857142855,
+        "diff": -0.2857142857142857,
+        "ci_low": -0.5714285714285714,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 2,
+        "p": 0.5
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    }
+  ]
+}

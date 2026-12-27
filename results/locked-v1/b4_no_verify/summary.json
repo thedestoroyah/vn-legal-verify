@@ -1,0 +1,34 @@
+{
+  "n": 122,
+  "coverage": 0.6557377049180327,
+  "far": 0.2727272727272727,
+  "frr": 0.20224719101123595,
+  "selective_accuracy": 0.8375,
+  "reasoning_accuracy": 0.7528089887640449,
+  "citation_precision": 0.7739436619718311,
+  "citation_recall": 0.8685446009389671,
+  "f_claim": 0.9245969601603404,
+  "retrieval_recall": 0.6779026217228464,
+  "retrieval_precision": 0.299250936329588,
+  "mean_seen_articles": 8.172131147540984,
+  "mean_llm_requests": 11.180327868852459,
+  "errors": {
+    "E1": 8,
+    "E2": 3,
+    "E3": 3,
+    "E4": 0,
+    "E5": 9,
+    "OTHER": 0
+  },
+  "judge_failures": 0,
+  "judge_model": "deepseek-flash@bc19ba97cbe016479903222bb1578db6",
+  "judge_models": [
+    "deepseek-flash@bc19ba97cbe016479903222bb1578db6"
+  ],
+  "main_model": "gemini-3.1-flash-lite",
+  "main_models": [
+    "gemini-3.1-flash-lite"
+  ],
+  "scored_at": "2026-12-12T19:40:58.809485+00:00",
+  "cases_file_sha256": "324cccde5b3173706ec243a842b3c24d6c0abe44474e3554bb3dd58b3aaf985a"
+}

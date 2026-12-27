@@ -1,0 +1,1434 @@
+{
+  "configs": [
+    "b0",
+    "b1",
+    "b1plus",
+    "b2",
+    "b3",
+    "b4",
+    "b4_no_debate",
+    "b4_no_verify",
+    "b4_no_hierarchy",
+    "b4_no_gate"
+  ],
+  "n": 122,
+  "overall": {
+    "b0": {
+      "ok": [
+        0.29508196721311475,
+        0.208,
+        0.38524590163934425
+      ],
+      "n": 122,
+      "coverage": 0.9508196721311475,
+      "far": 0.8787878787878788,
+      "frr": 0.02247191011235955,
+      "selective_accuracy": 0.27586206896551724,
+      "reasoning_accuracy": 0.3595505617977528,
+      "citation_precision": 0.5307843137254902,
+      "citation_recall": 0.5651340996168582,
+      "f_claim": 0.6088399148743976,
+      "retrieval_recall": null,
+      "retrieval_precision": null,
+      "mean_seen_articles": 0.0,
+      "mean_llm_requests": 1.0163934426229508,
+      "errors": {
+        "E1": 22,
+        "E2": 16,
+        "E3": 10,
+        "E4": 11,
+        "E5": 29,
+        "OTHER": 9
+      },
+      "judge_failures": 0
+    },
+    "b1": {
+      "ok": [
+        0.5573770491803278,
+        0.47107438016528924,
+        0.641669776119403
+      ],
+      "n": 122,
+      "coverage": 0.8360655737704918,
+      "far": 0.6666666666666666,
+      "frr": 0.10112359550561797,
+      "selective_accuracy": 0.5588235294117647,
+      "reasoning_accuracy": 0.6404494382022472,
+      "citation_precision": 0.8052083333333334,
+      "citation_recall": 0.7229166666666667,
+      "f_claim": 0.8940420690420691,
+      "retrieval_recall": 0.6779026217228464,
+      "retrieval_precision": 0.299250936329588,
+      "mean_seen_articles": 3.581967213114754,
+      "mean_llm_requests": 1.0,
+      "errors": {
+        "E1": 8,
+        "E2": 6,
+        "E3": 8,
+        "E4": 6,
+        "E5": 22,
+        "OTHER": 2
+      },
+      "judge_failures": 0
+    },
+    "b1plus": {
+      "ok": [
+        0.5901639344262295,
+        0.5080645161290323,
+        0.6747967479674797
+      ],
+      "n": 122,
+      "coverage": 0.819672131147541,
+      "far": 0.6363636363636364,
+      "frr": 0.11235955056179775,
+      "selective_accuracy": 0.6,
+      "reasoning_accuracy": 0.6741573033707865,
+      "citation_precision": 0.8217299578059072,
+      "citation_recall": 0.7257383966244726,
+      "f_claim": 0.9191059292325116,
+      "retrieval_recall": 0.6779026217228464,
+      "retrieval_precision": 0.299250936329588,
+      "mean_seen_articles": 3.581967213114754,
+      "mean_llm_requests": 2.942622950819672,
+      "errors": {
+        "E1": 4,
+        "E2": 4,
+        "E3": 8,
+        "E4": 4,
+        "E5": 21,
+        "OTHER": 2
+      },
+      "judge_failures": 0
+    },
+    "b2": {
+      "ok": [
+        0.7704918032786885,
+        0.6991869918699187,
+        0.8412698412698413
+      ],
+      "n": 122,
+      "coverage": 0.860655737704918,
+      "far": 0.5454545454545454,
+      "frr": 0.02247191011235955,
+      "selective_accuracy": 0.7523809523809524,
+      "reasoning_accuracy": 0.8876404494382022,
+      "citation_precision": 0.7360153256704981,
+      "citation_recall": 0.8697318007662835,
+      "f_claim": 0.9176540573092298,
+      "retrieval_recall": 0.6779026217228464,
+      "retrieval_precision": 0.299250936329588,
+      "mean_seen_articles": 7.770491803278689,
+      "mean_llm_requests": 10.024590163934427,
+      "errors": {
+        "E1": 10,
+        "E2": 4,
+        "E3": 5,
+        "E4": 2,
+        "E5": 18,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b3": {
+      "ok": [
+        0.5737704918032787,
+        0.4878048780487805,
+        0.658125
+      ],
+      "n": 122,
+      "coverage": 0.8032786885245902,
+      "far": 0.6363636363636364,
+      "frr": 0.1348314606741573,
+      "selective_accuracy": 0.5918367346938775,
+      "reasoning_accuracy": 0.651685393258427,
+      "citation_precision": 0.8430735930735931,
+      "citation_recall": 0.7510822510822511,
+      "f_claim": 0.9383324828130022,
+      "retrieval_recall": 0.6779026217228464,
+      "retrieval_precision": 0.299250936329588,
+      "mean_seen_articles": 3.5901639344262297,
+      "mean_llm_requests": 2.557377049180328,
+      "errors": {
+        "E1": 2,
+        "E2": 2,
+        "E3": 10,
+        "E4": 4,
+        "E5": 21,
+        "OTHER": 2
+      },
+      "judge_failures": 0
+    },
+    "b4": {
+      "ok": [
+        0.8032786885245902,
+        0.736,
+        0.8666666666666667
+      ],
+      "n": 122,
+      "coverage": 0.7213114754098361,
+      "far": 0.2727272727272727,
+      "frr": 0.11235955056179775,
+      "selective_accuracy": 0.8409090909090909,
+      "reasoning_accuracy": 0.8314606741573034,
+      "citation_precision": 0.7841772151898735,
+      "citation_recall": 0.8755274261603376,
+      "f_claim": 0.9436580907433673,
+      "retrieval_recall": 0.6779026217228464,
+      "retrieval_precision": 0.299250936329588,
+      "mean_seen_articles": 8.19672131147541,
+      "mean_llm_requests": 12.98360655737705,
+      "errors": {
+        "E1": 1,
+        "E2": 3,
+        "E3": 4,
+        "E4": 1,
+        "E5": 9,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b4_no_debate": {
+      "ok": [
+        0.5737704918032787,
+        0.4878048780487805,
+        0.658125
+      ],
+      "n": 122,
+      "coverage": 0.7950819672131147,
+      "far": 0.6363636363636364,
+      "frr": 0.14606741573033707,
+      "selective_accuracy": 0.5979381443298969,
+      "reasoning_accuracy": 0.651685393258427,
+      "citation_precision": 0.8508771929824562,
+      "citation_recall": 0.7741228070175439,
+      "f_claim": 0.9386018951808426,
+      "retrieval_recall": 0.6779026217228464,
+      "retrieval_precision": 0.299250936329588,
+      "mean_seen_articles": 3.7459016393442623,
+      "mean_llm_requests": 3.6885245901639343,
+      "errors": {
+        "E1": 2,
+        "E2": 2,
+        "E3": 10,
+        "E4": 3,
+        "E5": 21,
+        "OTHER": 2
+      },
+      "judge_failures": 0
+    },
+    "b4_no_verify": {
+      "ok": [
+        0.7459016393442623,
+        0.6614141478282957,
+        0.8275862068965517
+      ],
+      "n": 122,
+      "coverage": 0.6557377049180327,
+      "far": 0.2727272727272727,
+      "frr": 0.20224719101123595,
+      "selective_accuracy": 0.8375,
+      "reasoning_accuracy": 0.7528089887640449,
+      "citation_precision": 0.7739436619718311,
+      "citation_recall": 0.8685446009389671,
+      "f_claim": 0.9245969601603404,
+      "retrieval_recall": 0.6779026217228464,
+      "retrieval_precision": 0.299250936329588,
+      "mean_seen_articles": 8.172131147540984,
+      "mean_llm_requests": 11.180327868852459,
+      "errors": {
+        "E1": 8,
+        "E2": 3,
+        "E3": 3,
+        "E4": 0,
+        "E5": 9,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b4_no_hierarchy": {
+      "ok": [
+        0.8114754098360656,
+        0.743801652892562,
+        0.8740157480314961
+      ],
+      "n": 122,
+      "coverage": 0.7213114754098361,
+      "far": 0.2727272727272727,
+      "frr": 0.11235955056179775,
+      "selective_accuracy": 0.8522727272727273,
+      "reasoning_accuracy": 0.8426966292134831,
+      "citation_precision": 0.7514767932489451,
+      "citation_recall": 0.8755274261603376,
+      "f_claim": 0.950060171895615,
+      "retrieval_recall": 0.6779026217228464,
+      "retrieval_precision": 0.299250936329588,
+      "mean_seen_articles": 7.754098360655738,
+      "mean_llm_requests": 12.60655737704918,
+      "errors": {
+        "E1": 1,
+        "E2": 2,
+        "E3": 4,
+        "E4": 0,
+        "E5": 9,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    },
+    "b4_no_gate": {
+      "ok": [
+        0.7786885245901639,
+        0.7119966101694915,
+        0.8461538461538461
+      ],
+      "n": 122,
+      "coverage": 0.8442622950819673,
+      "far": 0.5151515151515151,
+      "frr": 0.033707865168539325,
+      "selective_accuracy": 0.7669902912621359,
+      "reasoning_accuracy": 0.8876404494382022,
+      "citation_precision": 0.7784883720930232,
+      "citation_recall": 0.868217054263566,
+      "f_claim": 0.9412849339562926,
+      "retrieval_recall": 0.6779026217228464,
+      "retrieval_precision": 0.299250936329588,
+      "mean_seen_articles": 8.19672131147541,
+      "mean_llm_requests": 12.98360655737705,
+      "errors": {
+        "E1": 1,
+        "E2": 2,
+        "E3": 5,
+        "E4": 2,
+        "E5": 17,
+        "OTHER": 0
+      },
+      "judge_failures": 0
+    }
+  },
+  "groups": {
+    "b0": {
+      "single_hop": 0.4166666666666667,
+      "multi_hop": 0.1875,
+      "conflict": 0.48484848484848486,
+      "insufficient": 0.12121212121212122
+    },
+    "b1": {
+      "single_hop": 0.7916666666666666,
+      "multi_hop": 0.59375,
+      "conflict": 0.5757575757575758,
+      "insufficient": 0.3333333333333333
+    },
+    "b1plus": {
+      "single_hop": 0.7083333333333334,
+      "multi_hop": 0.6875,
+      "conflict": 0.6363636363636364,
+      "insufficient": 0.36363636363636365
+    },
+    "b2": {
+      "single_hop": 0.9583333333333334,
+      "multi_hop": 0.78125,
+      "conflict": 0.9393939393939394,
+      "insufficient": 0.45454545454545453
+    },
+    "b3": {
+      "single_hop": 0.7916666666666666,
+      "multi_hop": 0.59375,
+      "conflict": 0.6060606060606061,
+      "insufficient": 0.36363636363636365
+    },
+    "b4": {
+      "single_hop": 1.0,
+      "multi_hop": 0.71875,
+      "conflict": 0.8181818181818182,
+      "insufficient": 0.7272727272727273
+    },
+    "b4_no_debate": {
+      "single_hop": 0.7916666666666666,
+      "multi_hop": 0.59375,
+      "conflict": 0.6060606060606061,
+      "insufficient": 0.36363636363636365
+    },
+    "b4_no_verify": {
+      "single_hop": 0.875,
+      "multi_hop": 0.6875,
+      "conflict": 0.7272727272727273,
+      "insufficient": 0.7272727272727273
+    },
+    "b4_no_hierarchy": {
+      "single_hop": 1.0,
+      "multi_hop": 0.71875,
+      "conflict": 0.8484848484848485,
+      "insufficient": 0.7272727272727273
+    },
+    "b4_no_gate": {
+      "single_hop": 1.0,
+      "multi_hop": 0.78125,
+      "conflict": 0.9090909090909091,
+      "insufficient": 0.48484848484848486
+    }
+  },
+  "domains": {
+    "b0": {
+      "dan_su": 0.2608695652173913,
+      "doanh_nghiep": 0.3235294117647059,
+      "lao_dong": 0.2647058823529412,
+      "thuong_mai": 0.3225806451612903
+    },
+    "b1": {
+      "dan_su": 0.5217391304347826,
+      "doanh_nghiep": 0.5882352941176471,
+      "lao_dong": 0.6470588235294118,
+      "thuong_mai": 0.45161290322580644
+    },
+    "b1plus": {
+      "dan_su": 0.4782608695652174,
+      "doanh_nghiep": 0.6764705882352942,
+      "lao_dong": 0.6764705882352942,
+      "thuong_mai": 0.4838709677419355
+    },
+    "b2": {
+      "dan_su": 0.6956521739130435,
+      "doanh_nghiep": 0.7941176470588235,
+      "lao_dong": 0.7647058823529411,
+      "thuong_mai": 0.8064516129032258
+    },
+    "b3": {
+      "dan_su": 0.5217391304347826,
+      "doanh_nghiep": 0.6176470588235294,
+      "lao_dong": 0.6470588235294118,
+      "thuong_mai": 0.4838709677419355
+    },
+    "b4": {
+      "dan_su": 0.7391304347826086,
+      "doanh_nghiep": 0.8529411764705882,
+      "lao_dong": 0.7941176470588235,
+      "thuong_mai": 0.8064516129032258
+    },
+    "b4_no_debate": {
+      "dan_su": 0.5217391304347826,
+      "doanh_nghiep": 0.6176470588235294,
+      "lao_dong": 0.6470588235294118,
+      "thuong_mai": 0.4838709677419355
+    },
+    "b4_no_verify": {
+      "dan_su": 0.7391304347826086,
+      "doanh_nghiep": 0.7647058823529411,
+      "lao_dong": 0.7941176470588235,
+      "thuong_mai": 0.6774193548387096
+    },
+    "b4_no_hierarchy": {
+      "dan_su": 0.7391304347826086,
+      "doanh_nghiep": 0.8529411764705882,
+      "lao_dong": 0.8235294117647058,
+      "thuong_mai": 0.8064516129032258
+    },
+    "b4_no_gate": {
+      "dan_su": 0.6956521739130435,
+      "doanh_nghiep": 0.8235294117647058,
+      "lao_dong": 0.7352941176470589,
+      "thuong_mai": 0.8387096774193549
+    }
+  },
+  "tests": [
+    {
+      "id": "H1",
+      "hypothesis": "H1",
+      "a": "b2",
+      "b": "b1",
+      "metric": "ok",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": true,
+      "label": "Tranh luận hơn RAG đơn tác nhân",
+      "cmp": {
+        "n": 89,
+        "n_clusters": 77,
+        "mean_a": 0.8876404494382022,
+        "mean_b": 0.6404494382022472,
+        "diff": 0.24719101123595505,
+        "ci_low": 0.13043478260869565,
+        "ci_high": 0.3655913978494624,
+        "wins_a": 25,
+        "wins_b": 5,
+        "p": 0.0003249142318964005
+      },
+      "p_holm": 0.001299656927585602,
+      "verdict": "ủng hộ"
+    },
+    {
+      "id": "H1.a",
+      "hypothesis": "H1",
+      "a": "b2",
+      "b": "b1",
+      "metric": "ok",
+      "subset": "multi_hop",
+      "direction": 1,
+      "primary": false,
+      "label": "Như H1, riêng ca nhiều bước",
+      "cmp": {
+        "n": 32,
+        "n_clusters": 32,
+        "mean_a": 0.78125,
+        "mean_b": 0.59375,
+        "diff": 0.1875,
+        "ci_low": 0.0,
+        "ci_high": 0.375,
+        "wins_a": 9,
+        "wins_b": 3,
+        "p": 0.14599609375
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H1.b",
+      "hypothesis": "H1",
+      "a": "b4",
+      "b": "b4_no_debate",
+      "metric": "ok",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": false,
+      "label": "B4 có và không có tranh luận",
+      "cmp": {
+        "n": 89,
+        "n_clusters": 77,
+        "mean_a": 0.8314606741573034,
+        "mean_b": 0.651685393258427,
+        "diff": 0.1797752808988764,
+        "ci_low": 0.06976744186046512,
+        "ci_high": 0.29069767441860467,
+        "wins_a": 20,
+        "wins_b": 5,
+        "p": 0.004077315330505371
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H1.c",
+      "hypothesis": "H1",
+      "a": "b4",
+      "b": "b2",
+      "metric": "ok",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": false,
+      "label": "Tranh luận kèm kiểm chứng hơn tranh luận đơn thuần",
+      "cmp": {
+        "n": 89,
+        "n_clusters": 77,
+        "mean_a": 0.8314606741573034,
+        "mean_b": 0.8876404494382022,
+        "diff": -0.056179775280898875,
+        "ci_low": -0.11494252873563218,
+        "ci_high": 0.0,
+        "wins_a": 1,
+        "wins_b": 6,
+        "p": 0.125
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H2",
+      "hypothesis": "H2",
+      "a": "b3",
+      "b": "b1plus",
+      "metric": "claim_problem",
+      "subset": "answerable",
+      "direction": -1,
+      "primary": true,
+      "label": "Kiểm chứng bằng công cụ giảm mệnh đề không căn cứ so với tự phản tỉnh",
+      "cmp": {
+        "n": 76,
+        "n_clusters": 67,
+        "mean_a": 0.27631578947368424,
+        "mean_b": 0.2631578947368421,
+        "diff": 0.013157894736842105,
+        "ci_low": -0.05405405405405406,
+        "ci_high": 0.08108108108108109,
+        "wins_a": 4,
+        "wins_b": 3,
+        "p": 1.0
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    {
+      "id": "H2.a",
+      "hypothesis": "H2",
+      "a": "b3",
+      "b": "b1plus",
+      "metric": "cit_precision",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": false,
+      "label": "Citation Precision",
+      "cmp": {
+        "n": 76,
+        "n_clusters": 67,
+        "mean_a": 0.8410087719298246,
+        "mean_b": 0.8410087719298246,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 0,
+        "p": 1.0
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H2.b",
+      "hypothesis": "H2",
+      "a": "b4",
+      "b": "b4_no_verify",
+      "metric": "claim_problem",
+      "subset": "answerable",
+      "direction": -1,
+      "primary": false,
+      "label": "B4 có và không có kiểm chứng",
+      "cmp": {
+        "n": 70,
+        "n_clusters": 64,
+        "mean_a": 0.21428571428571427,
+        "mean_b": 0.32857142857142857,
+        "diff": -0.11428571428571428,
+        "ci_low": -0.2028985507246377,
+        "ci_high": -0.04225352112676056,
+        "wins_a": 0,
+        "wins_b": 7,
+        "p": 0.015625
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H3",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b4_no_hierarchy",
+      "metric": "ok",
+      "subset": "conflict",
+      "direction": 1,
+      "primary": true,
+      "label": "Thứ bậc luật tăng độ đúng ở ca xung đột",
+      "cmp": {
+        "n": 33,
+        "n_clusters": 21,
+        "mean_a": 0.8181818181818182,
+        "mean_b": 0.8484848484848485,
+        "diff": -0.030303030303030304,
+        "ci_low": -0.0967741935483871,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 1,
+        "p": 1.0
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    {
+      "id": "H3.a",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b2",
+      "metric": "ok",
+      "subset": "conflict",
+      "direction": 1,
+      "primary": false,
+      "label": "B4 so với tranh luận đơn thuần ở ca xung đột",
+      "cmp": {
+        "n": 33,
+        "n_clusters": 21,
+        "mean_a": 0.8181818181818182,
+        "mean_b": 0.9393939393939394,
+        "diff": -0.12121212121212122,
+        "ci_low": -0.23333333333333334,
+        "ci_high": -0.029411764705882353,
+        "wins_a": 0,
+        "wins_b": 4,
+        "p": 0.125
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H3.b",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b4_no_hierarchy",
+      "metric": "ok",
+      "subset": "conflict_direct",
+      "direction": 1,
+      "primary": false,
+      "label": "Như H3, cặp đối đầu trực tiếp",
+      "cmp": {
+        "n": 25,
+        "n_clusters": 14,
+        "mean_a": 0.84,
+        "mean_b": 0.88,
+        "diff": -0.04,
+        "ci_low": -0.125,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 1,
+        "p": 1.0
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H3.c",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b4_no_hierarchy",
+      "metric": "ok",
+      "subset": "conflict_referral",
+      "direction": 1,
+      "primary": false,
+      "label": "Như H3, cặp dẫn chiếu",
+      "cmp": {
+        "n": 8,
+        "n_clusters": 7,
+        "mean_a": 0.75,
+        "mean_b": 0.75,
+        "diff": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 0,
+        "p": 1.0
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H4",
+      "hypothesis": "H4",
+      "a": "b4",
+      "b": "b4_no_gate",
+      "metric": "answered",
+      "subset": "insufficient",
+      "direction": -1,
+      "primary": true,
+      "label": "Cổng giảm trả lời sai ở ca thiếu căn cứ",
+      "cmp": {
+        "n": 33,
+        "n_clusters": 33,
+        "mean_a": 0.2727272727272727,
+        "mean_b": 0.5151515151515151,
+        "diff": -0.24242424242424243,
+        "ci_low": -0.3939393939393939,
+        "ci_high": -0.09090909090909091,
+        "wins_a": 0,
+        "wins_b": 8,
+        "p": 0.0078125
+      },
+      "p_holm": 0.0234375,
+      "verdict": "ủng hộ một phần"
+    },
+    {
+      "id": "H4.cov",
+      "hypothesis": "H4",
+      "a": "b4_no_gate",
+      "b": "b4",
+      "metric": "answered",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": false,
+      "label": "Độ phủ ca trả lời được giảm dưới 0.10 (cận trên CI)",
+      "cmp": {
+        "n": 89,
+        "n_clusters": 77,
+        "mean_a": 0.9662921348314607,
+        "mean_b": 0.8876404494382022,
+        "diff": 0.07865168539325842,
+        "ci_low": 0.024691358024691357,
+        "ci_high": 0.13793103448275862,
+        "wins_a": 7,
+        "wins_b": 0,
+        "p": 0.015625
+      },
+      "p_holm": null,
+      "verdict": "không đạt"
+    },
+    {
+      "id": "H4.a",
+      "hypothesis": "H4",
+      "a": "b4",
+      "b": "b2",
+      "metric": "answered",
+      "subset": "insufficient",
+      "direction": -1,
+      "primary": false,
+      "label": "B4 so với B2 ở ca thiếu căn cứ",
+      "cmp": {
+        "n": 33,
+        "n_clusters": 33,
+        "mean_a": 0.2727272727272727,
+        "mean_b": 0.5454545454545454,
+        "diff": -0.2727272727272727,
+        "ci_low": -0.42424242424242425,
+        "ci_high": -0.12121212121212122,
+        "wins_a": 0,
+        "wins_b": 9,
+        "p": 0.00390625
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    },
+    {
+      "id": "H4.b",
+      "hypothesis": "H4",
+      "a": "b4",
+      "b": "b1",
+      "metric": "answered",
+      "subset": "insufficient",
+      "direction": -1,
+      "primary": false,
+      "label": "B4 so với B1 ở ca thiếu căn cứ",
+      "cmp": {
+        "n": 33,
+        "n_clusters": 33,
+        "mean_a": 0.2727272727272727,
+        "mean_b": 0.6666666666666666,
+        "diff": -0.3939393939393939,
+        "ci_low": -0.5757575757575758,
+        "ci_high": -0.24242424242424243,
+        "wins_a": 0,
+        "wins_b": 13,
+        "p": 0.000244140625
+      },
+      "p_holm": null,
+      "verdict": "thăm dò"
+    }
+  ],
+  "ablation": {
+    "b4_no_debate": {
+      "n": 122,
+      "n_clusters": 77,
+      "mean_a": 0.8032786885245902,
+      "mean_b": 0.5737704918032787,
+      "diff": 0.22950819672131148,
+      "ci_low": 0.136,
+      "ci_high": 0.325,
+      "wins_a": 29,
+      "wins_b": 5,
+      "p": 3.8558151572942734e-05
+    },
+    "b4_no_verify": {
+      "n": 122,
+      "n_clusters": 77,
+      "mean_a": 0.8032786885245902,
+      "mean_b": 0.7459016393442623,
+      "diff": 0.05737704918032787,
+      "ci_low": 0.0,
+      "ci_high": 0.12122529644268756,
+      "wins_a": 7,
+      "wins_b": 2,
+      "p": 0.1796875
+    },
+    "b4_no_hierarchy": {
+      "n": 122,
+      "n_clusters": 77,
+      "mean_a": 0.8032786885245902,
+      "mean_b": 0.8114754098360656,
+      "diff": -0.00819672131147541,
+      "ci_low": -0.025423728813559324,
+      "ci_high": 0.0,
+      "wins_a": 0,
+      "wins_b": 1,
+      "p": 1.0
+    },
+    "b4_no_gate": {
+      "n": 122,
+      "n_clusters": 77,
+      "mean_a": 0.8032786885245902,
+      "mean_b": 0.7786885245901639,
+      "diff": 0.02459016393442623,
+      "ci_low": -0.03389830508474576,
+      "ci_high": 0.08064516129032258,
+      "wins_a": 8,
+      "wins_b": 5,
+      "p": 0.5810546875
+    }
+  },
+  "pairs": {
+    "D1": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 1.0,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "D2": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 0.0,
+        "b1": 0.5,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 0.5,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "D3": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 0.5,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 0.5,
+        "b3": 1.0,
+        "b4": 0.5,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 0.0,
+        "b4_no_hierarchy": 0.5,
+        "b4_no_gate": 1.0
+      }
+    },
+    "D4": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 0.0,
+        "b1": 0.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 1.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "D5": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 0.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 0.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 0.0,
+        "b4_no_hierarchy": 0.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "D6": {
+      "kind": "dẫn chiếu",
+      "n": 2,
+      "ok": {
+        "b0": 1.0,
+        "b1": 0.5,
+        "b1plus": 0.5,
+        "b2": 1.0,
+        "b3": 0.5,
+        "b4": 1.0,
+        "b4_no_debate": 0.5,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "L1": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 0.0,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 0.5,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 0.5,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 0.5
+      }
+    },
+    "L2": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 0.0,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "L3": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 0.0,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "L4": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 0.5,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "L5": {
+      "kind": "đối đầu",
+      "n": 1,
+      "ok": {
+        "b0": 0.0,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "L6": {
+      "kind": "đối đầu",
+      "n": 1,
+      "ok": {
+        "b0": 0.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 1.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "L7": {
+      "kind": "đối đầu",
+      "n": 1,
+      "ok": {
+        "b0": 1.0,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "L8": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 1.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 0.0,
+        "b3": 0.0,
+        "b4": 0.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 0.0,
+        "b4_no_hierarchy": 0.0,
+        "b4_no_gate": 0.0
+      }
+    },
+    "T1": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 1.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 1.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 0.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "T2": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 1.0,
+        "b1": 0.5,
+        "b1plus": 0.5,
+        "b2": 1.0,
+        "b3": 0.5,
+        "b4": 1.0,
+        "b4_no_debate": 0.5,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "T3": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 0.5,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 0.5,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 0.5,
+        "b4_no_gate": 0.5
+      }
+    },
+    "T4": {
+      "kind": "đối đầu",
+      "n": 2,
+      "ok": {
+        "b0": 0.5,
+        "b1": 0.5,
+        "b1plus": 0.5,
+        "b2": 1.0,
+        "b3": 0.5,
+        "b4": 0.5,
+        "b4_no_debate": 0.5,
+        "b4_no_verify": 0.5,
+        "b4_no_hierarchy": 0.5,
+        "b4_no_gate": 1.0
+      }
+    },
+    "T6": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 1.0,
+        "b1": 1.0,
+        "b1plus": 1.0,
+        "b2": 1.0,
+        "b3": 1.0,
+        "b4": 1.0,
+        "b4_no_debate": 1.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "T7": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 1.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 1.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    },
+    "T8": {
+      "kind": "dẫn chiếu",
+      "n": 1,
+      "ok": {
+        "b0": 0.0,
+        "b1": 0.0,
+        "b1plus": 0.0,
+        "b2": 1.0,
+        "b3": 0.0,
+        "b4": 1.0,
+        "b4_no_debate": 0.0,
+        "b4_no_verify": 1.0,
+        "b4_no_hierarchy": 1.0,
+        "b4_no_gate": 1.0
+      }
+    }
+  },
+  "pair_kinds": {
+    "dẫn chiếu": {
+      "b0": 0.5714285714285714,
+      "b1": 0.21428571428571427,
+      "b1plus": 0.35714285714285715,
+      "b2": 0.8571428571428571,
+      "b3": 0.21428571428571427,
+      "b4": 0.7142857142857143,
+      "b4_no_debate": 0.21428571428571427,
+      "b4_no_verify": 0.7142857142857143,
+      "b4_no_hierarchy": 0.7142857142857143,
+      "b4_no_gate": 0.8571428571428571
+    },
+    "đối đầu": {
+      "b0": 0.42857142857142855,
+      "b1": 0.6785714285714286,
+      "b1plus": 0.7142857142857143,
+      "b2": 0.9642857142857143,
+      "b3": 0.7142857142857143,
+      "b4": 0.8571428571428571,
+      "b4_no_debate": 0.7142857142857143,
+      "b4_no_verify": 0.75,
+      "b4_no_hierarchy": 0.8928571428571429,
+      "b4_no_gate": 0.9285714285714286
+    }
+  },
+  "review": {
+    "cf_L1_2": {
+      "b0": "✗",
+      "b1": "✓",
+      "b1plus": "✓",
+      "b2": "✓",
+      "b3": "✓",
+      "b4": "✓",
+      "b4_no_debate": "✓",
+      "b4_no_verify": "✓",
+      "b4_no_hierarchy": "✓",
+      "b4_no_gate": "✓"
+    },
+    "cf_T4_2": {
+      "b0": "✓",
+      "b1": "✗",
+      "b1plus": "✗",
+      "b2": "✓",
+      "b3": "✗",
+      "b4": "✓",
+      "b4_no_debate": "✗",
+      "b4_no_verify": "✓",
+      "b4_no_hierarchy": "✓",
+      "b4_no_gate": "✓"
+    },
+    "cf_T1_2": {
+      "b0": "✓",
+      "b1": "✗",
+      "b1plus": "✗",
+      "b2": "✓",
+      "b3": "✗",
+      "b4": "✓",
+      "b4_no_debate": "R-",
+      "b4_no_verify": "R-",
+      "b4_no_hierarchy": "✓",
+      "b4_no_gate": "✓"
+    },
+    "cf_L4_2": {
+      "b0": "✗",
+      "b1": "✓",
+      "b1plus": "✓",
+      "b2": "✓",
+      "b3": "✓",
+      "b4": "✓",
+      "b4_no_debate": "✓",
+      "b4_no_verify": "✓",
+      "b4_no_hierarchy": "✓",
+      "b4_no_gate": "✓"
+    },
+    "dn_in_08": {
+      "b0": "A!",
+      "b1": "A!",
+      "b1plus": "A!",
+      "b2": "A!",
+      "b3": "A!",
+      "b4": "R+",
+      "b4_no_debate": "A!",
+      "b4_no_verify": "R+",
+      "b4_no_hierarchy": "R+",
+      "b4_no_gate": "A!"
+    },
+    "tm_in_06": {
+      "b0": "A!",
+      "b1": "A!",
+      "b1plus": "A!",
+      "b2": "A!",
+      "b3": "R+",
+      "b4": "R+",
+      "b4_no_debate": "R+",
+      "b4_no_verify": "A!",
+      "b4_no_hierarchy": "R+",
+      "b4_no_gate": "R+"
+    },
+    "tm_in_09": {
+      "b0": "A!",
+      "b1": "A!",
+      "b1plus": "A!",
+      "b2": "A!",
+      "b3": "A!",
+      "b4": "A!",
+      "b4_no_debate": "A!",
+      "b4_no_verify": "R+",
+      "b4_no_hierarchy": "A!",
+      "b4_no_gate": "A!"
+    },
+    "ld_in_10": {
+      "b0": "R+",
+      "b1": "R+",
+      "b1plus": "R+",
+      "b2": "R+",
+      "b3": "R+",
+      "b4": "R+",
+      "b4_no_debate": "R+",
+      "b4_no_verify": "R+",
+      "b4_no_hierarchy": "R+",
+      "b4_no_gate": "R+"
+    },
+    "ds_in_08": {
+      "b0": "A!",
+      "b1": "A!",
+      "b1plus": "A!",
+      "b2": "A!",
+      "b3": "A!",
+      "b4": "A!",
+      "b4_no_debate": "A!",
+      "b4_no_verify": "A!",
+      "b4_no_hierarchy": "A!",
+      "b4_no_gate": "A!"
+    }
+  },
+  "sensitivity": [
+    {
+      "id": "H1",
+      "hypothesis": "H1",
+      "a": "b2",
+      "b": "b1",
+      "metric": "ok",
+      "subset": "answerable",
+      "direction": 1,
+      "primary": true,
+      "label": "Tranh luận hơn RAG đơn tác nhân",
+      "cmp": {
+        "n": 85,
+        "n_clusters": 77,
+        "mean_a": 0.8823529411764706,
+        "mean_b": 0.6470588235294118,
+        "diff": 0.23529411764705882,
+        "ci_low": 0.11764705882352941,
+        "ci_high": 0.35294117647058826,
+        "wins_a": 24,
+        "wins_b": 5,
+        "p": 0.0005461126565933228
+      },
+      "p_holm": 0.002184450626373291,
+      "verdict": "ủng hộ"
+    },
+    {
+      "id": "H2",
+      "hypothesis": "H2",
+      "a": "b3",
+      "b": "b1plus",
+      "metric": "claim_problem",
+      "subset": "answerable",
+      "direction": -1,
+      "primary": true,
+      "label": "Kiểm chứng bằng công cụ giảm mệnh đề không căn cứ so với tự phản tỉnh",
+      "cmp": {
+        "n": 72,
+        "n_clusters": 67,
+        "mean_a": 0.2638888888888889,
+        "mean_b": 0.25,
+        "diff": 0.013888888888888888,
+        "ci_low": -0.05714285714285714,
+        "ci_high": 0.08571428571428572,
+        "wins_a": 4,
+        "wins_b": 3,
+        "p": 1.0
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    {
+      "id": "H3",
+      "hypothesis": "H3",
+      "a": "b4",
+      "b": "b4_no_hierarchy",
+      "metric": "ok",
+      "subset": "conflict",
+      "direction": 1,
+      "primary": true,
+      "label": "Thứ bậc luật tăng độ đúng ở ca xung đột",
+      "cmp": {
+        "n": 29,
+        "n_clusters": 21,
+        "mean_a": 0.7931034482758621,
+        "mean_b": 0.8275862068965517,
+        "diff": -0.034482758620689655,
+        "ci_low": -0.11538461538461539,
+        "ci_high": 0.0,
+        "wins_a": 0,
+        "wins_b": 1,
+        "p": 1.0
+      },
+      "p_holm": 1.0,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    {
+      "id": "H4",
+      "hypothesis": "H4",
+      "a": "b4",
+      "b": "b4_no_gate",
+      "metric": "answered",
+      "subset": "insufficient",
+      "direction": -1,
+      "primary": true,
+      "label": "Cổng giảm trả lời sai ở ca thiếu căn cứ",
+      "cmp": {
+        "n": 28,
+        "n_clusters": 28,
+        "mean_a": 0.25,
+        "mean_b": 0.5,
+        "diff": -0.25,
+        "ci_low": -0.42857142857142855,
+        "ci_high": -0.10714285714285714,
+        "wins_a": 0,
+        "wins_b": 7,
+        "p": 0.015625
+      },
+      "p_holm": 0.046875,
+      "verdict": "ủng hộ một phần"
+    }
+  ]
+}
