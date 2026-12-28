@@ -26,6 +26,7 @@ def test_run_stamps_main_model_and_k_in_trace(tmp_path):
     run_cases(DirectPipeline(llm), [make_case(id="a")], out, llm, k=3)
     trace = json.loads(out.read_text())["trace"]
     assert trace["model"] == "fake" and trace["k"] == 3
+    assert trace["corpus"] == run.qa_bridge.corpus_id()
 
 
 def test_run_stops_on_api_error_and_resumes(tmp_path):
