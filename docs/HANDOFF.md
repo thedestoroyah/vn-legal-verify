@@ -6,7 +6,7 @@
 
 ## 0. Điểm dừng (thứ Hai 28/12/2026)
 
-**Đã xong 28/12:** Kế hoạch 6 (Task 5) và kết quả chấm mù 30 câu đã vào khoá luận; dựng lại docx, pdf (110 trang, 0 cảnh báo). Không có gì chạy nền. Chưa push. Chi tiết ở NHAT_KY mục 22.
+**Đã xong 28/12:** Kế hoạch 6 (Task 5) và kết quả chấm mù 30 câu đã vào khoá luận; dựng lại docx, pdf (111 trang, 0 cảnh báo). Không có gì chạy nền. Chưa push. Chi tiết ở NHAT_KY mục 22.
 
 **Còn lại, theo thứ tự:** câu hỏi ở 0.00 → tác giả đọc và góp ý khoá luận → gửi Thầy → slide → gói `source_code` + `readme.txt`.
 
@@ -61,7 +61,7 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 
 ### 0.02 Dựng docx, tính số, vẽ hình
 
-- **Dựng:** `PYTHONPATH=. $PY docs/thesis/build_docx.py --out docs/thesis/khoa_luan.docx --pdf docs/thesis/khoa_luan.pdf` (khoảng 15 giây; `$PY` ở mục 5). Ra 110 trang (28/12, sau Kế hoạch 6 và chấm mù), thân bài khoảng 88 trang kể cả bảng, hình (giới hạn của Trường 80 trang không tính bảng, phụ lục). Dùng lại `build_report.py`, `topdf.sh` của `vn-legal-qa` (chỉ đọc) và mẫu `TemplateCacMonDuAnVaThucTap_KhoaCNTT.dotx`. `khoa_luan.*` bị gitignore. **Markdown là nguồn duy nhất, không sửa tay docx** trước khi chốt nội dung. Mục lục phải cập nhật trong Word (Ctrl+A, F9).
+- **Dựng:** `PYTHONPATH=. $PY docs/thesis/build_docx.py --out docs/thesis/khoa_luan.docx --pdf docs/thesis/khoa_luan.pdf` (khoảng 15 giây; `$PY` ở mục 5). Ra 111 trang (28/12, sau Kế hoạch 6 và chấm mù), thân bài khoảng 89 trang kể cả bảng, hình (giới hạn của Trường 80 trang không tính bảng, phụ lục). Dùng lại `build_report.py`, `topdf.sh` của `vn-legal-qa` (chỉ đọc) và mẫu `TemplateCacMonDuAnVaThucTap_KhoaCNTT.dotx`. `khoa_luan.*` bị gitignore. **Markdown là nguồn duy nhất, không sửa tay docx** trước khi chốt nội dung. Mục lục phải cập nhật trong Word (Ctrl+A, F9).
 - **Số thêm sau kiểm toán:** `PYTHONPATH=. $PY docs/thesis/audit_stats.py` (vài giây). `docs/thesis/locked_stats.py` đã sửa cách đếm lượt sửa của B3. `docs/thesis/coverage_by_k.py` khoảng 5 phút, không gọi API. `section_l8` trong `audit_stats.py` (23/12): độ nhạy khi nhận Điều 600 ở `cf_L8_2` (H1 +0,258; B4 với B2 +0,025).
 - **Hình 5.2–5.5:** `PYTHONPATH=. $PY -m legal_verify.analysis --split locked --tag locked-v1 --configs <10 cấu hình, mục 0.4> --out <thư mục tạm>` rồi chép `fig_overall/groups/coverage/ablation.png` thành `figures/hinh_5_2…5_5*.png`. Hình 4.1, 4.2 sửa trong `.drawio` rồi xuất (mục 2).
 - **Kiểm trùng 8 từ với DACNTT (28/12; nguồn `../../IT_Project/vn-legal-qa/docs/report/LeAnhCuong_52300098_52300106.pdf`):** Chương 1 3,3%, 2 0,2% (đo 23/12), 3 0,7%, 4 0,3%, 5 0,1%, 6 1,6%, phần đầu 9,2% (lời cam đoan theo mẫu). Test: 376 đạt.

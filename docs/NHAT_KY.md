@@ -459,5 +459,5 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Khó khăn:** độ khớp giảm nên các kết luận dựa trên tỉ lệ xử lý đúng yếu đi; kết luận về từ chối không bị ảnh hưởng.
 - **Tác giả trả lời thêm:** số dư Gemini đúng là 71.000 đồng, con số 68.114 trước đây là nhầm, nên tổng chi phí khoảng 79.000 đồng (đã gồm k = 11). Phiếu 30 câu do tác giả chấm và có dùng công cụ; bài ghi rõ điều này. **Báo cáo tuần sau cần đính chính** chi phí 82.000 đồng trong báo cáo 19.12–25.12.
 - **Chưa làm theo yêu cầu:** câu "tác giả soạn 150 tình huống" không được ghi vì sai sự thật; đã báo tác giả.
-- **Kiểm:** 376 test đạt; docx dựng 0 cảnh báo, 110 trang; trùng 8 từ với DACNTT không tăng. Chưa mở bằng Word thật. Không dùng agent. Chưa push.
+- **Kiểm:** 376 test đạt; docx dựng 0 cảnh báo, 111 trang; trùng 8 từ với DACNTT không tăng. Chưa mở bằng Word thật. Không dùng agent. Chưa push.
 - **So với kế hoạch tuần 21:** xong phần đưa Kế hoạch 6 vào bài và chấm tay 30 câu; còn gửi Thầy Chương 5, 6.
