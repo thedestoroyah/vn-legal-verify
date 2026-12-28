@@ -29,7 +29,7 @@ Các hạn chế được nêu chi tiết ở mục 5.11.2–5.11.4. Năm hạn 
 - **Quy mô dữ liệu nhỏ** và nhãn chỉ có một người kiểm ngoài tác giả. "Chưa đủ bằng chứng" ở H2 và H3 không đồng nghĩa với không có tác dụng.
 - **Cơ cấu tập kiểm thử do tác giả đặt.** Nhóm thiếu dữ kiện chiếm 27%; với các tỉ lệ đo được trên mô hình chính, khung chỉ hơn tranh luận khi nhóm này chiếm trên khoảng 17%.
 - **Hai mô hình sinh, một mô hình cho phần lớn phân tích.** H2, H3, H4 và thực nghiệm loại bỏ khối chỉ chạy trên `gemini-3.1-flash-lite`. Prompt chỉ được chỉnh trên Gemini.
-- **Bộ chấm dựa vào một mô hình giám khảo**, khắt khe hơn người ở cấp Khoản, và nhãn mệnh đề dao động khi chấm lại. Độ khớp với người mới được đo trên tập phát triển.
+- **Bộ chấm dựa vào một mô hình giám khảo**, và nhãn mệnh đề dao động khi chấm lại. Về đúng sai của suy luận, giám khảo khớp với người chấm 26/30 câu trên tập phát triển (κ = 0,64) nhưng chỉ 22/30 câu trên tập kiểm thử (κ = 0,37). Kết quả về từ chối không phụ thuộc giám khảo.
 - **Kho là văn bản gốc**, không có văn bản dưới luật; tình huống là tình huống soạn, không phải câu hỏi thật của người dùng.
 
 ## 6.3 Hướng phát triển
@@ -40,6 +40,6 @@ Các hướng dưới đây xuất phát trực tiếp từ kết quả và hạ
 2. **Truy xuất theo nhiều góc nhìn như một khối riêng.** Trên mô hình chính, RAG một tác nhân đọc đúng tập đoạn trích của ba tác nhân đạt gần mức tranh luận ở tình huống trả lời được, với 4 lượt gọi thay vì 10. Hướng tiếp theo là thay hai vòng tranh luận bằng truy xuất này cộng một tác nhân phản biện, rồi so với cách lấy đa số nhiều câu trả lời có cùng số lượt gọi. Cần thêm tình huống để biết lợi ích đến từ số đoạn hay từ cách tìm, vì phép thử với k = 11 ở mục 5.9 chưa phân định được.
 3. **Bộ kiểm chứng độc lập với mô hình sinh.** Dùng một mô hình khác, hoặc một mô hình NLI được huấn luyện cho văn bản pháp luật tiếng Việt, để gán nhãn mệnh đề trong khối kiểm chứng. Hướng này kiểm tra trực tiếp giả định rằng kiểm chứng ít tác dụng vì mô hình tự kiểm chính nó.
 4. **Xem lại khối thứ bậc luật.** Thử khối này trên pipeline không có tranh luận, hoặc trên kho có thêm văn bản dưới luật, nơi quan hệ thứ bậc nhiều tầng hơn. Nếu vẫn không thấy tác dụng thì bỏ khối này để giảm chi phí.
-5. **Mở rộng đánh giá.** Chạy đủ các biến thể loại bỏ khối trên mô hình thứ hai; tăng số tình huống, có hai người gán nhãn độc lập; dùng câu hỏi thật của người dùng; đo lại độ khớp giữa giám khảo và người trên tập kiểm thử; cho phép trích dẫn đến cấp Điểm.
+5. **Mở rộng đánh giá.** Chạy đủ các biến thể loại bỏ khối trên mô hình thứ hai; tăng số tình huống, có hai người gán nhãn độc lập; dùng câu hỏi thật của người dùng; đo độ khớp giữa giám khảo và người trên mẫu lớn hơn, với người chấm học Luật; cho phép trích dẫn đến cấp Điểm.
 6. **Mở rộng kho văn bản** với văn bản hợp nhất và văn bản dưới luật (Nghị định, Thông tư), kèm hiệu lực theo thời gian, để các tình huống dùng được số liệu và thủ tục thực tế.
 7. **Công bố bộ dữ liệu kiểm thử**, sau khi xem lại các nhãn còn tranh cãi (mục 5.11.4), để các nghiên cứu khác so sánh trên cùng bốn lĩnh vực và bốn nhóm tình huống.

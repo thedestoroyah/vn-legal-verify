@@ -1,6 +1,6 @@
 # Hỏi đáp trước hội đồng
 
-Tài liệu ôn riêng, không nộp. Số liệu theo khoá luận bản 23/12/2026; số trong ngoặc là mục cần mở nếu bị hỏi sâu. Câu có dấu ★ là câu dễ bị hỏi nhất hoặc khó nhất. Câu có dấu ◆ dùng số của Kế hoạch 6 (23/12), chưa có trong khoá luận cho tới khi tác giả duyệt.
+Tài liệu ôn riêng, không nộp. Số liệu theo khoá luận bản 28/12/2026; số trong ngoặc là mục cần mở nếu bị hỏi sâu. Câu có dấu ★ là câu dễ bị hỏi nhất hoặc khó nhất.
 
 **Ba câu phải thuộc**
 
@@ -33,7 +33,7 @@ Tự kiểm chứng trong khung gồm phản biện, kiểm mệnh đề và c�
 **7. ★ Tranh luận có ích thật, hay chỉ vì đọc nhiều hơn?**
 Ở tình huống trả lời được trên Gemini: RAG cơ bản 0,640, RAG đọc đúng tập đoạn trích của ba tác nhân 0,843, tranh luận 0,888. Vậy phần lớn mức tăng đến từ tập đoạn trích đó. Phần còn lại +0,045 chưa có ý nghĩa thống kê. Em tự chạy phép kiểm này và báo cáo dù nó làm yếu giả thuyết của mình. (5.9)
 
-**8. ★◆ Sao không so với RAG k = 10 hay 15?**
+**8. ★ Sao không so với RAG k = 10 hay 15?**
 Em đã chạy k = 11 trên tập kiểm thử, xấp xỉ số đoạn của ba tác nhân. Kết quả đi từ 0,640 (k = 5) lên 0,719 (k = 11) rồi 0,831 (ba truy vấn), nhưng cả hai bước đều chưa có ý nghĩa thống kê (p Holm 0,186). Vì vậy em không khẳng định lợi ích đến từ số đoạn hay từ cách tìm. Phần thấy được là truy xuất: cùng khoảng 8 Điều, ba truy vấn đưa được 91% Điều căn cứ vào prompt, một truy vấn được 77%. (5.9)
 
 **9. Đã thấy kết quả rồi mới chạy thêm. Có phải chọn kết quả không?**
@@ -56,10 +56,10 @@ Không kết luận gì về bản gốc. Mục đích là so cơ chế trên c�
 
 ## C. Chấm điểm
 
-**15. ★ Giám khảo là mô hình ngôn ngữ, κ chỉ 0,64. Sao tin được?**
-κ = 0,64 đo trên 30 câu của tập phát triển; cả bốn câu lệch đều là câu của B0 và giám khảo khắt khe hơn em. Kết quả chính về từ chối không dùng giám khảo, vì chỉ đếm có trả lời hay không. Điểm yếu là em chưa đo lại độ khớp trên tập kiểm thử. (5.1.5, 5.11.3)
+**15. ★ Giám khảo là mô hình ngôn ngữ, κ trên tập kiểm thử chỉ 0,37. Sao tin được?**
+Em đo hai lần, mỗi lần 30 câu chấm mù: tập phát triển khớp 26/30 (κ = 0,64), tập kiểm thử khớp 22/30 (κ = 0,37). Em báo cả hai. Trên tập kiểm thử, tám câu lệch gồm năm câu em chấm sai mà giám khảo cho đúng, và ba câu ngược lại. Vì vậy các tỉ lệ xử lý đúng có sai số của giám khảo, và mẫu quá nhỏ để biết sai số có nghiêng về cấu hình nào không. Kết quả chính về từ chối không dùng giám khảo, vì chỉ đếm có trả lời hay không. (5.1.5, 5.11.3)
 
-**16. ◆ Giám khảo đổi phiên bản giữa chừng thì sao?**
+**16. Giám khảo đổi phiên bản giữa chừng thì sao?**
 Nhà cung cấp cập nhật mô hình trong khoảng 14/12 đến 21/12. Mười cấu hình chính cùng được chấm bằng phiên bản cũ, bốn cấu hình của mô hình thứ hai cùng được chấm bằng phiên bản mới, nên không phép so nào trộn hai phiên bản. Em còn chấm lại bốn cấu hình Gemini bằng phiên bản mới: nhãn đổi 9/334 lượt, tranh luận vẫn hơn RAG cơ bản +0,247, khung vẫn hơn RAG cơ bản +0,246. H2 và H3 thì chưa kiểm lại. (5.4, 5.10)
 
 **17. ★ 37% câu trích đúng mà suy luận sai: sai kết luận hay chỉ sai số Khoản?**
@@ -100,7 +100,7 @@ Chưa. Tình huống được đặt ngày để các Điều dùng làm căn c�
 Dùng lại: kho văn bản, bộ truy xuất và client gọi mô hình, làm cùng bạn Hoàng Sinh Hùng. Mới: tranh luận đa tác nhân, tra Điều độc lập với truy xuất, kiểm thứ bậc luật, cổng từ chối, bộ 150 tình huống, bộ chấm bốn tầng và toàn bộ thực nghiệm. (2.4.3, 4.2.1)
 
 **28. Chi phí chạy là bao nhiêu?**
-Gemini khoảng 82.000 đồng cho lần chạy chính và một lần bổ sung; gpt-oss khoảng 0,34 USD. Phần chấm tốn hơn phần sinh: riêng bốn cấu hình của mô hình thứ hai là 1,92 USD. (5.1.6, 5.10)
+Gemini khoảng 82.000 đồng cho lần chạy chính và lần chạy B1 đọc rộng, chưa tính lần chạy k = 11; gpt-oss khoảng 0,34 USD. Phần chấm tốn hơn phần sinh: riêng bốn cấu hình của mô hình thứ hai là 1,92 USD. (5.1.6, 5.10)
 
 **29. Nếu làm lại thì em đổi gì?**
 Ba việc: có đối chứng cùng số lượt gọi (lấy đa số nhiều câu của RAG), có hai người gán nhãn độc lập, và dùng một mô hình khác cho bộ kiểm chứng. (5.11.2, 6.3)
