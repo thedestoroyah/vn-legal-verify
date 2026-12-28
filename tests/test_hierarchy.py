@@ -1,9 +1,11 @@
 import openai
 import pytest
-from fakes import RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
+from fakes import LAWS_WITH_DECREES, RAISE_RATE_LIMIT, FakeRetriever, chunk, make_case, make_llm
 
+from legal_verify import hierarchy, prompts, qa_bridge
 from legal_verify.hierarchy import find_conflicts
 from legal_verify.prompts import ROLES
+from legal_verify.store import ArticleStore
 
 BLDS_CLAIM = {"text": "lãi chậm trả 10%", "citations": ["BLDS2015_Dieu357"]}
 
@@ -102,3 +104,39 @@ def test_hierarchy_rules_exclude_inapplicable_and_referring_provisions():
     from legal_verify.prompts import HIERARCHY_RULES
     for phrase in ("không áp dụng cho chủ thể hoặc sự việc", "không nói về đúng điểm", "dẫn chiếu sang pháp luật dân sự"):
         assert phrase in HIERARCHY_RULES
+
+
+@pytest.mark.parametrize("citations, relation, expected", [
+    (["LTM2005_Dieu94"], "thuong_mai", {"NDKM2018"}),
+    (["LTM2005_Dieu94", "NDKM2018_Dieu7"], "thuong_mai", set()),  # đã trích đúng nghị định thì không đối chiếu nữa
+    (["BLDS2015_Dieu300"], "dan_su", {"NDBD2021"}),
+    (["BLDS2015_Dieu300"], None, {"NDBD2021"}),
+    (["BLDS2015_Dieu418"], "thuong_mai", {"LTM2005", "NDKM2018", "NDBD2021"}),
+    (["BLLD2019_Dieu35"], "lao_dong", set())])  # kho giả không có văn bản hướng dẫn Bộ luật Lao động
+def test_targets_with_decrees(monkeypatch, citations, relation, expected):
+    monkeypatch.setattr(qa_bridge, "LAWS", LAWS_WITH_DECREES)
+    assert hierarchy._targets(citations, relation) == expected
+
+
+def test_targets_in_the_default_corpus_are_only_the_special_law_of_blds_claims():
+    assert hierarchy._targets(["BLDS2015_Dieu418", "LTM2005_Dieu301"], "thuong_mai") == {"LTM2005"}
+    assert hierarchy._targets(["BLDS2015_Dieu418"], "dan_su") == hierarchy._targets(["LTM2005_Dieu301"], "thuong_mai") == frozenset()
+
+
+def test_find_conflicts_accepts_a_decree_article(tmp_path, monkeypatch):
+    monkeypatch.setattr(qa_bridge, "LAWS", LAWS_WITH_DECREES)
+    decree = chunk("NDKM2018_Dieu7", "Mức giảm giá tối đa không được vượt quá 50%.")
+    reply = {"conflicts": [{"claim_index": 0, "special_citation": "NDKM2018_Dieu7", "reason": "nghị định giới hạn 50%"}]}
+    retriever = FakeRetriever([[chunk("LTM2005_Dieu92"), decree]])  # đoạn của luật mà mệnh đề đã trích không phải đích đối chiếu
+    claims = ({"text": "Được giảm giá 60%.", "citations": ["LTM2005_Dieu94"]},)
+    conflicts, shown = find_conflicts(make_llm(tmp_path, hierarchy=[reply]), retriever, make_case(domain="thuong_mai"), "thuong_mai", claims, 5,
+                                      ArticleStore([decree], {"NDKM2018": {}}))
+    assert [(c.claim_index, c.special_citation) for c in conflicts] == [(0, "NDKM2018_Dieu7")]
+    assert [c["chunk_id"] for c in shown] == ["NDKM2018_Dieu7"]
+
+
+def test_hierarchy_rules_gain_one_paragraph_only_when_decrees_exist():
+    assert prompts.hierarchy_rules(qa_bridge.LAWS) == prompts.HIERARCHY_RULES
+    extended = prompts.hierarchy_rules(LAWS_WITH_DECREES)
+    assert prompts.SUB_LAW_HIERARCHY in extended and extended.replace(prompts.SUB_LAW_HIERARCHY, "") == prompts.HIERARCHY_RULES
+    assert extended.index(prompts.SUB_LAW_HIERARCHY) < extended.index("Chỉ trả về một đối tượng JSON")

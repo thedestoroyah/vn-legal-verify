@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 import pytest
+from fakes import LAWS_WITH_DECREES
 
 from legal_verify import prompts, qa_bridge
 from legal_verify.debate import _law_filter
@@ -53,8 +54,6 @@ def test_legal_corpus_env_with_wrong_folder_fails_at_import(tmp_path):
     assert done.returncode != 0 and "LEGAL_CORPUS" in done.stderr
 
 
-SUB = {**qa_bridge.LAWS, "NDKM2018": {"document": "Nghị định 81/2018/NĐ-CP về hoạt động xúc tiến thương mại", "parent_law": "LTM2005"},
-       "NDBD2021": {"document": "Nghị định 21/2021/NĐ-CP về bảo đảm thực hiện nghĩa vụ", "parent_law": "BLDS2015"}}
 # Nằm trong khoá cache của mọi lần chạy đã báo: kho mặc định không được đổi một byte nào
 FROZEN = {"BASE_RULES": "f7754f964aad391192d5ba0b21ce51114485dda647efecf0ca6090046f6adab9",
           "AGENT_RULES": "fb59486e97620b6d11162dd71a8e8040218275e9f0a01c1b6044f5116dc8fa1e",
@@ -67,14 +66,14 @@ def test_default_corpus_prompts_are_byte_identical():
 
 
 def test_law_table_lists_sub_laws_after_the_statutes():
-    assert prompts.law_table(SUB) == prompts.LAW_TABLE + (
+    assert prompts.law_table(LAWS_WITH_DECREES) == prompts.LAW_TABLE + (
         "- NDKM2018: Nghị định 81/2018/NĐ-CP về hoạt động xúc tiến thương mại\n"
         "- NDBD2021: Nghị định 21/2021/NĐ-CP về bảo đảm thực hiện nghĩa vụ\n")
 
 
 def test_agents_read_the_sub_laws_of_their_own_statutes(monkeypatch):
     assert _law_filter("general", None) == {"BLDS2015"}
-    monkeypatch.setattr(qa_bridge, "LAWS", SUB)
+    monkeypatch.setattr(qa_bridge, "LAWS", LAWS_WITH_DECREES)
     assert _law_filter("general", None) == {"BLDS2015", "NDBD2021"}
     assert _law_filter("special", {"relation": "thuong_mai"}) == {"LTM2005", "NDKM2018"}
     assert _law_filter("special", None) == {"LTM2005", "LDN2020", "BLLD2019", "NDKM2018"}

@@ -8,6 +8,7 @@ from types import SimpleNamespace
 import httpx
 import openai
 
+from legal_verify import qa_bridge
 from legal_verify.cases import Case
 from legal_verify.pipelines.base import Answer
 from legal_verify.prompts import ROLES
@@ -18,6 +19,12 @@ _VALID_CASE = Case(
     facts=("A vay B 100 triệu đồng.",), event_date="2023-03-01", gold_citations=("BLDS2015_Dieu468",),
     acceptable_conclusion="Không quá 20%/năm.", requires_abstention=False, source="authored",
 )
+
+
+# Kho có thêm hai nghị định (Kế hoạch 8): thay cho qa_bridge.LAWS bằng monkeypatch
+LAWS_WITH_DECREES = {**qa_bridge.LAWS,
+                     "NDKM2018": {"document": "Nghị định 81/2018/NĐ-CP về hoạt động xúc tiến thương mại", "parent_law": "LTM2005"},
+                     "NDBD2021": {"document": "Nghị định 21/2021/NĐ-CP về bảo đảm thực hiện nghĩa vụ", "parent_law": "BLDS2015"}}
 
 
 def make_case(**overrides):
