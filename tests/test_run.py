@@ -203,20 +203,32 @@ def test_cli_locked_b4_requires_explicit_tau(cli, config, capsys):
     assert e.value.code == 2 and "--tau" in capsys.readouterr().err and loaded == []
 
 
-def test_workers_fill_cache_first_then_sequential_run_reuses_it(cli, tmp_path, monkeypatch):
+def test_workers_run_in_parallel_but_write_in_case_order(cli, tmp_path, monkeypatch):
     save_cases([make_case(id=f"d{i}", question=f"Câu {i}?", split="dev") for i in range(4)], cli[0])
-    llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK] * 4)  # đúng 4 lượt thật: lượt chạy chính phải trúng cache
+    llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK] * 4)  # đúng 4 lượt thật: mỗi case chỉ chạy một lần
     monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
     assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0]), "--workers", "3"]) == 0
     rows = [json.loads(l) for l in (tmp_path / "results" / "dev" / "b0" / "answers.jsonl").read_text().splitlines()]
     assert [r["case_id"] for r in rows] == ["d0", "d1", "d2", "d3"] and len(llm.client.seen) == 4
+    assert rows[0]["trace"]["model"] == "fake"
 
 
-def test_api_error_while_filling_cache_is_left_to_the_sequential_run(cli, tmp_path, monkeypatch):
+def test_prefetched_counts_logical_calls_on_the_main_llm(tmp_path):
+    main_llm = make_llm(tmp_path / "main")
+    out = tmp_path / "answers.jsonl"
+    cases = [make_case(id="a", question="Câu a?"), make_case(id="b", question="Câu b?")]
+    build = lambda: DirectPipeline(make_llm(tmp_path / "w", answer=[ANSWER_OK, ANSWER_OK]))
+    with run.Prefetched(build, cases, 2, main_llm) as pipeline:
+        assert run_cases(pipeline, cases, out, main_llm)["done"] == 2
+    assert [json.loads(l)["llm_requests"] for l in out.read_text().splitlines()] == [1, 1] and main_llm.requests == 2
+
+
+def test_api_error_in_a_worker_stops_the_run_and_can_be_resumed(cli, tmp_path, monkeypatch):
     llm = make_llm(tmp_path / "cache", answer=[RAISE_RATE_LIMIT, ANSWER_OK])
     monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
-    assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0]), "--workers", "2"]) == 0
-    assert (tmp_path / "results" / "dev" / "b0" / "answers.jsonl").exists()
+    argv = ["--config", "b0", "--split", "dev", "--cases", str(cli[0]), "--workers", "2"]
+    assert run.main(argv) == 3 and run.main(argv) == 0
+    assert len((tmp_path / "results" / "dev" / "b0" / "answers.jsonl").read_text().splitlines()) == 1
 
 
 def test_drafts_option_runs_lean_config_from_stored_answers_without_retriever(cli, tmp_path, monkeypatch):
