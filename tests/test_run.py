@@ -174,6 +174,17 @@ def test_cli_reads_git_sha_once_and_passes_it_down(cli, tmp_path, monkeypatch):
     assert row["trace"]["git_sha"] == "abc1234" and reads == [1]
 
 
+@pytest.mark.parametrize("corpus, code", [("kho khác", 2), (None, 0)])  # câu ghi trước khi có trường này thì không biết kho nào, cho qua
+def test_cli_refuses_to_resume_answers_from_another_corpus(cli, tmp_path, monkeypatch, capsys, corpus, code):
+    out = tmp_path / "results" / "dev" / "b0" / "answers.jsonl"
+    out.parent.mkdir(parents=True)
+    out.write_text(json.dumps({"case_id": "đã xong", "trace": {"corpus": corpus} if corpus else {}}) + "\n", encoding="utf-8")
+    llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK])
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
+    assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0])]) == code
+    assert llm.requests == (0 if code else 1) and ("LEGAL_CORPUS" in capsys.readouterr().err) is bool(code)
+
+
 def test_git_sha_is_short_head_or_none_without_git(monkeypatch):
     replies = [SimpleNamespace(returncode=0, stdout="abc1234\n"), SimpleNamespace(returncode=128, stdout=""), FileNotFoundError("git")]
 

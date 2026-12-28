@@ -46,6 +46,8 @@ $PY -m legal_verify.agreement report --file data/agreement/claims.csv
 $PY -m legal_verify.analysis --split dev --tag <tag>    # bảng, kiểm định H1–H4, biểu đồ → results/<tag>/analysis/
 ```
 
+Kho luật mặc định là 5 văn bản trong `vendor/`. Đặt `LEGAL_CORPUS=data/duoi_luat/kho` cho mọi lệnh `run`, `score`, `cases` để dùng kho có thêm 8 nghị định, thông tư (dựng một lần bằng `data/duoi_luat/dung_kho.py`, khoảng 30 phút CPU). Mỗi câu trả lời ghi mã kho vào `trace["corpus"]`.
+
 ## Chạy tập khoá (một lần)
 
 Điều kiện: `LLM_API_KEY` là khoá của project Gemini **đã bật thanh toán** (không dùng free tier); DeepSeek đủ tiền; chạy chấm ngoài giờ cao điểm DeepSeek (08–11 và 13–17 giờ Việt Nam, thứ Hai–Sáu).
