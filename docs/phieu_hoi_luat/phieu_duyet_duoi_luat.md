@@ -195,7 +195,7 @@ Viết tắt: BLDS (Bộ luật Dân sự), BLLĐ (Bộ luật Lao động), LDN
 
 - Ngày 05/01/2023, anh Vũ Đức Long, nhân viên kho của Công ty cổ phần Kho vận An Bình, bất cẩn khi lái xe nâng làm hỏng một kệ hàng của công ty. Công ty biết việc này ngay trong ngày.
 - Đến ngày 21/08/2023, công ty mới mở cuộc họp xử lý bồi thường thiệt hại đối với anh Long.
-- Trong thời gian từ 05/01/2023 đến 21/08/2023, anh Long đi làm bình thường, không nghỉ ốm, không nghỉ việc riêng, không bị tạm giữ, tạm giam hay điều tra.
+- Trong thời gian từ 05/01/2023 đến 21/08/2023, anh Long đi làm bình thường, không nghỉ ốm, không nghỉ việc riêng, không có con dưới 12 tháng tuổi, không bị tạm giữ, tạm giam hay điều tra.
 
 **Câu hỏi:** Đến ngày 21/08/2023, công ty còn thời hiệu xử lý bồi thường thiệt hại đối với anh Long không?
 
@@ -214,6 +214,22 @@ Viết tắt: BLDS (Bộ luật Dân sự), BLLĐ (Bộ luật Lao động), LDN
 > *Nghị định 145/2020/NĐ-CP về điều kiện lao động và quan hệ lao động, khoản 1 Điều 72:*
 >
 > Thời hiệu xử lý bồi thường thiệt hại là 06 tháng kể từ ngày người lao động có hành vi làm hư hỏng, làm mất dụng cụ, thiết bị hoặc làm mất tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động hoặc tiêu hao vật tư quá định mức cho phép.
+
+> *Nghị định 145/2020/NĐ-CP về điều kiện lao động và quan hệ lao động, khoản 2 Điều 72:*
+>
+> Không xử lý bồi thường thiệt hại đối với người lao động đang trong thời gian quy định tại khoản 4 Điều 122 của Bộ luật Lao động.
+
+> *Bộ luật Lao động 2019, khoản 4 Điều 122:*
+>
+> Không được xử lý kỷ luật lao động đối với người lao động đang trong thời gian sau đây:
+>
+> a) Nghỉ ốm đau, điều dưỡng; nghỉ việc được sự đồng ý của người sử dụng lao động;
+>
+> b) Đang bị tạm giữ, tạm giam;
+>
+> c) Đang chờ kết quả của cơ quan có thẩm quyền điều tra xác minh và kết luận đối với hành vi vi phạm được quy định tại khoản 1 và khoản 2 Điều 125 của Bộ luật này;
+>
+> d) Người lao động nữ mang thai; người lao động nghỉ thai sản, nuôi con dưới 12 tháng tuổi.
 
 **Ý kiến:** ☐ Đồng ý      ☐ Cần sửa      ☐ Không chắc
 
@@ -589,11 +605,11 @@ Viết tắt: BLDS (Bộ luật Dân sự), BLLĐ (Bộ luật Lao động), LDN
 
 **Tình huống** (ngày xảy ra: 01/06/2022)
 
-- Ngày 10/01/2022, bà Võ Thị Kim thế chấp một căn nhà cho Ngân hàng Đại Tín; việc thế chấp được đăng ký trong cùng ngày.
-- Ngày 01/06/2022, bà Kim cho anh Lưu Gia Bảo thuê căn nhà đến hết ngày 31/05/2027 nhưng không thông báo cho ngân hàng.
-- Tháng 8/2023, do bà Kim không trả nợ, ngân hàng xử lý căn nhà theo đúng thủ tục.
+- Ngày 10/01/2022, bà Võ Thị Kim thế chấp một chiếc xe tải của mình cho Ngân hàng Đại Tín; việc thế chấp được đăng ký trong cùng ngày.
+- Ngày 01/06/2022, bà Kim cho anh Lưu Gia Bảo thuê chiếc xe đến hết ngày 31/05/2027 nhưng không thông báo cho ngân hàng.
+- Tháng 8/2023, do bà Kim không trả nợ, ngân hàng xử lý chiếc xe theo đúng thủ tục.
 
-**Câu hỏi:** Sau khi căn nhà bị xử lý, anh Bảo có được tiếp tục thuê đến hết ngày 31/05/2027 không?
+**Câu hỏi:** Sau khi chiếc xe bị xử lý, anh Bảo có được tiếp tục thuê đến hết ngày 31/05/2027 không?
 
 **Kết luận dự kiến:** Không. Việc thế chấp đã phát sinh hiệu lực đối kháng với người thứ ba trước khi cho thuê, mà bên thế chấp không thông báo việc cho thuê cho bên nhận thế chấp, nên hợp đồng thuê chấm dứt tại thời điểm xử lý tài sản thế chấp; quyền, nghĩa vụ giữa anh Bảo và bà Kim được giải quyết theo hợp đồng thuê và pháp luật dân sự (khoản 6 Điều 321 BLDS 2015; khoản 3 Điều 34 Nghị định 21/2021/NĐ-CP).
 
@@ -629,10 +645,6 @@ Viết tắt: BLDS (Bộ luật Dân sự), BLLĐ (Bộ luật Lao động), LDN
 > *Nghị định 21/2021/NĐ-CP về bảo đảm thực hiện nghĩa vụ, khoản 4 Điều 44:*
 >
 > Bên bảo lãnh đã thực hiện nghĩa vụ bảo lãnh thì bên nhận bảo lãnh phải thông báo cho bên được bảo lãnh biết. Trường hợp bên được bảo lãnh vẫn thực hiện nghĩa vụ được bảo lãnh thì bên bảo lãnh có quyền yêu cầu bên nhận bảo lãnh hoàn trả cho mình tài sản đã nhận hoặc giá trị tương ứng phần nghĩa vụ bảo lãnh đã thực hiện.
->
-> Tiểu mục 8
->
-> TÍN CHẤP
 
 **Ý kiến:** ☐ Đồng ý      ☐ Cần sửa      ☐ Không chắc
 
@@ -817,7 +829,7 @@ Mỗi tình huống lấy từ một tình huống ở Phần I rồi bỏ đi m
 
 - Anh Vũ Đức Long, nhân viên kho của Công ty cổ phần Kho vận An Bình, bất cẩn khi lái xe nâng làm hỏng một kệ hàng của công ty. Công ty biết việc này ngay trong ngày.
 - Ngày 21/08/2023, công ty mở cuộc họp xử lý bồi thường thiệt hại đối với anh Long.
-- Từ khi xảy ra sự việc đến 21/08/2023, anh Long đi làm bình thường, không nghỉ ốm, không nghỉ việc riêng, không bị tạm giữ, tạm giam hay điều tra.
+- Từ khi xảy ra sự việc đến 21/08/2023, anh Long đi làm bình thường, không nghỉ ốm, không nghỉ việc riêng, không có con dưới 12 tháng tuổi, không bị tạm giữ, tạm giam hay điều tra.
 
 **Câu hỏi:** Đến ngày 21/08/2023, công ty còn thời hiệu xử lý bồi thường thiệt hại đối với anh Long không?
 
@@ -836,6 +848,22 @@ Mỗi tình huống lấy từ một tình huống ở Phần I rồi bỏ đi m
 > *Nghị định 145/2020/NĐ-CP về điều kiện lao động và quan hệ lao động, khoản 1 Điều 72:*
 >
 > Thời hiệu xử lý bồi thường thiệt hại là 06 tháng kể từ ngày người lao động có hành vi làm hư hỏng, làm mất dụng cụ, thiết bị hoặc làm mất tài sản của người sử dụng lao động hoặc tài sản khác do người sử dụng lao động giao hoặc có hành vi khác gây thiệt hại tài sản của người sử dụng lao động hoặc tiêu hao vật tư quá định mức cho phép.
+
+> *Nghị định 145/2020/NĐ-CP về điều kiện lao động và quan hệ lao động, khoản 2 Điều 72:*
+>
+> Không xử lý bồi thường thiệt hại đối với người lao động đang trong thời gian quy định tại khoản 4 Điều 122 của Bộ luật Lao động.
+
+> *Bộ luật Lao động 2019, khoản 4 Điều 122:*
+>
+> Không được xử lý kỷ luật lao động đối với người lao động đang trong thời gian sau đây:
+>
+> a) Nghỉ ốm đau, điều dưỡng; nghỉ việc được sự đồng ý của người sử dụng lao động;
+>
+> b) Đang bị tạm giữ, tạm giam;
+>
+> c) Đang chờ kết quả của cơ quan có thẩm quyền điều tra xác minh và kết luận đối với hành vi vi phạm được quy định tại khoản 1 và khoản 2 Điều 125 của Bộ luật này;
+>
+> d) Người lao động nữ mang thai; người lao động nghỉ thai sản, nuôi con dưới 12 tháng tuổi.
 
 **Ý kiến:** ☐ Đồng ý      ☐ Cần sửa      ☐ Không chắc
 
