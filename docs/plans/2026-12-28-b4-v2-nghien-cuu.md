@@ -1,6 +1,6 @@
 # Nghiên cứu hướng B4 v2 (28/12/2026)
 
-> **Trạng thái:** thăm dò xong, **chờ tác giả quyết** có chạy trên tập kiểm thử không (mục 6). Chưa sửa mã chính của dự án, chưa đụng tập kiểm thử. Bốn bản chốt trước ở `results/v2-thu-huong/` (có trong git); mã thử và dữ liệu thô ở `results/v2-thu-huong/ma_va_du_lieu/` (không theo dõi trong git).
+> **Trạng thái (28/12, 18:15):** thăm dò xong. Tác giả đồng ý chạy trên tập kiểm thử cùng Qwen4-35B lúc 20:00 ngày 28/12, theo `2026-12-28-plan7-qwen-and-b4-v2.md`. **Mục 9 là phần bổ sung buổi tối: bản nên dùng là phản biện bằng một mô hình khác (`b4_v2x`).** Mục 1–8 viết trước đó, giữ nguyên. Các bản chốt trước ở `results/v2-thu-huong/` (có trong git); mã thử và dữ liệu thô ở `results/v2-thu-huong/ma_va_du_lieu/` (không theo dõi trong git).
 
 ## 1. Kết luận ngắn
 
@@ -137,3 +137,56 @@ Lọc trích dẫn theo đồng thuận giữa bản trả lời và phản bi�
 - Tam và cộng sự (2024), arXiv:2408.02442: ràng buộc định dạng làm giảm khả năng suy luận.
 - Tranh luận đa tác nhân so với một tác nhân (mới đọc tóm tắt, phải đọc bài trước khi trích số): Zhang và cộng sự (2025), arXiv:2502.08788, năm khung và chín bộ dữ liệu, thường không hơn chuỗi suy nghĩ hay tự nhất quán dù tốn hơn; Wang và cộng sự (2024), arXiv:2402.18272, chỉ hơn khi prompt không có ví dụ mẫu; Smit và cộng sự (2023), arXiv:2311.17371, không hơn một cách ổn định, nhưng khá lên khi chỉnh tham số.
 - Truy xuất theo cấu trúc luật: arXiv:2610.13695 (luật liên bang Đức), so kéo theo dẫn chiếu với kéo theo cấp cha. Chưa đọc toàn văn.
+
+## 9. Bổ sung tối 28/12: Qwen4-35B và phản biện chéo mô hình
+
+Ký hiệu thêm: Q là `Qwen/Qwen4-35B-A3B`. Mọi số ở đây trên cùng đoạn trích do Gemini tìm, bộ mới và bộ khó gộp lại (134 bản: 56 phải từ chối, 78 trả lời được), trừ khi ghi khác. v2 đã khoá từ trước khi thử Qwen.
+
+### 9.1 Ai phản biện thì tốt
+
+| Cách | Từ chối đúng (56) | Từ chối nhầm (78) | Quyết định đúng (134) | Cả hệ thống: giám khảo dự án / chỉ kết luận |
+|---|---|---|---|---|
+| B4, Gemini | 51 | 5 | 124 | 117 / 120 |
+| v2, Gemini tự phản biện | 54 | 5 | 127 | 124 / 125 |
+| **v2x, Gemini trả lời, Qwen phản biện** | 53 | **1** | **130** | **126 / 128** |
+| v2x, Gemini trả lời, gpt-oss phản biện | 50 | 3 | 125 | 121 / 123 |
+| v2, Qwen tự phản biện | 50 | 1 | 127 | 122 / 127 |
+| v2x, Qwen trả lời, Gemini phản biện | 54 | 5 | 127 | 122 / 127 |
+
+- v2x (Qwen phản biện) so với B4, cả hệ thống: +0,067 [0,000; +0,134], 8/3 cụm, p = 0,227; chỉ xét kết luận +0,060 [−0,008; +0,128], p = 0,146. **Chưa có ý nghĩa thống kê**, và quy tắc này chọn sau khi xem hai bộ đó.
+- Kiểm trên dữ liệu chưa dùng để chọn: 28 tình huống phát triển chính thức, v2x đúng 27, v2 26, B4 24. Trên 53 tình huống trả lời được của bộ lập luận và bộ nhiều Điều, từ chối nhầm 5 (v2x) so với 6 (v2): **lợi thế ở đây nhỏ hơn nhiều**.
+- Quy tắc 2/3 phiếu ở mục 4 lặp lại được khi thay phiếu gpt-oss bằng Qwen: 131/134, đúng bằng lần trước.
+
+### 9.2 Cổng chỉnh được mức thận trọng
+
+Ngưỡng τ của B4 không có tác dụng (τ = 0). Đếm số phản biện cùng nêu dữ kiện thiếu thì chỉnh được. Bốn lượt kiểm (phản biện và kiểm trước, của Gemini và Qwen):
+
+| Cần từ | Từ chối đúng | Từ chối nhầm | Quyết định đúng |
+|---|---|---|---|
+| 1 phiếu | 56/56 | 10/78 | 124 |
+| 2 phiếu | 54/56 | 1/78 | 131 |
+| 3 phiếu | 53/56 | 0/78 | 131 |
+| 4 phiếu | 45/56 | 0/78 | 123 |
+
+### 9.3 Các câu hỏi khác
+
+- **Phản biện có nên đọc câu trả lời không?** Qwen: có đọc đúng 126, không đọc 127/134. Không khác, nên giữ cách không đọc vì đơn giản và độc lập hơn.
+- **Qwen trả lời có tốt không?** Kết luận đúng 33/34, 44/44, 23/26, 20/27 trên bốn bộ, ngang hoặc hơn hai mô hình kia ở nơi so được. Nhưng Qwen **trích thừa nhiều điều luật**: độ chính xác trích dẫn 0,36–0,43 (Gemini 0,80–0,91).
+- **Lọc trích dẫn thừa bằng mã, chéo mô hình** (chỉ giữ Điều mà phản biện của mô hình khác cũng trích, không tốn lượt gọi). Qwen trả lời, Gemini phản biện: độ chính xác 0,43–0,45 lên 0,79–0,89 ở bộ mới và bộ khó, độ phủ không đổi; bộ lập luận 0,41 lên 0,88, độ phủ không đổi; bộ nhiều Điều 0,38 lên 0,68 nhưng **độ phủ giảm 0,06**, quá ngưỡng 0,05 đã chốt trước. Vì vậy không đề xuất xoá trích dẫn; chỉ nên **đánh dấu** căn cứ được cả hai mô hình trích. Cùng một mô hình tự phản biện thì hầu như không lọc được gì.
+- **Làm giàu đoạn trích** với Qwen: kết luận đúng 43 lên 47/53, cùng chiều với gpt-oss (43 lên 46). Gộp hai mô hình +0,066 [−0,019; +0,160], p = 0,58. Vẫn chỉ là gợi ý.
+- **Lấy đa số ba mô hình cho câu trả lời** không hứa hẹn: Qwen và gpt-oss sai trùng nhau 7 tình huống, mỗi bên sai riêng 3.
+- Qwen hỏng định dạng 1/240 lượt phản biện.
+
+### 9.4 Đề xuất cập nhật
+
+1. **Bản nên dùng: `b4_v2x`**, năm lượt gọi như v2, chỉ đổi người phản biện sang một mô hình khác họ. Là phép so V4 tối nay.
+2. **Tuỳ chọn khi cần an toàn hơn:** thêm lượt kiểm và đòi từ 2 phiếu.
+3. **Khi từ chối:** nêu dữ kiện thiếu và hướng dẫn "nếu… thì…". Khi trả lời: đánh dấu căn cứ được hai mô hình cùng trích.
+
+Chi phí thử nghiệm buổi tối: khoảng 0,7 USD trên DeepInfra (Qwen khoảng 0,00064 USD mỗi lượt) và khoảng 110 lượt Gemini miễn phí.
+
+### 9.5 Tài liệu nên thêm (mới đọc trang tóm tắt trên arXiv, phải đọc bài trước khi trích số)
+
+- Joren và cộng sự (2024), *Sufficient Context: A New Lens on Retrieval Augmented Generation Systems*, arXiv:2411.06037: dùng tín hiệu "ngữ cảnh đã đủ chưa" để quyết định từ chối, tăng tỉ lệ đúng trong các câu đã trả lời khoảng 2–10%. Lượt phản biện của v2 đóng đúng vai trò này.
+- Feng và cộng sự (2024), *Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration*, ACL 2024, arXiv:2402.00367: các mô hình kiểm lẫn nhau để biết khi nào nên từ chối, hơn cách tốt nhất trước đó tới 19,3%. Là căn cứ cho phản biện chéo mô hình.
+- Kirichenko và cộng sự (2025), *AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions*, arXiv:2506.09038: tinh chỉnh suy luận làm khả năng từ chối giảm trung bình khoảng 24%. Liên quan trực tiếp tới Qwen và gpt-oss: một mình, Qwen chỉ từ chối 29/56 tình huống thiếu dữ kiện; thêm một lượt phản biện thì được 50/56.
