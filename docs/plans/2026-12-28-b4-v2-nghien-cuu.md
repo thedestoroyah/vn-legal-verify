@@ -171,10 +171,11 @@ Ngưỡng τ của B4 không có tác dụng (τ = 0). Đếm số phản biện
 ### 9.3 Các câu hỏi khác
 
 - **Phản biện có nên đọc câu trả lời không?** Qwen: có đọc đúng 126, không đọc 127/134. Không khác, nên giữ cách không đọc vì đơn giản và độc lập hơn.
-- **Qwen trả lời có tốt không?** Kết luận đúng 33/34, 44/44, 23/26, 20/27 trên bốn bộ, ngang hoặc hơn hai mô hình kia ở nơi so được. Nhưng Qwen **trích thừa nhiều điều luật**: độ chính xác trích dẫn 0,36–0,43 (Gemini 0,80–0,91).
+- **Qwen trả lời có tốt không?** Kết luận đúng 120/131 trên bốn bộ, ngang Gemini (121) và hơn gpt-oss (114). Nhưng Qwen **trích thừa nhiều điều luật**: độ chính xác trích dẫn 0,36–0,43 (Gemini 0,80–0,91).
 - **Lọc trích dẫn thừa bằng mã, chéo mô hình** (chỉ giữ Điều mà phản biện của mô hình khác cũng trích, không tốn lượt gọi). Qwen trả lời, Gemini phản biện: độ chính xác 0,43–0,45 lên 0,79–0,89 ở bộ mới và bộ khó, độ phủ không đổi; bộ lập luận 0,41 lên 0,88, độ phủ không đổi; bộ nhiều Điều 0,38 lên 0,68 nhưng **độ phủ giảm 0,06**, quá ngưỡng 0,05 đã chốt trước. Vì vậy không đề xuất xoá trích dẫn; chỉ nên **đánh dấu** căn cứ được cả hai mô hình trích. Cùng một mô hình tự phản biện thì hầu như không lọc được gì.
 - **Làm giàu đoạn trích** với Qwen: kết luận đúng 43 lên 47/53, cùng chiều với gpt-oss (43 lên 46). Gộp hai mô hình +0,066 [−0,019; +0,160], p = 0,58. Vẫn chỉ là gợi ý.
-- **Lấy đa số ba mô hình cho câu trả lời** không hứa hẹn: Qwen và gpt-oss sai trùng nhau 7 tình huống, mỗi bên sai riêng 3.
+- **Lấy đa số ba mô hình cho câu trả lời: không giúp.** Trên bộ lập luận và bộ nhiều Điều, đa số đúng 44/53, riêng Gemini đúng 46/53.
+- **Kết luận của hai mô hình trái nhau có báo được câu sai không: không.** Gemini trả lời, Qwen phản biện: báo 0/6 câu sai. gpt-oss trả lời: 3/9. Hai mô hình đọc cùng đoạn trích nên thường sai giống nhau.
 - Qwen hỏng định dạng 1/240 lượt phản biện.
 
 ### 9.4 Đề xuất cập nhật
@@ -185,8 +186,8 @@ Ngưỡng τ của B4 không có tác dụng (τ = 0). Đếm số phản biện
 
 Chi phí thử nghiệm buổi tối: khoảng 0,7 USD trên DeepInfra (Qwen khoảng 0,00064 USD mỗi lượt) và khoảng 110 lượt Gemini miễn phí.
 
-### 9.5 Tài liệu nên thêm (mới đọc trang tóm tắt trên arXiv, phải đọc bài trước khi trích số)
+### 9.5 Tài liệu nên thêm (hai bài đầu đã đọc phần phương pháp; bài thứ ba mới đọc tóm tắt)
 
-- Joren và cộng sự (2024), *Sufficient Context: A New Lens on Retrieval Augmented Generation Systems*, arXiv:2411.06037: dùng tín hiệu "ngữ cảnh đã đủ chưa" để quyết định từ chối, tăng tỉ lệ đúng trong các câu đã trả lời khoảng 2–10%. Lượt phản biện của v2 đóng đúng vai trò này.
-- Feng và cộng sự (2024), *Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration*, ACL 2024, arXiv:2402.00367: các mô hình kiểm lẫn nhau để biết khi nào nên từ chối, hơn cách tốt nhất trước đó tới 19,3%. Là căn cứ cho phản biện chéo mô hình.
+- Joren và cộng sự (2025), *Sufficient Context: A New Lens on Retrieval Augmented Generation Systems*, ICLR 2025, arXiv:2411.06037. Một mô hình riêng gán nhãn ngữ cảnh đã đủ để trả lời chưa (đúng 93% so với nhãn người), chạy tách khỏi bước sinh, rồi ghép với độ tự tin của mô hình để chỉnh mức từ chối. **Giống v2:** kiểm riêng, và chỉnh được mức thận trọng. **Khác:** họ xét đoạn văn truy xuất có đủ không, v2 xét dữ kiện của vụ việc có đủ không. Họ cũng cảnh báo rằng chỉ dựa vào tín hiệu "chưa đủ" thì có thể làm giảm kết quả chung, vì mô hình vẫn trả lời đúng một phần câu thiếu ngữ cảnh.
+- Feng và cộng sự (2024), *Don't Hallucinate, Abstain: Identifying LLM Knowledge Gaps via Multi-LLM Collaboration*, ACL 2024, arXiv:2402.00367. Cách "cooperate": mô hình khác (hoặc chính nó đóng vai chuyên gia) đọc câu trả lời rồi góp ý, một mô hình phán quyết có từ chối không. Cách "compete": đưa thông tin trái ngược, mô hình đổi ý thì từ chối. Hơn cách tốt nhất trước đó tới 19,3% về độ chính xác từ chối. **Khác v2x:** ở v2x người phản biện không thấy câu trả lời, và quyết định bằng mã nên không cần lượt phán quyết.
 - Kirichenko và cộng sự (2025), *AbstentionBench: Reasoning LLMs Fail on Unanswerable Questions*, arXiv:2506.09038: tinh chỉnh suy luận làm khả năng từ chối giảm trung bình khoảng 24%. Liên quan trực tiếp tới Qwen và gpt-oss: một mình, Qwen chỉ từ chối 29/56 tình huống thiếu dữ kiện; thêm một lượt phản biện thì được 50/56.
