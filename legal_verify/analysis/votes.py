@@ -1,8 +1,9 @@
-"""Đường đánh đổi giữa từ chối đúng và từ chối nhầm khi đòi 1, 2, 3… phản biện cùng nêu dữ kiện thiếu (Kế hoạch 7, mô tả). Chỉ đọc file.
+"""Hội đồng phản biện (Kế hoạch 7): từ chối khi đủ số phản biện độc lập cùng nêu dữ kiện thiếu. Tính từ các lần chạy đã có, không gọi API.
 
 Chạy: python -m legal_verify.analysis.votes --split locked --wide locked-v1-j2 --out locked-q4 \\
-        --critics "locked-v1-j2:b4_v2,locked-v1-j2:b4_v2x,locked-v1-jo:b4_v2x"
-Mỗi phản biện là tag:cấu hình của một lần chạy b4_v2, b4_v2x trên cùng câu trả lời b1_wide; ghi results/<out>/votes.md.
+        --critics "locked-v1-j2:b4_v2,locked-v1-j2:b4_v2x,locked-v1-jo:b4_v2x" --panel 2
+Mỗi phản biện là tag:cấu hình của một lần chạy b4_v2, b4_v2x trên cùng câu trả lời b1_wide. Ghi results/<out>/votes.md (mô tả mọi mức phiếu);
+có --panel N thì ghi thêm dòng chấm của hội đồng đòi N phiếu vào results/<wide>/b4_v2p/scores.jsonl để `analysis.lean` so với b4.
 """
 import argparse
 import json
@@ -14,6 +15,20 @@ from legal_verify.analysis.outcomes import case_ok, load_rows
 from legal_verify.cases import DEFAULT_FILE, load_cases
 
 
+PANEL = "b4_v2p"  # cấu hình suy ra: b1_wide trả lời, hội đồng phản biện bỏ phiếu
+
+
+def _refused(rows, critics, need):
+    """Tập case bị từ chối: bản trả lời tự từ chối, hoặc có ít nhất `need` phản biện nêu dữ kiện thiếu (None: không xét phản biện)."""
+    return {i for i, r in rows.items() if not r["answered"] or (need is not None and sum(i in c for c in critics) >= need)}
+
+
+def panel_rows(rows, critics, need):
+    """Dòng chấm của hội đồng đòi `need` phiếu: giữ nguyên câu trả lời và điểm của b1_wide, chỉ đổi quyết định từ chối."""
+    refused = _refused(rows, critics, need)
+    return {i: {**r, "config": PANEL, "answered": i not in refused} for i, r in rows.items()}
+
+
 def curve(rows, critics):
     """Số đếm ở từng mức phiếu.
 
@@ -22,11 +37,10 @@ def curve(rows, critics):
     Returns:
         list (số phiếu cần, từ chối đúng, từ chối nhầm, xử lý đúng), từ None (chỉ bản trả lời tự từ chối) rồi ngặt nhất tới 1 phiếu.
     """
-    votes = {i: sum(i in c for c in critics) for i in rows}
     out = []
     for need in (None, *range(len(critics), 0, -1)):
-        refused = {i for i, r in rows.items() if not r["answered"] or (need is not None and votes[i] >= need)}
-        ok = sum(case_ok({**r, "answered": i not in refused}) == 1 for i, r in rows.items())
+        refused = _refused(rows, critics, need)
+        ok = sum(case_ok(r) == 1 for r in panel_rows(rows, critics, need).values())
         right = sum(rows[i]["requires_abstention"] for i in refused)
         out.append((need, right, len(refused) - right, ok))
     return out
@@ -45,6 +59,7 @@ def main(argv=None):
     p.add_argument("--wide", required=True, help="tag có scores.jsonl của b1_wide")
     p.add_argument("--critics", required=True, help='các mục "tag:cấu hình", cách nhau bằng dấu phẩy')
     p.add_argument("--out", required=True, help="tag ghi votes.md")
+    p.add_argument("--panel", type=int, help=f"số phiếu cần để từ chối: ghi results/<wide>/{PANEL}/scores.jsonl")
     p.add_argument("--cases", type=Path, default=Path(DEFAULT_FILE))
     args = p.parse_args(argv)
     results_dir = qa_bridge.ROOT / "results"
@@ -54,10 +69,16 @@ def main(argv=None):
     if set(rows) != set(cases_by_id) or any(read != set(cases_by_id) for _, read in critics):
         print("Lỗi: b1_wide chưa chấm đủ hoặc có phản biện chưa đọc đủ case", file=sys.stderr)
         return 2
+    flagged = [ids for ids, _ in critics]
+    if args.panel:
+        folder = results_dir / args.wide / PANEL
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "scores.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in panel_rows(rows, flagged, args.panel).values()),
+                                             encoding="utf-8")
     need_refusal = sum(c.requires_abstention for c in cases_by_id.values())
     lines = [f"# Từ chối theo số phản biện cùng nêu dữ kiện thiếu ({args.critics})", "", "Mô tả, không kiểm định.", "",
              "| Cần | Từ chối đúng | Từ chối nhầm | Xử lý đúng |", "|---|---|---|---|"]
-    for need, right, wrong, ok in curve(rows, [flagged for flagged, _ in critics]):
+    for need, right, wrong, ok in curve(rows, flagged):
         label = "không dùng phản biện" if need is None else f"{need} trong {len(critics)}"
         lines.append(f"| {label} | {right}/{need_refusal} | {wrong}/{len(rows) - need_refusal} | {ok}/{len(rows)} |")
     md = "\n".join(lines) + "\n"
