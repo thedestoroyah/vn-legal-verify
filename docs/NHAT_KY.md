@@ -497,3 +497,5 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Phát hiện:** nhiều quy định chỉ đọc luật sẽ trả lời sai (giám đốc nghỉ việc báo trước 120 ngày chứ không phải 45; thời hiệu đòi bồi thường 06 tháng chứ không phải 12). Kho cũ vì vậy dùng được để đo hệ thống có biết mình thiếu căn cứ không.
 - **Phát hiện ngoài kế hoạch:** Luật 52/2026/QH16 sửa Bộ luật Lao động, hiệu lực 01/03/2027, đúng tuần bảo vệ. Chỉ 4/150 tình huống có căn cứ thuộc Điều bị sửa, nhãn không đổi. Đã thêm một câu ở 5.11.4, một mục tài liệu tham khảo, câu 26b ở bộ hỏi đáp.
 - **Chưa làm:** chưa sửa mã, chưa nạp chỉ mục, chưa gọi mô hình; chưa người nào kiểm nội dung pháp lý của 32 tình huống. Chưa dựng lại docx khoá luận.
+- **Kế hoạch 7, việc còn thiếu:** `analysis.votes` có thêm `--answers` để đặt phản biện khác lên câu trả lời của cấu hình bất kỳ; kiểm trên tập phát triển ra đúng số của B4 (6/7 từ chối đúng, 3/21 nhầm). Script chạy đêm có thêm bước 8 in các bảng mô tả. 409 test đạt.
+- **Tờ ôn giải thích sơ đồ** (góp ý 3 của Thầy): `docs/bao_ve/giai_thich_so_do.md`, ví dụ `ld_mh_10` và `ld_in_06`.

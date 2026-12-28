@@ -18,7 +18,7 @@
 |---|---|---|---|
 | **1. Qwen4-35B** | Chạy B1, `b1_wide`, B2, B4 trên tập kiểm thử, bốn phép so như M1–M4. Qwen là mô hình thứ hai trong bài; `gpt-oss` xuống phụ lục, vẫn báo đủ kết quả | Khoảng 6 giờ chạy, 1,3–1,5 USD DeepInfra; chấm lập luận khoảng 0,3 USD DeepSeek (còn 2,45); chấm từng mệnh đề có thể 2–5 USD, chờ nạp thêm | **Đã chuẩn bị xong, chờ tác giả về nhà và nhắn chạy** (tác giả dặn 28/12: không tự chạy nền) |
 | **2. Nghị định, thông tư** | Phần mở rộng riêng: kho thứ hai (năm văn bản cũ cộng 6 nghị định, 2 thông tư) và 32 tình huống mới, chạy trên cả hai kho; thử lại khối thứ bậc | **`docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md`.** Người học Luật phải duyệt tình huống; đến 08/01 chưa xong thì chỉ báo phần kho và truy xuất | Đã tải, tách, kiểm hiệu lực 8 văn bản (353 Điều, 1.249 đoạn) và soạn nháp 32 tình huống. **Chờ tác giả duyệt cách làm** |
-| **3. Làm rõ từng nút trong biểu đồ** | Tác giả tự trình bày khi phản biện, không sửa sơ đồ. Có thể viết một trang giải thích từng nút để ôn | Không gấp | Để sau |
+| **3. Làm rõ từng nút trong biểu đồ** | Tác giả tự trình bày khi phản biện, không sửa sơ đồ | Không gấp | Đã có tờ ôn `docs/bao_ve/giai_thich_so_do.md` (từng nút của Hình 4.2, 4.1, ví dụ lấy từ vết chạy thật của tập phát triển). Tác giả chưa đọc |
 
 **Sẵn sàng, CHƯA chạy: Kế hoạch 7**, `docs/plans/2026-12-28-plan7-qwen-and-b4-v2.md` (chốt và commit trước khi chạy). **Chỉ chạy khi tác giả nhắn chạy.** Lệnh: `START=now results/run_plan7_tonight.sh > results/plan7-chain.log 2>&1`. Script chạy lần lượt: `b4_v2` cho gpt-oss, `b4_v2x` cho Gemini, `b4_v2` cho Gemini bằng khoá miễn phí, năm cấu hình của Qwen, chấm, phân tích.
 - **Xem tới đâu:** `cat results/plan7-chain.log`; log từng bước ở `results/plan7-*.log`.
@@ -204,7 +204,7 @@ Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duy�
 | `docs/plans/2026-12-23-plan6-ket-qua.md` | **Kết quả Kế hoạch 6** và câu soạn sẵn cho khoá luận (mục 4) |
 | `docs/plans/2026-12-28-plan7-qwen-and-b4-v2.md` | **Kế hoạch 7** (Qwen4-35B và B4 v2 trên tập kiểm thử): đã chốt, chờ tác giả nhắn chạy |
 | `docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md` | **Kế hoạch 8** (nghị định, thông tư): bản đề xuất, chờ duyệt. Dữ liệu ở `data/duoi_luat/` (`laws.json`, `chunks.jsonl`, `tach_van_ban.py`), nháp tình huống `data/cases/drafts_duoi_luat.jsonl` |
-| `docs/bao_ve/` | `hoi_dap_hoi_dong.md` (30 câu, tài liệu ôn riêng, không nộp), `dan_y_slide.md` (chờ duyệt) |
+| `docs/bao_ve/` | `hoi_dap_hoi_dong.md` (30 câu, tài liệu ôn riêng, không nộp), `dan_y_slide.md` (chờ duyệt), `giai_thich_so_do.md` (ôn nói về Hình 4.1, 4.2) |
 | `data/agreement/locked/` | Phiếu chấm mù 30 câu của tập kiểm thử, đã chấm 28/12 (22/30, κ 0,37); kết quả ở `README.md` |
 | `docs/NHAT_KY.md` | **Nhật ký các phiên** (tách khỏi HANDOFF 22/12, giữ số mục 10–17): nguồn cho báo cáo tuần |
 | `.superpowers/sdd/2026-11-05-plan2-b2-b3-b4-ablation/progress.md` | **Sổ ghi Kế hoạch 2** (gitignore, chỉ ở máy): bảng rà soát trước khi chạy, quyết định P1–P20, các lỗi nhỏ đã hoãn, kết quả review từng task, chẩn đoán ③ và kết quả `smoke-v3` ở cuối sổ. **Không xoá** trước lần review cuối. Cùng thư mục có `run_rotate.sh` (mục 5) |
