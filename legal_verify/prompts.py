@@ -1,4 +1,5 @@
 """Câu mở đầu system prompt của từng bước; mỗi bước một câu duy nhất để test giả nhận ra bước qua câu này."""
+from legal_verify.qa_bridge import LAWS
 
 ROLES = {
     "author": "Bạn là người soạn tình huống kiểm thử pháp luật Việt Nam.",
@@ -16,13 +17,21 @@ FIX_RULES = (
 )
 
 # Bảng mã luật và luật chung dưới đây dùng NGUYÊN VĂN cho mọi cấu hình (B0..B4) để so sánh công bằng.
-LAW_TABLE = (
+_STATUTES = (
     "Các văn bản được phép trích dẫn (mã: tên):\n"
     "- BLDS2015: Bộ luật Dân sự 2015\n"
     "- LDN2020: Luật Doanh nghiệp 2020\n"
     "- LTM2005: Luật Thương mại 2005\n"
     "- BLLD2019: Bộ luật Lao động 2019\n"
 )
+
+
+def law_table(laws):
+    """Bảng mã văn bản được phép trích: bốn luật hiện hành, rồi mỗi nghị định, thông tư (có `parent_law`) trong `laws` một dòng."""
+    return _STATUTES + "".join(f"- {code}: {law['document']}\n" for code, law in laws.items() if "parent_law" in law)
+
+
+LAW_TABLE = law_table(LAWS)
 
 # Ví dụ ở đây chỉ minh hoạ định dạng, không lấy từ bất kỳ case benchmark nào.
 CITATION_RULES = (
