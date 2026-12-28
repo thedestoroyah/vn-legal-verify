@@ -56,7 +56,7 @@
 **Interfaces:**
 - Produces: `qa_bridge.read_laws(corpus_dir: Path) -> dict`; `qa_bridge.CORPUS_DIR: Path`; `qa_bridge.LAWS: dict[str, dict]`; `qa_bridge.corpus_id() -> str` (12 ký tự đầu của sha256 `chunks.jsonl`); `trace["corpus"]: str` trong `answers.jsonl`.
 
-- [ ] **Step 1: Viết test hỏng**
+- [x] **Step 1: Viết test hỏng**
 
 ```python
 # tests/test_corpus.py
@@ -90,10 +90,10 @@ def test_cli_stops_before_judging_when_the_corpus_lacks_a_gold_article(cli, caps
     assert "LEGAL_CORPUS" in capsys.readouterr().err
 ```
 
-- [ ] **Step 2:** Run: `.venv/bin/python -m pytest -q tests/test_corpus.py tests/test_run.py tests/test_score.py`. Expected: các test mới FAIL vì chưa có `CORPUS_DIR`, `trace["corpus"]`.
-- [ ] **Step 3:** Cài đặt. `CORPUS_DIR = Path(os.environ.get("LEGAL_CORPUS") or QA_DIR).resolve()`; `read_laws` ném `RuntimeError` có chữ `LEGAL_CORPUS` khi thiếu `data/raw/laws.json` hoặc `data/processed/chunks.jsonl`; `load_retriever` chdir vào `CORPUS_DIR` và dùng `CORPUS_DIR/chroma_db`, thư mục cache vẫn tên `<variant>-<corpus_id()>`. Bộ chấm dựng kho trong `main`, trước khi tải giám khảo.
-- [ ] **Step 4:** Chạy lại lệnh ở Step 2, rồi cả bộ `pytest -q`. Expected: tất cả PASS.
-- [ ] **Step 5:** Commit: `feat: LEGAL_CORPUS selects the law corpus, answers record which one was used`
+- [x] **Step 2:** Run: `.venv/bin/python -m pytest -q tests/test_corpus.py tests/test_run.py tests/test_score.py`. Expected: các test mới FAIL vì chưa có `CORPUS_DIR`, `trace["corpus"]`.
+- [x] **Step 3:** Cài đặt. `CORPUS_DIR = Path(os.environ.get("LEGAL_CORPUS") or QA_DIR).resolve()`; `read_laws` ném `RuntimeError` có chữ `LEGAL_CORPUS` khi thiếu `data/raw/laws.json` hoặc `data/processed/chunks.jsonl`; `load_retriever` chdir vào `CORPUS_DIR` và dùng `CORPUS_DIR/chroma_db`, thư mục cache vẫn tên `<variant>-<corpus_id()>`. Bộ chấm dựng kho trong `main`, trước khi tải giám khảo.
+- [x] **Step 4:** Chạy lại lệnh ở Step 2, rồi cả bộ `pytest -q`. Expected: tất cả PASS.
+- [x] **Step 5:** Commit: `feat: LEGAL_CORPUS selects the law corpus, answers record which one was used`
 
 ### Task 2: Prompt và bộ lọc của tác nhân theo kho
 
@@ -105,7 +105,7 @@ def test_cli_stops_before_judging_when_the_corpus_lacks_a_gold_article(cli, caps
 - Consumes: `qa_bridge.LAWS` (Task 1).
 - Produces: `prompts.law_table(laws: dict) -> str`; `common.with_sub_laws(law_ids: frozenset) -> frozenset` (đọc `qa_bridge.LAWS` lúc gọi).
 
-- [ ] **Step 1: Viết test hỏng**
+- [x] **Step 1: Viết test hỏng**
 
 ```python
 SUB = {**qa_bridge.LAWS, "NDKM2018": {"document": "Nghị định 81/2018/NĐ-CP về hoạt động xúc tiến thương mại", "parent_law": "LTM2005"},
@@ -132,10 +132,10 @@ def test_agents_read_the_sub_laws_of_their_own_statutes(monkeypatch):
     assert _law_filter("critic", None) is None
 ```
 
-- [ ] **Step 2:** Run: `.venv/bin/python -m pytest -q tests/test_corpus.py`. Expected: FAIL ở `law_table` và `_law_filter`; test mã băm PASS ngay.
-- [ ] **Step 3:** Cài đặt. `law_table` = bảng bốn luật hiện có cộng một dòng `- <mã>: <document>` cho mỗi văn bản có `parent_law`, theo thứ tự trong `laws.json`; `LAW_TABLE = law_table(LAWS)`.
-- [ ] **Step 4:** Chạy cả bộ test. Expected: PASS.
-- [ ] **Step 5:** Commit: `feat: prompts and agent filters include the decrees of the active corpus`
+- [x] **Step 2:** Run: `.venv/bin/python -m pytest -q tests/test_corpus.py`. Expected: FAIL ở `law_table` và `_law_filter`; test mã băm PASS ngay.
+- [x] **Step 3:** Cài đặt. `law_table` = bảng bốn luật hiện có cộng một dòng `- <mã>: <document>` cho mỗi văn bản có `parent_law`, theo thứ tự trong `laws.json`; `LAW_TABLE = law_table(LAWS)`.
+- [x] **Step 4:** Chạy cả bộ test. Expected: PASS.
+- [x] **Step 5:** Commit: `feat: prompts and agent filters include the decrees of the active corpus`
 
 ### Task 3: Khối thứ bậc đối chiếu cả nghị định, thông tư
 
@@ -149,7 +149,7 @@ def test_agents_read_the_sub_laws_of_their_own_statutes(monkeypatch):
 
 Đích đối chiếu của một mệnh đề = (nếu trích BLDS và quan hệ là thương mại, lao động hoặc doanh nghiệp: luật của quan hệ) ∪ (nghị định, thông tư hướng dẫn mọi luật vừa nêu hoặc được mệnh đề trích, trừ văn bản mệnh đề đã trích). Rỗng thì mệnh đề không phải ứng viên. Với kho cũ, công thức này cho đúng hành vi hiện tại.
 
-- [ ] **Step 1: Viết test hỏng** (`LAWS` thay bằng `SUB` của Task 2 qua `monkeypatch`)
+- [x] **Step 1: Viết test hỏng** (`LAWS` thay bằng `SUB` của Task 2 qua `monkeypatch`)
 
 ```python
 @pytest.mark.parametrize("citations, relation, expected", [
@@ -174,15 +174,15 @@ def test_hierarchy_rules_add_one_paragraph_only_when_sub_laws_exist():
     assert SUB_LAW_PARAGRAPH in extended and extended.replace(SUB_LAW_PARAGRAPH, "") == HIERARCHY_RULES
 ```
 
-- [ ] **Step 2:** Run: `.venv/bin/python -m pytest -q tests/test_hierarchy.py`. Expected: test mới FAIL, test cũ PASS.
-- [ ] **Step 3:** Cài đặt. Đoạn thêm vào prompt, đặt ngay trước câu "Chỉ trả về một đối tượng JSON":
+- [x] **Step 2:** Run: `.venv/bin/python -m pytest -q tests/test_hierarchy.py`. Expected: test mới FAIL, test cũ PASS.
+- [x] **Step 3:** Cài đặt. Đoạn thêm vào prompt, đặt ngay trước câu "Chỉ trả về một đối tượng JSON":
 
 ```text
 Kho này có thêm nghị định, thông tư (mã bắt đầu bằng ND hoặc TT), mỗi văn bản quy định chi tiết một luật. Mệnh đề trích luật nào thì các đoạn kèm theo có thể là đoạn của nghị định, thông tư hướng dẫn luật đó; xét chúng như đoạn luật chuyên ngành. Báo xung đột khi luật giao Chính phủ hoặc Bộ quy định, hoặc luật chỉ nêu chung, mà đoạn nghị định, thông tư quy định cụ thể về đúng điểm đó khiến mệnh đề không còn đúng. Nghị định, thông tư trái với luật thì áp dụng luật, không báo xung đột.
 ```
 
-- [ ] **Step 4:** Chạy cả bộ test. Expected: PASS, kể cả mọi test cũ của `test_hierarchy.py`, `test_b4.py`.
-- [ ] **Step 5:** Commit: `feat: hierarchy check compares a statute claim with the decrees that detail it`
+- [x] **Step 4:** Chạy cả bộ test. Expected: PASS, kể cả mọi test cũ của `test_hierarchy.py`, `test_b4.py`.
+- [x] **Step 5:** Commit: `feat: hierarchy check compares a statute claim with the decrees that detail it`
 
 ### Task 4: Phân tích N1–N3
 
@@ -202,7 +202,7 @@ Kho này có thêm nghị định, thông tư (mã bắt đầu bằng ND hoặc
 
 Cách đọc in ra: `đạt`; `trái chiều` (p Holm < 0,05 nhưng ngược dấu); `chưa đủ bằng chứng`; `thiếu dữ liệu`.
 
-- [ ] **Step 1: Viết test hỏng**
+- [x] **Step 1: Viết test hỏng**
 
 ```python
 def test_wrong_answer_counts_refusal_as_not_wrong():
@@ -221,10 +221,10 @@ def test_main_refuses_a_tag_that_mixes_corpora(...):
     assert main(ARGS) == 2 and "lẫn" in capsys.readouterr().err
 ```
 
-- [ ] **Step 2:** Run: `.venv/bin/python -m pytest -q tests/test_analysis_sub_law.py`. Expected: FAIL, chưa có module.
-- [ ] **Step 3:** Cài đặt. `sub_law.md` gồm: bảng ba phép so (n, cụm, trung bình A, B, chênh [CI 95%], cụm A/B, p, p Holm, đọc); bảng đếm theo (kho, cấu hình): trả lời đúng, trả lời sai, từ chối trên ca trả lời được, từ chối đúng trên ca thiếu dữ kiện, số ca đọc đủ mọi Điều dưới luật của `gold_citations` (theo `seen_articles` trong `answers.jsonl`); danh sách xung đột khối thứ bậc báo ở B4 kho mới (`case_id`, mã trích, lý do, từ `trace["rounds"][*]["conflicts"]`).
-- [ ] **Step 4:** Chạy cả bộ test. Expected: PASS.
-- [ ] **Step 5:** Commit: `feat: plan 8 analysis, extended corpus against the statutes-only corpus`
+- [x] **Step 2:** Run: `.venv/bin/python -m pytest -q tests/test_analysis_sub_law.py`. Expected: FAIL, chưa có module.
+- [x] **Step 3:** Cài đặt. `sub_law.md` gồm: bảng ba phép so (n, cụm, trung bình A, B, chênh [CI 95%], cụm A/B, p, p Holm, đọc); bảng đếm theo (kho, cấu hình): trả lời đúng, trả lời sai, từ chối trên ca trả lời được, từ chối đúng trên ca thiếu dữ kiện, số ca đọc đủ mọi Điều dưới luật của `gold_citations` (theo `seen_articles` trong `answers.jsonl`); danh sách xung đột khối thứ bậc báo ở B4 kho mới (`case_id`, mã trích, lý do, từ `trace["rounds"][*]["conflicts"]`).
+- [x] **Step 4:** Chạy cả bộ test. Expected: PASS.
+- [x] **Step 5:** Commit: `feat: plan 8 analysis, extended corpus against the statutes-only corpus`
 
 ### Task 5: Dựng kho mở rộng và đo truy xuất trên tập phát triển
 
@@ -236,10 +236,10 @@ def test_main_refuses_a_tag_that_mixes_corpora(...):
 - Consumes: `data/duoi_luat/{laws.json,chunks.jsonl}`, kho cũ và `chroma_db` của nó, `build_index`, `make_embedder` (`src.ingestion.index`).
 - Produces: `data/duoi_luat/kho/{data/raw/laws.json,data/processed/chunks.jsonl,chroma_db/}`: 13 văn bản, 6.102 đoạn.
 
-- [ ] **Step 1:** Viết `dung_kho.py`: gộp `laws.json`, `chunks.jsonl` (kho cũ trước, 8 văn bản sau); chép `chroma_db` nếu chưa có; chỉ nạp những `chunk_id` chưa có trong collection; cuối cùng `assert col.count() == 6102`. Chạy lại phải nạp 0 đoạn.
+- [x] **Step 1:** Viết `dung_kho.py`: gộp `laws.json`, `chunks.jsonl` (kho cũ trước, 8 văn bản sau); chép `chroma_db` nếu chưa có; chỉ nạp những `chunk_id` chưa có trong collection; cuối cùng `assert col.count() == 6102`. Chạy lại phải nạp 0 đoạn.
 - [ ] **Step 2:** Chờ bước 4 của chuỗi Kế hoạch 7 xong (giải phóng RAM): `grep -q "##### 5\." results/plan7-chain.log`, và `free -g` còn ít nhất 5 GB.
 - [ ] **Step 3:** Run (nền, khoảng 30 phút): `python data/duoi_luat/dung_kho.py`. Expected: `13 văn bản, 6102 đoạn; đã nạp 1249 đoạn mới`.
-- [ ] **Step 4:** Sửa `coverage_by_k.py`: phần ba truy vấn tìm lại bằng `trace["queries"]` đã lưu ở `results/dev-x/b1_wide/answers.jsonl`, qua `search_laws(..., _law_filter(agent, None), POOL)`, thay vì đọc `seen_articles`.
+- [x] **Step 4:** Sửa `coverage_by_k.py`: phần ba truy vấn tìm lại bằng `trace["queries"]` đã lưu ở `results/dev-x/b1_wide/answers.jsonl`, qua `search_laws(..., _law_filter(agent, None), POOL)`, thay vì đọc `seen_articles`.
 - [ ] **Step 5:** Run với kho cũ: `python docs/thesis/coverage_by_k.py`. Expected: đúng số đã báo, 0,714 với một truy vấn k = 5 và 0,881 với ba truy vấn. Khác thì dừng, tìm nguyên nhân.
 - [ ] **Step 6:** Run với kho mới: `LEGAL_CORPUS=data/duoi_luat/kho python docs/thesis/coverage_by_k.py`. Ghi hai cột số vào thiết kế, mục "Phép so". Đây là số mô tả, không có ngưỡng đạt.
 - [ ] **Step 7:** Commit: `feat: build the extended corpus; retrieval coverage on dev for both corpora`
@@ -254,7 +254,7 @@ def test_main_refuses_a_tag_that_mixes_corpora(...):
 | `ex_dl_km` | Công ty tự giảm giá một nhãn hiệu tổng cộng 118 ngày trong năm 2023, muốn giảm thêm 10 ngày trong tháng 12/2023, không thuộc đợt khuyến mại tập trung | `NDKM2018_Dieu10` | Không được: 128 ngày, vượt 120 ngày một năm |
 | `ex_dl_hkd` | Tháng 5/2023, thành viên hợp danh của một công ty hợp danh đăng ký thêm hộ kinh doanh, các thành viên hợp danh khác không đồng ý | `NDDKDN2021_Dieu80` | Không được |
 
-- [ ] **Step 1:** Ghi hai case. Run: `LEGAL_CORPUS=data/duoi_luat/kho python -m legal_verify.cases validate --file data/duoi_luat/examples.jsonl`. Expected: `OK: 2 case hợp lệ`.
+- [x] **Step 1:** Ghi hai case. Run: `LEGAL_CORPUS=data/duoi_luat/kho python -m legal_verify.cases validate --file data/duoi_luat/examples.jsonl`. Expected: `OK: 2 case hợp lệ`.
 - [ ] **Step 2:** Chạy B4 bằng Qwen qua DeepInfra (khoảng 30 lượt, 0,02 USD): `LEGAL_CORPUS=data/duoi_luat/kho python -m legal_verify.run --config b4 --split dev --cases data/duoi_luat/examples.jsonl --tag smoke-nd`.
 - [ ] **Step 3:** Kiểm trong `answers.jsonl`: `trace["corpus"]` khác `e4dcf92b8a36`; `seen_articles` có Điều căn cứ; system prompt của tác nhân có dòng `- NDKM2018:`; `error` là None. Kết luận đúng hay sai chỉ ghi lại, không chỉnh prompt theo nó.
 - [ ] **Step 4:** Commit: `test: two smoke cases for the extended corpus`
