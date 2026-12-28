@@ -57,7 +57,7 @@ Không kết luận gì về bản gốc. Mục đích là so cơ chế trên c�
 ## C. Chấm điểm
 
 **15. ★ Giám khảo là mô hình ngôn ngữ, κ trên tập kiểm thử chỉ 0,37. Sao tin được?**
-Em đo hai lần, mỗi lần 30 câu, phiếu không có nhãn giám khảo: tập phát triển khớp 26/30 (κ = 0,64), tập kiểm thử khớp 22/30 (κ = 0,37). Em báo cả hai; mẫu sau em có dùng công cụ hỗ trợ khi chấm nên không so trực tiếp hai số κ. Trên tập kiểm thử, tám câu lệch gồm năm câu em chấm sai mà giám khảo cho đúng, và ba câu ngược lại. Vì vậy các tỉ lệ xử lý đúng có sai số của giám khảo, và mẫu quá nhỏ để biết sai số có nghiêng về cấu hình nào không. Kết quả chính về từ chối không dùng giám khảo, vì chỉ đếm có trả lời hay không. (5.1.5, 5.11.3)
+Em đo hai lần, mỗi lần 30 câu: tập phát triển khớp 26/30 (κ = 0,64), tập kiểm thử khớp 22/30 (κ = 0,37). Em báo cả hai. Em có dùng công cụ hỗ trợ khi chấm nên nhãn không hoàn toàn độc lập, và bài ghi rõ điều đó. (Chuẩn bị sẵn câu trả lời cho "công cụ gì, em kiểm lại thế nào".) Trên tập kiểm thử, tám câu lệch gồm năm câu em chấm sai mà giám khảo cho đúng, và ba câu ngược lại. Vì vậy các tỉ lệ xử lý đúng có sai số của giám khảo, và mẫu quá nhỏ để biết sai số có nghiêng về cấu hình nào không. Kết quả chính về từ chối không dùng giám khảo, vì chỉ đếm có trả lời hay không. (5.1.5, 5.11.3)
 
 **16. Giám khảo đổi phiên bản giữa chừng thì sao?**
 Nhà cung cấp cập nhật mô hình trong khoảng 14/12 đến 21/12. Mười cấu hình chính cùng được chấm bằng phiên bản cũ, bốn cấu hình của mô hình thứ hai cùng được chấm bằng phiên bản mới, nên không phép so nào trộn hai phiên bản. Em còn chấm lại bốn cấu hình Gemini bằng phiên bản mới: nhãn đổi 9/334 lượt, tranh luận vẫn hơn RAG cơ bản +0,247, khung vẫn hơn RAG cơ bản +0,246. H2 và H3 thì chưa kiểm lại. (5.4, 5.10)

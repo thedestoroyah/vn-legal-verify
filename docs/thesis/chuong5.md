@@ -83,7 +83,7 @@ Ngưỡng τ được dò trên các giá trị 0; 0,5; 0,6; 0,7; 0,8; 0,9 và 1
 
 ### 5.1.5 Độ tin cậy của bộ chấm
 
-Tác giả chấm mù hai mẫu rút phân tầng từ kết quả trên tập phát triển, che các cột kết quả của giám khảo. Mẫu mệnh đề gồm 50 cặp mệnh đề – Điều, phân tầng theo độ dài câu trích. Mẫu câu trả lời gồm 30 câu của các cấu hình khác nhau. Sau khi có kết quả trên tập kiểm thử, tác giả chấm thêm 30 câu rút ngẫu nhiên từ các câu đã trả lời của sáu cấu hình chính trên tập này. Phiếu chấm không có tên cấu hình và nhãn giám khảo; ở mẫu này, tác giả có dùng công cụ hỗ trợ khi chấm. Bảng 5.4 cho kết quả.
+Tác giả chấm hai mẫu rút phân tầng từ kết quả trên tập phát triển, che các cột kết quả của giám khảo. Mẫu mệnh đề gồm 50 cặp mệnh đề – Điều, phân tầng theo độ dài câu trích. Mẫu câu trả lời gồm 30 câu của các cấu hình khác nhau. Sau khi có kết quả trên tập kiểm thử, tác giả chấm thêm 30 câu rút ngẫu nhiên từ các câu đã trả lời của sáu cấu hình chính trên tập này. Phiếu chấm mẫu này không có tên cấu hình và nhãn giám khảo. Ở cả ba mẫu, tác giả có dùng công cụ hỗ trợ khi chấm. Bảng 5.4 cho kết quả.
 
 **Bảng 5.4.** Độ khớp giữa giám khảo và người chấm
 
@@ -95,9 +95,9 @@ Tác giả chấm mù hai mẫu rút phân tầng từ kết quả trên tập p
 
 Nhãn mệnh đề khớp hoàn toàn. Trong mẫu này, 17 nhãn không đủ căn cứ đều ứng với câu trích rỗng, nên phần khó nhất của bài toán NLI (câu trích có thật nhưng không đủ để kết luận) ít xuất hiện; kết quả cần đọc với lưu ý đó. Ở nhãn suy luận trên tập phát triển, cả bốn câu lệch đều là câu trả lời của B0 có kết luận đúng nhưng trích sai Khoản: người chấm cho đúng, giám khảo cho sai. Trên mẫu này, giám khảo vì vậy khắt khe hơn người ở cấp Khoản, dù prompt chỉ yêu cầu đúng Điều, và điểm suy luận của B0 có thể bị đánh giá thấp hơn thực tế.
 
-Trên tập kiểm thử, độ khớp thấp hơn: 22/30 câu, κ = 0,37. Tám câu lệch cũng không nghiêng về một chiều như trên tập phát triển. Ở năm câu, giám khảo cho đúng còn người chấm cho sai: ba câu thiếu hoặc thừa một phần kết luận, một câu dẫn Điều khác căn cứ chính (Điều này nằm trong danh sách được phép trích thêm), và một câu trích đến cấp Điểm nên phiếu chấm không hiện được nội dung Điều. Ở ba câu còn lại, trong đó hai câu thuộc cùng một tình huống, người chấm cho đúng còn giám khảo cho sai. Vì có công cụ hỗ trợ, nhãn của mẫu này không hoàn toàn độc lập như một người tự chấm, nên hai giá trị κ không so trực tiếp được với nhau.
+Trên tập kiểm thử, độ khớp thấp hơn: 22/30 câu, κ = 0,37. Tám câu lệch cũng không nghiêng về một chiều như trên tập phát triển. Ở năm câu, giám khảo cho đúng còn người chấm cho sai: ba câu thiếu hoặc thừa một phần kết luận, một câu dẫn Điều khác căn cứ chính (Điều này nằm trong danh sách được phép trích thêm), và một câu trích đến cấp Điểm nên phiếu chấm không hiện được nội dung Điều. Ở ba câu còn lại, trong đó hai câu thuộc cùng một tình huống, người chấm cho đúng còn giám khảo cho sai.
 
-Các số liệu dùng nhãn suy luận, gồm tỉ lệ xử lý đúng, H1 và H3, vì vậy có sai số của giám khảo. Mẫu 30 câu quá nhỏ để biết sai số này có nghiêng về cấu hình nào không. Số lần trả lời và từ chối, dùng cho H4, H4.a và M4, không cần giám khảo nên không bị ảnh hưởng.
+Các số liệu dùng nhãn suy luận, gồm tỉ lệ xử lý đúng, H1 và H3, vì vậy có sai số của giám khảo. Mẫu 30 câu quá nhỏ để biết sai số này có nghiêng về cấu hình nào không. Nhãn chấm có công cụ hỗ trợ cũng không hoàn toàn độc lập như khi một người tự chấm, nên các giá trị ở Bảng 5.4 chỉ cho biết độ khớp ở mức tham khảo. Số lần trả lời và từ chối, dùng cho H4, H4.a và M4, không cần giám khảo nên không bị ảnh hưởng.
 
 **Độ ổn định khi chấm lại.** Do một sự cố vận hành (mục 5.1.6), 976/1.220 câu có hai dòng chấm. Hai tiến trình chấm dùng chung cache, nên nhiều dòng chỉ là đọc lại cùng một lượt chấm. Đề tài vì vậy chỉ xét các cặp có nội dung nhận xét khác nhau, tức chắc chắn là hai lượt gọi riêng. Trong số này, nhãn suy luận đổi ở 3/72 cặp (4,2%), còn F_claim đổi ở 119/300 cặp (39,7%). Đây là cận trên, vì cặp được chấm hai lần mà nhận xét giống hệt nhau không phân biệt được với cặp đọc từ cache. Nhãn suy luận, dùng cho H1 và H3, ổn định hơn nhiều so với nhãn mệnh đề, dùng cho H2. H4 chỉ đếm câu trả lời và câu từ chối nên không cần giám khảo.
 
@@ -534,7 +534,7 @@ Cái giá của việc từ chối là độ phủ. B4 từ chối nhầm 12/89 
 - **Lỗi E4 được gán cho mọi tình huống xung đột có suy luận sai**, không xét câu trả lời sai theo chiều nào.
 - **Giám khảo khớp với người chấm ở mức thấp trên tập kiểm thử** (22/30 câu, κ = 0,37, so với 0,64 trên tập phát triển; mục 5.1.5). Mọi kết luận dựa trên tỉ lệ xử lý đúng cần đọc cùng sai số này. Kết quả về từ chối không phụ thuộc giám khảo.
 - **Thiên lệch độ dài chưa loại được**: trên tập phát triển, phần mệnh đề và kết luận của B2, B4 dài hơn của B1 khoảng 40% (trung vị trên các câu đã trả lời).
-- **Mẫu đo độ khớp nhỏ, chỉ một người chấm**, riêng mẫu của tập kiểm thử được chấm có công cụ hỗ trợ, và nhãn không đủ căn cứ trong mẫu mệnh đề đều ứng với câu trích rỗng. Nhãn mệnh đề chưa được đo độ khớp trên tập kiểm thử.
+- **Mẫu đo độ khớp nhỏ, chỉ một người chấm và có dùng công cụ hỗ trợ.** Nhãn không đủ căn cứ trong mẫu mệnh đề đều ứng với câu trích rỗng. Nhãn mệnh đề chưa được đo độ khớp trên tập kiểm thử.
 - **Nhãn mệnh đề của giám khảo dao động khi chấm lại**: F_claim đổi ở 119/300 cặp chắc chắn được chấm hai lượt (mục 5.1.5), nên chênh lệch nhỏ về F_claim và về tỉ lệ có vấn đề ở mệnh đề (H2) cần đọc thận trọng.
 - **Giám khảo đổi phiên bản sau lần chấm chính.** Chấm lại B1, B1 đọc rộng, B2 và B4 bằng phiên bản mới không làm đổi kết luận nào (mục 5.4); H2 và H3 chưa được kiểm lại.
 

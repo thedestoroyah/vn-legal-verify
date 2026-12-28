@@ -19,7 +19,7 @@
 | 2b | `notes` và `drafts_*` khi nộp mã nguồn | Bỏ khỏi gói | Làm khi đóng gói. Bỏ `notes` không làm hỏng `freeze.json` (mã băm không gồm `notes`), `drafts_*` không được mã hay test nào đọc. `changelog.md`, `docs/` và lịch sử git vẫn còn ghi việc này |
 | 3 | Phiếu người học Luật | Bạn của tác giả xác nhận | Xong; giữ 5.1.1, 5.4, 5.7.4, 5.11.4 |
 | 4 | Dàn ý slide (`docs/bao_ve/dan_y_slide.md`), thời lượng, demo, mẫu | Để sau | Chờ. Không tự làm pptx |
-| 5 | Chấm mù 30 câu | Tác giả chấm và có dùng công cụ | Đã vào bài: 22/30, κ = 0,37, ghi "có dùng công cụ hỗ trợ" ở 5.1.5 và 5.11.3, không lặp ở tóm tắt và 6.2 (tác giả muốn hạn chế nhắc); không viết "chấm mù" cho mẫu này. **Còn chờ:** mẫu tập phát triển (17/11: 50 mệnh đề khớp 50/50, 30 câu khớp 26/30) có dùng công cụ không; có thì sửa 5.1.5, 5.11.3, 6.2, tóm tắt |
+| 5 | Chấm mù 30 câu | Tác giả chấm và có dùng công cụ | Đã vào bài: 22/30, κ = 0,37, ghi "có dùng công cụ hỗ trợ" ở 5.1.5 và 5.11.3, không lặp ở tóm tắt và 6.2 (tác giả muốn hạn chế nhắc); không viết "chấm mù" ở đâu nữa. Mẫu tập phát triển (17/11) cũng có dùng công cụ, đã sửa bài. **Còn chờ:** file chấm 17/11 (`claims.csv`, `answers.csv`) có sẵn cột `judge_label`, `judge_correct`; công cụ có được đưa cả hai cột này không? Có thì 50/50 và 26/30 không dùng được, phải bỏ hoặc chấm lại trên phiếu không có nhãn; các câu "che các cột kết quả" (5.1.5), "không cho thấy nhãn" (1.5, 3.6.2) cũng phải sửa |
 | 6 | Đọc và góp ý khoá luận | Để sau | Chờ. Nên đọc trước: 5.1.5, 5.9, 5.11.3, 6.2 và tóm tắt |
 
 **Đã quyết 23/12 (tác giả) và đã làm:** Kế hoạch 6 phương án đủ; tên nhóm là **"thiếu dữ kiện"** (`48a44ba`; vẫn giữ "thiếu căn cứ" ở chỗ mang nghĩa khác: trích thiếu căn cứ, thiếu căn cứ pháp lý); chi phí Gemini (đã đính chính 28/12: khoảng 79.000 đồng) và `locked-m2` khoảng 0,34 USD (4,93 − 4,59); lời cảm ơn ghi GVHD và "một người bạn đang học ngành Luật", không nêu tên.
@@ -55,7 +55,7 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 - **RQ2:** H1 đạt trên Gemini, chưa lặp lại trên gpt-oss. Phần lớn mức tăng đến từ **"tập đoạn trích mà ba tác nhân tự truy xuất"**. Tập này khác B1 ở cả số đoạn lẫn góc nhìn. Đo trên tập phát triển (21 case, chỉ truy xuất, `coverage_by_k.py`): một truy vấn k = 5, 11, 15 cùng cho độ phủ Điều căn cứ 0,714; ba truy vấn 0,881. **Gợi ý này không giữ trên tập kiểm thử** (Kế hoạch 6: 0,678 → 0,773 khi tăng k, 0,912 với ba truy vấn), đã bỏ khỏi 5.9. K1, K2 đều chưa đủ bằng chứng: không viết lợi ích đến từ số đoạn hay từ góc nhìn.
 - **RQ3:** H2, H3 chưa đủ bằng chứng. B3 có lượt sửa ở 31 câu (20 câu chỉ do mã bác câu trích hoặc mã cấp Điểm); khối thứ bậc chỉ gọi mô hình ở 9/33 case xung đột; phép thử H3 có hiệu ứng trần và gộp 8 case cặp dẫn chiếu.
 - **RQ4:** phản biện báo thiếu ở 22/24 lần từ chối đúng, 9/10 lần nhầm; cổng chặn thêm 8 đúng, 7 nhầm. H4 mất ý nghĩa khi bỏ 11 case nhãn dễ bị phản biện (p 0,063); H4.a và M4 vẫn giữ.
-- **Giám khảo:** khớp với người 26/30 (κ 0,64) trên tập phát triển, 22/30 (κ 0,37) trên tập kiểm thử (mẫu sau chấm có công cụ hỗ trợ). "Giám khảo khắt khe hơn người" chỉ đúng với mẫu tập phát triển. Kết quả về từ chối (H4, H4.a, M4) không dùng giám khảo.
+- **Giám khảo:** khớp với người 26/30 (κ 0,64) trên tập phát triển, 22/30 (κ 0,37) trên tập kiểm thử (cả hai mẫu chấm có công cụ hỗ trợ; mẫu tập phát triển còn chờ xác nhận ở 0.00 câu 5). "Giám khảo khắt khe hơn người" chỉ đúng với mẫu tập phát triển. Kết quả về từ chối (H4, H4.a, M4) không dùng giám khảo.
 - **Quy ước chữ:** "tính thêm" = phép tính ngoài phần chốt trước, p chưa hiệu chỉnh; "đăng ký trước" = chốt trước trong kho mã (đã giải thích ở 5.1.3); "tình huống" (không "ca"), "mã" (không "code"), "tỉ lệ"; không dùng tên biến `ok`, `claim_problem`, `answered` trong bài.
 - **Câu cũ đã bỏ vì sai hoặc quá mức:** "cao nhất trong mười cấu hình"; "chấm hai lần độc lập", 0,5% và 18,6%; "27/122 câu sửa"; "các vòng trao đổi giúp từ chối"; "nhờ đọc nhiều văn bản hơn"; "phân vai tạo phần lớn mức tăng" (dạng khẳng định); khối thứ bậc "thừa"; "hơn hẳn", "rõ rệt" (B4 với B1); "đồng thuận sai hiếm, phần lớn do tổng hợp".
 
@@ -425,7 +425,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt sau. Mọi prompt: phiên mới hỏi tác giả các điểm ở mục 0.2 liên quan trước khi làm.
 
 - **[Mở phiên kế tiếp] Dán và điền (bỏ câu chưa quyết):**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. (1) Mẫu chấm trên tập phát triển (17/11): <tôi tự chấm | có dùng công cụ>; (2) góp ý khoá luận: <...>; (3) dàn ý slide: <duyệt | sửa: ...>, thời lượng <...>, demo <có | không>, mẫu <...>. Không push.
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. (1) File chấm 17/11: công cụ <có | không> được đưa cột nhãn của giám khảo; (2) góp ý khoá luận: <...>; (3) dàn ý slide: <duyệt | sửa: ...>, thời lượng <...>, demo <có | không>, mẫu <...>. Không push.
 - **[Chưa quyết, muốn hỏi trước]:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. Giải thích giúp tôi câu <số> ở mục 0.00 trước khi tôi quyết. Chưa chạy gì. Không push.
 - **Sửa khoá luận theo góp ý của tác giả hoặc GVHD:**
