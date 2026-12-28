@@ -277,6 +277,7 @@ def main():
     section_blocks(rows, ans, sets, cases)
     section_citation({**rows, "b1_wide": wide}, "Gemini", ("b0", "b1", "b1plus", "b1_wide", "b2", "b3", "b4"), sets)
     section_citation(second, "gpt-oss", SECOND, sets)
+    section_citation(load_rows(RESULTS / "locked-v1-j2", SECOND, cases), "Gemini, giám khảo mới", SECOND, sets)
     section_gold_in_prompt({**rows, "b1_wide": wide}, {**ans, "b1_wide": answers("locked-v1-x", "b1_wide")}, "Gemini", sets, cases)
     section_gold_in_prompt(second, ans2, "gpt-oss", sets, cases)
     section_second(second, ans2, ans, sets, clusters)
