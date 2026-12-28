@@ -6,7 +6,7 @@
 
 ## 0. Điểm dừng (thứ Hai 28/12/2026)
 
-**Đêm 28/12 (tác giả đã ngủ, cho phép làm mọi việc không cần quyết định, chạy xong thì báo):** chuỗi Kế hoạch 7 chạy nền từ 21:01, chỉ chặn máy ngủ; hẹn giờ 00:42 để làm tiếp nếu hết hạn mức. Trong lúc chuỗi chạy **không sửa `legal_verify/`**. Đã xong: đối chiếu ba luật mới, script đóng gói `docs/nop_bai/`.
+**Đêm 28/12 (tác giả đã ngủ, cho phép làm mọi việc không cần quyết định, chạy xong thì báo):** chuỗi Kế hoạch 7 chạy nền từ 21:10, không dùng `systemd-inhibit` nữa (tác giả muốn màn hình tự tắt; máy đã đặt không ngủ khi cắm sạc); hẹn giờ 00:42 để làm tiếp nếu hết hạn mức. Trong lúc chuỗi chạy **không sửa `legal_verify/`**. Đã xong: đối chiếu ba luật mới, script đóng gói `docs/nop_bai/`.
 
 **Đã xong 28/12:** Kế hoạch 6 (Task 5) và kết quả chấm mù 30 câu đã vào khoá luận; dựng lại docx, pdf (111 trang, 0 cảnh báo). Không có gì chạy nền. Chưa push. Chi tiết ở NHAT_KY mục 22.
 
