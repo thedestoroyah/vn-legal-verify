@@ -3,7 +3,8 @@
 Chạy: python -m legal_verify.analysis.votes --split locked --wide locked-v1-j2 --out locked-q4 \\
         --critics "locked-v1-j2:b4_v2,locked-v1-j2:b4_v2x,locked-v1-jo:b4_v2x" --panel 2
 Mỗi phản biện là tag:cấu hình của một lần chạy b4_v2, b4_v2x trên cùng câu trả lời b1_wide. Ghi results/<out>/votes.md (mô tả mọi mức phiếu);
-có --panel N thì ghi thêm dòng chấm của hội đồng đòi N phiếu vào results/<wide>/b4_v2p/scores.jsonl để `analysis.lean` so với b4.
+--answers b4_no_gate thì cho biết B4 ra sao nếu thay phản biện trong tranh luận bằng phản biện đã nêu.
+Có --panel N thì ghi thêm dòng chấm của hội đồng đòi N phiếu vào results/<wide>/b4_v2p/scores.jsonl để `analysis.lean` so với b4.
 """
 import argparse
 import json
@@ -53,10 +54,11 @@ def _objections(path):
 
 
 def main(argv=None):
-    """Điểm vào CLI; trả 0 khi ghi xong, 2 khi thiếu điểm b1_wide hoặc một phản biện chưa đọc đủ case."""
+    """Điểm vào CLI; trả 0 khi ghi xong, 2 khi thiếu điểm của cấu hình trả lời hoặc một phản biện chưa đọc đủ case."""
     p = argparse.ArgumentParser(prog="legal_verify.analysis.votes")
     p.add_argument("--split", required=True, choices=["dev", "locked"])
-    p.add_argument("--wide", required=True, help="tag có scores.jsonl của b1_wide")
+    p.add_argument("--wide", required=True, help="tag có scores.jsonl của cấu hình trả lời")
+    p.add_argument("--answers", default="b1_wide", help="cấu hình trả lời, mặc định b1_wide")
     p.add_argument("--critics", required=True, help='các mục "tag:cấu hình", cách nhau bằng dấu phẩy')
     p.add_argument("--out", required=True, help="tag ghi votes.md")
     p.add_argument("--panel", type=int, help=f"số phiếu cần để từ chối: ghi results/<wide>/{PANEL}/scores.jsonl")
@@ -64,10 +66,10 @@ def main(argv=None):
     args = p.parse_args(argv)
     results_dir = qa_bridge.ROOT / "results"
     cases_by_id = {c.id: c for c in load_cases(args.cases) if c.split == args.split}
-    rows = load_rows(results_dir / args.wide, ["b1_wide"], cases_by_id).get("b1_wide", {})
+    rows = load_rows(results_dir / args.wide, [args.answers], cases_by_id).get(args.answers, {})
     critics = [_objections(results_dir / item.replace(":", "/") / "answers.jsonl") for item in args.critics.split(",")]
     if set(rows) != set(cases_by_id) or any(read != set(cases_by_id) for _, read in critics):
-        print("Lỗi: b1_wide chưa chấm đủ hoặc có phản biện chưa đọc đủ case", file=sys.stderr)
+        print(f"Lỗi: {args.answers} chưa chấm đủ hoặc có phản biện chưa đọc đủ case", file=sys.stderr)
         return 2
     flagged = [ids for ids, _ in critics]
     if args.panel:
@@ -76,7 +78,7 @@ def main(argv=None):
         (folder / "scores.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in panel_rows(rows, flagged, args.panel).values()),
                                              encoding="utf-8")
     need_refusal = sum(c.requires_abstention for c in cases_by_id.values())
-    lines = [f"# Từ chối theo số phản biện cùng nêu dữ kiện thiếu ({args.critics})", "", "Mô tả, không kiểm định.", "",
+    lines = [f"# Từ chối theo số phản biện cùng nêu dữ kiện thiếu ({args.answers}; {args.critics})", "", "Mô tả, không kiểm định.", "",
              "| Cần | Từ chối đúng | Từ chối nhầm | Xử lý đúng |", "|---|---|---|---|"]
     for need, right, wrong, ok in curve(rows, flagged):
         label = "không dùng phản biện" if need is None else f"{need} trong {len(critics)}"

@@ -32,6 +32,18 @@ def test_main_reads_missing_facts_from_stored_answers(tmp_path, monkeypatch):
     assert "| 1 trong 1 | 1/1 | 0/1 | 2/2 |" in (tmp_path / "results" / "t" / "votes.md").read_text(encoding="utf-8")
 
 
+def test_main_can_put_a_critic_on_answers_of_another_config(tmp_path, monkeypatch):
+    monkeypatch.setattr(votes.qa_bridge, "ROOT", tmp_path)
+    monkeypatch.setattr(votes, "load_cases", lambda p: [make_case(id="in1", split="locked", group="insufficient", requires_abstention=True)])
+    monkeypatch.setattr(votes, "load_rows", lambda d, configs, by_id: {c: {"in1": ROWS["in1"]} for c in configs if c == "b4_no_gate"})
+    folder = tmp_path / "results" / "t" / "b4_v2x"
+    folder.mkdir(parents=True)
+    (folder / "answers.jsonl").write_text(json.dumps({"case_id": "in1", "trace": {"gate": {"missing_facts": ["ngày"]}}}) + "\n", encoding="utf-8")
+    args = ["--split", "locked", "--wide", "t", "--critics", "t:b4_v2x", "--out", "t"]
+    assert votes.main(args) == 2  # không có b1_wide
+    assert votes.main([*args, "--answers", "b4_no_gate"]) == 0
+
+
 def test_main_rejects_critic_file_that_does_not_cover_all_cases(tmp_path, monkeypatch):
     monkeypatch.setattr(votes.qa_bridge, "ROOT", tmp_path)
     monkeypatch.setattr(votes, "load_cases", lambda p: [make_case(id="a", split="locked")])
