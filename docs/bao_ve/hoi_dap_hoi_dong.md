@@ -14,7 +14,7 @@ Tài liệu ôn riêng, không nộp. Số liệu theo khoá luận bản 28/12/
 H1 đạt trên Gemini (+0,247, p Holm 0,001) và chưa đạt trên gpt-oss (+0,079, p Holm 0,754). Em báo đúng như vậy vì phép thử đã chốt trước. Phần lặp lại được là từ chối: trên cả hai mô hình, khung trả lời ít hơn tranh luận khoảng 27 đến 30 điểm phần trăm ở nhóm thiếu dữ kiện. Đó là đóng góp em khẳng định; mức tăng độ đúng thì phải kiểm lại với từng mô hình. (5.10, 6.1)
 
 **2. ★ Khung tốn 13 lượt gọi, chỉ hơn tranh luận 3,3 điểm. Có đáng không?**
-Trên cả tập thì chênh lệch đó không có ý nghĩa thống kê: khoảng tin cậy từ −3,3 đến 9,4 điểm, p = 0,455. Hai cấu hình khác nhau ở kiểu lỗi. Khung trả lời sai 14 lần, tranh luận 26 lần; đổi lại khung từ chối nhầm 10 lần, tranh luận 2 lần. Khung hợp với nơi trả lời sai tốn kém hơn từ chối; nơi khác thì dùng tranh luận hoặc RAG đọc rộng. (5.3, 5.11.1)
+Trên cả tập thì chênh lệch đó không có ý nghĩa thống kê: khoảng tin cậy từ −3,3 đến 9,4 điểm, p = 0,455. Hai cấu hình khác nhau ở kiểu lỗi. Khung trả lời sai 14 lần, tranh luận 26 lần; đổi lại khung từ chối nhầm 10 lần, tranh luận 2 lần. Khung hợp với nơi trả lời sai tốn kém hơn từ chối; nơi khác thì dùng tranh luận hoặc RAG dùng đoạn trích của ba truy vấn. (5.3, 5.11.1)
 
 **3. Nhóm thiếu dữ kiện chiếm 27% là do em đặt. Đổi tỉ lệ thì sao?**
 Khung hơn tranh luận khi nhóm này chiếm trên khoảng 17%; thấp hơn thì tranh luận đứng đầu. Vì vậy nên đọc kết quả theo từng nhóm ở Bảng 5.7 chứ không chỉ đọc số tổng. Tần suất ngoài thực tế em chưa đo. (5.3, 6.2)

@@ -50,9 +50,9 @@ def role_calls(answer, role):
 def section_overall(rows, wide, second, sets, clusters):
     """So B4 với các cấu hình khác trên cả tập, và tỉ trọng nhóm thiếu dữ kiện làm B4 hoà B2."""
     print("## ok toàn tập")
-    for name, other in (("B2", rows["b2"]), ("B4 bỏ cổng", rows["b4_no_gate"]), ("B1 đọc rộng", wide), ("B1", rows["b1"])):
+    for name, other in (("B2", rows["b2"]), ("B4 bỏ cổng", rows["b4_no_gate"]), ("B1 dùng đoạn trích của B2", wide), ("B1", rows["b1"])):
         print(f"Gemini B4 vs {name}:", compare(rows["b4"], other, "ok", sets["all"], clusters))
-    print("Gemini B2 vs B1 đọc rộng:", compare(rows["b2"], wide, "ok", sets["all"], clusters))
+    print("Gemini B2 vs B1 dùng đoạn trích của B2:", compare(rows["b2"], wide, "ok", sets["all"], clusters))
     for name in ("b2", "b1_wide", "b1"):
         print(f"gpt-oss B4 vs {name}:", compare(second["b4"], second[name], "ok", sets["all"], clusters))
     print("gpt-oss B4 vs B2, trả lời được:", compare(second["b4"], second["b2"], "ok", sets["yes"], clusters))
@@ -246,8 +246,8 @@ def section_l8(rows, wide, sets, clusters):
     b2, no_gate = accept(rows["b2"]), accept(rows["b4_no_gate"])
     conflict = {i for i in sets["yes"] if rows["b2"][i]["group"] == "conflict"}
     print("## Nhận Điều 600 ở cf_L8_2")
-    for name, a, b, ids in (("H1 B2 vs B1", b2, rows["b1"], sets["yes"]), ("B2 vs B1 đọc rộng", b2, wide, sets["yes"]),
-                            ("B2 vs B1 đọc rộng (nhận cả hai)", b2, accept(wide), sets["yes"]),
+    for name, a, b, ids in (("H1 B2 vs B1", b2, rows["b1"], sets["yes"]), ("B2 vs B1 dùng đoạn trích của B2", b2, wide, sets["yes"]),
+                            ("B2 vs B1 dùng đoạn trích của B2 (nhận cả hai)", b2, accept(wide), sets["yes"]),
                             ("H1.c B4 vs B2", rows["b4"], b2, sets["yes"]), ("H3.a B4 vs B2", rows["b4"], b2, conflict),
                             ("B4 vs B2 cả tập", rows["b4"], b2, sets["all"]), ("B4 vs bỏ cổng cả tập", rows["b4"], no_gate, sets["all"])):
         print(f"{name}:", compare(a, b, "ok", ids, clusters))

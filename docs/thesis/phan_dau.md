@@ -116,7 +116,7 @@ The main finding is that the framework answers less often when a decisive fact i
 - Bảng 5.15. Tỉ lệ xử lý đúng trung bình theo cặp quy định xung đột
 - Bảng 5.16. Chi phí mỗi tình huống
 - Bảng 5.17. Các phép so sánh bổ sung trên tình huống trả lời được
-- Bảng 5.18. B1 đọc rộng so với B1 và B2 trên tập kiểm thử
+- Bảng 5.18. B1 dùng đoạn trích của B2 so với B1 và B2 trên tập kiểm thử
 - Bảng 5.19. Bốn phép so sánh trên mô hình sinh thứ hai
 - Bảng 5.20. Tỉ lệ xử lý đúng của bốn cấu hình trên hai mô hình
 
@@ -151,7 +151,7 @@ The main finding is that the framework answers less often when a decisive fact i
 | Ký hiệu | Nghĩa |
 |---|---|
 | B0, B1, B1+, B2, B3, B4 | Sáu cấu hình thực nghiệm: trả lời trực tiếp, RAG cơ bản, tự phản tỉnh, tranh luận đa tác nhân, kiểm chứng bằng công cụ, khung đề xuất |
-| B1 đọc rộng | Cấu hình của phân tích bổ sung (mục 5.9): RAG một lượt trên đúng tập đoạn trích mà ba tác nhân của B2 truy xuất |
+| B1 dùng đoạn trích của B2 | Cấu hình của phân tích bổ sung (mục 5.9): RAG một lượt trên đúng tập đoạn trích mà ba tác nhân của B2 truy xuất |
 | E1–E5 | Mã lỗi: trích dẫn bịa, dẫn sai, trích đúng ít nhất một phần nhưng suy luận sai, sai ở tình huống xung đột, không từ chối khi phải từ chối |
 | F_claim | Tỉ lệ mệnh đề được căn cứ hỗ trợ trong một câu trả lời |
 | H1–H4 | Bốn giả thuyết nghiên cứu |

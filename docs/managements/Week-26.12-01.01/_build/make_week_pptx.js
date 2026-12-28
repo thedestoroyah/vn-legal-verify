@@ -117,7 +117,7 @@ const tableOpts = (o) => Object.assign({ fontFace: FONT, fontSize: 13, color: C.
     ["14/12", "Tách tranh luận khỏi truy xuất", "Phần lớn lợi ích đến từ đoạn trích tìm được"],
     ["21 – 22/12", "Chạy lại 4 cấu hình trên gpt-oss-120b", "Phần từ chối lặp lại, phần tranh luận thì chưa"],
     ["23/12", "Tăng số đoạn của RAG cơ bản; chấm lại phía Gemini", "Chưa rõ do số đoạn hay cách tìm; kết luận đã kiểm không đổi"],
-    ["13 – 23/12", "Viết Chương 5, 6; sửa cả bài; dựng docx", "Đủ 6 chương, bản 23/12 dài 107 trang"],
+    ["13 – 23/12", "Viết Chương 5, 6; sửa cả bài", "Đủ 6 chương"],
   ].map(r => r.map((t, j) => ({ text: t, options: { bold: j === 0, color: j === 0 ? C.navy : C.ink } })));
   s.addTable([headRow(["Thời gian", "Việc đã làm", "Kết quả"]), ...rows], tableOpts({ x: 0.6, y: 1.65, w: 12.05, colW: [1.65, 5.0, 5.4], fontSize: 14, rowH: 0.52 }));
   card(s, 0.6, 5.15, 12.05, 1.05, { fill: C.navy, line: C.navy });
@@ -168,11 +168,11 @@ const tableOpts = (o) => Object.assign({ fontFace: FONT, fontSize: 13, color: C.
 // ---------- 5. X1, X2 ----------
 {
   const s = contentSlide("Lợi ích chủ yếu đến từ đoạn trích", "Em cho RAG một lượt đọc đúng các đoạn mà ba tác nhân đã tìm, rồi so ở 89 tình huống trả lời được");
-  s.addChart(pres.charts.BAR, [{ name: "Tỉ lệ xử lý đúng", labels: ["B1\nRAG cơ bản", "B1 đọc rộng\nđoạn của 3 tác nhân", "B2\nTranh luận"], values: [0.640, 0.843, 0.888] }],
+  s.addChart(pres.charts.BAR, [{ name: "Tỉ lệ xử lý đúng", labels: ["B1\nRAG cơ bản", "B1\ndùng đoạn trích của B2", "B2\nTranh luận"], values: [0.640, 0.843, 0.888] }],
     barOpts({ x: 0.6, y: 1.6, w: 6.4, h: 5.1, chartColors: [C.blue, C.navy, C.blue], dataLabelFormatCode: "0.0%", valAxisLabelFormatCode: "0%", showLegend: false, dataLabelFontSize: 14 }));
-  const steps = [["Đổi đoạn trích: +20,2 điểm", "B1 đọc rộng so với B1, p Holm 0,003, đạt. Bằng khoảng 80% khoảng cách giữa B2 và B1.", C.navy, C.white],
-                 ["Thêm hai vòng tranh luận: +4,5 điểm", "B2 so với B1 đọc rộng, p Holm 0,125, không đạt. Chỉ 4 tình huống khác nhau.", C.blue, C.white],
-                 ["Khi thiếu dữ kiện thì ngược lại", "B1 đọc rộng vẫn trả lời 25/33 tình huống, B2 trả lời 18/33. Đọc rộng không giúp mô hình biết từ chối.", C.amber, C.amberBg]];
+  const steps = [["Đổi đoạn trích: +20,2 điểm", "B1 dùng đoạn trích của B2 so với B1, p Holm 0,003, đạt. Bằng khoảng 80% khoảng cách giữa B2 và B1.", C.navy, C.white],
+                 ["Thêm hai vòng tranh luận: +4,5 điểm", "B2 so với B1 dùng đoạn trích của B2, p Holm 0,125, không đạt. Chỉ 4 tình huống khác nhau.", C.blue, C.white],
+                 ["Khi thiếu dữ kiện thì ngược lại", "B1 dùng đoạn trích của B2 vẫn trả lời 25/33 tình huống, B2 trả lời 18/33. Đọc thêm luật không giúp mô hình biết từ chối.", C.amber, C.amberBg]];
   steps.forEach(([h, d, col, fill], i) => {
     const y = 1.65 + i * 1.72;
     card(s, 7.25, y, 5.4, 1.56, { fill, line: col });
@@ -188,7 +188,7 @@ const tableOpts = (o) => Object.assign({ fontFace: FONT, fontSize: 13, color: C.
   const data = [
     ["Một truy vấn, 5 đoạn (B1)", "3,6", "67,8%", "64,0%"],
     ["Một truy vấn, 11 đoạn", "8,0", "77,3%", "71,9%"],
-    ["Ba truy vấn, khoảng 11 đoạn (B1 đọc rộng)", "7,9", "91,2%", "83,1%"],
+    ["Ba truy vấn, khoảng 11 đoạn (B1 dùng đoạn trích của B2)", "7,9", "91,2%", "83,1%"],
   ];
   s.addTable([headRow(["Cấu hình", "Số Điều đọc được", "Điều căn cứ có trong prompt", "Tỉ lệ xử lý đúng"]), ...data.map(r => r.map((t, j) => ({ text: t, options: { bold: j === 0, align: j ? "center" : "left" } })))],
     tableOpts({ x: 0.6, y: 1.65, w: 12.05, colW: [4.85, 2.1, 2.9, 2.2], fontSize: 15, rowH: 0.55 }));
@@ -201,7 +201,7 @@ const tableOpts = (o) => Object.assign({ fontFace: FONT, fontSize: 13, color: C.
   card(s, 0.6, 5.4, 12.05, 0.95, { fill: C.amberBg, line: C.amber });
   text(s, "Cả hai bước đều tăng nhưng chưa bước nào có ý nghĩa thống kê. Khoá luận chỉ viết lợi ích đến từ tập đoạn trích, chưa nói do số đoạn hay do cách tìm.",
     0.75, 5.43, 11.75, 0.89, { size: 14.5, valign: "middle" });
-  text(s, "Bảng này chấm bằng bản giám khảo mới nên B1 đọc rộng là 83,1%, slide 5 là 84,3%. Chấm lại 4 cấu hình Gemini: nhãn đổi 9/334 câu, các kết luận đã kiểm không đổi.",
+  text(s, "Bảng này chấm bằng bản giám khảo mới nên B1 dùng đoạn trích của B2 là 83,1%, slide 5 là 84,3%. Chấm lại 4 cấu hình Gemini: nhãn đổi 9/334 câu, các kết luận đã kiểm không đổi.",
     0.6, 6.45, 12.05, 0.4, { size: 12, color: C.gray, margin: 0 });
   s.addNotes("Câu hỏi tiếp theo là vì sao tập đoạn trích đó tốt hơn. Nó nhiều đoạn hơn, và được tìm bằng ba truy vấn khác nhau. Em cho RAG cơ bản đọc 11 đoạn, xấp xỉ số đoạn của ba tác nhân. Mỗi bước đều tăng, nhưng 89 tình huống chưa đủ để khẳng định bước nào. Trước khi chạy em đoán bước thứ hai sẽ đạt, và em đoán sai. Điều thấy rõ là với cùng khoảng 8 điều luật, ba truy vấn đưa được 91 phần trăm căn cứ cần thiết vào prompt, một truy vấn chỉ được 77 phần trăm. Trong lúc làm, nhà cung cấp cập nhật giám khảo DeepSeek, nên em chấm lại phía Gemini để kiểm. Các kết luận đã kiểm không đổi. H2 và H3 em chưa kiểm lại theo cách này.");
 }
@@ -209,13 +209,13 @@ const tableOpts = (o) => Object.assign({ fontFace: FONT, fontSize: 13, color: C.
 // ---------- 7. M1-M3 ----------
 {
   const s = contentSlide("Đổi mô hình, H1 chưa lặp lại được", "Chạy lại 4 cấu hình trên gpt-oss-120b, giữ nguyên prompt và 122 tình huống; so ở 89 tình huống trả lời được");
-  const labels = ["B1", "B1 đọc rộng", "B2"];
+  const labels = ["B1", "B1 dùng đoạn trích của B2", "B2"];
   s.addChart(pres.charts.BAR, [{ name: "Gemini", labels, values: [0.640, 0.843, 0.888] }, { name: "gpt-oss-120b", labels, values: [0.506, 0.618, 0.584] }],
     barOpts({ x: 0.6, y: 1.6, w: 5.9, h: 5.1, chartColors: [C.blue, C.navy], barGapWidthPct: 45, dataLabelFormatCode: "0.0%", valAxisLabelFormatCode: "0%" }));
   const data = [
     ["B2 so với B1 (H1)", "+24,7", "+7,9", "0,754"],
-    ["B1 đọc rộng so với B1", "+20,2", "+11,2", "0,331"],
-    ["B2 so với B1 đọc rộng", "+4,5", "−3,4", "0,754"],
+    ["B1 dùng đoạn trích của B2 so với B1", "+20,2", "+11,2", "0,331"],
+    ["B2 so với B1 dùng đoạn trích của B2", "+4,5", "−3,4", "0,754"],
   ];
   s.addTable([headRow(["Chênh lệch (điểm %)", "Gemini", "gpt-oss", "p Holm trên gpt-oss"]), ...data.map(r => r.map((t, j) => ({ text: t, options: { bold: j === 0, align: j ? "center" : "left" } })))],
     tableOpts({ x: 6.75, y: 1.65, w: 5.9, colW: [2.5, 1.0, 1.0, 1.4], fontSize: 14, rowH: 0.58 }));
@@ -231,13 +231,13 @@ const tableOpts = (o) => Object.assign({ fontFace: FONT, fontSize: 13, color: C.
 // ---------- 8. M4 ----------
 {
   const s = contentSlide("B4 ít trả lời khi thiếu dữ kiện hơn", "Kết quả này đúng trên cả hai mô hình; tỉ lệ trả lời ở 33 tình huống thiếu dữ kiện, càng thấp càng tốt");
-  const labels = ["B1", "B1 đọc rộng", "B2", "B4"];
+  const labels = ["B1", "B1 dùng đoạn trích của B2", "B2", "B4"];
   s.addChart(pres.charts.BAR, [{ name: "Gemini", labels, values: [0.667, 0.758, 0.545, 0.273] }, { name: "gpt-oss-120b", labels, values: [0.697, 0.697, 0.727, 0.424] }],
     barOpts({ x: 0.6, y: 1.6, w: 7.4, h: 5.1, chartColors: [C.blue, C.navy], barGapWidthPct: 45, dataLabelFormatCode: "0.0%", valAxisLabelFormatCode: "0%" }));
   card(s, 8.25, 1.65, 4.4, 1.35, { fill: C.navy, line: C.navy });
   text(s, "B4 so với B2: thấp hơn 27,3 điểm trên Gemini và 30,3 điểm trên gpt-oss (đạt, p Holm 0,008)", 8.4, 1.7, 4.1, 1.25, { size: 15, bold: true, color: C.white, valign: "middle" });
   text(s, "Cái giá: từ chối nhầm ở 89 tình huống trả lời được", 8.25, 3.15, 4.4, 0.62, { size: 14.5, bold: true, color: C.navy, margin: 0 });
-  const data = [["B1", "9", "6"], ["B1 đọc rộng", "1", "2"], ["B2", "2", "0"], ["B4", "10", "12"]];
+  const data = [["B1", "9", "6"], ["B1 dùng đoạn trích của B2", "1", "2"], ["B2", "2", "0"], ["B4", "10", "12"]];
   s.addTable([headRow(["", "Gemini", "gpt-oss"]), ...data.map((r, i) => r.map((t, j) => ({ text: t, options: { bold: i === 3, align: j ? "center" : "left", color: i === 3 && j ? C.amber : C.ink } })))],
     tableOpts({ x: 8.25, y: 3.85, w: 4.4, colW: [1.8, 1.3, 1.3], fontSize: 14, rowH: 0.4 }));
   text(s, "Phần này chỉ đếm câu có trả lời hay từ chối, nên không phụ thuộc giám khảo.", 8.25, 6.05, 4.4, 0.65, { size: 13, color: C.gray, margin: 0 });
