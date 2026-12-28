@@ -18,6 +18,10 @@ ARTICLE = re.compile(r"(?m)^\s*Điều (\d+)\.")
 # Phần sau chữ ký là biểu mẫu, phụ lục: cũng có "Điều 1." nên phải cắt bỏ
 END = re.compile(r"(?m)^\s*(Nơi nhận|TM\. CHÍNH PHỦ|KT\. BỘ TRƯỞNG|BỘ TRƯỞNG\s*$|Tiện ích\s*$|Ghi chú|Văn bản gốc|PHỤ LỤC)")
 
+# Bộ tách chỉ biết Chương và Mục; dòng "Tiểu mục N" cùng dòng tên của nó sẽ dính vào Khoản cuối của Điều trước nếu không bỏ
+SUBSECTION = re.compile(r"(?m)^\s*Tiểu mục \d+\s*\n.*\n")
+HEADING = re.compile(r"(?m)^\s*(Chương|Mục|Tiểu mục) [IVXLC\d]+\s*$")
+
 # Lỗi gõ của trang nguồn ở NĐ 01/2021: Khoản 1 Điều 16 thiếu dấu chấm, Khoản 1 Điều 57 thiếu số
 FIXES = (("1 Trực tiếp nhận hồ sơ", "1. Trực tiếp nhận hồ sơ"),
          ("Cổ đông sáng lập quy định tại khoản 4 Điều 4", "1. Cổ đông sáng lập quy định tại khoản 4 Điều 4"))
@@ -41,11 +45,13 @@ def body(text):
     start = chapter if 0 <= chapter and first - chapter < 400 else first
     end = END.search(text, first)
     # tiêu đề Điều có trang đặt ở dòng kế
-    return re.sub(r"(?m)^\s*(Điều \d+\.)\s*\n\s*", r"\1 ", text[start:end.start() if end else len(text)])
+    return re.sub(r"(?m)^\s*(Điều \d+\.)\s*\n\s*", r"\1 ", SUBSECTION.sub("", text[start:end.start() if end else len(text)]))
 
 
 def check(law_id, chunks):
-    """Ném ValueError nếu thiếu Điều hoặc số Khoản trong một Điều không liên tục."""
+    """Ném ValueError nếu thiếu Điều, số Khoản trong một Điều không liên tục, hoặc tiêu đề Chương, Mục lẫn vào nội dung."""
+    if stray := [c["chunk_id"] for c in chunks if HEADING.search(c["content"])]:
+        raise ValueError(f"{law_id}: tiêu đề lẫn vào nội dung {stray}")
     clauses = {}
     for c in chunks:
         clauses.setdefault(int(article_key(c["chunk_id"]).split("_Dieu")[1]), []).append(c["clause"])
