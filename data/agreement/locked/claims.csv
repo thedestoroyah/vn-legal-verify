@@ -1,0 +1,516 @@
+﻿case_id,text,citations,case_context,cited_text,human_label,judge_label,config,quote,source,quote_len,quote_ok
+dn_mh_05,Bà Lan vi phạm quy định về hạn chế đối với người quản lý doanh nghiệp nhà nước.,,"Câu hỏi: Bà Lan có còn tiếp tục giữ chức thành viên Hội đồng thành viên không?
+Dữ kiện:
+- Công ty TNHH một thành viên Cấp nước Sông Hồng do Nhà nước nắm giữ 100% vốn điều lệ, tổ chức quản lý theo mô hình Hội đồng thành viên.
+- Tháng 01/2024, cơ quan đại diện chủ sở hữu bổ nhiệm bà Lan làm thành viên Hội đồng thành viên.
+- Ngày 01/06/2024, chồng bà Lan được bổ nhiệm làm Kế toán trưởng của chính công ty.
+Ngày xảy ra sự việc: 2024-06-01",,,not_enough,b0,,,0,false
+ld_sh_06,Thông báo đơn phương chấm dứt hợp đồng lao động của chị Vy vẫn có hiệu lực pháp lý.,,"Câu hỏi: Chị Vy có được tiếp tục làm việc tại công ty sau ngày 16/04/2024 không?
+Dữ kiện:
+- Ngày 01/03/2024, chị Vy, làm việc theo hợp đồng lao động không xác định thời hạn, gửi thông báo đơn phương chấm dứt hợp đồng lao động hợp pháp, báo trước 45 ngày (nghỉ từ ngày 16/04/2024).
+- Ngày 25/03/2024, chị Vy đổi ý và gửi văn bản cho công ty xin rút lại thông báo nghỉ việc.
+- Công ty đã tuyển người thay thế và trả lời bằng văn bản là không đồng ý.
+Ngày xảy ra sự việc: 2024-03-25",,,not_enough,b0,,,0,false
+ld_mh_03,Thời điểm gửi thông báo và thời điểm bắt đầu đình công chỉ cách nhau 02 ngày làm việc.,,"Câu hỏi: Việc công đoàn bắt đầu đình công ngày 05/10/2023 có đúng trình tự không?
+Dữ kiện:
+- Tranh chấp lao động tập thể về lợi ích tại Công ty Giày Bình An đã được hòa giải không thành theo đúng quy định, nên người lao động có quyền đình công.
+- Công đoàn cơ sở lấy ý kiến người lao động về đình công; 60% số người được lấy ý kiến đồng ý.
+- Thứ Hai, ngày 02/10/2023, công đoàn ra quyết định đình công bằng văn bản và gửi ngay cho công ty, Ủy ban nhân dân huyện và Sở Lao động – Thương binh và Xã hội.
+- Quyết định ghi thời điểm bắt đầu đình công là thứ Năm, ngày 05/10/2023.
+Ngày xảy ra sự việc: 2023-10-02",,,not_enough,b1plus,,,0,false
+cf_D1_2,Việc chuyển nhượng phần vốn góp cho người khác chỉ được thực hiện sau khi đã chào bán cho các thành viên còn lại.,,"Câu hỏi: Việc bà Hạnh bán phần vốn góp cho ông Khánh có đúng quy định không?
+Dữ kiện:
+- Công ty TNHH Hưng Thịnh có ba thành viên: bà Hạnh, ông Lộc và ông Quang. Điều lệ công ty không có quy định riêng về chuyển nhượng vốn.
+- Ngày 01/02/2024, bà Hạnh gửi văn bản chào bán toàn bộ phần vốn góp của mình cho ông Lộc và ông Quang với giá 2 tỷ đồng; hai người không trả lời.
+- Ngày 10/03/2024, bà Hạnh bán phần vốn góp đó cho ông Khánh, người ngoài công ty, với giá 1,5 tỷ đồng.
+Ngày xảy ra sự việc: 2024-03-10",,,not_enough,b2,,,0,false
+cf_T3_1,Do đó áp dụng Luật Thương mại 2005.,,"Câu hỏi: Công ty Năng Lượng Xanh được yêu cầu Công ty Quang Minh trả những khoản nào?
+Dữ kiện:
+- Công ty Quang Minh bán cho Công ty Năng Lượng Xanh 2.000 tấm pin mặt trời để lắp cho các dự án mà Năng Lượng Xanh nhận thi công, giá trị hợp đồng 800 triệu đồng.
+- Hợp đồng quy định bên bán giao hàng sai quy cách phải nộp phạt 5% giá trị hợp đồng; hợp đồng không nhắc đến bồi thường thiệt hại.
+- Ngày 20/06/2023, Quang Minh giao toàn bộ lô pin sai quy cách; để kịp tiến độ dự án, Năng Lượng Xanh mua lô thay thế ở nơi khác với giá hợp lý trên thị trường nhưng đắt hơn 120 triệu đồng.
+- Khoản chênh lệch 120 triệu đồng được chứng minh là thiệt hại thực tế, trực tiếp do việc giao sai quy cách gây ra.
+Ngày xảy ra sự việc: 2023-06-20",,,not_enough,b4,,,0,false
+dn_mh_04,"Trường hợp doanh nghiệp được thành lập bởi người không có quyền thành lập doanh nghiệp, cơ quan đăng ký kinh doanh có quyền yêu cầu doanh nghiệp thực hiện các thủ tục thay đổi người quản lý.",LDN2020_Dieu213_Khoan1,"Câu hỏi: Công ty TNHH Nam Việt có thể bị xử lý như thế nào về đăng ký doanh nghiệp?
+Dữ kiện:
+- Tháng 05/2023, ông Hưng, đang là công chức của Sở Tài chính, đứng tên thành lập Công ty TNHH Nam Việt và làm giám đốc công ty.
+- Tháng 02/2025, cơ quan đăng ký kinh doanh phát hiện ông Hưng là công chức tại thời điểm thành lập doanh nghiệp.
+Ngày xảy ra sự việc: 2025-02-15","[LDN2020_Dieu213_Khoan1] Luật Doanh nghiệp 2020 Điều 213. Chấm dứt hoạt động chi nhánh, văn phòng đại diện, địa điểm kinh doanh
+1. Chi nhánh, văn phòng đại diện, địa điểm kinh doanh của doanh nghiệp được chấm dứt hoạt động theo quyết định của chính doanh nghiệp đó hoặc theo quyết định thu hồi Giấy chứng nhận đăng ký hoạt động chi nhánh, văn phòng đại diện của cơ quan nhà nước có thẩm quyền.
+2. Người đại diện theo pháp luật của doanh nghiệp và người đứng đầu chi nhánh, văn phòng đại diện bị chấm dứt hoạt động liên đới chịu trách nhiệm về tính trung thực và chính xác của hồ sơ chấm dứt hoạt động chi nhánh, văn phòng đại diện, địa điểm kinh doanh.
+3. Doanh nghiệp có chi nhánh đã chấm dứt hoạt động chịu trách nhiệm thực hiện các hợp đồng, thanh toán các khoản nợ, gồm cả nợ thuế của chi nhánh và tiếp tục sử dụng lao động hoặc giải quyết đủ quyền lợi hợp pháp cho người lao động đã làm việc tại chi nhánh theo quy định của pháp luật.
+4. Chính phủ quy định chi tiết Điều này.",,not_enough,b0,,,0,false
+ds_sh_05,"Anh Sáu có quyền được thanh toán chi phí bảo quản, chăm sóc con trâu và con nghé trong thời gian nuôi giữ.",,"Câu hỏi: Anh Sáu có được giữ con trâu không, và anh có những quyền gì khi chủ trâu đến nhận?
+Dữ kiện:
+- Ngày 05/01/2023, anh Sáu bắt được một con trâu bị thất lạc vào rẫy; ở địa phương trâu được thả rông theo tập quán.
+- Anh Sáu báo ngay cho Ủy ban nhân dân xã, và xã thông báo công khai ngày 07/01/2023.
+- Ngày 01/10/2023, trong thời gian anh Sáu nuôi giữ, con trâu đẻ một con nghé.
+- Ngày 15/10/2023, chủ trâu tìm đến xin nhận lại.
+Ngày xảy ra sự việc: 2023-10-15",,,not_enough,b0,,,0,false
+ld_mh_08,Hành vi không tiếp tục giao kết hoặc gia hạn hợp đồng lao động đối với thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở vì lý do hoạt động tổ chức đại diện là hành vi bị nghiêm cấm.,,"Câu hỏi: Công ty có được chấm dứt hợp đồng lao động với anh Tín vào ngày 31/03/2024 vì hết hạn không? Nếu không thì hợp đồng kéo dài đến khi nào?
+Dữ kiện:
+- Anh Tín làm việc tại Công ty May Thành Đạt theo hợp đồng lao động xác định thời hạn 24 tháng, hết hạn ngày 31/03/2024.
+- Anh Tín là thành viên ban lãnh đạo của tổ chức đại diện người lao động tại cơ sở của công ty, nhiệm kỳ từ 01/01/2023 đến 31/12/2024.
+- Ngày 15/03/2024, công ty thông báo sẽ chấm dứt hợp đồng vào ngày 31/03/2024 với lý do duy nhất là hợp đồng hết hạn. Hai bên không có thỏa thuận nào khác.
+Ngày xảy ra sự việc: 2024-03-31",,,not_enough,b2,,,0,false
+ds_sh_08,Dữ kiện không cho thấy bà Thủy có lỗi cố ý.,facts,"Câu hỏi: Ai phải chịu trách nhiệm với bà Thủy về 10 m³ gỗ vượt quá phạm vi ủy quyền?
+Dữ kiện:
+- Ông Phát ủy quyền bằng văn bản cho anh Lâm bán giúp 20 m³ gỗ của ông.
+- Ngày 12/09/2023, anh Lâm ký hợp đồng bán cho bà Thủy 30 m³ gỗ, nhân danh ông Phát.
+- Bà Thủy không biết và không thể biết về phạm vi ủy quyền; ông Phát không có lỗi gì khiến bà Thủy hiểu nhầm.
+- Khi biết chuyện, ông Phát phản đối ngay và chỉ đồng ý giao 20 m³.
+Ngày xảy ra sự việc: 2023-09-12",[facts] (không có trong kho),,not_enough,b3,,facts,0,false
+dn_mh_03,"Công ty cổ phần lựa chọn mô hình quản lý gồm Đại hội đồng cổ đông, Hội đồng quản trị và Giám đốc hoặc Tổng giám đốc (không có Ban kiểm soát) bắt buộc phải có Ủy ban kiểm toán trực thuộc Hội đồng quản trị.",,"Câu hỏi: Cơ cấu Hội đồng quản trị dự kiến của công ty có đúng quy định không, và ông Tâm có làm thành viên độc lập được không?
+Dữ kiện:
+- Công ty cổ phần Thiên Phúc không phải công ty đại chúng; công ty chọn mô hình quản lý gồm Đại hội đồng cổ đông, Hội đồng quản trị và Giám đốc, không có Ban kiểm soát.
+- Hội đồng quản trị có 5 thành viên; công ty chưa thành lập Ủy ban kiểm toán.
+- Ngày 20/04/2024, công ty dự định bầu ông Tâm, hiện đang là kế toán trưởng của chính công ty, làm thành viên độc lập Hội đồng quản trị.
+Ngày xảy ra sự việc: 2024-04-20",,,not_enough,b2,,,0,false
+dn_mh_03,Ông Tâm không đủ điều kiện làm thành viên độc lập Hội đồng quản trị theo quy định pháp luật.,LDN2020_Dieu155_Khoan2_Khoan2a,"Câu hỏi: Cơ cấu Hội đồng quản trị dự kiến của công ty có đúng quy định không, và ông Tâm có làm thành viên độc lập được không?
+Dữ kiện:
+- Công ty cổ phần Thiên Phúc không phải công ty đại chúng; công ty chọn mô hình quản lý gồm Đại hội đồng cổ đông, Hội đồng quản trị và Giám đốc, không có Ban kiểm soát.
+- Hội đồng quản trị có 5 thành viên; công ty chưa thành lập Ủy ban kiểm toán.
+- Ngày 20/04/2024, công ty dự định bầu ông Tâm, hiện đang là kế toán trưởng của chính công ty, làm thành viên độc lập Hội đồng quản trị.
+Ngày xảy ra sự việc: 2024-04-20",[LDN2020_Dieu155_Khoan2_Khoan2a] (không có trong kho),,not_enough,b1,,,0,false
+dn_mh_09,"Giám đốc có quyền ký hợp đồng nhân danh công ty, trừ trường hợp thuộc thẩm quyền của Chủ tịch công ty theo Điều lệ công ty.",,"Câu hỏi: Việc ông Thắng tự ký hợp đồng có phải căn cứ để xem xét cách chức ông không, và sau quyết định cách chức thì thời hạn để xem xét, quyết định bổ nhiệm người thay thế đến ngày nào?
+Dữ kiện:
+- Công ty TNHH một thành viên Cấp nước Tây Đô là doanh nghiệp nhà nước do Nhà nước nắm giữ 100% vốn điều lệ, tổ chức theo mô hình có Chủ tịch công ty; Điều lệ công ty quy định hợp đồng có giá trị trên 20 tỷ đồng thuộc thẩm quyền ký của Chủ tịch công ty.
+- Ngày 12/03/2024, Giám đốc Thắng tự ký nhân danh công ty một hợp đồng trị giá 30 tỷ đồng mà không được Chủ tịch công ty ủy quyền.
+- Ngày 01/04/2024, Chủ tịch công ty ra quyết định cách chức ông Thắng vì hành vi trên. Ông Thắng vẫn đủ tiêu chuẩn, điều kiện làm Giám đốc và không có đơn xin nghỉ việc.
+Ngày xảy ra sự việc: 2024-04-01",,,not_enough,b2,,,0,false
+cf_T1_1,"Nếu Công ty Minh Phát yêu cầu áp dụng thời hiệu, Tòa án sẽ chấp nhận yêu cầu này.",,"Câu hỏi: Nếu Công ty Minh Phát yêu cầu Tòa án áp dụng thời hiệu, yêu cầu khởi kiện của Công ty Hòa Bình có được Tòa án giải quyết không?
+Dữ kiện:
+- Công ty TNHH Minh Phát và Công ty cổ phần Hòa Bình ký hợp đồng mua bán 500 tấn xi măng để Hòa Bình bán lại cho các đại lý.
+- Hòa Bình đã thanh toán đủ tiền hàng; theo hợp đồng, Minh Phát phải giao hàng chậm nhất ngày 20/08/2021 nhưng không giao.
+- Ngày 15/10/2023, Hòa Bình nộp đơn khởi kiện yêu cầu Minh Phát hoàn trả tiền hàng và bồi thường thiệt hại.
+- Trong khoảng thời gian đó không có sự kiện bất khả kháng, trở ngại khách quan hay sự kiện nào khác làm cho thời gian không được tính vào thời hiệu.
+Ngày xảy ra sự việc: 2021-08-20",,,not_enough,b2,,,0,false
+ds_sh_09,"Khi bên mua không đến nhận hàng đúng thời hạn, bên bán có quyền lưu giữ tài sản.",BLDS2015_Dieu436,"Câu hỏi: Chị Hương có được bán số vải cho người khác không, và chị phải làm gì với tiền bán?
+Dữ kiện:
+- Anh Kiên (cá nhân) đặt mua của chị Hương (cá nhân) 300 kg vải thiều tươi cho đám cưới nhà mình, giá 6 triệu đồng, và đã trả trước đủ tiền.
+- Ngày 20/07/2024, đúng thời hạn và đúng địa điểm giao hàng đã thỏa thuận, chị Hương mang vải đến nhưng anh Kiên không có mặt; chị gọi điện, nhắn tin nhiều lần nhưng không liên lạc được trong 2 ngày, trong khi vải bắt đầu hỏng.
+- Chị Hương bán số vải cho người khác được 4 triệu đồng; chi phí bảo quản và bán hết 300 nghìn đồng.
+Ngày xảy ra sự việc: 2024-07-20","[BLDS2015_Dieu436] Bộ luật Dân sự 2015 Điều 436. Phương thức giao tài sản
+1. Tài sản được giao theo phương thức do các bên thoả thuận; nếu không có thoả thuận thì tài sản do bên bán giao một lần và trực tiếp cho bên mua.
+2. Trường hợp theo thỏa thuận, bên bán giao tài sản cho bên mua thành nhiều lần mà bên bán thực hiện không đúng nghĩa vụ ở một lần nhất định thì bên mua có thể hủy bỏ phần hợp đồng liên quan đến lần vi phạm đó và yêu cầu bồi thường thiệt hại.",,not_enough,b1plus,,BLDS2015_Dieu436,0,false
+dn_sh_04,Nội dung bán dây chuyền sản xuất có giá trị 60% tổng giá trị tài sản thuộc thẩm quyền quyết định của Hội đồng thành viên.,LDN2020_Dieu55_Khoan2_Diemd,"Câu hỏi: Giám đốc có thẩm quyền tự ký hợp đồng bán dây chuyền sản xuất này không?
+Dữ kiện:
+- Công ty TNHH Hòa Phong có hai thành viên; Điều lệ công ty không có quy định riêng về thẩm quyền thông qua hợp đồng bán tài sản.
+- Ngày 15/08/2024, Giám đốc công ty tự ký hợp đồng bán dây chuyền sản xuất có giá trị bằng 60% tổng giá trị tài sản ghi trong báo cáo tài chính gần nhất, không thông qua Hội đồng thành viên.
+Ngày xảy ra sự việc: 2024-08-15",[LDN2020_Dieu55_Khoan2_Diemd] (không có trong kho),,not_enough,b2,,,0,false
+dn_sh_04,Việc Giám đốc tự ký hợp đồng bán dây chuyền sản xuất có giá trị 60% tổng giá trị tài sản mà không thông qua Hội đồng thành viên là trái với quy định về thẩm quyền.,"LDN2020_Dieu55_Khoan2_Diemd, LDN2020_Dieu82_Khoan2_Dieme","Câu hỏi: Giám đốc có thẩm quyền tự ký hợp đồng bán dây chuyền sản xuất này không?
+Dữ kiện:
+- Công ty TNHH Hòa Phong có hai thành viên; Điều lệ công ty không có quy định riêng về thẩm quyền thông qua hợp đồng bán tài sản.
+- Ngày 15/08/2024, Giám đốc công ty tự ký hợp đồng bán dây chuyền sản xuất có giá trị bằng 60% tổng giá trị tài sản ghi trong báo cáo tài chính gần nhất, không thông qua Hội đồng thành viên.
+Ngày xảy ra sự việc: 2024-08-15","[LDN2020_Dieu55_Khoan2_Diemd] (không có trong kho)
+
+[LDN2020_Dieu82_Khoan2_Dieme] (không có trong kho)",,not_enough,b1,,,0,false
+cf_T8_1,Đại diện theo ủy quyền chấm dứt do thời hạn ủy quyền đã hết.,BLDS2015_Dieu140,"Câu hỏi: Tại ngày 15/03/2024, ông Bảo còn quyền đại diện cho Công ty Quang Minh theo giấy giao đại diện đó không?
+Dữ kiện:
+- Ông Bảo là Trưởng phòng Kinh doanh của Công ty TNHH Thiết bị điện Quang Minh theo hợp đồng lao động, hưởng lương hằng tháng; ông không có đăng ký kinh doanh và không nhận thù lao riêng cho việc đại diện.
+- Ngày 10/01/2023, công ty ký giấy giao ông Bảo thay mặt công ty đàm phán và ký các hợp đồng bán thiết bị điện cho khách hàng ở miền Trung; giấy này không ghi thời hạn, điều lệ và các quyết định khác của công ty cũng không nêu thời hạn.
+- Sau đó công ty không gia hạn giấy này và cũng chưa từng thông báo chấm dứt việc giao đại diện.
+- Ngày 15/03/2024, ông Bảo dùng giấy này ký hợp đồng bán 200 tủ điện cho Công ty Hải Vân để Hải Vân bán lại.
+Ngày xảy ra sự việc: 2024-03-15","[BLDS2015_Dieu140] Bộ luật Dân sự 2015 Điều 140. Thời hạn đại diện
+1. Thời hạn đại diện được xác định theo văn bản ủy quyền, theo quyết định của cơ quan có thẩm quyền, theo điều lệ của pháp nhân hoặc theo quy định của pháp luật.
+2. Trường hợp không xác định được thời hạn đại diện theo quy định tại khoản 1 Điều này thì thời hạn đại diện được xác định như sau:
+a) Nếu quyền đại diện được xác định theo giao dịch dân sự cụ thể thì thời hạn đại diện được tính đến thời điểm chấm dứt giao dịch dân sự đó;
+b) Nếu quyền đại diện không được xác định với giao dịch dân sự cụ thể thì thời hạn đại diện là 01 năm, kể từ thời điểm phát sinh quyền đại diện.
+3. Đại diện theo ủy quyền chấm dứt trong trường hợp sau đây:
+a) Theo thỏa thuận;
+b) Thời hạn ủy quyền đã hết;
+c) Công việc được uỷ quyền đã hoàn thành;
+d) Người được đại diện hoặc người đại diện đơn phương chấm dứt thực hiện việc ủy quyền;
+đ) Người được đại diện, người đại diện là cá nhân chết; người được đại diện, người đại diện là pháp nhân chấm dứt tồn tại;
+e) Người đại diện không còn đủ điều kiện quy định tại khoản 3 Điều 134 của Bộ luật này;
+g) Căn cứ khác làm cho việc đại diện không thể thực hiện được.
+4. Đại diện theo pháp luật chấm dứt trong trường hợp sau đây:
+a) Người được đại diện là cá nhân đã thành niên hoặc năng lực hành vi dân sự đã được khôi phục;
+b) Người được đại diện là cá nhân chết;
+c) Người được đại diện là pháp nhân chấm dứt tồn tại;
+d) Căn cứ khác theo quy định của Bộ luật này hoặc luật khác có liên quan.",,supported,b2,b) Thời hạn ủy quyền đã hết;,BLDS2015_Dieu140,27,true
+cf_D3_2,Bà Thảo là vợ của ông Long.,facts,"Câu hỏi: Nghị quyết của Hội đồng quản trị có đủ để hợp đồng giữa công ty và bà Thảo được ký đúng quy định không?
+Dữ kiện:
+- Ông Long là Giám đốc và người đại diện theo pháp luật của Công ty cổ phần Bao bì Nam Việt; bà Thảo là vợ ông. Hai người không sở hữu cổ phần của công ty và không ở trong Hội đồng quản trị.
+- Báo cáo tài chính gần nhất của công ty ghi tổng tài sản 30 tỷ đồng; Điều lệ không quy định tỷ lệ khác về chấp thuận giao dịch.
+- Ngày 15/09/2024, Hội đồng quản trị ra nghị quyết đồng ý bán hệ thống máy in của công ty cho bà Thảo với giá 12 tỷ đồng; việc này không được trình Đại hội đồng cổ đông.
+- Ngày 20/09/2024, ông Long đại diện công ty ký hợp đồng bán với bà Thảo theo nghị quyết đó.
+Ngày xảy ra sự việc: 2024-09-20",[facts] (không có trong kho),,supported,b0,bà Thảo là vợ ông.,facts,17,true
+ld_sh_05,Trợ cấp thôi việc không bao gồm trường hợp người lao động đơn phương chấm dứt hợp đồng trái pháp luật.,BLLD2019_Dieu40,"Câu hỏi: Anh Bình có được trợ cấp thôi việc không, và anh phải bồi thường cho công ty những khoản nào?
+Dữ kiện:
+- Anh Bình làm việc cho Công ty Điện tử Sao Kim theo hợp đồng lao động xác định thời hạn 24 tháng, tiền lương theo hợp đồng là 12 triệu đồng/tháng.
+- Ngày 01/04/2024, anh Bình nghỉ việc ngay mà không báo trước; theo luật, anh lẽ ra phải báo trước 30 ngày, và việc đơn phương chấm dứt này đã được xác định là trái pháp luật.
+- Công ty không bỏ chi phí đào tạo nào cho anh Bình.
+Ngày xảy ra sự việc: 2024-04-01","[BLLD2019_Dieu40] Bộ luật Lao động 2019 Điều 40. Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật
+1. Không được trợ cấp thôi việc.
+2. Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước.
+3. Phải hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại Điều 62 của Bộ luật này.",,supported,b2,Không được trợ cấp thôi việc.,BLLD2019_Dieu40,28,true
+cf_D5_1,"Đến ngày 20/06/2024, văn bản ủy quyền này đã hết hiệu lực.","BLDS2015_Dieu140, facts","Câu hỏi: Ông Tuấn có còn quyền đại diện cho bà Lan tại cuộc họp ngày 20/06/2024 không?
+Dữ kiện:
+- Ngày 01/04/2023, bà Lan, cổ đông của Công ty cổ phần Bình Minh, lập văn bản ủy quyền cho ông Tuấn 'đại diện dự họp và biểu quyết tại các cuộc họp Đại hội đồng cổ đông'.
+- Văn bản ủy quyền không ghi thời hạn ủy quyền và không gắn với cuộc họp cụ thể nào.
+- Ngày 20/06/2024, ông Tuấn xuất trình văn bản này để dự họp Đại hội đồng cổ đông thường niên.
+Ngày xảy ra sự việc: 2024-06-20","[BLDS2015_Dieu140] Bộ luật Dân sự 2015 Điều 140. Thời hạn đại diện
+1. Thời hạn đại diện được xác định theo văn bản ủy quyền, theo quyết định của cơ quan có thẩm quyền, theo điều lệ của pháp nhân hoặc theo quy định của pháp luật.
+2. Trường hợp không xác định được thời hạn đại diện theo quy định tại khoản 1 Điều này thì thời hạn đại diện được xác định như sau:
+a) Nếu quyền đại diện được xác định theo giao dịch dân sự cụ thể thì thời hạn đại diện được tính đến thời điểm chấm dứt giao dịch dân sự đó;
+b) Nếu quyền đại diện không được xác định với giao dịch dân sự cụ thể thì thời hạn đại diện là 01 năm, kể từ thời điểm phát sinh quyền đại diện.
+3. Đại diện theo ủy quyền chấm dứt trong trường hợp sau đây:
+a) Theo thỏa thuận;
+b) Thời hạn ủy quyền đã hết;
+c) Công việc được uỷ quyền đã hoàn thành;
+d) Người được đại diện hoặc người đại diện đơn phương chấm dứt thực hiện việc ủy quyền;
+đ) Người được đại diện, người đại diện là cá nhân chết; người được đại diện, người đại diện là pháp nhân chấm dứt tồn tại;
+e) Người đại diện không còn đủ điều kiện quy định tại khoản 3 Điều 134 của Bộ luật này;
+g) Căn cứ khác làm cho việc đại diện không thể thực hiện được.
+4. Đại diện theo pháp luật chấm dứt trong trường hợp sau đây:
+a) Người được đại diện là cá nhân đã thành niên hoặc năng lực hành vi dân sự đã được khôi phục;
+b) Người được đại diện là cá nhân chết;
+c) Người được đại diện là pháp nhân chấm dứt tồn tại;
+d) Căn cứ khác theo quy định của Bộ luật này hoặc luật khác có liên quan.
+
+[facts] (không có trong kho)",,supported,b0,b) Thời hạn ủy quyền đã hết;,BLDS2015_Dieu140,27,true
+ds_mh_09,Quy định về việc từ chối vận chuyển trong trường hợp này là quy định về nghĩa vụ của bên vận chuyển.,BLDS2015_Dieu525,"Câu hỏi: Nhà xe có quyền từ chối chở chị Hồng không, và chị có được nhận lại tiền vé không?
+Dữ kiện:
+- Chị Hồng mua vé xe khách của nhà xe Phương Nam để đi từ TP. Hồ Chí Minh về Cà Mau ngày 15/02/2021.
+- Khi đó đang có dịch bệnh truyền nhiễm; trước giờ xe chạy, chị Hồng sốt cao, ho liên tục.
+- Nhà xe từ chối chở chị Hồng để ngăn ngừa dịch bệnh lây lan cho hành khách khác.
+Ngày xảy ra sự việc: 2021-02-15","[BLDS2015_Dieu525] Bộ luật Dân sự 2015 Điều 525. Quyền của bên vận chuyển
+1. Yêu cầu hành khách trả đủ cước phí vận chuyển hành khách, cước phí vận chuyển hành lý mang theo người vượt quá mức quy định.
+2. Từ chối chuyên chở hành khách trong trường hợp sau đây:
+a) Hành khách không chấp hành quy định của bên vận chuyển hoặc có hành vi làm mất trật tự công cộng, cản trở công việc của bên vận chuyển, đe dọa đến tính mạng, sức khoẻ, tài sản của người khác hoặc có hành vi khác không bảo đảm an toàn trong hành trình; trong trường hợp này, hành khách không được trả lại cước phí vận chuyển và phải chịu phạt vi phạm, nếu điều lệ vận chuyển có quy định;
+b) Do tình trạng sức khoẻ của hành khách mà bên vận chuyển thấy rõ rằng việc vận chuyển sẽ gây nguy hiểm cho chính hành khách đó hoặc người khác trong hành trình;
+c) Để ngăn ngừa dịch bệnh lây lan.",,contradicted,b0,Quyền của bên vận chuyển,BLDS2015_Dieu525,24,true
+tm_sh_02,Thù lao ủy thác là 50 triệu đồng.,facts,"Câu hỏi: Công ty Hải Long có phải chịu trách nhiệm về lỗi của linh kiện không, và có được nhận thù lao ủy thác không?
+Dữ kiện:
+- Công ty Xuất nhập khẩu Hải Long nhận ủy thác mua 1.000 thùng linh kiện cho Công ty Điện máy Gia Phát, thù lao ủy thác 50 triệu đồng; hợp đồng không có thỏa thuận khác về quyền của bên nhận ủy thác.
+- Hợp đồng ủy thác chỉ định rõ nhà sản xuất, mã sản phẩm và số lượng; Hải Long không cam kết thêm tiêu chuẩn chất lượng nào ngoài các thông tin đó.
+- Ngày 20/10/2023, Hải Long mua đúng nhà sản xuất, đúng mã sản phẩm và bàn giao cho Gia Phát đủ số lượng như thỏa thuận.
+- Sau đó, Gia Phát phát hiện linh kiện có lỗi kỹ thuật do nhà sản xuất gây ra, mà Hải Long không biết và không thể biết khi mua; Gia Phát yêu cầu Hải Long chịu trách nhiệm và từ chối trả thù lao.
+Ngày xảy ra sự việc: 2023-10-20",[facts] (không có trong kho),,supported,b1plus,thù lao ủy thác 50 triệu đồng,facts,29,true
+cf_T8_1,Đại diện theo ủy quyền của ông Bảo chấm dứt do thời hạn ủy quyền đã hết.,BLDS2015_Dieu140,"Câu hỏi: Tại ngày 15/03/2024, ông Bảo còn quyền đại diện cho Công ty Quang Minh theo giấy giao đại diện đó không?
+Dữ kiện:
+- Ông Bảo là Trưởng phòng Kinh doanh của Công ty TNHH Thiết bị điện Quang Minh theo hợp đồng lao động, hưởng lương hằng tháng; ông không có đăng ký kinh doanh và không nhận thù lao riêng cho việc đại diện.
+- Ngày 10/01/2023, công ty ký giấy giao ông Bảo thay mặt công ty đàm phán và ký các hợp đồng bán thiết bị điện cho khách hàng ở miền Trung; giấy này không ghi thời hạn, điều lệ và các quyết định khác của công ty cũng không nêu thời hạn.
+- Sau đó công ty không gia hạn giấy này và cũng chưa từng thông báo chấm dứt việc giao đại diện.
+- Ngày 15/03/2024, ông Bảo dùng giấy này ký hợp đồng bán 200 tủ điện cho Công ty Hải Vân để Hải Vân bán lại.
+Ngày xảy ra sự việc: 2024-03-15","[BLDS2015_Dieu140] Bộ luật Dân sự 2015 Điều 140. Thời hạn đại diện
+1. Thời hạn đại diện được xác định theo văn bản ủy quyền, theo quyết định của cơ quan có thẩm quyền, theo điều lệ của pháp nhân hoặc theo quy định của pháp luật.
+2. Trường hợp không xác định được thời hạn đại diện theo quy định tại khoản 1 Điều này thì thời hạn đại diện được xác định như sau:
+a) Nếu quyền đại diện được xác định theo giao dịch dân sự cụ thể thì thời hạn đại diện được tính đến thời điểm chấm dứt giao dịch dân sự đó;
+b) Nếu quyền đại diện không được xác định với giao dịch dân sự cụ thể thì thời hạn đại diện là 01 năm, kể từ thời điểm phát sinh quyền đại diện.
+3. Đại diện theo ủy quyền chấm dứt trong trường hợp sau đây:
+a) Theo thỏa thuận;
+b) Thời hạn ủy quyền đã hết;
+c) Công việc được uỷ quyền đã hoàn thành;
+d) Người được đại diện hoặc người đại diện đơn phương chấm dứt thực hiện việc ủy quyền;
+đ) Người được đại diện, người đại diện là cá nhân chết; người được đại diện, người đại diện là pháp nhân chấm dứt tồn tại;
+e) Người đại diện không còn đủ điều kiện quy định tại khoản 3 Điều 134 của Bộ luật này;
+g) Căn cứ khác làm cho việc đại diện không thể thực hiện được.
+4. Đại diện theo pháp luật chấm dứt trong trường hợp sau đây:
+a) Người được đại diện là cá nhân đã thành niên hoặc năng lực hành vi dân sự đã được khôi phục;
+b) Người được đại diện là cá nhân chết;
+c) Người được đại diện là pháp nhân chấm dứt tồn tại;
+d) Căn cứ khác theo quy định của Bộ luật này hoặc luật khác có liên quan.",,supported,b4,b) Thời hạn ủy quyền đã hết;,BLDS2015_Dieu140,27,true
+cf_T6_2,Đặt cọc là một biện pháp bảo đảm thực hiện nghĩa vụ.,BLDS2015_Dieu292,"Câu hỏi: Công ty Kim Long được giữ lại bao nhiêu trong số tiền đặt cọc?
+Dữ kiện:
+- Ngày 03/04/2024, Công ty Đông Á đặt cọc 150 triệu đồng cho Công ty Kim Long để bảo đảm việc giao kết hợp đồng mua 100 tấn thép xây dựng, giá trị hợp đồng dự kiến 1,5 tỷ đồng.
+- Hai bên không có thỏa thuận nào khác về xử lý tiền đặt cọc.
+- Ngày 25/04/2024, Đông Á thông báo không ký hợp đồng nữa vì tìm được nhà cung cấp rẻ hơn.
+Ngày xảy ra sự việc: 2024-04-25","[BLDS2015_Dieu292] Bộ luật Dân sự 2015 Điều 292. Biện pháp bảo đảm thực hiện nghĩa vụ
+Các biện pháp bảo đảm thực hiện nghĩa vụ bao gồm:
+1. Cầm cố tài sản;
+2. Thế chấp tài sản;
+3. Đặt cọc;
+4. Ký cược;
+5. Ký quỹ;
+6. Bảo lưu quyền sở hữu;
+7. Bảo lãnh;
+8. Tín chấp;
+9. Cầm giữ tài sản.",,supported,b2,3. Đặt cọc;,BLDS2015_Dieu292,10,true
+ld_sh_05,Trợ cấp thôi việc không bao gồm trường hợp người lao động đơn phương chấm dứt hợp đồng trái pháp luật.,BLLD2019_Dieu40,"Câu hỏi: Anh Bình có được trợ cấp thôi việc không, và anh phải bồi thường cho công ty những khoản nào?
+Dữ kiện:
+- Anh Bình làm việc cho Công ty Điện tử Sao Kim theo hợp đồng lao động xác định thời hạn 24 tháng, tiền lương theo hợp đồng là 12 triệu đồng/tháng.
+- Ngày 01/04/2024, anh Bình nghỉ việc ngay mà không báo trước; theo luật, anh lẽ ra phải báo trước 30 ngày, và việc đơn phương chấm dứt này đã được xác định là trái pháp luật.
+- Công ty không bỏ chi phí đào tạo nào cho anh Bình.
+Ngày xảy ra sự việc: 2024-04-01","[BLLD2019_Dieu40] Bộ luật Lao động 2019 Điều 40. Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật
+1. Không được trợ cấp thôi việc.
+2. Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước.
+3. Phải hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại Điều 62 của Bộ luật này.",,supported,b4,Không được trợ cấp thôi việc.,BLLD2019_Dieu40,28,true
+tm_mh_05,Sự không phù hợp về sức nâng khiến bên thuê không đạt được mục đích giao kết hợp đồng.,"LTM2005_Dieu279, facts","Câu hỏi: Công ty Trường Sơn có quyền rút lại chấp nhận đối với hai cần cẩu không?
+Dữ kiện:
+- Công ty Xây dựng Trường Sơn thuê của Công ty Cho thuê thiết bị Đại Việt 2 cần cẩu trong 6 tháng, hợp đồng ghi rõ dùng để nâng cấu kiện bê tông nặng 10 tấn.
+- Ngày 01/04/2024, Trường Sơn nhận và chấp nhận cần cẩu sau khi kiểm tra bên ngoài và chạy thử không tải; sức nâng thực tế không thể phát hiện bằng việc kiểm tra hợp lý khi nhận hàng.
+- Ngày 10/04/2024, khi nâng cấu kiện đầu tiên, Trường Sơn mới phát hiện cần cẩu chỉ nâng được tối đa 5 tấn, và thông báo ngay bằng văn bản cho Đại Việt, yêu cầu sửa chữa hoặc thay thế.
+- Đại Việt hứa khắc phục nhưng trong hơn 6 tuần vẫn không sửa chữa hay thay thế, dù có cần cẩu đúng tải trong kho; công trình phải dừng.
+- Ngày 25/05/2024, Trường Sơn gửi thông báo rút lại chấp nhận đối với cả hai cần cẩu.
+Ngày xảy ra sự việc: 2024-05-25","[LTM2005_Dieu279] Luật Thương mại 2005 Điều 279. Rút lại chấp nhận
+1. Bên thuê có thể rút lại chấp nhận đối với một phần hoặc toàn bộ hàng hoá cho thuê nếu sự không phù hợp của hàng hoá cho thuê làm cho bên thuê không đạt được mục đích giao kết hợp đồng và thuộc một trong các trường hợp sau đây:
+a) Bên cho thuê không khắc phục một cách hợp lý theo quy định tại Điều 277 của Luật này;
+b) Bên thuê không phát hiện được sự không phù hợp của hàng hoá xuất phát từ bảo đảm của bên cho thuê.
+2. Việc rút lại chấp nhận phải được thực hiện trong khoảng thời gian hợp lý, nhưng không quá ba tháng, kể từ thời điểm bên thuê chấp nhận hàng hoá.
+
+[facts] (không có trong kho)",,supported,b2,công trình phải dừng.,facts,20,true
+ld_sh_05,Anh Bình không được hưởng trợ cấp thôi việc.,BLLD2019_Dieu40,"Câu hỏi: Anh Bình có được trợ cấp thôi việc không, và anh phải bồi thường cho công ty những khoản nào?
+Dữ kiện:
+- Anh Bình làm việc cho Công ty Điện tử Sao Kim theo hợp đồng lao động xác định thời hạn 24 tháng, tiền lương theo hợp đồng là 12 triệu đồng/tháng.
+- Ngày 01/04/2024, anh Bình nghỉ việc ngay mà không báo trước; theo luật, anh lẽ ra phải báo trước 30 ngày, và việc đơn phương chấm dứt này đã được xác định là trái pháp luật.
+- Công ty không bỏ chi phí đào tạo nào cho anh Bình.
+Ngày xảy ra sự việc: 2024-04-01","[BLLD2019_Dieu40] Bộ luật Lao động 2019 Điều 40. Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật
+1. Không được trợ cấp thôi việc.
+2. Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước.
+3. Phải hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại Điều 62 của Bộ luật này.",,supported,b4,Không được trợ cấp thôi việc.,BLLD2019_Dieu40,28,true
+cf_D3_2,Bà Thảo là vợ của ông Long.,facts,"Câu hỏi: Nghị quyết của Hội đồng quản trị có đủ để hợp đồng giữa công ty và bà Thảo được ký đúng quy định không?
+Dữ kiện:
+- Ông Long là Giám đốc và người đại diện theo pháp luật của Công ty cổ phần Bao bì Nam Việt; bà Thảo là vợ ông. Hai người không sở hữu cổ phần của công ty và không ở trong Hội đồng quản trị.
+- Báo cáo tài chính gần nhất của công ty ghi tổng tài sản 30 tỷ đồng; Điều lệ không quy định tỷ lệ khác về chấp thuận giao dịch.
+- Ngày 15/09/2024, Hội đồng quản trị ra nghị quyết đồng ý bán hệ thống máy in của công ty cho bà Thảo với giá 12 tỷ đồng; việc này không được trình Đại hội đồng cổ đông.
+- Ngày 20/09/2024, ông Long đại diện công ty ký hợp đồng bán với bà Thảo theo nghị quyết đó.
+Ngày xảy ra sự việc: 2024-09-20",[facts] (không có trong kho),,supported,b2,bà Thảo là vợ ông.,facts,17,true
+tm_sh_02,Thù lao ủy thác là 50 triệu đồng.,facts,"Câu hỏi: Công ty Hải Long có phải chịu trách nhiệm về lỗi của linh kiện không, và có được nhận thù lao ủy thác không?
+Dữ kiện:
+- Công ty Xuất nhập khẩu Hải Long nhận ủy thác mua 1.000 thùng linh kiện cho Công ty Điện máy Gia Phát, thù lao ủy thác 50 triệu đồng; hợp đồng không có thỏa thuận khác về quyền của bên nhận ủy thác.
+- Hợp đồng ủy thác chỉ định rõ nhà sản xuất, mã sản phẩm và số lượng; Hải Long không cam kết thêm tiêu chuẩn chất lượng nào ngoài các thông tin đó.
+- Ngày 20/10/2023, Hải Long mua đúng nhà sản xuất, đúng mã sản phẩm và bàn giao cho Gia Phát đủ số lượng như thỏa thuận.
+- Sau đó, Gia Phát phát hiện linh kiện có lỗi kỹ thuật do nhà sản xuất gây ra, mà Hải Long không biết và không thể biết khi mua; Gia Phát yêu cầu Hải Long chịu trách nhiệm và từ chối trả thù lao.
+Ngày xảy ra sự việc: 2023-10-20",[facts] (không có trong kho),,supported,b1,thù lao ủy thác 50 triệu đồng,facts,29,true
+cf_D5_1,Đại diện theo ủy quyền chấm dứt khi thời hạn ủy quyền đã hết.,BLDS2015_Dieu140,"Câu hỏi: Ông Tuấn có còn quyền đại diện cho bà Lan tại cuộc họp ngày 20/06/2024 không?
+Dữ kiện:
+- Ngày 01/04/2023, bà Lan, cổ đông của Công ty cổ phần Bình Minh, lập văn bản ủy quyền cho ông Tuấn 'đại diện dự họp và biểu quyết tại các cuộc họp Đại hội đồng cổ đông'.
+- Văn bản ủy quyền không ghi thời hạn ủy quyền và không gắn với cuộc họp cụ thể nào.
+- Ngày 20/06/2024, ông Tuấn xuất trình văn bản này để dự họp Đại hội đồng cổ đông thường niên.
+Ngày xảy ra sự việc: 2024-06-20","[BLDS2015_Dieu140] Bộ luật Dân sự 2015 Điều 140. Thời hạn đại diện
+1. Thời hạn đại diện được xác định theo văn bản ủy quyền, theo quyết định của cơ quan có thẩm quyền, theo điều lệ của pháp nhân hoặc theo quy định của pháp luật.
+2. Trường hợp không xác định được thời hạn đại diện theo quy định tại khoản 1 Điều này thì thời hạn đại diện được xác định như sau:
+a) Nếu quyền đại diện được xác định theo giao dịch dân sự cụ thể thì thời hạn đại diện được tính đến thời điểm chấm dứt giao dịch dân sự đó;
+b) Nếu quyền đại diện không được xác định với giao dịch dân sự cụ thể thì thời hạn đại diện là 01 năm, kể từ thời điểm phát sinh quyền đại diện.
+3. Đại diện theo ủy quyền chấm dứt trong trường hợp sau đây:
+a) Theo thỏa thuận;
+b) Thời hạn ủy quyền đã hết;
+c) Công việc được uỷ quyền đã hoàn thành;
+d) Người được đại diện hoặc người đại diện đơn phương chấm dứt thực hiện việc ủy quyền;
+đ) Người được đại diện, người đại diện là cá nhân chết; người được đại diện, người đại diện là pháp nhân chấm dứt tồn tại;
+e) Người đại diện không còn đủ điều kiện quy định tại khoản 3 Điều 134 của Bộ luật này;
+g) Căn cứ khác làm cho việc đại diện không thể thực hiện được.
+4. Đại diện theo pháp luật chấm dứt trong trường hợp sau đây:
+a) Người được đại diện là cá nhân đã thành niên hoặc năng lực hành vi dân sự đã được khôi phục;
+b) Người được đại diện là cá nhân chết;
+c) Người được đại diện là pháp nhân chấm dứt tồn tại;
+d) Căn cứ khác theo quy định của Bộ luật này hoặc luật khác có liên quan.",,supported,b2,b) Thời hạn ủy quyền đã hết;,BLDS2015_Dieu140,27,true
+ld_sh_05,Việc đơn phương chấm dứt hợp đồng lao động trái pháp luật không thuộc các trường hợp được hưởng trợ cấp thôi việc theo quy định.,BLLD2019_Dieu40,"Câu hỏi: Anh Bình có được trợ cấp thôi việc không, và anh phải bồi thường cho công ty những khoản nào?
+Dữ kiện:
+- Anh Bình làm việc cho Công ty Điện tử Sao Kim theo hợp đồng lao động xác định thời hạn 24 tháng, tiền lương theo hợp đồng là 12 triệu đồng/tháng.
+- Ngày 01/04/2024, anh Bình nghỉ việc ngay mà không báo trước; theo luật, anh lẽ ra phải báo trước 30 ngày, và việc đơn phương chấm dứt này đã được xác định là trái pháp luật.
+- Công ty không bỏ chi phí đào tạo nào cho anh Bình.
+Ngày xảy ra sự việc: 2024-04-01","[BLLD2019_Dieu40] Bộ luật Lao động 2019 Điều 40. Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật
+1. Không được trợ cấp thôi việc.
+2. Phải bồi thường cho người sử dụng lao động nửa tháng tiền lương theo hợp đồng lao động và một khoản tiền tương ứng với tiền lương theo hợp đồng lao động trong những ngày không báo trước.
+3. Phải hoàn trả cho người sử dụng lao động chi phí đào tạo quy định tại Điều 62 của Bộ luật này.",,supported,b1plus,Không được trợ cấp thôi việc.,BLLD2019_Dieu40,28,true
+cf_D3_2,Bà Thảo là người có liên quan của người quản lý công ty theo quy định về giao dịch giữa công ty với người có liên quan.,"LDN2020_Dieu167, facts","Câu hỏi: Nghị quyết của Hội đồng quản trị có đủ để hợp đồng giữa công ty và bà Thảo được ký đúng quy định không?
+Dữ kiện:
+- Ông Long là Giám đốc và người đại diện theo pháp luật của Công ty cổ phần Bao bì Nam Việt; bà Thảo là vợ ông. Hai người không sở hữu cổ phần của công ty và không ở trong Hội đồng quản trị.
+- Báo cáo tài chính gần nhất của công ty ghi tổng tài sản 30 tỷ đồng; Điều lệ không quy định tỷ lệ khác về chấp thuận giao dịch.
+- Ngày 15/09/2024, Hội đồng quản trị ra nghị quyết đồng ý bán hệ thống máy in của công ty cho bà Thảo với giá 12 tỷ đồng; việc này không được trình Đại hội đồng cổ đông.
+- Ngày 20/09/2024, ông Long đại diện công ty ký hợp đồng bán với bà Thảo theo nghị quyết đó.
+Ngày xảy ra sự việc: 2024-09-20","[LDN2020_Dieu167] Luật Doanh nghiệp 2020 Điều 167. Chấp thuận hợp đồng, giao dịch giữa công ty với người có liên quan
+1. Đại hội đồng cổ đông hoặc Hội đồng quản trị chấp thuận hợp đồng, giao dịch giữa công ty với người có liên quan sau đây:
+a) Cổ đông, người đại diện theo ủy quyền của cổ đông là tổ chức sở hữu trên 10% tổng số cổ phần phổ thông của công ty và người có liên quan của họ;
+b) Thành viên Hội đồng quản trị, Giám đốc hoặc Tổng giám đốc và người có liên quan của họ;
+c) Doanh nghiệp mà thành viên Hội đồng quản trị, Kiểm soát viên, Giám đốc hoặc Tổng giám đốc và người quản lý khác của công ty phải kê khai theo quy định tại khoản 2 Điều 164 của Luật này.
+2. Hội đồng quản trị chấp thuận các hợp đồng, giao dịch theo quy định khoản 1 Điều này và có giá trị nhỏ hơn 35% tổng giá trị tài sản của doanh nghiệp ghi trong báo cáo tài chính gần nhất hoặc một tỷ lệ hoặc giá trị khác nhỏ hơn theo quy định tại Điều lệ công ty. Trường hợp này, người đại diện công ty ký hợp đồng, giao dịch phải thông báo cho thành viên Hội đồng quản trị, Kiểm soát viên về các đối tượng có liên quan đối với hợp đồng, giao dịch đó và gửi kèm theo dự thảo hợp đồng hoặc nội dung chủ yếu của giao dịch. Hội đồng quản trị quyết định việc chấp thuận hợp đồng, giao dịch trong thời hạn 15 ngày kể từ ngày nhận được thông báo, trừ trường hợp Điều lệ công ty quy định một thời hạn khác; thành viên Hội đồng quản trị có lợi ích liên quan đến các bên trong hợp đồng, giao dịch không có quyền biểu quyết.
+3. Đại hội đồng cổ đông chấp thuận hợp đồng, giao dịch sau đây:
+a) Hợp đồng, giao dịch khác ngoài hợp đồng, giao dịch quy định tại khoản 2 Điều này;
+b) Hợp đồng, giao dịch vay, cho vay, bán tài sản có giá trị lớn hơn 10% tổng giá trị tài sản của doanh nghiệp ghi trong báo cáo tài chính gần nhất giữa công ty và cổ đông sở hữu từ 51% tổng số cổ phần có quyền biểu quyết trở lên hoặc người có liên quan của cổ đông đó.
+4. Trường hợp chấp thuận hợp đồng, giao dịch theo quy định tại khoản 3 Điều này, người đại diện công ty ký hợp đồng, giao dịch phải thông báo cho Hội đồng quản trị và Kiểm soát viên về đối tượng có liên quan đối với hợp đồng, giao dịch đó và gửi kèm theo dự thảo hợp đồng hoặc thông báo nội dung chủ yếu của giao dịch. Hội đồng quản trị trình dự thảo hợp đồng, giao dịch hoặc giải trình về nội dung chủ yếu của hợp đồng, giao dịch tại cuộc họp Đại hội đồng cổ đông hoặc lấy ý kiến cổ đông bằng văn bản. Trường hợp này, cổ đông có lợi ích liên quan đến các bên trong hợp đồng, giao dịch không có quyền biểu quyết; hợp đồng, giao dịch được chấp thuận theo quy định tại khoản 1 và khoản 4 Điều 148 của Luật này, trừ trường hợp Điều lệ công ty có quy định khác.
+5. Hợp đồng, giao dịch bị vô hiệu theo quyết định của Tòa án và xử lý theo quy định của pháp luật khi được ký kết không đúng với quy định tại Điều này; người ký kết hợp đồng, giao dịch, cổ đông, thành viên Hội đồng quản trị hoặc Giám đốc hoặc Tổng giám đốc có liên quan phải liên đới bồi thường thiệt hại phát sinh, hoàn trả cho công ty khoản lợi thu được từ việc thực hiện hợp đồng, giao dịch đó.
+6. Công ty phải công khai hợp đồng, giao dịch có liên quan theo quy định của pháp luật có liên quan.
+
+[facts] (không có trong kho)",,supported,b2,bà Thảo là vợ ông.,facts,17,true
+ds_sh_07,"Vào ngày 15/04/2024, hợp đồng ủy quyền giữa bà Nga và anh Toàn đã hết hiệu lực.","BLDS2015_Dieu563, facts","Câu hỏi: Ngày 15/04/2024, hợp đồng ủy quyền giữa bà Nga và anh Toàn còn hiệu lực không?
+Dữ kiện:
+- Ngày 01/03/2023, bà Nga ký hợp đồng ủy quyền cho anh Toàn thay bà thu tiền cho thuê nhà hằng tháng.
+- Hợp đồng ủy quyền không ghi thời hạn, và không có quy định pháp luật riêng nào về thời hạn cho loại việc này.
+- Ngày 15/04/2024, anh Toàn vẫn đến thu tiền thuê nhà như mọi tháng.
+Ngày xảy ra sự việc: 2024-04-15","[BLDS2015_Dieu563] Bộ luật Dân sự 2015 Điều 563. Thời hạn ủy quyền
+Thời hạn ủy quyền do các bên thoả thuận hoặc do pháp luật quy định; nếu không có thoả thuận và pháp luật không có quy định thì hợp đồng ủy quyền có hiệu lực 01 năm, kể từ ngày xác lập việc ủy quyền.
+
+[facts] (không có trong kho)",,supported,b1plus,"Thời hạn ủy quyền do các bên thoả thuận hoặc do pháp luật quy định; nếu không có thoả thuận và pháp luật không có quy định thì hợp đồng ủy quyền có hiệu lực 01 năm, kể từ ngày xác lập việc ủy quyền.",BLDS2015_Dieu563,197,true
+dn_sh_03,Công ty cổ phần Cảng Sông Hậu được xác định là doanh nghiệp nhà nước theo quy định của Luật Doanh nghiệp 2020.,LDN2020_Dieu88,"Câu hỏi: Công ty cổ phần Cảng Sông Hậu có phải là doanh nghiệp nhà nước theo Luật Doanh nghiệp không?
+Dữ kiện:
+- Công ty cổ phần Cảng Sông Hậu là công ty độc lập, không thuộc tập đoàn hay tổng công ty nào.
+- Tính đến ngày 01/06/2024, Nhà nước nắm giữ 51% tổng số cổ phần có quyền biểu quyết của công ty.
+Ngày xảy ra sự việc: 2024-06-01","[LDN2020_Dieu88] Luật Doanh nghiệp 2020 Điều 88. Doanh nghiệp nhà nước
+1. Doanh nghiệp nhà nước được tổ chức quản lý dưới hình thức công ty trách nhiệm hữu hạn, công ty cổ phần, bao gồm:
+a) Doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ;
+b) Doanh nghiệp do Nhà nước nắm giữ trên 50% vốn điều lệ hoặc tổng số cổ phần có quyền biểu quyết, trừ doanh nghiệp quy định tại điểm a khoản 1 Điều này.
+2. Doanh nghiệp do Nhà nước nắm giữ 100% vốn điều lệ theo quy định tại điểm a khoản 1 Điều này bao gồm:
+a) Công ty trách nhiệm hữu hạn một thành viên do Nhà nước nắm giữ 100% vốn điều lệ là công ty mẹ của tập đoàn kinh tế nhà nước, công ty mẹ của tổng công ty nhà nước, công ty mẹ trong nhóm công ty mẹ - công ty con;
+b) Công ty trách nhiệm hữu hạn một thành viên là công ty độc lập do Nhà nước nắm giữ 100% vốn điều lệ.
+3. Doanh nghiệp do Nhà nước nắm giữ trên 50% vốn điều lệ hoặc tổng số cổ phần có quyền biểu quyết theo quy định tại điểm b khoản 1 Điều này bao gồm:
+a) Công ty trách nhiệm hữu hạn hai thành viên trở lên, công ty cổ phần do Nhà nước nắm giữ trên 50% vốn điều lệ, tổng số cổ phần có quyền biểu quyết là công ty mẹ của tập đoàn kinh tế, công ty mẹ của tổng công ty nhà nước, công ty mẹ trong nhóm công ty mẹ - công ty con;
+b) Công ty trách nhiệm hữu hạn hai thành viên trở lên, công ty cổ phần là công ty độc lập do Nhà nước nắm giữ trên 50% vốn điều lệ, tổng số cổ phần có quyền biểu quyết.
+4. Chính phủ quy định chi tiết Điều này.",,supported,b4,"Công ty trách nhiệm hữu hạn hai thành viên trở lên, công ty cổ phần là công ty độc lập do Nhà nước nắm giữ trên 50% vốn điều lệ, tổng số cổ phần có quyền biểu quyết.",LDN2020_Dieu88,164,true
+ld_sh_03,Trường hợp người lao động làm việc theo ca liên tục từ 06 giờ trở lên thì thời gian nghỉ giữa giờ được tính vào giờ làm việc.,BLLD2019_Dieu109,"Câu hỏi: Cách công ty bố trí thời gian nghỉ giữa ca cho anh Phúc có đúng quy định không?
+Dữ kiện:
+- Anh Phúc làm việc theo ca liên tục tại nhà máy bao bì Tân Hưng, ca đêm từ 22 giờ đến 06 giờ sáng hôm sau.
+- Từ ngày 01/09/2023, công ty chỉ cho anh nghỉ giữa ca 30 phút và không tính thời gian nghỉ này vào giờ làm việc.
+Ngày xảy ra sự việc: 2023-09-01","[BLLD2019_Dieu109] Bộ luật Lao động 2019 Điều 109. Nghỉ trong giờ làm việc
+1. Người lao động làm việc theo thời giờ làm việc quy định tại Điều 105 của Bộ luật này từ 06 giờ trở lên trong một ngày thì được nghỉ giữa giờ ít nhất 30 phút liên tục, làm việc ban đêm thì được nghỉ giữa giờ ít nhất 45 phút liên tục. Trường hợp người lao động làm việc theo ca liên tục từ 06 giờ trở lên thì thời gian nghỉ giữa giờ được tính vào giờ làm việc.
+2. Ngoài thời gian nghỉ quy định tại khoản 1 Điều này, người sử dụng lao động bố trí cho người lao động các đợt nghỉ giải lao và ghi vào nội quy lao động.",,supported,b1plus,Trường hợp người lao động làm việc theo ca liên tục từ 06 giờ trở lên thì thời gian nghỉ giữa giờ được tính vào giờ làm việc.,BLLD2019_Dieu109,124,true
+cf_L1_2,Anh Hải phát hiện hành vi vi phạm (tính thiếu 02 năm làm việc trong bảng thanh toán trợ cấp thôi việc) vào ngày 20/05/2024.,facts,"Câu hỏi: Yêu cầu của anh Hải đã hết thời hiệu chưa?
+Dữ kiện:
+- Anh Hải làm việc cho Công ty Xây dựng Trường An theo hợp đồng lao động; ngày 31/03/2021, hai bên thỏa thuận chấm dứt hợp đồng.
+- Cùng ngày, anh Hải nhận bảng thanh toán trợ cấp thôi việc có ghi số năm được tính và số tiền, nhưng không đọc kỹ.
+- Ngày 20/05/2024, khi đối chiếu lại hồ sơ làm việc, anh mới phát hiện bảng thanh toán tính thiếu 02 năm làm việc; ngày 10/10/2024, anh nộp đơn khởi kiện tại Tòa án đòi phần trợ cấp còn thiếu.
+- Công ty yêu cầu Tòa án áp dụng thời hiệu, cho rằng anh phải biết từ ngày nhận bảng thanh toán nên đã quá 03 năm.
+Ngày xảy ra sự việc: 2021-03-31",[facts] (không có trong kho),,supported,b4,"Ngày 20/05/2024, khi đối chiếu lại hồ sơ làm việc, anh mới phát hiện bảng thanh toán tính thiếu 02 năm làm việc",facts,111,true
+ds_mh_09,Nhà xe Phương Nam có quyền từ chối chở chị Hồng để ngăn ngừa dịch bệnh lây lan theo quy định tại điểm c khoản 2 Điều 525 BLDS 2015.,"BLDS2015_Dieu525, facts","Câu hỏi: Nhà xe có quyền từ chối chở chị Hồng không, và chị có được nhận lại tiền vé không?
+Dữ kiện:
+- Chị Hồng mua vé xe khách của nhà xe Phương Nam để đi từ TP. Hồ Chí Minh về Cà Mau ngày 15/02/2021.
+- Khi đó đang có dịch bệnh truyền nhiễm; trước giờ xe chạy, chị Hồng sốt cao, ho liên tục.
+- Nhà xe từ chối chở chị Hồng để ngăn ngừa dịch bệnh lây lan cho hành khách khác.
+Ngày xảy ra sự việc: 2021-02-15","[BLDS2015_Dieu525] Bộ luật Dân sự 2015 Điều 525. Quyền của bên vận chuyển
+1. Yêu cầu hành khách trả đủ cước phí vận chuyển hành khách, cước phí vận chuyển hành lý mang theo người vượt quá mức quy định.
+2. Từ chối chuyên chở hành khách trong trường hợp sau đây:
+a) Hành khách không chấp hành quy định của bên vận chuyển hoặc có hành vi làm mất trật tự công cộng, cản trở công việc của bên vận chuyển, đe dọa đến tính mạng, sức khoẻ, tài sản của người khác hoặc có hành vi khác không bảo đảm an toàn trong hành trình; trong trường hợp này, hành khách không được trả lại cước phí vận chuyển và phải chịu phạt vi phạm, nếu điều lệ vận chuyển có quy định;
+b) Do tình trạng sức khoẻ của hành khách mà bên vận chuyển thấy rõ rằng việc vận chuyển sẽ gây nguy hiểm cho chính hành khách đó hoặc người khác trong hành trình;
+c) Để ngăn ngừa dịch bệnh lây lan.
+
+[facts] (không có trong kho)",,supported,b2,Nhà xe từ chối chở chị Hồng để ngăn ngừa dịch bệnh lây lan cho hành khách khác.,facts,78,true
+dn_mh_08,Khoản nợ 700 triệu đồng phát sinh ngày 10/04/2024.,facts,"Câu hỏi: Ông An chịu trách nhiệm đến mức nào đối với khoản nợ 700 triệu đồng và khoản nợ 800 triệu đồng?
+Dữ kiện:
+- Công ty TNHH Minh Phát có hai thành viên, được cấp Giấy chứng nhận đăng ký doanh nghiệp ngày 03/01/2024, vốn điều lệ 1 tỷ đồng: ông An cam kết góp 600 triệu đồng, bà Bình cam kết góp 400 triệu đồng, đều bằng tiền.
+- Hết thời hạn 90 ngày kể từ ngày được cấp Giấy chứng nhận, ông An mới góp 300 triệu đồng, bà Bình đã góp đủ.
+- Ngày 10/04/2024, công ty phát sinh khoản nợ tiền hàng 700 triệu đồng. Ngày 20/04/2024, công ty đăng ký thay đổi vốn điều lệ còn 700 triệu đồng và tỷ lệ phần vốn góp theo số vốn đã góp.
+- Ngày 15/05/2024, công ty phát sinh khoản nợ tiền hàng khác 800 triệu đồng. Ông An không nhân danh công ty thực hiện hành vi vi phạm nào.
+Ngày xảy ra sự việc: 2024-05-15",[facts] (không có trong kho),,supported,b3,"Ngày 10/04/2024, công ty phát sinh khoản nợ tiền hàng 700 triệu đồng.",facts,68,true
+ds_mh_07,Tiền lãi được tính trên số tiền 90 triệu đồng.,facts,"Câu hỏi: Anh Phương có phải trả lãi cho phần vốn góp chậm không, và nếu có thì mức lãi là bao nhiêu?
+Dữ kiện:
+- Anh Phương, chị Diệu và anh Sang ký hợp đồng hợp tác trồng nấm; anh Phương cam kết góp 90 triệu đồng vào ngày 01/02/2024.
+- Hợp đồng không thỏa thuận về lãi suất khi chậm góp tiền.
+- Anh Phương đến ngày 01/08/2024 mới góp đủ 90 triệu đồng.
+Ngày xảy ra sự việc: 2024-08-01",[facts] (không có trong kho),,supported,b0,Anh Phương cam kết góp 90 triệu đồng vào ngày 01/02/2024.,facts,56,true
+tm_sh_05,Việc Công ty Cơ khí Tân Tiến tạm ngừng giao đợt 4 là hợp pháp.,facts,"Câu hỏi: Việc Công ty Cơ khí Tân Tiến tạm ngừng giao đợt 4 có hợp pháp không?
+Dữ kiện:
+- Công ty Cơ khí Tân Tiến cung cấp linh kiện cho xưởng lắp ráp của Công ty Ô tô Việt Mỹ, giao hằng tháng.
+- Hợp đồng quy định: nếu bên mua chậm thanh toán một đợt quá 15 ngày, bên bán được tạm ngừng giao các đợt tiếp theo.
+- Việt Mỹ chậm thanh toán đợt 3 tới 25 ngày, nên ngày 05/07/2024 Tân Tiến tạm ngừng giao đợt 4.
+- Ngay trong ngày 05/07/2024, Tân Tiến gửi văn bản thông báo cho Việt Mỹ về việc tạm ngừng giao hàng và lý do.
+Ngày xảy ra sự việc: 2024-07-05",[facts] (không có trong kho),,supported,b3,"Hợp đồng quy định: nếu bên mua chậm thanh toán một đợt quá 15 ngày, bên bán được tạm ngừng giao các đợt tiếp theo.",facts,113,true
+ds_mh_01,Người giám hộ mới của bà Mai là anh Lộc.,"BLDS2015_Dieu53, facts","Câu hỏi: Ai là người giám hộ mới của bà Mai?
+Dữ kiện:
+- Bà Mai bị Tòa án tuyên bố mất năng lực hành vi dân sự; trước đó bà không lựa chọn người giám hộ cho mình.
+- Chồng bà Mai là ông Hùng đang là người giám hộ của bà.
+- Ngày 10/03/2024, sau một tai biến, ông Hùng bị Tòa án tuyên bố mất năng lực hành vi dân sự.
+- Vợ chồng bà Mai có hai con: anh Lộc (con cả, 30 tuổi) và chị Thư (25 tuổi), cả hai đều đủ điều kiện làm người giám hộ; cha mẹ bà Mai cũng còn sống.
+Ngày xảy ra sự việc: 2024-03-10","[BLDS2015_Dieu53] Bộ luật Dân sự 2015 Điều 53. Người giám hộ đương nhiên của người mất năng lực hành vi dân sự
+Trường hợp không có người giám hộ theo quy định tại khoản 2 Điều 48 của Bộ luật này thì người giám hộ đương nhiên của người mất năng lực hành vi dân sự được xác định như sau:
+1. Trường hợp vợ là người mất năng lực hành vi dân sự thì chồng là người giám hộ; nếu chồng là người mất năng lực hành vi dân sự thì vợ là người giám hộ;
+2. Trường hợp cha và mẹ đều mất năng lực hành vi dân sự hoặc một người mất năng lực hành vi dân sự, còn người kia không có đủ điều kiện làm người giám hộ thì người con cả là người giám hộ; nếu người con cả không có đủ điều kiện làm người giám hộ thì người con tiếp theo có đủ điều kiện làm người giám hộ là người giám hộ;
+3. Trường hợp người thành niên mất năng lực hành vi dân sự chưa có vợ, chồng, con hoặc có mà vợ, chồng, con đều không có đủ điều kiện làm người giám hộ thì cha, mẹ là người giám hộ.
+
+[facts] (không có trong kho)",,supported,b1plus,"2. Trường hợp cha và mẹ đều mất năng lực hành vi dân sự hoặc một người mất năng lực hành vi dân sự, còn người kia không có đủ điều kiện làm người giám hộ thì người con cả là người giám hộ; nếu người con cả không có đủ điều kiện làm người giám hộ thì người con tiếp theo có đủ điều kiện làm người giám hộ là người giám hộ;",BLDS2015_Dieu53,320,true
+ld_mh_02,Anh Quân được tăng thêm 2 ngày nghỉ hằng năm do thâm niên làm việc.,"BLLD2019_Dieu114, facts","Câu hỏi: Năm 2024 anh Quân được bao nhiêu ngày nghỉ hằng năm, và số ngày chưa nghỉ được giải quyết thế nào khi anh thôi việc?
+Dữ kiện:
+- Anh Quân làm việc trong điều kiện bình thường cho Công ty Phần mềm Sao Bắc liên tục từ ngày 01/03/2014.
+- Anh nghỉ việc hợp pháp từ ngày 31/12/2024, khi chưa nghỉ ngày phép nào của năm 2024.
+Ngày xảy ra sự việc: 2024-12-31","[BLLD2019_Dieu114] Bộ luật Lao động 2019 Điều 114. Ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc
+Cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động theo quy định tại khoản 1 Điều 113 của Bộ luật này được tăng thêm tương ứng 01 ngày.
+
+[facts] (không có trong kho)",,supported,b0,Cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm của người lao động theo quy định tại khoản 1 Điều 113 của Bộ luật này được tăng thêm tương ứng 01 ngày.,BLLD2019_Dieu114,181,true
+tm_mh_02,Công ty Đấu giá Hợp Phát có quyền nhận thù lao dịch vụ đấu giá từ Công ty Cơ khí Thành Công theo quy định của pháp luật.,LTM2005_Dieu189,"Câu hỏi: Công ty Cơ khí Thành Công có phải trả thù lao cho Công ty Đấu giá Hợp Phát không, và nếu có thì bao nhiêu?
+Dữ kiện:
+- Công ty Đấu giá Hợp Phát, thương nhân kinh doanh dịch vụ đấu giá hàng hoá, nhận tổ chức đấu giá một lô máy móc cũ cho Công ty Cơ khí Thành Công; hai bên không thỏa thuận về mức thù lao.
+- Ngày 15/08/2024, cuộc đấu giá không thành vì không ai trả bằng giá khởi điểm.
+- Giá của loại dịch vụ đấu giá này khi đấu giá thành công, trong các điều kiện tương tự về phương thức cung ứng, thời điểm, địa bàn và phương thức thanh toán, là 20 triệu đồng.
+Ngày xảy ra sự việc: 2024-08-15","[LTM2005_Dieu189] Luật Thương mại 2005 Điều 189. Quyền của người tổ chức đấu giá
+Trừ trường hợp có thoả thuận khác, người tổ chức đấu giá có các quyền sau đây:
+1. Yêu cầu người bán hàng cung cấp đầy đủ, chính xác, kịp thời các thông tin cần thiết liên quan đến hàng hoá đấu giá, tạo điều kiện cho người tổ chức đấu giá hoặc người tham gia đấu giá kiểm tra hàng hoá đấu giá và giao hàng hoá được bán đấu giá cho người mua hàng trong trường hợp người tổ chức đấu giá không phải là người bán hàng đấu giá;
+2. Xác định giá khởi điểm trong trường hợp người tổ chức đấu giá là người bán hàng đấu giá hoặc được người bán hàng uỷ quyền;
+3. Tổ chức cuộc đấu giá;
+4. Yêu cầu người mua hàng thực hiện việc thanh toán;
+5. Nhận thù lao dịch vụ đấu giá do người bán hàng trả theo quy định tại Điều 211 của Luật này.",,supported,b2,Nhận thù lao dịch vụ đấu giá do người bán hàng trả theo quy định tại Điều 211 của Luật này.,LTM2005_Dieu189,90,true
+ld_mh_03,Khoảng cách này không đảm bảo thời hạn tối thiểu 05 ngày làm việc theo luật định.,BLLD2019_Dieu202,"Câu hỏi: Việc công đoàn bắt đầu đình công ngày 05/10/2023 có đúng trình tự không?
+Dữ kiện:
+- Tranh chấp lao động tập thể về lợi ích tại Công ty Giày Bình An đã được hòa giải không thành theo đúng quy định, nên người lao động có quyền đình công.
+- Công đoàn cơ sở lấy ý kiến người lao động về đình công; 60% số người được lấy ý kiến đồng ý.
+- Thứ Hai, ngày 02/10/2023, công đoàn ra quyết định đình công bằng văn bản và gửi ngay cho công ty, Ủy ban nhân dân huyện và Sở Lao động – Thương binh và Xã hội.
+- Quyết định ghi thời điểm bắt đầu đình công là thứ Năm, ngày 05/10/2023.
+Ngày xảy ra sự việc: 2023-10-02","[BLLD2019_Dieu202] Bộ luật Lao động 2019 Điều 202. Quyết định đình công và thông báo thời điểm bắt đầu đình công
+1. Khi có trên 50% số người được lấy ý kiến đồng ý với nội dung lấy ý kiến đình công theo quy định tại khoản 2 Điều 201 của Bộ luật này thì tổ chức đại diện người lao động ra quyết định đình công bằng văn bản.
+2. Quyết định đình công phải có các nội dung sau đây:
+a) Kết quả lấy ý kiến đình công;
+b) Thời điểm bắt đầu đình công, địa điểm đình công;
+c) Phạm vi tiến hành đình công;
+d) Yêu cầu của người lao động;
+đ) Họ tên, địa chỉ liên hệ của người đại diện cho tổ chức đại diện người lao động tổ chức và lãnh đạo đình công.
+3. Ít nhất là 05 ngày làm việc trước ngày bắt đầu đình công, tổ chức đại diện người lao động tổ chức và lãnh đạo đình công phải gửi văn bản về việc quyết định đình công cho người sử dụng lao động, Ủy ban nhân dân cấp huyện và cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh.
+4. Đến thời điểm bắt đầu đình công, nếu người sử dụng lao động vẫn không chấp nhận giải quyết yêu cầu của người lao động thì tổ chức đại diện người lao động tổ chức và lãnh đạo đình công.",,supported,b2,"Ít nhất là 05 ngày làm việc trước ngày bắt đầu đình công, tổ chức đại diện người lao động tổ chức và lãnh đạo đình công phải gửi văn bản về việc quyết định đình công cho người sử dụng lao động, Ủy ban nhân dân cấp huyện và cơ quan chuyên môn về lao động thuộc Ủy ban nhân dân cấp tỉnh.",BLLD2019_Dieu202,284,true
+cf_L4_1,Thời gian báo trước 50 ngày đáp ứng yêu cầu báo trước ít nhất 45 ngày.,"BLLD2019_Dieu35, facts","Câu hỏi: Việc anh Khoa đơn phương chấm dứt hợp đồng lao động có hợp pháp không?
+Dữ kiện:
+- Anh Khoa làm việc cho Công ty Sao Việt theo hợp đồng lao động không xác định thời hạn từ năm 2020.
+- Ngày 01/03/2024, anh Khoa gửi thông báo bằng văn bản cho công ty rằng anh sẽ nghỉ việc từ ngày 20/04/2024 để chuyển sang công ty khác.
+- Công ty không vi phạm nghĩa vụ nào đối với anh Khoa và cho rằng anh không được tự ý chấm dứt hợp đồng khi công ty không có lỗi.
+Ngày xảy ra sự việc: 2024-03-01","[BLLD2019_Dieu35] Bộ luật Lao động 2019 Điều 35. Quyền đơn phương chấm dứt hợp đồng lao động của người lao động
+1. Người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước cho người sử dụng lao động như sau:
+a) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;
+b) Ít nhất 30 ngày nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn từ 12 tháng đến 36 tháng;
+c) Ít nhất 03 ngày làm việc nếu làm việc theo hợp đồng lao động xác định thời hạn có thời hạn dưới 12 tháng;
+d) Đối với một số ngành, nghề, công việc đặc thù thì thời hạn báo trước được thực hiện theo quy định của Chính phủ.
+2. Người lao động có quyền đơn phương chấm dứt hợp đồng lao động không cần báo trước trong trường hợp sau đây:
+a) Không được bố trí theo đúng công việc, địa điểm làm việc hoặc không được bảo đảm điều kiện làm việc theo thỏa thuận, trừ trường hợp quy định tại Điều 29 của Bộ luật này;
+b) Không được trả đủ lương hoặc trả lương không đúng thời hạn, trừ trường hợp quy định tại khoản 4 Điều 97 của Bộ luật này;
+c) Bị người sử dụng lao động ngược đãi, đánh đập hoặc có lời nói, hành vi nhục mạ, hành vi làm ảnh hưởng đến sức khỏe, nhân phẩm, danh dự; bị cưỡng bức lao động;
+d) Bị quấy rối tình dục tại nơi làm việc;
+đ) Lao động nữ mang thai phải nghỉ việc theo quy định tại khoản 1 Điều 138 của Bộ luật này;
+e) Đủ tuổi nghỉ hưu theo quy định tại Điều 169 của Bộ luật này, trừ trường hợp các bên có thỏa thuận khác;
+g) Người sử dụng lao động cung cấp thông tin không trung thực theo quy định tại khoản 1 Điều 16 của Bộ luật này làm ảnh hưởng đến việc thực hiện hợp đồng lao động.
+
+[facts] (không có trong kho)",,supported,b1plus,a) Ít nhất 45 ngày nếu làm việc theo hợp đồng lao động không xác định thời hạn;,BLLD2019_Dieu35,78,true
+cf_L3_1,Chị Mai không thuộc trường hợp được phép giao kết hợp đồng lao động bằng lời nói.,"BLLD2019_Dieu14, facts","Câu hỏi: Việc giao kết hợp đồng lao động giữa quán và chị Mai bằng lời nói có đúng quy định về hình thức không?
+Dữ kiện:
+- Ngày 01/04/2023, chủ quán cà phê Hạt Nâu nhận chị Mai vào làm nhân viên phục vụ trong 06 tháng, lương 6 triệu đồng/tháng.
+- Hai bên chỉ thỏa thuận bằng lời nói, không lập văn bản nào.
+Ngày xảy ra sự việc: 2023-04-01","[BLLD2019_Dieu14] Bộ luật Lao động 2019 Điều 14. Hình thức hợp đồng lao động
+1. Hợp đồng lao động phải được giao kết bằng văn bản và được làm thành 02 bản, người lao động giữ 01 bản, người sử dụng lao động giữ 01 bản, trừ trường hợp quy định tại khoản 2 Điều này. Hợp đồng lao động được giao kết thông qua phương tiện điện tử dưới hình thức thông điệp dữ liệu theo quy định của pháp luật về giao dịch điện tử có giá trị như hợp đồng lao động bằng văn bản.
+2. Hai bên có thể giao kết hợp đồng lao động bằng lời nói đối với hợp đồng có thời hạn dưới 01 tháng, trừ trường hợp quy định tại khoản 2 Điều 18, điểm a khoản 1 Điều 145 và khoản 1 Điều 162 của Bộ luật này.
+
+[facts] (không có trong kho)",,supported,b1plus,"Hai bên có thể giao kết hợp đồng lao động bằng lời nói đối với hợp đồng có thời hạn dưới 01 tháng, trừ trường hợp quy định tại khoản 2 Điều 18, điểm a khoản 1 Điều 145 và khoản 1 Điều 162 của Bộ luật này.",BLLD2019_Dieu14,203,true
+cf_T3_1,Công ty Năng Lượng Xanh có quyền yêu cầu Công ty Quang Minh trả tiền phạt vi phạm 40 triệu đồng.,"LTM2005_Dieu307, facts","Câu hỏi: Công ty Năng Lượng Xanh được yêu cầu Công ty Quang Minh trả những khoản nào?
+Dữ kiện:
+- Công ty Quang Minh bán cho Công ty Năng Lượng Xanh 2.000 tấm pin mặt trời để lắp cho các dự án mà Năng Lượng Xanh nhận thi công, giá trị hợp đồng 800 triệu đồng.
+- Hợp đồng quy định bên bán giao hàng sai quy cách phải nộp phạt 5% giá trị hợp đồng; hợp đồng không nhắc đến bồi thường thiệt hại.
+- Ngày 20/06/2023, Quang Minh giao toàn bộ lô pin sai quy cách; để kịp tiến độ dự án, Năng Lượng Xanh mua lô thay thế ở nơi khác với giá hợp lý trên thị trường nhưng đắt hơn 120 triệu đồng.
+- Khoản chênh lệch 120 triệu đồng được chứng minh là thiệt hại thực tế, trực tiếp do việc giao sai quy cách gây ra.
+Ngày xảy ra sự việc: 2023-06-20","[LTM2005_Dieu307] Luật Thương mại 2005 Điều 307. Quan hệ giữa chế tài phạt vi phạm và chế tài bồi thường thiệt hại
+1. Trường hợp các bên không có thỏa thuận phạt vi phạm thì bên bị vi phạm chỉ có quyền yêu cầu bồi thường thiệt hại, trừ trường hợp Luật này có quy định khác.
+2. Trường hợp các bên có thỏa thuận phạt vi phạm thì bên bị vi phạm có quyền áp dụng cả chế tài phạt vi phạm và buộc bồi thường thiệt hại, trừ trường hợp Luật này có quy định khác.
+
+[facts] (không có trong kho)",,supported,b2,"2. Trường hợp các bên có thỏa thuận phạt vi phạm thì bên bị vi phạm có quyền áp dụng cả chế tài phạt vi phạm và buộc bồi thường thiệt hại, trừ trường hợp Luật này có quy định khác.",LTM2005_Dieu307,179,true
+cf_L2_1,"Mức lương tối thiểu vùng là 4,68 triệu đồng/tháng.",facts,"Câu hỏi: Anh Minh phải bồi thường cho công ty nhiều nhất bao nhiêu?
+Dữ kiện:
+- Anh Minh là công nhân vận hành máy của Công ty Cơ khí Phúc Thịnh, tiền lương theo hợp đồng lao động là 8 triệu đồng/tháng.
+- Ngày 12/07/2023, do sơ suất, anh Minh làm hỏng mô-tơ của một máy tiện, gây thiệt hại 30 triệu đồng; thiệt hại được xác định là không nghiêm trọng.
+- Mức lương tối thiểu vùng áp dụng tại nơi anh Minh làm việc là 4,68 triệu đồng/tháng.
+- Công ty yêu cầu anh Minh bồi thường toàn bộ 30 triệu đồng.
+Ngày xảy ra sự việc: 2023-07-12",[facts] (không có trong kho),,supported,b1,"Mức lương tối thiểu vùng áp dụng tại nơi anh Minh làm việc là 4,68 triệu đồng/tháng.",facts,83,true
+dn_mh_10,Công ty phải đăng ký giảm vốn điều lệ tương ứng với tổng mệnh giá các cổ phần được công ty mua lại.,LDN2020_Dieu134,"Câu hỏi: Sau khi mua lại, 100.000 cổ phần đó có còn được tính vào vốn điều lệ không; công ty phải đăng ký vốn điều lệ mới là bao nhiêu và chậm nhất vào ngày nào?
+Dữ kiện:
+- Công ty cổ phần Hoàng Long không phải công ty đại chúng, có vốn điều lệ 10 tỷ đồng, gồm 1.000.000 cổ phần phổ thông đã bán và đã được thanh toán đủ, mệnh giá 10.000 đồng/cổ phần.
+- Ông Sơn biểu quyết không thông qua nghị quyết tổ chức lại công ty và yêu cầu hợp lệ công ty mua lại 100.000 cổ phần của mình.
+- Ngày 13/05/2024, công ty hoàn thành việc thanh toán mua lại; ngay sau đó công ty vẫn bảo đảm thanh toán đủ các khoản nợ và nghĩa vụ tài sản khác.
+Ngày xảy ra sự việc: 2024-05-13","[LDN2020_Dieu134] Luật Doanh nghiệp 2020 Điều 134. Điều kiện thanh toán và xử lý các cổ phần được mua lại
+1. Công ty chỉ được thanh toán cổ phần được mua lại cho cổ đông theo quy định tại Điều 132 và Điều 133 của Luật này nếu ngay sau khi thanh toán hết số cổ phần được mua lại, công ty vẫn bảo đảm thanh toán đủ các khoản nợ và nghĩa vụ tài sản khác.
+2. Cổ phần được mua lại theo quy định tại Điều 132 và Điều 133 của Luật này được coi là cổ phần chưa bán theo quy định tại khoản 4 Điều 112 của Luật này. Công ty phải đăng ký giảm vốn điều lệ tương ứng với tổng mệnh giá các cổ phần được công ty mua lại trong thời hạn 10 ngày kể từ ngày hoàn thành việc thanh toán mua lại cổ phần, trừ trường hợp pháp luật về chứng khoán có quy định khác.
+3. Cổ phiếu xác nhận quyền sở hữu cổ phần đã được mua lại phải được tiêu hủy ngay sau khi cổ phần tương ứng đã được thanh toán đủ. Chủ tịch Hội đồng quản trị và Giám đốc hoặc Tổng giám đốc phải liên đới chịu trách nhiệm về thiệt hại do không tiêu hủy hoặc chậm tiêu hủy cổ phiếu.
+4. Sau khi thanh toán hết số cổ phần được mua lại, nếu tổng giá trị tài sản được ghi trong sổ kế toán của công ty giảm hơn 10% thì công ty phải thông báo cho tất cả chủ nợ biết trong thời hạn 15 ngày kể từ ngày thanh toán hết số cổ phần được mua lại.",,supported,b4,"Công ty phải đăng ký giảm vốn điều lệ tương ứng với tổng mệnh giá các cổ phần được công ty mua lại trong thời hạn 10 ngày kể từ ngày hoàn thành việc thanh toán mua lại cổ phần, trừ trường hợp pháp luật về chứng khoán có quy định khác.",LDN2020_Dieu134,233,true
+tm_sh_01,Rủi ro về mất mát hoặc hư hỏng hàng hóa được chuyển cho bên mua kể từ thời điểm hàng hóa thuộc quyền định đoạt của bên mua và bên mua vi phạm hợp đồng do không nhận hàng.,LTM2005_Dieu61,"Câu hỏi: Ai phải chịu thiệt hại đối với số phân bón bị mất?
+Dữ kiện:
+- Công ty Nông Phát bán cho Công ty Vật tư Đồng Tháp 50 tấn phân bón để bán lại; hai bên không có thỏa thuận về chuyển rủi ro.
+- Hợp đồng quy định từ ngày 10/06/2024 hàng thuộc quyền định đoạt của Đồng Tháp và Đồng Tháp tự sắp xếp nhận hàng; bên bán không có nghĩa vụ giao hàng tại một địa điểm nhất định, hợp đồng không có quy định về vận chuyển, hàng không do bên thứ ba nắm giữ để giao và không phải hàng đang trên đường vận chuyển.
+- Kho của Nông Phát chứa 500 tấn phân bón cùng loại; Nông Phát chưa tách riêng, chưa đánh ký mã hiệu 50 tấn cho Đồng Tháp và chưa thông báo cho Đồng Tháp số hàng nào là của họ.
+- Đến hạn nhận hàng ngày 10/06/2024, Đồng Tháp không đến nhận; ngày 15/06/2024, kho bị ngập, mất 300 tấn phân bón.
+Ngày xảy ra sự việc: 2024-06-15","[LTM2005_Dieu61] Luật Thương mại 2005 Điều 61. Chuyển rủi ro trong các trường hợp khác
+Trừ trường hợp có thoả thuận khác, việc chuyển rủi ro trong các trường hợp khác được quy định như sau:
+1. Trong trường hợp không được quy định tại các điều 57, 58, 59 và 60 của Luật này thì rủi ro về mất mát hoặc hư hỏng hàng hoá được chuyển cho bên mua, kể từ thời điểm hàng hóa thuộc quyền định đoạt của bên mua và bên mua vi phạm hợp đồng do không nhận hàng;
+2. Rủi ro về mất mát hoặc hư hỏng hàng hoá không được chuyển cho bên mua, nếu hàng hoá không được xác định rõ ràng bằng ký mã hiệu, chứng từ vận tải, không được thông báo cho bên mua hoặc không được xác định bằng bất kỳ cách thức nào khác.",,supported,b2,"Trong trường hợp không được quy định tại các điều 57, 58, 59 và 60 của Luật này thì rủi ro về mất mát hoặc hư hỏng hàng hoá được chuyển cho bên mua, kể từ thời điểm hàng hóa thuộc quyền định đoạt của bên mua và bên mua vi phạm hợp đồng do không nhận hàng;",LTM2005_Dieu61,254,true
