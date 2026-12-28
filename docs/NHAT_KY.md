@@ -514,3 +514,14 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Soát lại 32 tình huống nháp** trước khi người duyệt đọc: sửa `dl_ld_06`, `dl_ts_03` (thiếu loại trừ người nuôi con dưới 12 tháng tuổi, điểm d khoản 4 Điều 122 BLLĐ) và `dl_ds_03` (đổi căn nhà thành xe tải, tránh vướng Luật Nhà ở). Bảy Khoản của Nghị định 21/2021 dính tiêu đề tiểu mục của phần sau; đã sửa bộ tách, thêm chốt chặn, nạp lại, đo lại, số không đổi. Phiếu duyệt dựng lại, 26 trang.
 - **Chuẩn bị nộp bài:** script đóng gói `docs/nop_bai/dong_goi.py` (test đạt ngay trong gói), đếm trang `docs/thesis/dem_trang.py` (thân bài 90 trang tính cả bảng, đúng 80 trang không tính bảng), `build_docx.py` nhận thêm phụ lục, README bản chính thức. Luật 27, 32, 52/2026 đã đối chiếu bằng mắt với bản gốc có chữ ký, khớp.
 - **Chờ tác giả:** nạp DeepInfra; duyệt 32 tình huống dưới luật rồi gửi người học Luật (hạn 04/01); chọn phần cắt để thân bài còn chỗ cho kết quả mới.
+
+### 22.6 Qwen chạy xong, kết quả Kế hoạch 7 (29/12, 03:00 – 03:57)
+
+- **DeepInfra có tiền lại lúc 03:00**, script chờ tự chạy tiếp: B4 (42 câu còn lại), `b4_v2`, B1 của Qwen xong 03:36, chấm xong 03:45 (120 lượt DeepSeek). Đủ 122 câu ở cả năm cấu hình.
+- **Kết quả chính:** B2 hơn B1 (+0,360), `b1_wide` hơn B1 (+0,292), B4 trả lời ít hơn B2 khi thiếu dữ kiện (−0,485), đều đạt sau Holm. B4 là cấu hình tốt nhất trên Qwen, 105/122; tính thêm, B4 hơn B2 trên cả tập +0,107 (p 0,007), điều chưa đạt trên Gemini và gpt-oss. B4 v2 trên Qwen 94/122, không nói được là không kém B4.
+- **Phát hiện khi kiểm:** Q2 (B2 với `b1_wide`) đạt sát ngưỡng nhờ 6 cụm, trong đó `tm_sh_06` bị tính sai vì Qwen thiếu một dấu ngoặc kép: `parse_json` lấy nhầm mệnh đề con đầu tiên nên câu trả lời thành rỗng mà không báo lỗi. Sửa dấu, chấm lại bằng cùng giám khảo ở tag riêng: Q2 còn 5/0, p 0,063, không đạt. Đã quét mọi lượt gọi: Gemini, gpt-oss và giám khảo không bị, nên số trong khoá luận không đổi. `check_plan7.py` nay đếm cả câu đọc ra rỗng.
+- **Kiểm chứng:** đếm lại độc lập từ JSON thô khớp cả tám dòng đã có; mã chạy giống hệt nhau giữa các commit ghi trong vết.
+- **Mã:** `docs/thesis/audit_stats.py` gộp phần riêng của gpt-oss thành một hàm dùng cho cả Qwen, số cũ giữ nguyên; `dong_goi.py` thêm tag mới.
+- **Chi phí:** DeepSeek 0,10 USD (cả kế hoạch 0,30), còn 2,03 USD. DeepInfra chưa đo được.
+- **Tác giả nhắc:** chạy Gemini thì ưu tiên khoá miễn phí, lâu cũng được. Đã kiểm mọi script còn phải chạy: chỉ dùng ba khoá miễn phí.
+- **Còn lại:** V2 (60 câu Gemini, sau 15:05), chạy thử Kế hoạch 8 bằng Gemini miễn phí, tác giả đọc kết quả và chọn chỗ cắt.

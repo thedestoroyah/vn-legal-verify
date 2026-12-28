@@ -1,0 +1,34 @@
+{
+  "n": 122,
+  "coverage": 0.9508196721311475,
+  "far": 0.8181818181818182,
+  "frr": 0.0,
+  "selective_accuracy": 0.7413793103448276,
+  "reasoning_accuracy": 0.9662921348314607,
+  "citation_precision": 0.24278839847021666,
+  "citation_recall": 0.9176029962546817,
+  "f_claim": null,
+  "retrieval_recall": 0.6779026217228464,
+  "retrieval_precision": 0.299250936329588,
+  "mean_seen_articles": 8.426229508196721,
+  "mean_llm_requests": 10.008196721311476,
+  "errors": {
+    "E1": 1,
+    "E2": 0,
+    "E3": 3,
+    "E4": 0,
+    "E5": 27,
+    "OTHER": 0
+  },
+  "judge_failures": 89,
+  "judge_model": "deepseek-flash@73542ed2c8053d571c85d712aa4ac397",
+  "judge_models": [
+    "deepseek-flash@73542ed2c8053d571c85d712aa4ac397"
+  ],
+  "main_model": "Qwen/Qwen4-35B-A3B",
+  "main_models": [
+    "Qwen/Qwen4-35B-A3B"
+  ],
+  "scored_at": "2026-12-28T20:50:25.456879+00:00",
+  "cases_file_sha256": "324cccde5b3173706ec243a842b3c24d6c0abe44474e3554bb3dd58b3aaf985a"
+}
