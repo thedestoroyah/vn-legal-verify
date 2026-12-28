@@ -8,6 +8,8 @@
 
 **Đã xong 28/12:** Kế hoạch 6 (Task 5) và kết quả chấm mù 30 câu đã vào khoá luận; dựng lại docx, pdf (111 trang, 0 cảnh báo). Không có gì chạy nền. Chưa push. Chi tiết ở NHAT_KY mục 22.
 
+**Chiều 28/12: nghiên cứu B4 v2** (tác giả cho phép thử nghiệm). Kết luận, số liệu và cách chạy ở `docs/plans/2026-12-28-b4-v2-nghien-cuu.md`; chưa sửa mã chính, chưa đụng tập kiểm thử. Đang chờ câu 7 ở 0.00.
+
 **Còn lại, theo thứ tự:** câu hỏi ở 0.00 → tác giả đọc và góp ý khoá luận → gửi Thầy → slide → gói `source_code` + `readme.txt`.
 
 ### 0.00 Quyết định 28/12 và câu còn chờ tác giả
@@ -21,10 +23,11 @@
 | 4 | Dàn ý slide (`docs/bao_ve/dan_y_slide.md`), thời lượng, demo, mẫu | Để sau | Chờ. Không tự làm pptx |
 | 5 | Chấm mù 30 câu | Tác giả chấm và có dùng công cụ | Đã vào bài: 22/30, κ = 0,37, ghi "có dùng công cụ hỗ trợ" ở 5.1.5 và 5.11.3, không lặp ở tóm tắt và 6.2 (tác giả muốn hạn chế nhắc); không viết "chấm mù" ở đâu nữa. **Lần 2 (28/12): tác giả tự chấm lại không dùng công cụ, 20/30, κ = 0,21, chưa vào bài**; tác giả nói không chắc đúng sai, ít nhất ba nhãn không theo hướng dẫn chấm (`data/agreement/locked/README.md`). **Đang chờ:** người học Luật chấm phiếu `docs/phieu_hoi_luat/phieu_cham_tap_kiem_thu.docx` (30 câu + 47 mệnh đề của tập kiểm thử). Có kết quả thì thay hai mẫu 17/11 ở Bảng 5.4, sửa 1.5, 3.6.2, 4.5.1, 5.1.5, 5.11.3, 6.2, tóm tắt; bài vẫn nêu 22/30 và 20/30. Quy ước chốt trước ở `data/agreement/locked/README.md`. **Nếu không ai chấm:** phải hỏi tác giả công cụ có thấy cột nhãn ở file 17/11 không; không chắc thì bỏ hai mẫu đó khỏi bài |
 | 6 | Đọc và góp ý khoá luận | Để sau | Chờ. Nên đọc trước: 5.1.5, 5.9, 5.11.3, 6.2 và tóm tắt |
+| 7 | B4 v2: chạy một lần trên tập kiểm thử không | **Chưa trả lời** | v2 = ba truy vấn, một lượt trả lời, một lượt phản biện độc lập (5 lượt thay vì 13). Trên bộ tự soạn gần như ngang B4; dự báo trên tập kiểm thử cũng ngang. Chỉ thêm 122 lượt phản biện mỗi mô hình, không phải chấm lại. Nếu chạy thì slide 10 ("không mở thêm thực nghiệm mới") phải sửa trước khi gặp Thầy |
 
 **Đã quyết 23/12 (tác giả) và đã làm:** Kế hoạch 6 phương án đủ; tên nhóm là **"thiếu dữ kiện"** (`48a44ba`; vẫn giữ "thiếu căn cứ" ở chỗ mang nghĩa khác: trích thiếu căn cứ, thiếu căn cứ pháp lý); chi phí Gemini (đã đính chính 28/12: khoảng 79.000 đồng) và `locked-m2` khoảng 0,34 USD (4,93 − 4,59); lời cảm ơn ghi GVHD và "một người bạn đang học ngành Luật", không nêu tên.
 
-**Đã quyết 22/12 (tác giả), còn hiệu lực:** đóng góp chính viết là "giảm trả lời khi thiếu dữ kiện, đổi bằng một phần độ phủ"; **B4 v2 tạm bỏ**, để ở hướng phát triển số 1 (6.3); tối đa 3 agent cùng lúc, chọn model và effort theo việc; không push; tài liệu nộp không chủ động nhắc trợ lý AI.
+**Đã quyết 22/12 (tác giả), còn hiệu lực:** đóng góp chính viết là "giảm trả lời khi thiếu dữ kiện, đổi bằng một phần độ phủ"; **B4 v2 tạm bỏ**, để ở hướng phát triển số 1 (6.3) (28/12 tác giả mở lại, xem câu 7 ở trên); tối đa 3 agent cùng lúc, chọn model và effort theo việc; không push; tài liệu nộp không chủ động nhắc trợ lý AI.
 
 **Quota của tác giả:** muốn dùng hết quota tuần cho KLTN. Quota tuần reset 03:00 thứ Bảy 26/12; một lượt reset thủ công hết hạn 14:59 ngày 25/12; quota 5 giờ được gấp đôi đến 03/01/2027. Việc đáng dùng, theo thứ tự: sửa theo góp ý của tác giả và Thầy → pptx bảo vệ → gói `source_code` + `readme.txt` (README hiện là bản tạm). Không cần kiểm toán thêm vòng nữa. Chạy qua đêm thì đặt hẹn giờ nền sau lúc quota hồi (bộ nhớ `overnight-quota-timer`).
 
@@ -128,6 +131,7 @@ Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duy�
   - Lưu ý khi viết: tổng hợp của B2 dùng câu vai "tổng hợp", `b1_wide` dùng prompt B1 (khác biệt này nằm trong X1); CI bootstrap của X1 không chứa 0 nhưng kiểm định dấu chỉ có 4 cụm lệch; H1 vẫn ủng hộ nhưng diễn giải đổi (phần lớn do truy xuất). Trên `dev-x`: `b1_wide` 21/21 ca trả lời được (chỉ để kiểm công cụ, không chỉnh gì).
 - **Khoá luận** (`docs/thesis/`, tác giả chưa duyệt file nào): đủ Chương 1–6, phần đầu, danh mục; sửa xong theo kiểm toán 22/12 (mục 0.01–0.03). Chương 5 có 5.1–5.12, Bảng 5.1–5.20, Hình 5.1–5.5. Tên tập trong bài: "tập kiểm thử" (122) và "tập phát triển" (28).
 - **Số dư DeepSeek:** 2,49 USD (23/12, sau Kế hoạch 6).
+- **Gemini (28/12):** khoá trả phí `LLM_API_KEY` còn khoảng 17.000 đồng và đã chạm hạn mức chi tháng của dự án, không dùng cho thử nghiệm nữa. Tác giả cho dùng ba khoá miễn phí `LLM_API_KEY1`, `LLM_API_KEY2`, `LLM_API_KEY_OLD`: mỗi khoá 15 lượt/phút, 500 lượt/ngày, đặt lại khoảng 15:00 (`freepool.py` trong `results/v2-thu-huong/ma_va_du_lieu/` chia lượt giữa ba khoá).
 
 ### 0.2 Việc chờ từ các phiên trước (danh sách hiện hành ở 0.00)
 

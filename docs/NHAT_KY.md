@@ -463,3 +463,13 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Chưa làm theo yêu cầu:** câu "tác giả soạn 150 tình huống" không được ghi vì sai sự thật; đã báo tác giả.
 - **Kiểm:** 376 test đạt; docx dựng 0 cảnh báo, 111 trang; trùng 8 từ với DACNTT không tăng. Chưa mở bằng Word thật. Không dùng agent. Chưa push.
 - **So với kế hoạch tuần 21:** xong phần đưa Kế hoạch 6 vào bài và chấm tay 30 câu; còn gửi Thầy Chương 5, 6.
+
+### 22.1 Nghiên cứu B4 v2 (28/12, trưa và chiều)
+
+- **Tác giả mở lại hướng B4 v2** (đã tạm bỏ 22/12), cho phép chạy thử nghiệm. Kết quả đầy đủ ở `docs/plans/2026-12-28-b4-v2-nghien-cuu.md`; bốn bản chốt trước ở `results/v2-thu-huong/`.
+- **Đã làm:** soạn năm bộ thử (240 bản, chưa ai có chuyên môn luật duyệt), chạy hơn hai mươi cách trên hai mô hình. Bốn bộ dùng để kiểm đều ghi cách so và cách đọc trước khi chạy.
+- **Kết quả:** v2 gọn (ba truy vấn, một lượt trả lời, một lượt phản biện độc lập; 5 lượt gọi) gần như ngang B4 (13 lượt): 246 so với 238/293, chênh +0,027 [−0,017; +0,073]. Các vòng tranh luận không làm quyết định trả lời hay từ chối tốt hơn trên cả hai mô hình.
+- **Đã bỏ sau khi thử:** trả lời theo trình tự gập các khối B4 vào một lượt; làm giàu đoạn trích bằng truy vấn nguyên văn và dẫn chiếu; các cách tách điều kiện, mô phỏng hai nhánh, ba tác nhân kiểu SPEC, bỏ phiếu.
+- **Khó khăn:** hai lần báo số quá lạc quan rồi phải đính chính với tác giả (đối chiếu tự động dữ kiện thiếu; dự báo 0,82 và 0,65 trên tập kiểm thử, tính lại còn 0,79 và 0,58). Giám khảo gpt-oss hay chấm sai câu đúng kết luận nhưng trích thêm điều luật, nên phải báo thêm cách chấm chỉ xét kết luận.
+- **Chi phí:** khoảng 54.000 đồng Gemini trả phí trong buổi trưa, vượt mức dự định; sau đó chỉ dùng ba khoá miễn phí và `gpt-oss-120b`. Khoản này không nằm trong 79.000 đồng của khoá luận.
+- **Chưa làm:** chưa sửa mã chính, chưa chạy trên tập kiểm thử (chờ tác giả, HANDOFF 0.00 câu 7).
