@@ -1,6 +1,6 @@
 # Kế hoạch 8: thử khung khi kho có thêm nghị định, thông tư
 
-> **Trạng thái (28/12/2026): bản đề xuất, chờ tác giả duyệt.** Đã chuẩn bị văn bản và 32 tình huống nháp. Chưa sửa mã, chưa nạp chỉ mục, chưa gọi mô hình nào.
+> **Trạng thái (28/12/2026, 21:14): tác giả đã duyệt cách làm.** Phần việc chia nhỏ ở `docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md`. Lúc duyệt chưa gọi mô hình nào trên 32 tình huống. Phép so được chốt lại lần cuối khi đóng băng tình huống, trước khi chạy.
 
 **Vì sao làm.** GVHD đề nghị (buổi 28/12) thêm nghị định, thông tư. Trong 150 tình huống hiện có, chỉ 11 tình huống có căn cứ là Điều giao Chính phủ hoặc Bộ quy định chi tiết, nên chỉ thêm văn bản vào kho mà giữ bộ tình huống cũ thì gần như không đo được gì. Phải có tình huống mới.
 
@@ -73,6 +73,8 @@ Với 24 cặp, cần khoảng 8–0 hoặc 10–1 mới đạt sau Holm. N1 có
 1. `qa_bridge.py`, `store.py`: chọn thư mục kho bằng biến môi trường, mặc định là kho cũ.
 2. `prompts.py`: bảng mã văn bản có thêm 8 dòng khi dùng kho mới. Prompt của kho cũ không đổi một byte (có test băm).
 3. `hierarchy.py`: mệnh đề trích luật thì tra thêm nghị định, thông tư hướng dẫn luật đó; thêm quy tắc "luật giao thì áp dụng quy định chi tiết, trái luật thì áp dụng luật".
+3b. **Bổ sung 28/12, khi viết kế hoạch chi tiết:** `debate.py` lọc cứng theo bốn luật (tác nhân luật chung chỉ đọc BLDS, tác nhân luật chuyên ngành chỉ đọc luật của quan hệ), nên chỉ thêm văn bản vào kho thì hai tác nhân này không bao giờ thấy nghị định. Bộ lọc phải gồm cả văn bản hướng dẫn các luật đó.
+3c. Ghi mã kho vào vết của từng câu trả lời, để phép so hai kho không bị chạy nhầm kho mà không biết.
 4. Nạp chỉ mục mới cạnh chỉ mục cũ: khoảng 30 phút CPU.
 
 ## Lịch và chi phí
@@ -95,7 +97,7 @@ Khoảng 1.200 lượt Gemini, vừa hạn mức miễn phí một ngày (1.500)
 - Không nạp thêm bản sửa đổi 2024–2026 của các nghị định. Muốn thử hiệu lực theo thời gian thì làm sau.
 - Không viết "đã phủ văn bản dưới luật": 8 văn bản chỉ là một phần nhỏ.
 
-## Cần tác giả quyết
+## Tác giả đã quyết và còn chờ
 
-1. Đồng ý cách làm này (kho thứ hai và tình huống mới) không?
-2. Có nhờ được người học Luật kiểm thêm 32 tình huống trước 04/01 không? Người này đang giữ phiếu chấm 30 câu và 47 mệnh đề; nếu chỉ làm được một việc thì phiếu cũ quan trọng hơn.
+1. **Đồng ý** cách làm: kho thứ hai và tình huống mới (28/12).
+2. **Còn chờ:** có nhờ được người học Luật kiểm thêm 32 tình huống trước 04/01 không? Người này đang giữ phiếu chấm 30 câu và 47 mệnh đề; nếu chỉ làm được một việc thì phiếu cũ quan trọng hơn.
