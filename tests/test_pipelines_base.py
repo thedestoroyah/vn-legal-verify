@@ -74,7 +74,7 @@ def test_base_rules_shared_content():
 
 def test_build_pipeline_registry():
     assert set(CONFIGS) == {"b0", "b1", "b1plus", "b2", "b3", "b4", "b4_no_debate", "b4_no_verify", "b4_no_hierarchy",
-                            "b4_no_gate", "b1_wide", "b4_v2"}  # b1_wide (Kế hoạch 4), b4_v2 (Kế hoạch 7): ngoài 10 cấu hình đăng ký trước
+                            "b4_no_gate", "b1_wide", "b4_v2", "b4_v2x"}  # b1_wide (Kế hoạch 4), b4_v2, b4_v2x (Kế hoạch 7): ngoài 10 cấu hình đăng ký trước
     assert build_pipeline("b0", llm=None, retriever=object(), k=9).name == "b0"
     with pytest.raises(ValueError):
         build_pipeline("zzz", llm=None)

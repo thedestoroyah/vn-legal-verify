@@ -44,7 +44,7 @@ def test_holm_runs_over_all_models_and_markdown_counts_refusals():
     same = {"b4": _rows(cases, lambda i: True), "b4_v2": _rows(cases, lambda i: True, refuse_insufficient=False)}
     results = compare({"A": good, "B": same}, cases)
     assert results[0][3] == "v2 hơn" and results[0][2] >= results[0][1].p
-    md = to_markdown(results, {"A": good, "B": same}, cases)
+    md = to_markdown(results, {"A": good, "B": same}, cases, {"A": "b4_v2", "B": "b4_v2"})
     assert "| B | b4_v2 | 40/41 | 0/1 | 0/40 |" in md and "| B | b4 | 41/41 | 1/1 | 0/40 |" in md
 
 
@@ -52,3 +52,19 @@ def test_main_returns_2_when_scores_missing(tmp_path, monkeypatch):
     monkeypatch.setattr(lean.qa_bridge, "ROOT", tmp_path)
     (tmp_path / "results" / "t").mkdir(parents=True)
     assert lean.main(["--split", "locked", "--runs", "M=t", "--out", "t"]) == 2
+
+
+def test_main_reads_other_lean_config_after_colon(tmp_path, monkeypatch):
+    asked = []
+    monkeypatch.setattr(lean.qa_bridge, "ROOT", tmp_path)
+    monkeypatch.setattr(lean, "load_cases", lambda p: [c for c in _with_split(_cases(3))])
+    monkeypatch.setattr(lean, "load_rows", lambda d, configs, cases: asked.append((d.name, tuple(configs))) or {c: _rows(cases, lambda i: True) for c in configs})
+    (tmp_path / "results" / "o").mkdir(parents=True)
+    assert lean.main(["--split", "locked", "--runs", "A=t1,B=t2:b4_v2x", "--out", "o"]) == 0
+    assert asked == [("t1", ("b4_v2", "b4")), ("t2", ("b4_v2x", "b4"))]
+    assert "| B | b4_v2x | 4/4 |" in (tmp_path / "results" / "o" / "lean.md").read_text(encoding="utf-8")
+
+
+def _with_split(cases):
+    from dataclasses import replace
+    return [replace(c, split="locked") for c in cases.values()]
