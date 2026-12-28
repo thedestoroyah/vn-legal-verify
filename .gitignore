@@ -17,4 +17,6 @@ results/smoke*/
 results/examples/
 *.view.md
 graphify-out
+.worktrees/
+data/duoi_luat/kho/
 docs/thesis/khoa_luan.*
