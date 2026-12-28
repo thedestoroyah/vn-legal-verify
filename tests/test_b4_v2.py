@@ -50,3 +50,21 @@ def test_broken_critic_json_counts_as_no_objection(tmp_path):
 def test_broken_draft_json_is_an_error_and_skips_the_critic(tmp_path):
     llm, a = _run(tmp_path, answer=["hỏng", "vẫn hỏng"])
     assert a.error == "invalid_json" and not a.abstained and llm.client.seen[-1][0] == "answer"
+
+
+def test_cross_critic_is_asked_to_another_model_and_counted(tmp_path):
+    from legal_verify.pipelines.b4_v2 import CrossCriticPipeline
+    llm = make_llm(tmp_path / "a", query=[Q, Q, Q], answer=[ANSWER_OK])  # không có agent_critic: gọi nhầm sẽ KeyError
+    critic = make_llm(tmp_path / "b", agent_critic=[MISSING])
+    critic.model = "mô hình khác"
+    a = CrossCriticPipeline(llm, _retriever(), 5, critic).run(make_case())
+    assert a.config == "b4_v2x" and a.abstained and a.trace["critic_model"] == "mô hình khác"
+    assert a.llm_requests == 5 and llm.requests == 5  # vòng chạy đếm lượt gọi qua LLM chính
+
+
+def test_cross_critic_loads_model_from_critic_env_prefix(tmp_path, monkeypatch):
+    from legal_verify.pipelines import b4_v2
+    prefixes = []
+    monkeypatch.setattr(b4_v2, "load_llm", lambda p: prefixes.append(p) or make_llm(tmp_path / "b", agent_critic=[NO_MISSING]))
+    llm = make_llm(tmp_path / "a", query=[Q, Q, Q], answer=[ANSWER_OK])
+    assert not build_pipeline("b4_v2x", llm, _retriever(), k=5).run(make_case()).abstained and prefixes == ["CRITIC"]

@@ -1,6 +1,6 @@
 # Kế hoạch 7: Qwen4-35B là mô hình mã nguồn mở, và B4 v2 trên tập kiểm thử
 
-> **Trạng thái (28/12/2026, tối):** chốt trước khi chạy. Tác giả đồng ý chạy Qwen lúc 20:00 ngày 28/12, kèm B4 v2. Lúc commit file này chưa có câu trả lời nào của Qwen hay của `b4_v2` trên tập kiểm thử.
+> **Trạng thái (28/12/2026, tối):** chốt trước khi chạy. Tác giả đồng ý chạy Qwen lúc 20:00 ngày 28/12, kèm B4 v2. Lúc commit file này chưa có câu trả lời nào của Qwen hay của `b4_v2` trên tập kiểm thử. **Bổ sung 18:05, vẫn trước khi chạy:** thêm phép so V4 và cấu hình `b4_v2x`.
 
 **Vì sao làm.** GVHD đề nghị (buổi 28/12) thêm một mô hình mã nguồn mở là Qwen4-35B, vì không thích `gpt-oss-120b`. B4 v2 đi kèm vì gần như không tốn thêm: câu trả lời của nó chính là của `b1_wide`.
 
@@ -18,6 +18,8 @@
 
 **`b4_v2`** (`legal_verify/pipelines/b4_v2.py`): ba truy vấn theo góc nhìn; một lượt trả lời bằng prompt B1; một lượt phản biện độc lập đọc cùng đoạn trích, không thấy câu trả lời. Từ chối khi bản trả lời tự từ chối hoặc phản biện nêu dữ kiện thiếu. Năm lượt gọi. Định nghĩa này đã khoá lúc 16:08 ngày 28/12 (commit `8ed9314`), trước khi thử Qwen trên bất kỳ bộ nào.
 
+**`b4_v2x`** (phản biện chéo): như `b4_v2`, nhưng lượt phản biện do một mô hình khác làm. Vẫn năm lượt gọi. Lý do thêm: trên hai bộ tự soạn không dùng để chỉnh (134 bản), Gemini trả lời và Qwen phản biện quyết định đúng 130, so với 127 khi Gemini tự phản biện và 124 của B4; phần hơn chủ yếu là bớt từ chối nhầm (1/78 so với 5/78). Quy tắc này chọn sau khi xem hai bộ đó nên phải kiểm lại ở đây.
+
 `b4_v2` cũng chạy trên Gemini (tag `locked-v1-j2`) và `gpt-oss-120b` (tag `locked-m2`), nơi `b4` đã được chấm bằng cùng phiên bản giám khảo.
 
 ## Phép so chốt trước
@@ -33,18 +35,18 @@ Phương pháp như Kế hoạch 3: kiểm định dấu chính xác theo cụm,
 | Q3 | `b1_wide` với B1 | xử lý đúng | Trả lời được (89) | +0,202 / +0,112 |
 | Q4 | B4 với B2 | tỉ lệ trả lời, thấp hơn là đạt | Thiếu dữ kiện (33) | −0,273 / −0,303 |
 
-**Nhóm V: B4 v2 với B4** (xử lý đúng trên cả 122 tình huống, Holm trên 3 p; `analysis.lean`): V1 Qwen, V2 Gemini, V3 `gpt-oss-120b`. **V1 là phép đáng tin nhất**, vì chưa ai xem kết quả của Qwen trên tập kiểm thử; hai mô hình kia đã được xem nhiều lần khi nghĩ ra v2.
+**Nhóm V: B4 v2 với B4** (xử lý đúng trên cả 122 tình huống, Holm trên 4 p; `analysis.lean`): V1 Qwen, V2 Gemini, V3 `gpt-oss-120b`, V4 `b4_v2x` với Gemini trả lời và Qwen phản biện, so với B4 trên Gemini. **V1 là phép đáng tin nhất**, vì chưa ai xem kết quả của Qwen trên tập kiểm thử; hai mô hình kia đã được xem nhiều lần khi nghĩ ra v2.
 
 **Biên "không kém" là 0,10**, cùng biên đã dùng cho độ phủ ở H4. Với 122 tình huống, biên 0,05 gần như không thể kết luận được dù v2 thật sự ngang B4.
 
-**Báo mô tả, không kiểm định:** xử lý đúng theo bốn nhóm; từ chối đúng, từ chối nhầm; lượt gọi; số câu hỏng định dạng; bản "Gemini trả lời, Qwen phản biện" (thêm 122 lượt Qwen đọc đoạn trích của Gemini, câu trả lời đã chấm sẵn).
+**Báo mô tả, không kiểm định:** xử lý đúng theo bốn nhóm; từ chối đúng, từ chối nhầm; lượt gọi; số câu hỏng định dạng; đường đánh đổi giữa từ chối đúng và từ chối nhầm khi đòi 1, 2 hay 3 phản biện cùng nêu thiếu (phản biện của Gemini, Qwen, `gpt-oss-120b` trên cùng đoạn trích của Gemini).
 
 ## Cách đọc
 
 - **Q1, Q3:** đạt và cùng chiều Gemini thì viết "lặp lại trên Qwen". Không đạt thì viết "chưa lặp lại được", báo chênh lệch và khoảng tin cậy.
 - **Q2:** không đạt và chênh lệch < 0,05 thì viết "không phát hiện đóng góp riêng của các vòng trao đổi". Đạt thì viết đóng góp này phụ thuộc mô hình.
 - **Q4:** đạt thì cơ chế từ chối của khung có trên cả ba mô hình.
-- **V1–V3:** p Holm < 0,05 thì báo chiều đó (hơn hoặc kém). Không thì xem cận dưới khoảng tin cậy: trên −0,10 viết "không kém B4 quá 10 điểm, tốn 5 lượt gọi thay vì 13–14"; không trên −0,10 viết "chưa đủ để nói không kém".
+- **V1–V4:** p Holm < 0,05 thì báo chiều đó (hơn hoặc kém). Không thì xem cận dưới khoảng tin cậy: trên −0,10 viết "không kém B4 quá 10 điểm, tốn 5 lượt gọi thay vì 13–14"; không trên −0,10 viết "chưa đủ để nói không kém".
 - Nếu V1 trái chiều V2, V3 thì báo cả ba, không chọn mô hình thuận.
 - Hơn 5% số câu của một cấu hình hỏng JSON: dừng, báo tác giả, không sửa prompt.
 - **Báo đủ mọi kết quả**, kể cả khi Qwen kém. `gpt-oss-120b` chuyển xuống phụ lục nhưng giữ nguyên số liệu M1–M4.
@@ -54,7 +56,7 @@ Phương pháp như Kế hoạch 3: kiểm định dấu chính xác theo cụm,
 ## Dự đoán ghi trước
 
 - Q4 nhiều khả năng đạt. Q1 và Q3 dương, khả năng đạt khoảng một nửa. Q2 không đạt.
-- V1–V3: v2 gần ngang B4 (Gemini khoảng 0,79 so với 0,803; `gpt-oss` khoảng 0,58 so với 0,566; Qwen chưa có cơ sở để đoán mức, đoán chênh trong khoảng ±0,03).
+- V1–V3: v2 gần ngang B4 (Gemini khoảng 0,79 so với 0,803; `gpt-oss` khoảng 0,58 so với 0,566; Qwen chưa có cơ sở để đoán mức, đoán chênh trong khoảng ±0,03). V4: khoảng 0,81.
 
 ## Cách chạy
 
@@ -63,4 +65,4 @@ Phương pháp như Kế hoạch 3: kiểm định dấu chính xác theo cụm,
 - `run --workers N` chạy trước bằng nhiều luồng để đầy cache, rồi lượt chính chạy tuần tự như cũ và mới ghi file.
 - Mỗi yêu cầu chờ tối đa 300 giây thay vì 600, vì DeepInfra thỉnh thoảng treo yêu cầu.
 
-**Ước tính:** khoảng 2.000 lượt Qwen cho tập kiểm thử (1,3–1,5 USD), 460 lượt cho tập phát triển (0,3 USD), 122 lượt gpt-oss, 122 lượt Gemini bằng khoá miễn phí. Chấm khoảng 600–700 lượt DeepSeek, 1,9–2,3 USD (số dư 2,45 USD). Chấm `b4_v2` không tốn thêm vì văn bản trùng `b1_wide`. Chỉ chấm ngoài 08–11 và 13–17 giờ.
+**Ước tính:** khoảng 2.000 lượt Qwen cho tập kiểm thử (1,3–1,5 USD), 460 lượt cho tập phát triển (0,3 USD), 244 lượt gpt-oss, 122 lượt Qwen cho `b4_v2x`, 122 lượt Gemini bằng khoá miễn phí (hết quota hôm nay thì chạy sau 15:00 ngày 29/12). Chấm khoảng 600–700 lượt DeepSeek, 1,9–2,3 USD (số dư 2,45 USD). Chấm `b4_v2` và `b4_v2x` không tốn thêm vì văn bản trùng `b1_wide`. Chỉ chấm ngoài 08–11 và 13–17 giờ.
