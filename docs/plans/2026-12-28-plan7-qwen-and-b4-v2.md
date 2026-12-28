@@ -62,7 +62,7 @@ Phương pháp như Kế hoạch 3: kiểm định dấu chính xác theo cụm,
 
 `results/run_q4.sh` (không trong git): nạp `.env`, ghi đè `LLM_*` bằng `M2_*`, đổi `LLM_MODEL` sang Qwen. Bốn thay đổi trong mã chỉ để chạy nhanh, không đổi kết quả:
 - `legal_verify/retrieval_cache.py` nhớ kết quả tìm luật xuống đĩa.
-- `run --workers N` chạy trước bằng nhiều luồng để đầy cache, rồi lượt chính chạy tuần tự như cũ và mới ghi file.
+- `run --workers N` chạy nhiều tình huống song song, vẫn ghi file theo đúng thứ tự.
 - Mỗi yêu cầu chờ tối đa 300 giây thay vì 600, vì DeepInfra thỉnh thoảng treo yêu cầu.
 - `b4_v2` và `b4_v2x` đọc đúng câu trả lời `b1_wide` đã lưu của cùng mô hình (`run --drafts`), nên văn bản giống hệt bản đã chấm và không phải tìm luật lại.
 

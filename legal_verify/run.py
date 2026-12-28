@@ -105,26 +105,35 @@ def run_cases(pipeline, cases, out_path, llm, k=None, git_sha=None):
     return {"done": done, "skipped": skipped, "stopped": None}
 
 
-def fill_cache(build, cases, workers):
-    """Chạy trước các case bằng nhiều luồng chỉ để đầy cache LLM và truy xuất, bỏ kết quả; lượt chạy tuần tự sau đó mới ghi file.
+class Prefetched:
+    """Pipeline chạy trước các case bằng nhiều luồng; vòng chạy vẫn lấy kết quả và ghi file theo đúng thứ tự case.
 
-    Args:
-        build: hàm không tham số trả pipeline mới; mỗi luồng một LLM riêng vì bộ đếm và giãn cách nằm trong đối tượng LLM.
-        cases: các case chưa có câu trả lời; workers: số luồng.
-    Case gặp lỗi API thì in ra rồi bỏ qua: lượt chạy chính gọi lại và xử lý như thường.
+    Mỗi luồng một pipeline và một LLM riêng, vì bộ đếm và giãn cách nằm trong đối tượng LLM. Dùng với `with` để dừng các luồng
+    khi vòng chạy dừng giữa chừng (case đã chạy xong nằm trong cache nên chạy lại rất nhanh).
     """
-    local = threading.local()
 
-    def one(case):
-        if not hasattr(local, "pipeline"):
-            local.pipeline = build()
-        try:
-            local.pipeline.run(case)
-        except openai.APIError as e:
-            print(f"làm đầy cache: {case.id} lỗi {type(e).__name__}", file=sys.stderr)
+    def __init__(self, build, cases, workers, llm):
+        """build: hàm không tham số trả pipeline mới; llm: LLM mà vòng chạy đọc bộ đếm `requests`."""
+        self.build, self.llm, self.local = build, llm, threading.local()
+        self.pool = ThreadPoolExecutor(workers)
+        self.futures = {c.id: self.pool.submit(self._run, c) for c in cases}
 
-    with ThreadPoolExecutor(workers) as pool:
-        list(pool.map(one, cases))
+    def _run(self, case):
+        if not hasattr(self.local, "pipeline"):
+            self.local.pipeline = self.build()
+        return self.local.pipeline.run(case)
+
+    def run(self, case):
+        """Kết quả của case; lỗi trong luồng (vd openai.APIError) được ném lại ở đây."""
+        answer = self.futures[case.id].result()
+        self.llm.requests += answer.llm_requests
+        return answer
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.pool.shutdown(cancel_futures=True)
 
 
 def locked_violations(cases, cases_path):
@@ -156,7 +165,7 @@ def main(argv=None):
     p.add_argument("--tau", type=float, help="ngưỡng F_claim của cổng ⑥ (B4), mặc định 0 trên dev, bắt buộc với B4 trên locked; đổi --tau thì dùng --tag mới")
     p.add_argument("--tag")
     p.add_argument("--allow-locked", action="store_true")
-    p.add_argument("--workers", type=int, default=1, help="số luồng làm đầy cache trước khi chạy tuần tự; không đổi kết quả")
+    p.add_argument("--workers", type=int, default=1, help="số case chạy song song; file vẫn ghi theo thứ tự case")
     p.add_argument("--drafts", type=Path, help="answers.jsonl của b1_wide cùng mô hình: b4_v2, b4_v2x dùng đúng câu đã lưu thay vì chạy lại")
     args = p.parse_args(argv)
     if args.drafts and args.config not in LEAN_CONFIGS:
@@ -180,14 +189,19 @@ def main(argv=None):
     llm = qa_bridge.load_llm("LLM")
     retriever = None if args.config == "b0" or drafts is not None else qa_bridge.load_retriever()
     store = ArticleStore.from_qa() if args.config in NEEDS_STORE else None
-    pipeline = build_pipeline(args.config, llm, retriever, args.k, store, args.tau, drafts)
+    def build(llm):
+        return build_pipeline(args.config, llm, retriever, args.k, store, args.tau, drafts)
+
     out_dir = qa_bridge.ROOT / "results" / tag / args.config
     out_dir.mkdir(parents=True, exist_ok=True)
+    out_path, git_sha = out_dir / "answers.jsonl", _git_sha()
     if args.workers > 1:
-        seen = done_ids(out_dir / "answers.jsonl")
-        fill_cache(lambda: build_pipeline(args.config, qa_bridge.load_llm("LLM"), retriever, args.k, store, args.tau, drafts),
-                   [c for c in cases if c.id not in seen], args.workers)
-    stats = run_cases(pipeline, cases, out_dir / "answers.jsonl", llm, args.k, _git_sha())
+        seen = done_ids(out_path)
+        todo = [c for c in cases if c.id not in seen]
+        with Prefetched(lambda: build(qa_bridge.load_llm("LLM")), todo, args.workers, llm) as pipeline:
+            stats = run_cases(pipeline, cases, out_path, llm, args.k, git_sha)
+    else:
+        stats = run_cases(build(llm), cases, out_path, llm, args.k, git_sha)
     print(f"done={stats['done']} skipped={stats['skipped']}")
     if stats["stopped"]:
         resume = ["python", "-m", "legal_verify.run", "--config", args.config, "--split", args.split,
