@@ -58,8 +58,9 @@ Phương pháp như Kế hoạch 3: kiểm định dấu chính xác theo cụm,
 
 ## Cách chạy
 
-`results/run_q4.sh` (không trong git): nạp `.env`, ghi đè `LLM_*` bằng `M2_*`, đổi `LLM_MODEL` sang Qwen. Hai thay đổi trong mã chỉ để chạy nhanh, không đổi kết quả:
+`results/run_q4.sh` (không trong git): nạp `.env`, ghi đè `LLM_*` bằng `M2_*`, đổi `LLM_MODEL` sang Qwen. Ba thay đổi trong mã chỉ để chạy nhanh, không đổi kết quả:
 - `legal_verify/retrieval_cache.py` nhớ kết quả tìm luật xuống đĩa.
 - `run --workers N` chạy trước bằng nhiều luồng để đầy cache, rồi lượt chính chạy tuần tự như cũ và mới ghi file.
+- Mỗi yêu cầu chờ tối đa 300 giây thay vì 600, vì DeepInfra thỉnh thoảng treo yêu cầu.
 
 **Ước tính:** khoảng 2.000 lượt Qwen cho tập kiểm thử (1,3–1,5 USD), 460 lượt cho tập phát triển (0,3 USD), 122 lượt gpt-oss, 122 lượt Gemini bằng khoá miễn phí. Chấm khoảng 600–700 lượt DeepSeek, 1,9–2,3 USD (số dư 2,45 USD). Chấm `b4_v2` không tốn thêm vì văn bản trùng `b1_wide`. Chỉ chấm ngoài 08–11 và 13–17 giờ.

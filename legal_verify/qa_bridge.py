@@ -7,6 +7,7 @@ from pathlib import Path
 from legal_verify.retrieval_cache import CachedRetriever
 
 ROOT = Path(__file__).resolve().parent.parent
+CALL_TIMEOUT = 300  # giây; DeepInfra thỉnh thoảng treo yêu cầu, mặc định 600 giây của SDK làm kẹt cả lượt chạy
 QA_DIR = ROOT / "vendor" / "vn-legal-qa"
 
 
@@ -43,7 +44,7 @@ def load_llm(prefix):
     Raises:
         RuntimeError: thiếu biến bắt buộc.
     """
-    return from_env(prefix, cache_dir=ROOT / ".cache" / prefix.lower(), env_path=ROOT / ".env")
+    return from_env(prefix, cache_dir=ROOT / ".cache" / prefix.lower(), env_path=ROOT / ".env", timeout=CALL_TIMEOUT)
 
 
 def load_retriever(variant="clause_header"):
