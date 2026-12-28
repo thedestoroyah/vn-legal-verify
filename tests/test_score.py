@@ -303,7 +303,7 @@ def test_cli_k_defaults_to_recorded_value(cli, monkeypatch):
     cases_file, out, _, _ = cli
     _write_answers(out, d1={"k": 3}, d2={"k": 3})
     seen = []
-    monkeypatch.setattr(score, "score_answer", lambda case, answer, store, judge, k: seen.append(k) or score_row(case_id=case.id))
+    monkeypatch.setattr(score, "score_answer", lambda case, answer, store, judge, k, with_claims: seen.append(k) or score_row(case_id=case.id))
     assert run_cli(cases_file, "--configs", "b0") == 0 and seen == [3, 3]
     assert run_cli(cases_file, "--configs", "b0", "--k", "3") == 0  # --k trùng giá trị đã ghi thì hợp lệ
 
@@ -320,7 +320,7 @@ def test_cli_k_conflicts_exit_2(cli, capsys):
 def test_cli_k_falls_back_to_flag_or_default_without_record(cli, monkeypatch):
     cases_file, out, _, _ = cli
     seen = []
-    monkeypatch.setattr(score, "score_answer", lambda case, answer, store, judge, k: seen.append(k) or score_row(case_id=case.id))
+    monkeypatch.setattr(score, "score_answer", lambda case, answer, store, judge, k, with_claims: seen.append(k) or score_row(case_id=case.id))
     run_cli(cases_file, "--configs", "b0")
     assert seen == [5, 5]
 
@@ -375,3 +375,23 @@ def test_cli_rejects_duplicate_case_ids_in_answers(cli, capsys):
         f.write(json.dumps(make_answer(case_id="d1", config="b0", abstained=True).to_dict()) + "\n")
     assert run_cli(cases_file, "--configs", "b0") == 2
     assert "d1" in capsys.readouterr().err and not (out / "scores.jsonl").exists()
+
+
+def test_score_answer_without_claims_asks_only_the_reasoning_judge(tmp_path, store):
+    judge = make_llm(tmp_path, judge_reasoning=[{"correct": True, "reason": "ok"}])  # không có judge_claims: gọi là KeyError
+    row = score_answer(make_case(), make_answer(claims=CLAIM_468), store, judge, 5, with_claims=False)
+    assert row["reasoning_correct"] is True and row["claims"] == [] and row["f_claim"] is None
+    assert row["judge_error"] == score.CLAIMS_SKIPPED
+
+
+def test_cli_no_claims_then_full_run_fills_claims_without_asking_reasoning_again(cli, store):
+    cases_file, out, judge, _ = cli
+    (out / "answers.jsonl").write_text(json.dumps(make_answer(case_id="d1", config="b0", claims=CLAIM_468).to_dict()) + "\n", encoding="utf-8")
+    judge.client.replies.update(judge_reasoning=[{"correct": True, "reason": "ok"}], judge_claims=[{"claims": [CLAIM_SUPPORTED_468]}])
+    assert run_cli(cases_file, "--configs", "b0", "--no-claims") == 0
+    first = (out / "scores.jsonl").read_text()
+    assert run_cli(cases_file, "--configs", "b0", "--no-claims") == 0 and (out / "scores.jsonl").read_text() == first  # nối tiếp: không ghi lại
+    assert run_cli(cases_file, "--configs", "b0") == 0
+    rows = [json.loads(l) for l in (out / "scores.jsonl").read_text().splitlines()]
+    assert [r["judge_error"] for r in rows] == [score.CLAIMS_SKIPPED, None] and rows[-1]["f_claim"] == 1.0
+    assert [role for role, _ in judge.client.seen] == ["judge_reasoning", "judge_claims"]
