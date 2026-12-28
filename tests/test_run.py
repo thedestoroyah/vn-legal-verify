@@ -201,3 +201,19 @@ def test_cli_locked_b4_requires_explicit_tau(cli, config, capsys):
     with pytest.raises(SystemExit) as e:
         run.main(["--config", config, "--split", "locked", "--allow-locked", "--cases", str(cases_file)])
     assert e.value.code == 2 and "--tau" in capsys.readouterr().err and loaded == []
+
+
+def test_workers_fill_cache_first_then_sequential_run_reuses_it(cli, tmp_path, monkeypatch):
+    save_cases([make_case(id=f"d{i}", question=f"Câu {i}?", split="dev") for i in range(4)], cli[0])
+    llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK] * 4)  # đúng 4 lượt thật: lượt chạy chính phải trúng cache
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
+    assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0]), "--workers", "3"]) == 0
+    rows = [json.loads(l) for l in (tmp_path / "results" / "dev" / "b0" / "answers.jsonl").read_text().splitlines()]
+    assert [r["case_id"] for r in rows] == ["d0", "d1", "d2", "d3"] and len(llm.client.seen) == 4
+
+
+def test_api_error_while_filling_cache_is_left_to_the_sequential_run(cli, tmp_path, monkeypatch):
+    llm = make_llm(tmp_path / "cache", answer=[RAISE_RATE_LIMIT, ANSWER_OK])
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
+    assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0]), "--workers", "2"]) == 0
+    assert (tmp_path / "results" / "dev" / "b0" / "answers.jsonl").exists()

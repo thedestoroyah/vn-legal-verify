@@ -62,7 +62,7 @@ def _fmt(x):
 
 def to_markdown(results, desc, ref_desc, tag, ref_tags):
     """Bảng M1–M4 và bảng mô tả hai mô hình (số dạng 0.000)."""
-    lines = [f"# Kế hoạch 5: mô hình sinh thứ hai ({tag}), tham chiếu {ref_tags}", "",
+    lines = [f"# Mô hình sinh thứ hai ({tag}), tham chiếu {ref_tags}", "",
              "Holm trên 4 phép thử, α = 0,05; M1–M3 chỉ số ok trên ca trả lời được, M4 tỉ lệ trả lời trên ca thiếu căn cứ "
              "(B4 thấp hơn là đạt).", "",
              "| Mã | A vs B | Chỉ số | n | Cụm | A | B | A − B [CI 95%] | Cụm A/B | p | p Holm | Đạt |",
