@@ -1,7 +1,10 @@
 """Cầu nối tới bản chép vn-legal-qa trong vendor/: thêm nó vào sys.path và re-export các hàm dùng lại (không sửa mã trong đó)."""
 import contextlib
+import hashlib
 import sys
 from pathlib import Path
+
+from legal_verify.retrieval_cache import CachedRetriever
 
 ROOT = Path(__file__).resolve().parent.parent
 QA_DIR = ROOT / "vendor" / "vn-legal-qa"
@@ -44,8 +47,10 @@ def load_llm(prefix):
 
 
 def load_retriever(variant="clause_header"):
-    """Dựng bộ truy xuất của vn-legal-qa (tải mô hình ML, chậm); chỉ gọi khi thật sự cần."""
+    """Dựng bộ truy xuất của vn-legal-qa (tải mô hình ML, chậm), có nhớ kết quả xuống đĩa; chỉ gọi khi thật sự cần."""
     from src.retrieval.retriever import load_retriever as _load  # import trễ để không nạp ML khi import module
     # đường dẫn dữ liệu của vn-legal-qa là tương đối nên phải chdir
     with contextlib.chdir(QA_DIR):
-        return _load(variant, db_path=QA_DIR / "chroma_db")
+        inner = _load(variant, db_path=QA_DIR / "chroma_db")
+    corpus = hashlib.sha256((QA_DIR / "data/processed/chunks.jsonl").read_bytes()).hexdigest()[:12]  # đổi kho thì sang thư mục cache khác
+    return CachedRetriever(inner, ROOT / ".cache" / "retrieval" / f"{variant}-{corpus}")

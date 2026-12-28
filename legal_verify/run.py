@@ -1,6 +1,6 @@
 """Chạy một cấu hình trên một split, ghi answers.jsonl và nối tiếp được.
 
-Chạy: python -m legal_verify.run --config b1 --split dev [--cases data/cases/cases.jsonl] [--k 5] [--tau 0.0] [--tag <tên>] [--allow-locked]
+Chạy: python -m legal_verify.run --config b1 --split dev [--cases data/cases/cases.jsonl] [--k 5] [--tau 0.0] [--tag <tên>] [--allow-locked] [--workers 1]
 Đổi --k, --tau, file cases, prompt hoặc mã pipeline giữa chừng thì phải dùng --tag mới, nếu không các dòng cũ (chạy với thiết lập khác) bị tái sử dụng.
 """
 import argparse
@@ -9,6 +9,8 @@ import json
 import shlex
 import subprocess
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import openai
@@ -102,6 +104,28 @@ def run_cases(pipeline, cases, out_path, llm, k=None, git_sha=None):
     return {"done": done, "skipped": skipped, "stopped": None}
 
 
+def fill_cache(build, cases, workers):
+    """Chạy trước các case bằng nhiều luồng chỉ để đầy cache LLM và truy xuất, bỏ kết quả; lượt chạy tuần tự sau đó mới ghi file.
+
+    Args:
+        build: hàm không tham số trả pipeline mới; mỗi luồng một LLM riêng vì bộ đếm và giãn cách nằm trong đối tượng LLM.
+        cases: các case chưa có câu trả lời; workers: số luồng.
+    Case gặp lỗi API thì in ra rồi bỏ qua: lượt chạy chính gọi lại và xử lý như thường.
+    """
+    local = threading.local()
+
+    def one(case):
+        if not hasattr(local, "pipeline"):
+            local.pipeline = build()
+        try:
+            local.pipeline.run(case)
+        except openai.APIError as e:
+            print(f"làm đầy cache: {case.id} lỗi {type(e).__name__}", file=sys.stderr)
+
+    with ThreadPoolExecutor(workers) as pool:
+        list(pool.map(one, cases))
+
+
 def locked_violations(cases, cases_path):
     """Các vi phạm đóng băng của tập locked (freeze.json và changelog.md nằm cạnh cases_path); thiếu freeze.json cũng là vi phạm."""
     folder = Path(cases_path).parent
@@ -131,6 +155,7 @@ def main(argv=None):
     p.add_argument("--tau", type=float, help="ngưỡng F_claim của cổng ⑥ (B4), mặc định 0 trên dev, bắt buộc với B4 trên locked; đổi --tau thì dùng --tag mới")
     p.add_argument("--tag")
     p.add_argument("--allow-locked", action="store_true")
+    p.add_argument("--workers", type=int, default=1, help="số luồng làm đầy cache trước khi chạy tuần tự; không đổi kết quả")
     args = p.parse_args(argv)
     if args.tau is None:
         # quên --tau ở lần chạy tập khoá thì B4 chạy sai ngưỡng mà không báo, nên bắt buộc tường minh
@@ -151,6 +176,10 @@ def main(argv=None):
     pipeline = build_pipeline(args.config, llm, retriever, args.k, store, args.tau)
     out_dir = qa_bridge.ROOT / "results" / tag / args.config
     out_dir.mkdir(parents=True, exist_ok=True)
+    if args.workers > 1:
+        seen = done_ids(out_dir / "answers.jsonl")
+        fill_cache(lambda: build_pipeline(args.config, qa_bridge.load_llm("LLM"), retriever, args.k, store, args.tau),
+                   [c for c in cases if c.id not in seen], args.workers)
     stats = run_cases(pipeline, cases, out_dir / "answers.jsonl", llm, args.k, _git_sha())
     print(f"done={stats['done']} skipped={stats['skipped']}")
     if stats["stopped"]:
