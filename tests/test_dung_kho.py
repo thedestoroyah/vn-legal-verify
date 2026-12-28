@@ -59,3 +59,17 @@ def test_merge_rejects_duplicate_law_codes(corpora, tmp_path):
     write_jsonl(clash / "chunks.jsonl", [_chunk("LTM2005_Dieu1")])
     with pytest.raises(ValueError, match="LTM2005"):
         dung_kho.merge(tmp_path / "kho", clash, base)
+
+
+def test_reembeds_a_chunk_whose_text_changed(corpora, tmp_path):
+    base, extra = corpora
+    target, embedded = tmp_path / "kho", []
+    dung_kho.index(target, dung_kho.merge(target, extra, base), _embed, base)
+    fixed = [_chunk("NDKM2018_Dieu1"), {**_chunk("NDKM2018_Dieu2"), "content": "đã bỏ tiêu đề lẫn vào"}, _chunk("NDKM2018_Dieu3")]
+    write_jsonl(extra / "chunks.jsonl", fixed)
+
+    def embed(texts):
+        embedded.extend(texts)
+        return _embed(texts)
+    assert dung_kho.index(target, dung_kho.merge(target, extra, base), embed, base) == 1
+    assert len(embedded) == 1 and "đã bỏ tiêu đề lẫn vào" in embedded[0]

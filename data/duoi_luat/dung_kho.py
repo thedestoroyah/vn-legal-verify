@@ -38,7 +38,7 @@ def merge(target, extra=HERE, base=QA_DIR):
 
 
 def index(target, chunks, embed, base=QA_DIR):
-    """Chép chỉ mục của `base` (nếu `target` chưa có) rồi nạp các chunk còn thiếu; trả số chunk vừa nạp.
+    """Chép chỉ mục của `base` (nếu `target` chưa có) rồi nạp các chunk còn thiếu hoặc đã đổi nội dung; trả số chunk vừa nạp.
 
     Raises:
         RuntimeError: nạp xong mà số đoạn trong chỉ mục khác số chunk của kho.
@@ -47,8 +47,9 @@ def index(target, chunks, embed, base=QA_DIR):
     if not db.exists():
         shutil.copytree(Path(base) / "chroma_db", db)
     collection = chromadb.PersistentClient(path=str(db)).get_collection(COLLECTION)
-    present = set(collection.get(include=[])["ids"])
-    todo, start = [c for c in chunks if c["chunk_id"] not in present], time.perf_counter()
+    stored = collection.get(include=["documents"])
+    present, start = dict(zip(stored["ids"], stored["documents"])), time.perf_counter()
+    todo = [c for c in chunks if present.get(c["chunk_id"]) != c["content"]]
     for i in range(0, len(todo), STEP):
         build_index(todo[i:i + STEP], embed, db_path=db)
         print(f"{min(i + STEP, len(todo))}/{len(todo)} đoạn, {time.perf_counter() - start:.0f}s", flush=True)
