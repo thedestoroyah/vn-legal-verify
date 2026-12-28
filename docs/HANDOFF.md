@@ -8,7 +8,7 @@
 
 **Đang dừng chờ tiền và quota.** Tài khoản DeepInfra hết tiền lúc khoảng 23:13 ngày 28/12 (lỗi 402). Script `results/plan7_wait.sh` chạy nền: cứ 5 phút kiểm một lần, có tiền (hoặc tới 15:05 ngày 29/12, khi quota Gemini miễn phí hồi) thì tự chạy tiếp chuỗi Kế hoạch 7 rồi thoát. **Tác giả cần nạp DeepInfra** (nên từ 2 USD; phần còn lại khoảng 435 lượt, ước dưới 1 USD). Máy tắt hoặc phiên đóng thì chạy lại: `results/plan7_wait.sh` (xem còn thiếu gì: `results/plan7_wait.sh --check`). Trong lúc chuỗi chạy **không sửa `legal_verify/`** ở cây chính.
 
-**Kế hoạch 8:** Task 1–5 xong ở worktree `.worktrees/plan8`, nhánh `plan8-decrees` (438 test đạt). Kho mở rộng 13 văn bản, 6.102 đoạn; độ phủ căn cứ trên tập phát triển 0,881 → 0,833 với ba truy vấn. Task 6 còn lượt chạy thử với mô hình thật (Qwen nếu có tiền trước 15:05, không thì Gemini miễn phí); đã chạy khô bằng mô hình giả, luồng đúng. Task 7 chờ tác giả và người học Luật duyệt 32 tình huống, hạn 04/01. Sổ theo dõi: `.worktrees/plan8/.superpowers/sdd/2026-12-28-plan8-nghi-dinh-thong-tu/progress.md`.
+**Kế hoạch 8:** Task 1–5 xong ở worktree `.worktrees/plan8`, nhánh `plan8-decrees` (439 test đạt). Kho mở rộng 13 văn bản, 6.102 đoạn, mã `f02ba276c191`; độ phủ căn cứ trên tập phát triển 0,881 → 0,833 với ba truy vấn. Task 6 còn lượt chạy thử với mô hình thật (Qwen nếu có tiền trước 15:05, không thì Gemini miễn phí); đã chạy khô bằng mô hình giả, luồng đúng. Task 7 chờ tác giả và người học Luật duyệt 32 tình huống, hạn 04/01. Sổ theo dõi: `.worktrees/plan8/.superpowers/sdd/2026-12-28-plan8-nghi-dinh-thong-tu/progress.md`.
 
 **Tác giả cho phép (28/12, trước khi ngủ):** làm mọi việc không cần quyết định, chạy xong thì báo. Không dùng `systemd-inhibit`, không đổi thiết lập nguồn.
 
