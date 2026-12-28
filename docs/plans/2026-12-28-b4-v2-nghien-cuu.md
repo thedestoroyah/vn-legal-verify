@@ -181,7 +181,7 @@ Ngưỡng τ của B4 không có tác dụng (τ = 0). Đếm số phản biện
 
 ### 9.4 Đề xuất cập nhật
 
-1. **Bản nên dùng: `b4_v2x`**, năm lượt gọi như v2, chỉ đổi người phản biện sang một mô hình khác họ. Là phép so V4 tối nay.
+1. **Bản nên dùng: `b4_v2x`**, năm lượt gọi như v2, chỉ đổi người phản biện sang một mô hình khác họ. Là phép so V4 tối nay. Lượt trả lời và lượt phản biện không phụ thuộc nhau nên chạy song song được: người dùng chỉ chờ hai bước nối tiếp (sinh truy vấn, rồi trả lời cùng lúc với phản biện), trong khi B4 có ít nhất bảy bước nối tiếp (phân tích, truy vấn, vòng 1, vòng 2, tổng hợp, kiểm chứng, thứ bậc).
 2. **Tuỳ chọn khi cần an toàn hơn:** thêm lượt kiểm và đòi từ 2 phiếu.
 3. **Khi từ chối:** nêu dữ kiện thiếu và hướng dẫn "nếu… thì…". Khi trả lời: đánh dấu căn cứ được hai mô hình cùng trích.
 

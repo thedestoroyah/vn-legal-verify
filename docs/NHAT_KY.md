@@ -478,3 +478,14 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 
 - Thầy đồng ý phần lớn nội dung. Ba góp ý: làm rõ từng nút trong biểu đồ khi trình bày (tác giả tự lo, không sửa sơ đồ); thêm nghị định, thông tư; thêm mô hình mã nguồn mở Qwen4-35B, vì Thầy không thích `gpt-oss-120b`.
 - Đã kiểm tra khả thi, chưa chạy thực nghiệm: xem HANDOFF 0.00 câu 8, 9.
+
+### 22.3 Qwen4-35B, phản biện chéo và chuẩn bị chạy đêm (28/12, 17:45 – 19:00)
+
+- **Tác giả duyệt** chạy Qwen4-35B kèm B4 v2 lúc 20:00, và cho thử tiếp hướng B4 v2 tới lúc đó.
+- **Kế hoạch 7** (`docs/plans/2026-12-28-plan7-qwen-and-b4-v2.md`) chốt và commit trước khi có câu trả lời nào trên tập kiểm thử: Q1–Q4 (lặp lại M1–M4 trên Qwen), V1–V4 (B4 v2 với B4), biên không kém 0,10.
+- **Phát hiện chính:** nhờ một mô hình khác phản biện thì quyết định trả lời hay từ chối tốt hơn: 130/134 bản tự soạn, so với 127 khi cùng mô hình tự phản biện và 124 của B4. Phần hơn đến từ người phản biện chứ không từ việc rút gọn, vì B4 cũng đổi phản biện sang Qwen thì được đúng 130. Chưa có ý nghĩa thống kê.
+- **Đã thử và bỏ thêm:** cho phản biện đọc câu trả lời (không khác), lấy đa số ba mô hình (44 so với 46/53), dùng kết luận trái nhau làm dấu hiệu sai (0/6). Lọc trích dẫn chéo mô hình tăng mạnh độ chính xác nhưng làm mất căn cứ ở tình huống cần hai Điều, nên chỉ đề xuất đánh dấu.
+- **Mã mới:** `b4_v2`, `b4_v2x`, `run --workers`, `run --drafts`, `retrieval_cache.py`, `analysis/lean.py`, `analysis/votes.py`. Test 376 → 404 đạt. Bộ nhớ tìm luật cho kết quả trùng 28/28 với lần chạy 21/12.
+- **Kiểm công cụ trên tập phát triển** (`dev-q4`, 28 tình huống, không chấm): xem HANDOFF.
+- **Chi phí:** khoảng 0,7 USD DeepInfra cho thử nghiệm, khoảng 0,3 USD cho `dev-q4`; không dùng Gemini trả phí, không dùng DeepSeek.
+
