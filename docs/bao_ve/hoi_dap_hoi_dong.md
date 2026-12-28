@@ -94,6 +94,9 @@ Tối đa 8% phần nghĩa vụ bị vi phạm (Điều 301 Luật Thương mạ
 **26. Kho chưa có Nghị định, chưa cập nhật sửa đổi. Dùng được trong thực tế không?**
 Chưa. Tình huống được đặt ngày để các Điều dùng làm căn cứ còn nguyên nội dung, nên so sánh các cấu hình vẫn hợp lệ. Nhưng đây là thực nghiệm so cơ chế, không phải công cụ tư vấn; ngay khung tốt nhất vẫn trả lời 27% số tình huống thiếu dữ kiện. (1.4.3, 6.2)
 
+**26b. Bộ luật Lao động vừa được sửa, có hiệu lực từ 01/03/2027, đúng tuần bảo vệ. Bộ dữ liệu còn đúng không?**
+Còn. Luật số 52/2026/QH16 chủ yếu sửa quy định về cho thuê lại lao động, thêm hai ngày nghỉ lễ (27/7 và 24/11), thương lượng tập thể, đình công và tên cơ quan quản lý. Chỉ 4 trong 150 tình huống có căn cứ thuộc các Điều được sửa, và mọi tình huống lao động đều xảy ra trước 2025 nên áp dụng quy định cũ, nhãn không đổi. Nếu được hỏi về Luật Thương mại: Chương VII hết hiệu lực từ 01/01/2028 theo Luật số 27/2026/QH16. (5.11.4)
+
 ## E. Phần kế thừa và cách làm
 
 **27. Phần nào là của dự án công nghệ thông tin, phần nào là mới?**

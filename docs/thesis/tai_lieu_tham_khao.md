@@ -10,6 +10,7 @@
 6. Luật Doanh nghiệp (Luật số 59/2020/QH14) ngày 17/6/2020.
 7. Luật sửa đổi, bổ sung một số điều của Luật Thương mại, Luật Cạnh tranh, Luật Quản lý ngoại thương và Luật Bảo vệ quyền lợi người tiêu dùng (Luật số 27/2026/QH16) ngày 13/11/2026.
 8. Luật Văn bản quy phạm pháp luật (Luật số 32/2026/QH16) ngày 20/11/2026.
+9. Luật sửa đổi, bổ sung một số điều của Bộ luật Lao động, Luật Lưu trữ, Luật Bình đẳng giới, Luật Hoạt động chữ thập đỏ và Luật Việc làm (Luật số 52/2026/QH16) ngày 21/11/2026.
 
 **B. Tài liệu tham khảo**
 

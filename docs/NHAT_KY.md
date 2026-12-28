@@ -479,7 +479,7 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - Thầy đồng ý phần lớn nội dung. Ba góp ý: làm rõ từng nút trong biểu đồ khi trình bày (tác giả tự lo, không sửa sơ đồ); thêm nghị định, thông tư; thêm mô hình mã nguồn mở Qwen4-35B, vì Thầy không thích `gpt-oss-120b`.
 - Đã kiểm tra khả thi, chưa chạy thực nghiệm: xem HANDOFF 0.00 câu 8, 9.
 
-### 22.3 Qwen4-35B, phản biện chéo và chuẩn bị chạy đêm (28/12, 17:45 – 19:00)
+### 22.3 Qwen4-35B, phản biện chéo và chuẩn bị chạy đêm (28/12, 17:45 – 18:48)
 
 - **Tác giả duyệt** chạy Qwen4-35B kèm B4 v2 lúc 20:00, và cho thử tiếp hướng B4 v2 tới lúc đó.
 - **Kế hoạch 7** (`docs/plans/2026-12-28-plan7-qwen-and-b4-v2.md`) chốt và commit trước khi có câu trả lời nào trên tập kiểm thử: Q1–Q4 (lặp lại M1–M4 trên Qwen), V1–V4 (B4 v2 với B4), biên không kém 0,10.
@@ -489,4 +489,11 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Kiểm công cụ trên tập phát triển** (`dev-q4`, không chấm): 28/28 câu ở cả năm cấu hình, 0 lỗi, 0 câu hỏng JSON, khoảng 42 phút. Qwen tự phản biện chỉ từ chối đúng 3/7 tình huống thiếu dữ kiện, thấp hơn nhiều so với bộ tự soạn, nên đã hạ dự đoán trước khi chạy tập kiểm thử.
 - **Tránh được một sự cố:** câu trả lời của Qwen dài gấp 5–7 lần gpt-oss, chấm từng mệnh đề có thể tốn 2–5 USD trong khi DeepSeek còn 2,45 USD. Đêm nay chỉ chấm lập luận (`score --no-claims`), đủ cho cả tám phép so.
 - **Chi phí:** khoảng 0,7 USD DeepInfra cho thử nghiệm, khoảng 0,3 USD cho `dev-q4`; không dùng Gemini trả phí, không dùng DeepSeek.
+- **18:48: tác giả yêu cầu dừng mọi tiến trình nền**, chờ về nhà rồi mới cho chạy. Đã dừng khi chuỗi còn đang đợi giờ; tập kiểm thử chưa bị chạy lượt nào.
 
+### 22.4 Chuẩn bị phần nghị định, thông tư (28/12, 18:50 – 19:30)
+
+- **Đã làm:** tải 6 nghị định, 2 thông tư từ Cổng Pháp luật quốc gia, tách bằng bộ tách Điều sẵn có (353 Điều, 1.249 đoạn; chương trình kiểm không thiếu Điều, số Khoản liên tục, sửa hai lỗi gõ của trang nguồn). Soạn nháp 32 tình huống (24 trả lời được, 8 thiếu dữ kiện), dựng phiếu duyệt 25 trang kèm nguyên văn quy định. Kế hoạch 8 ở dạng đề xuất.
+- **Phát hiện:** nhiều quy định chỉ đọc luật sẽ trả lời sai (giám đốc nghỉ việc báo trước 120 ngày chứ không phải 45; thời hiệu đòi bồi thường 06 tháng chứ không phải 12). Kho cũ vì vậy dùng được để đo hệ thống có biết mình thiếu căn cứ không.
+- **Phát hiện ngoài kế hoạch:** Luật 52/2026/QH16 sửa Bộ luật Lao động, hiệu lực 01/03/2027, đúng tuần bảo vệ. Chỉ 4/150 tình huống có căn cứ thuộc Điều bị sửa, nhãn không đổi. Đã thêm một câu ở 5.11.4, một mục tài liệu tham khảo, câu 26b ở bộ hỏi đáp.
+- **Chưa làm:** chưa sửa mã, chưa nạp chỉ mục, chưa gọi mô hình; chưa người nào kiểm nội dung pháp lý của 32 tình huống. Chưa dựng lại docx khoá luận.
