@@ -12,6 +12,16 @@
 
 **Còn lại, theo thứ tự:** câu hỏi ở 0.00 → tác giả đọc và góp ý khoá luận → gửi Thầy → slide → gói `source_code` + `readme.txt`.
 
+### Góp ý của GVHD, buổi 28/12 (tác giả nhờ ghi lại)
+
+| Việc | Nội dung | Ước tính và điều kiện | Trạng thái |
+|---|---|---|---|
+| **1. Qwen4-35B** | Chạy B1, `b1_wide`, B2, B4 trên tập kiểm thử, bốn phép so như M1–M4. Qwen là mô hình thứ hai trong bài; `gpt-oss` xuống phụ lục, vẫn báo đủ kết quả | Khoảng 6 giờ chạy, 1,3–1,5 USD DeepInfra; chấm khoảng 1,9 USD DeepSeek (còn 2,49) | Chờ tác giả duyệt chạy |
+| **2. Nghị định, thông tư** | Phần mở rộng riêng: kho thứ hai (năm văn bản cũ cộng 4–5 nghị định, thông tư) và khoảng 30 tình huống mới; thử lại khối thứ bậc | Người học Luật phải duyệt tình huống; đến khoảng 08/01 chưa xong thì đưa về hướng phát triển (6.3). Phải kiểm hiệu lực từng văn bản trước khi nạp | Chờ tác giả duyệt cách làm |
+| **3. Làm rõ từng nút trong biểu đồ** | Tác giả tự trình bày khi phản biện, không sửa sơ đồ. Có thể viết một trang giải thích từng nút để ôn | Không gấp | Để sau |
+
+**Thứ tự đề xuất:** 1, kèm B4 v2 (câu 7) trong cùng đợt chạy → 2 (tìm văn bản và soạn tình huống bắt đầu song song, vì phải chờ người duyệt) → 3. Lý do kèm B4 v2: câu trả lời của v2 chính là của `b1_wide`, nên chỉ thêm 122 lượt phản biện mỗi mô hình và không phải chấm thêm; Qwen lại là mô hình chưa ai xem kết quả trên tập kiểm thử. Phải chốt định nghĩa v2 và cách so trong cùng kế hoạch **trước khi** chạy Qwen.
+
 ### 0.00 Quyết định 28/12 và câu còn chờ tác giả
 
 | # | Câu | Tác giả trả lời 28/12 | Trạng thái |
