@@ -22,7 +22,7 @@ RULES = {
     "dl_ld_03": ["BLLD2019_Dieu98_Khoan1 b c", "NDLD2020_Dieu55_Khoan3"],
     "dl_ld_04": ["BLLD2019_Dieu113_Khoan2", "NDLD2020_Dieu66_Khoan1", "NDLD2020_Dieu66_Khoan2"],
     "dl_ld_05": ["BLLD2019_Dieu137_Khoan4", "NDLD2020_Dieu80_Khoan3 a c"],
-    "dl_ld_06": ["BLLD2019_Dieu123_Khoan1", "BLLD2019_Dieu130_Khoan2", "NDLD2020_Dieu72_Khoan1"],
+    "dl_ld_06": ["BLLD2019_Dieu123_Khoan1", "BLLD2019_Dieu130_Khoan2", "NDLD2020_Dieu72_Khoan1", "NDLD2020_Dieu72_Khoan2", "BLLD2019_Dieu122_Khoan4"],
     "dl_ld_07": ["BLLD2019_Dieu122_Khoan6", "NDLD2020_Dieu70_Khoan2 a"],
     "dl_ld_08": ["TTHDLD2020_Dieu4_Khoan3"],
     "dl_ld_09": ["BLLD2019_Dieu145_Khoan3", "TTCTN2020_Dieu4_Khoan3"],
