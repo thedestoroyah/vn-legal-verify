@@ -155,7 +155,7 @@ const th = (t, align = "center") => ({ text: t, options: { bold: true, color: C.
 // ---------- 4. Khung B4 ----------
 {
   const s = contentSlide("Khung B4: sáu khối", "Mỗi khối tắt được độc lập; cổng quyết định chỉ trả lời khi đủ căn cứ");
-  s.addImage({ path: path.join(FIG, "hinh_4_2_luong_b4.png"), x: 0.6, y: 1.5, w: 5.1, h: 5.3 });
+  s.addImage({ path: path.join(FIG, "cu/hinh_4_2_luong_b4.png"), x: 0.6, y: 1.5, w: 5.1, h: 5.3 });
   const blocks = [
     ["①", "Đầu vào", "tách dữ kiện, loại quan hệ pháp luật, ngày xảy ra"],
     ["②", "Tranh luận", "tác nhân luật chung, luật chuyên ngành, phản biện; 2 vòng; tổng hợp bản nháp"],

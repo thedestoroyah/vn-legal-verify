@@ -44,7 +44,7 @@ Hình 4.1 thể hiện luồng dữ liệu từ tình huống kiểm thử đế
 
 ![Hình 4.1](figures/hinh_4_1_kien_truc.png)
 
-**Hình 4.1.** Kiến trúc tổng thể của khung thực nghiệm. Vàng: phần kế thừa từ dự án công nghệ thông tin; tím, nét đứt: dịch vụ mô hình bên ngoài; các màu còn lại: phần mới của khoá luận.
+**Hình 4.1.** Kiến trúc tổng thể của khung thực nghiệm. Khung vàng: phần kế thừa từ dự án công nghệ thông tin; khung xám: dịch vụ mô hình bên ngoài; các khung còn lại: phần mới của khoá luận.
 
 Phần mới của khung gồm năm thành phần:
 
