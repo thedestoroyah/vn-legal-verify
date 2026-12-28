@@ -17,7 +17,8 @@ import openai
 
 from legal_verify import qa_bridge
 from legal_verify.cases import DEFAULT_FILE, frozen_violations, load_cases
-from legal_verify.pipelines.registry import B4_FLAGS, CONFIGS, NEEDS_STORE, build_pipeline
+from legal_verify.pipelines.base import Answer
+from legal_verify.pipelines.registry import B4_FLAGS, CONFIGS, LEAN_CONFIGS, NEEDS_STORE, build_pipeline
 from legal_verify.store import ArticleStore
 
 
@@ -156,7 +157,10 @@ def main(argv=None):
     p.add_argument("--tag")
     p.add_argument("--allow-locked", action="store_true")
     p.add_argument("--workers", type=int, default=1, help="số luồng làm đầy cache trước khi chạy tuần tự; không đổi kết quả")
+    p.add_argument("--drafts", type=Path, help="answers.jsonl của b1_wide cùng mô hình: b4_v2, b4_v2x dùng đúng câu đã lưu thay vì chạy lại")
     args = p.parse_args(argv)
+    if args.drafts and args.config not in LEAN_CONFIGS:
+        p.error(f"--drafts chỉ dùng cho {', '.join(sorted(LEAN_CONFIGS))}")
     if args.tau is None:
         # quên --tau ở lần chạy tập khoá thì B4 chạy sai ngưỡng mà không báo, nên bắt buộc tường minh
         if args.split == "locked" and args.config in B4_FLAGS:
@@ -170,15 +174,18 @@ def main(argv=None):
     if violations:  # guard chạy trước khi tải LLM/retriever (chậm, tốn quota)
         print("\n".join(violations), file=sys.stderr)
         return 2
+    drafts = None
+    if args.drafts:
+        drafts = {a.case_id: a for a in map(Answer.from_dict, map(json.loads, args.drafts.read_text(encoding="utf-8").splitlines()))}
     llm = qa_bridge.load_llm("LLM")
-    retriever = None if args.config == "b0" else qa_bridge.load_retriever()
+    retriever = None if args.config == "b0" or drafts is not None else qa_bridge.load_retriever()
     store = ArticleStore.from_qa() if args.config in NEEDS_STORE else None
-    pipeline = build_pipeline(args.config, llm, retriever, args.k, store, args.tau)
+    pipeline = build_pipeline(args.config, llm, retriever, args.k, store, args.tau, drafts)
     out_dir = qa_bridge.ROOT / "results" / tag / args.config
     out_dir.mkdir(parents=True, exist_ok=True)
     if args.workers > 1:
         seen = done_ids(out_dir / "answers.jsonl")
-        fill_cache(lambda: build_pipeline(args.config, qa_bridge.load_llm("LLM"), retriever, args.k, store, args.tau),
+        fill_cache(lambda: build_pipeline(args.config, qa_bridge.load_llm("LLM"), retriever, args.k, store, args.tau, drafts),
                    [c for c in cases if c.id not in seen], args.workers)
     stats = run_cases(pipeline, cases, out_dir / "answers.jsonl", llm, args.k, _git_sha())
     print(f"done={stats['done']} skipped={stats['skipped']}")

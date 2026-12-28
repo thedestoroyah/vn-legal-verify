@@ -68,3 +68,29 @@ def test_cross_critic_loads_model_from_critic_env_prefix(tmp_path, monkeypatch):
     monkeypatch.setattr(b4_v2, "load_llm", lambda p: prefixes.append(p) or make_llm(tmp_path / "b", agent_critic=[NO_MISSING]))
     llm = make_llm(tmp_path / "a", query=[Q, Q, Q], answer=[ANSWER_OK])
     assert not build_pipeline("b4_v2x", llm, _retriever(), k=5).run(make_case()).abstained and prefixes == ["CRITIC"]
+
+
+def _stored(tmp_path, model="fake"):
+    """Câu trả lời b1_wide đã lưu, kèm trace như vòng chạy ghi ra."""
+    from dataclasses import replace
+    wide = build_pipeline("b1_wide", make_llm(tmp_path / "w", query=[Q, Q, Q], answer=[ANSWER_OK]), _retriever(), k=5).run(make_case())
+    return replace(wide, trace={**wide.trace, "model": model})
+
+
+def test_stored_draft_is_reused_without_retrieval_and_keeps_logical_call_count(tmp_path):
+    llm = make_llm(tmp_path / "a", agent_critic=[MISSING])  # chỉ có lượt phản biện: gọi lại truy vấn hay trả lời sẽ KeyError
+    a = build_pipeline("b4_v2", llm, None, k=5, drafts={"c1": _stored(tmp_path)}).run(make_case())
+    assert a.config == "b4_v2" and a.abstained and a.claims == tuple(ANSWER_OK["claims"])
+    assert a.llm_requests == 5 and llm.requests == 5 and len(a.trace["calls"]) == 5
+
+
+def test_stored_draft_of_another_model_is_rejected(tmp_path):
+    import pytest
+    with pytest.raises(ValueError, match="mô hình"):
+        build_pipeline("b4_v2", make_llm(tmp_path / "a"), None, k=5, drafts={"c1": _stored(tmp_path, "khác")}).run(make_case())
+
+
+def test_missing_stored_draft_is_an_error_not_a_silent_new_run(tmp_path):
+    import pytest
+    with pytest.raises(KeyError):
+        build_pipeline("b4_v2", make_llm(tmp_path / "a"), None, k=5, drafts={}).run(make_case())

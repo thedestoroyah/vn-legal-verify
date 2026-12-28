@@ -217,3 +217,20 @@ def test_api_error_while_filling_cache_is_left_to_the_sequential_run(cli, tmp_pa
     monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
     assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0]), "--workers", "2"]) == 0
     assert (tmp_path / "results" / "dev" / "b0" / "answers.jsonl").exists()
+
+
+def test_drafts_option_runs_lean_config_from_stored_answers_without_retriever(cli, tmp_path, monkeypatch):
+    draft = {"case_id": "d1", "config": "b1_wide", "claims": ANSWER_OK["claims"], "conclusion": "x", "abstained": False,
+             "trace": {"calls": [{"messages": [{"role": "system", "content": "s"}, {"role": "user", "content": "đoạn trích"}], "reply": {}}], "model": "fake"},
+             "llm_requests": 4}
+    path = tmp_path / "drafts.jsonl"
+    path.write_text(json.dumps(draft, ensure_ascii=False) + "\n", encoding="utf-8")
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: make_llm(tmp_path / "cache", agent_critic=[{"missing_facts": ["ngày ký"]}]))
+    assert run.main(["--config", "b4_v2", "--split", "dev", "--cases", str(cli[0]), "--drafts", str(path)]) == 0
+    row = json.loads((tmp_path / "results" / "dev" / "b4_v2" / "answers.jsonl").read_text(encoding="utf-8"))
+    assert row["abstained"] and row["llm_requests"] == 5 and cli[1] == []  # không tải retriever
+
+
+def test_drafts_option_is_only_for_lean_configs(cli, tmp_path):
+    with pytest.raises(SystemExit):
+        run.main(["--config", "b2", "--split", "dev", "--cases", str(cli[0]), "--drafts", str(tmp_path / "x")])
