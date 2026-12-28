@@ -147,6 +147,31 @@ def single_author(builder):
     builder.fill_front_matter = fill
 
 
+def append_appendix(builder):
+    """Bọc bước điền phần đầu: có phu_luc.md thì ghép sau tài liệu tham khảo, mỗi dòng `# PHỤ LỤC …` mở một trang mới.
+
+    Chú thích viết `**Bảng A.1.** …`; bảng, hình ở phụ lục không vào danh mục hình, bảng.
+    """
+    source = THESIS / "phu_luc.md"
+    if not source.is_file():
+        return
+    original = builder.fill_front_matter
+
+    def fill(document, files, template, root):
+        document = original(document, files, template, root)
+        start, end = builder._heading_span(document, "TÀI LIỆU THAM KHẢO")
+        md = re.sub(r"(?m)^\*\*((?:Bảng|Hình) [A-Z]\.\d+)\.\*\* (.*)$", r'::: {custom-style="Caption"}\n\1: \2\n:::',
+                    source.read_text(encoding="utf-8"))
+        xml = ""
+        for i, (title, text) in enumerate(re.findall(r"^# ([^\n]+)\n(.*?)(?=^# |\Z)", md, re.M | re.S)):
+            part = builder.pandoc_part(text, template, root)
+            part.body = builder.postprocess_body(part.body)
+            xml += builder.set_paragraph_text(document[start:end], title) + builder.merge_part(files, part, f"P{i}")
+        at = document.rindex("<w:sectPr")
+        return document[:at] + xml + document[at:]
+    builder.fill_front_matter = fill
+
+
 def tighten_cover(builder):
     """Bìa một trang dù tên đề tài dài bảy dòng: giới hạn số đoạn trống đệm sau tên tác giả, loại công trình, chuyên ngành."""
     keep = {builder.FRONT_TEXT["HỌ VÀ TÊN SINH VIÊN 1 - MSSV"]: 1, KIND: 0, builder.FRONT_TEXT["TÊN CHUYÊN NGÀNH"]: 2}
@@ -187,6 +212,7 @@ def configure(builder, report, out):
     tighten_cover(builder)
     shrink_tables(builder)
     single_author(builder)
+    append_appendix(builder)
 
 
 def page_numbers(builder, report, out):
