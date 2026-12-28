@@ -214,7 +214,7 @@ Nếu bộ chấm dùng lại chính bộ kiểm chứng ③, B3 và B4 sẽ có
 - **Tự tách mệnh đề.** Giám khảo tự tách mệnh đề từ văn bản câu trả lời, không dùng danh sách mệnh đề do pipeline khai.
 - **Cùng quy tắc câu trích nguyên văn.** Giám khảo phải trích câu bằng chứng, và câu trích được kiểm bằng mã tương tự khối ③, nhưng nguồn có thể là bất kỳ Điều nào câu trả lời đã trích. Do đó B3 và B4, vốn đã sửa theo quy tắc gần giống, vẫn có một lợi thế ở Tầng 2.
 
-Độ tin cậy của giám khảo được đo bằng cách so với người chấm trên một mẫu phân tầng từ tập phát triển: 50 cặp mệnh đề – Điều và 30 câu trả lời (Chương 5).
+Độ tin cậy của giám khảo được đo bằng cách so với người chấm: 50 cặp mệnh đề – Điều và 30 câu trả lời của tập phát triển, cùng 30 câu trả lời của tập kiểm thử (mục 5.1.5).
 
 ### 4.5.2 Bốn tầng chỉ số
 

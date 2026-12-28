@@ -456,7 +456,8 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Tác giả trả lời sáu câu ở HANDOFF 0.00:** đưa Kế hoạch 6 vào bài; `notes`, `drafts_*` bỏ khỏi gói nộp; người học Luật xác nhận phiếu; đã chấm mù 30 câu; slide và góp ý khoá luận để sau.
 - **Kế hoạch 6, Task 5** (`3a52db1`, `c1a321c`, `5485a40`): Bảng 5.17 thêm K1, K2; viết lại đoạn cuối 5.9; thêm độ nhạy theo phiên bản giám khảo ở 5.4; Bảng 5.20 dùng một phiên bản giám khảo; sửa Chương 1, 3, 4, 6 và phần đầu. Tỉ lệ K1, K2 tính lại từ `scores.jsonl`: khớp.
 - **Chấm mù trên tập kiểm thử** (`a804dc4`): khớp 22/30, κ = 0,37 (tập phát triển 26/30, κ = 0,64). Năm câu giám khảo cho đúng mà người cho sai, ba câu ngược lại. Đưa vào 5.1.5, 5.11.3, 6.2, 6.3, tóm tắt, abstract, bộ hỏi đáp; câu "giám khảo khắt khe hơn người" chỉ còn áp cho tập phát triển.
-- **Khó khăn:** độ khớp giảm nên các kết luận dựa trên tỉ lệ xử lý đúng yếu đi; kết luận về từ chối không bị ảnh hưởng. Số dư Gemini tác giả báo (71.000 đồng) cao hơn số ghi trước Kế hoạch 6 (68.114 đồng), nên chi phí lần chạy k = 11 chưa tính được.
+- **Khó khăn:** độ khớp giảm nên các kết luận dựa trên tỉ lệ xử lý đúng yếu đi; kết luận về từ chối không bị ảnh hưởng.
+- **Tác giả trả lời thêm:** số dư Gemini đúng là 71.000 đồng, con số 68.114 trước đây là nhầm, nên tổng chi phí khoảng 79.000 đồng (đã gồm k = 11). Phiếu 30 câu do tác giả chấm và có dùng công cụ; bài ghi rõ điều này. **Báo cáo tuần sau cần đính chính** chi phí 82.000 đồng trong báo cáo 19.12–25.12.
 - **Chưa làm theo yêu cầu:** câu "tác giả soạn 150 tình huống" không được ghi vì sai sự thật; đã báo tác giả.
 - **Kiểm:** 376 test đạt; docx dựng 0 cảnh báo, 110 trang; trùng 8 từ với DACNTT không tăng. Chưa mở bằng Word thật. Không dùng agent. Chưa push.
 - **So với kế hoạch tuần 21:** xong phần đưa Kế hoạch 6 vào bài và chấm tay 30 câu; còn gửi Thầy Chương 5, 6.

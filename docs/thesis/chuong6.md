@@ -29,7 +29,7 @@ Các hạn chế được nêu chi tiết ở mục 5.11.2–5.11.4. Năm hạn 
 - **Quy mô dữ liệu nhỏ** và nhãn chỉ có một người kiểm ngoài tác giả. "Chưa đủ bằng chứng" ở H2 và H3 không đồng nghĩa với không có tác dụng.
 - **Cơ cấu tập kiểm thử do tác giả đặt.** Nhóm thiếu dữ kiện chiếm 27%; với các tỉ lệ đo được trên mô hình chính, khung chỉ hơn tranh luận khi nhóm này chiếm trên khoảng 17%.
 - **Hai mô hình sinh, một mô hình cho phần lớn phân tích.** H2, H3, H4 và thực nghiệm loại bỏ khối chỉ chạy trên `gemini-3.1-flash-lite`. Prompt chỉ được chỉnh trên Gemini.
-- **Bộ chấm dựa vào một mô hình giám khảo**, và nhãn mệnh đề dao động khi chấm lại. Về đúng sai của suy luận, giám khảo khớp với người chấm 26/30 câu trên tập phát triển (κ = 0,64) nhưng chỉ 22/30 câu trên tập kiểm thử (κ = 0,37). Kết quả về từ chối không phụ thuộc giám khảo.
+- **Bộ chấm dựa vào một mô hình giám khảo**, và nhãn mệnh đề dao động khi chấm lại. Về đúng sai của suy luận, giám khảo khớp với người chấm 26/30 câu trên tập phát triển (κ = 0,64) nhưng chỉ 22/30 câu trên tập kiểm thử (κ = 0,37; mẫu này chấm có công cụ hỗ trợ). Kết quả về từ chối không phụ thuộc giám khảo.
 - **Kho là văn bản gốc**, không có văn bản dưới luật; tình huống là tình huống soạn, không phải câu hỏi thật của người dùng.
 
 ## 6.3 Hướng phát triển

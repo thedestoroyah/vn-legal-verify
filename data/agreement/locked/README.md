@@ -1,5 +1,7 @@
 # Đo độ khớp giám khảo với người trên tập kiểm thử (đã chấm 28/12/2026)
 
+**Cách chấm thực tế:** tác giả chấm, có dùng công cụ hỗ trợ.
+
 **Kết quả:** khớp 22/30 (0,733), κ = 0,368. Giám khảo đúng, người sai: 5 câu (stt 7, 8, 14, 26, 27); người đúng, giám khảo sai: 3 câu (15, 22, 30). Ở stt 26, câu trả lời trích đến cấp Điểm nên phiếu ghi "không có trong kho" dù Điều có thật.
 
 - `cham_mu_da_cham.csv`: phiếu đã chấm, có ghi chú từng câu; cột `human_correct` đã chép sang `answers.csv`.

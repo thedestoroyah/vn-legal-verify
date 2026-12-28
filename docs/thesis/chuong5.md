@@ -83,7 +83,7 @@ Ngưỡng τ được dò trên các giá trị 0; 0,5; 0,6; 0,7; 0,8; 0,9 và 1
 
 ### 5.1.5 Độ tin cậy của bộ chấm
 
-Tác giả chấm mù hai mẫu rút phân tầng từ kết quả trên tập phát triển, che các cột kết quả của giám khảo. Mẫu mệnh đề gồm 50 cặp mệnh đề – Điều, phân tầng theo độ dài câu trích. Mẫu câu trả lời gồm 30 câu của các cấu hình khác nhau. Sau khi có kết quả trên tập kiểm thử, tác giả chấm mù thêm 30 câu rút ngẫu nhiên từ các câu đã trả lời của sáu cấu hình chính trên tập này; phiếu chấm không có tên cấu hình và nhãn giám khảo. Bảng 5.4 cho kết quả.
+Tác giả chấm mù hai mẫu rút phân tầng từ kết quả trên tập phát triển, che các cột kết quả của giám khảo. Mẫu mệnh đề gồm 50 cặp mệnh đề – Điều, phân tầng theo độ dài câu trích. Mẫu câu trả lời gồm 30 câu của các cấu hình khác nhau. Sau khi có kết quả trên tập kiểm thử, tác giả chấm thêm 30 câu rút ngẫu nhiên từ các câu đã trả lời của sáu cấu hình chính trên tập này. Phiếu chấm không có tên cấu hình và nhãn giám khảo; ở mẫu này, tác giả có dùng công cụ hỗ trợ khi chấm. Bảng 5.4 cho kết quả.
 
 **Bảng 5.4.** Độ khớp giữa giám khảo và người chấm
 
@@ -95,7 +95,7 @@ Tác giả chấm mù hai mẫu rút phân tầng từ kết quả trên tập p
 
 Nhãn mệnh đề khớp hoàn toàn. Trong mẫu này, 17 nhãn không đủ căn cứ đều ứng với câu trích rỗng, nên phần khó nhất của bài toán NLI (câu trích có thật nhưng không đủ để kết luận) ít xuất hiện; kết quả cần đọc với lưu ý đó. Ở nhãn suy luận trên tập phát triển, cả bốn câu lệch đều là câu trả lời của B0 có kết luận đúng nhưng trích sai Khoản: người chấm cho đúng, giám khảo cho sai. Trên mẫu này, giám khảo vì vậy khắt khe hơn người ở cấp Khoản, dù prompt chỉ yêu cầu đúng Điều, và điểm suy luận của B0 có thể bị đánh giá thấp hơn thực tế.
 
-Trên tập kiểm thử, độ khớp thấp hơn: 22/30 câu, κ = 0,37. Tám câu lệch cũng không nghiêng về một chiều như trên tập phát triển. Ở năm câu, giám khảo cho đúng còn người chấm cho sai: ba câu thiếu hoặc thừa một phần kết luận, một câu dẫn Điều khác căn cứ chính (Điều này nằm trong danh sách được phép trích thêm), và một câu trích đến cấp Điểm nên phiếu chấm không hiện được nội dung Điều. Ở ba câu còn lại, trong đó hai câu thuộc cùng một tình huống, người chấm cho đúng còn giám khảo cho sai.
+Trên tập kiểm thử, độ khớp thấp hơn: 22/30 câu, κ = 0,37. Tám câu lệch cũng không nghiêng về một chiều như trên tập phát triển. Ở năm câu, giám khảo cho đúng còn người chấm cho sai: ba câu thiếu hoặc thừa một phần kết luận, một câu dẫn Điều khác căn cứ chính (Điều này nằm trong danh sách được phép trích thêm), và một câu trích đến cấp Điểm nên phiếu chấm không hiện được nội dung Điều. Ở ba câu còn lại, trong đó hai câu thuộc cùng một tình huống, người chấm cho đúng còn giám khảo cho sai. Vì có công cụ hỗ trợ, nhãn của mẫu này không hoàn toàn độc lập như một người tự chấm, nên hai giá trị κ không so trực tiếp được với nhau.
 
 Các số liệu dùng nhãn suy luận, gồm tỉ lệ xử lý đúng, H1 và H3, vì vậy có sai số của giám khảo. Mẫu 30 câu quá nhỏ để biết sai số này có nghiêng về cấu hình nào không. Số lần trả lời và từ chối, dùng cho H4, H4.a và M4, không cần giám khảo nên không bị ảnh hưởng.
 
@@ -103,7 +103,7 @@ Các số liệu dùng nhãn suy luận, gồm tỉ lệ xử lý đúng, H1 và
 
 ### 5.1.6 Môi trường chạy
 
-**Mô hình chính.** Mười cấu hình chạy tuần tự từ chiều 09/12 đến rạng sáng 11/12/2026, khoảng 18 giờ, trong đó khoảng ba giờ là thời gian thử lại khi máy chủ Gemini quá tải. Tổng cộng có 8.660 lượt gọi logic (Bảng 5.16) và khoảng 2.300 lượt gọi thật, vì các biến thể của B4 dùng lại cache của B4 và B2. Mã nguồn và dữ liệu không đổi trong suốt lần chạy. Chi phí Gemini khoảng 82.000 đồng, tính cả lần chạy B1 đọc rộng ở mục 5.9, chưa tính lần chạy B1 với k = 11 (122 lượt gọi) ở cùng mục.
+**Mô hình chính.** Mười cấu hình chạy tuần tự từ chiều 09/12 đến rạng sáng 11/12/2026, khoảng 18 giờ, trong đó khoảng ba giờ là thời gian thử lại khi máy chủ Gemini quá tải. Tổng cộng có 8.660 lượt gọi logic (Bảng 5.16) và khoảng 2.300 lượt gọi thật, vì các biến thể của B4 dùng lại cache của B4 và B2. Mã nguồn và dữ liệu không đổi trong suốt lần chạy. Chi phí Gemini khoảng 79.000 đồng, tính cả hai lần chạy bổ sung ở mục 5.9 (B1 đọc rộng và B1 với k = 11).
 
 **Kiểm tra sau khi chạy.** Mười file kết quả đều đủ 122 dòng, không trùng tình huống. Vết tranh luận của ba biến thể có tranh luận trùng với B4 ở cả 122 tình huống, nên chênh lệch giữa B4 và ba biến thể này chỉ do khối bị tắt.
 
@@ -532,9 +532,9 @@ Cái giá của việc từ chối là độ phủ. B4 từ chối nhầm 12/89 
 - **Bộ kiểm câu trích bác nhầm câu trích gộp hai dữ kiện liền nhau.** Sửa lỗi này, F_claim của các cấu hình tăng dưới 0,02 và H2 vẫn chưa đủ bằng chứng (0,211 so với 0,224). Bảng kết quả giữ điểm đã chấm.
 - **Câu trả lời có điều kiện vẫn tính là đã trả lời.** Ở tình huống thiếu dữ kiện, câu "nếu … thì …" nêu đúng dữ kiện còn thiếu vẫn bị tính là chấp nhận sai (ví dụ ở mục 5.9), nên tỉ lệ chấp nhận sai có phần đo hình thức trả lời.
 - **Lỗi E4 được gán cho mọi tình huống xung đột có suy luận sai**, không xét câu trả lời sai theo chiều nào.
-- **Giám khảo khớp với người ở mức thấp trên tập kiểm thử** (22/30 câu, κ = 0,37, so với 0,64 trên tập phát triển; mục 5.1.5). Mọi kết luận dựa trên tỉ lệ xử lý đúng cần đọc cùng sai số này. Kết quả về từ chối không phụ thuộc giám khảo.
+- **Giám khảo khớp với người chấm ở mức thấp trên tập kiểm thử** (22/30 câu, κ = 0,37, so với 0,64 trên tập phát triển; mục 5.1.5). Mọi kết luận dựa trên tỉ lệ xử lý đúng cần đọc cùng sai số này. Kết quả về từ chối không phụ thuộc giám khảo.
 - **Thiên lệch độ dài chưa loại được**: trên tập phát triển, phần mệnh đề và kết luận của B2, B4 dài hơn của B1 khoảng 40% (trung vị trên các câu đã trả lời).
-- **Mẫu đo độ khớp nhỏ, chỉ một người chấm**, và nhãn không đủ căn cứ trong mẫu mệnh đề đều ứng với câu trích rỗng. Nhãn mệnh đề chưa được đo độ khớp trên tập kiểm thử.
+- **Mẫu đo độ khớp nhỏ, chỉ một người chấm**, riêng mẫu của tập kiểm thử được chấm có công cụ hỗ trợ, và nhãn không đủ căn cứ trong mẫu mệnh đề đều ứng với câu trích rỗng. Nhãn mệnh đề chưa được đo độ khớp trên tập kiểm thử.
 - **Nhãn mệnh đề của giám khảo dao động khi chấm lại**: F_claim đổi ở 119/300 cặp chắc chắn được chấm hai lượt (mục 5.1.5), nên chênh lệch nhỏ về F_claim và về tỉ lệ có vấn đề ở mệnh đề (H2) cần đọc thận trọng.
 - **Giám khảo đổi phiên bản sau lần chấm chính.** Chấm lại B1, B1 đọc rộng, B2 và B4 bằng phiên bản mới không làm đổi kết luận nào (mục 5.4); H2 và H3 chưa được kiểm lại.
 

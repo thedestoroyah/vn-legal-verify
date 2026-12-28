@@ -57,7 +57,7 @@ Không kết luận gì về bản gốc. Mục đích là so cơ chế trên c�
 ## C. Chấm điểm
 
 **15. ★ Giám khảo là mô hình ngôn ngữ, κ trên tập kiểm thử chỉ 0,37. Sao tin được?**
-Em đo hai lần, mỗi lần 30 câu chấm mù: tập phát triển khớp 26/30 (κ = 0,64), tập kiểm thử khớp 22/30 (κ = 0,37). Em báo cả hai. Trên tập kiểm thử, tám câu lệch gồm năm câu em chấm sai mà giám khảo cho đúng, và ba câu ngược lại. Vì vậy các tỉ lệ xử lý đúng có sai số của giám khảo, và mẫu quá nhỏ để biết sai số có nghiêng về cấu hình nào không. Kết quả chính về từ chối không dùng giám khảo, vì chỉ đếm có trả lời hay không. (5.1.5, 5.11.3)
+Em đo hai lần, mỗi lần 30 câu, phiếu không có nhãn giám khảo: tập phát triển khớp 26/30 (κ = 0,64), tập kiểm thử khớp 22/30 (κ = 0,37). Em báo cả hai; mẫu sau em có dùng công cụ hỗ trợ khi chấm nên không so trực tiếp hai số κ. Trên tập kiểm thử, tám câu lệch gồm năm câu em chấm sai mà giám khảo cho đúng, và ba câu ngược lại. Vì vậy các tỉ lệ xử lý đúng có sai số của giám khảo, và mẫu quá nhỏ để biết sai số có nghiêng về cấu hình nào không. Kết quả chính về từ chối không dùng giám khảo, vì chỉ đếm có trả lời hay không. (5.1.5, 5.11.3)
 
 **16. Giám khảo đổi phiên bản giữa chừng thì sao?**
 Nhà cung cấp cập nhật mô hình trong khoảng 14/12 đến 21/12. Mười cấu hình chính cùng được chấm bằng phiên bản cũ, bốn cấu hình của mô hình thứ hai cùng được chấm bằng phiên bản mới, nên không phép so nào trộn hai phiên bản. Em còn chấm lại bốn cấu hình Gemini bằng phiên bản mới: nhãn đổi 9/334 lượt, tranh luận vẫn hơn RAG cơ bản +0,247, khung vẫn hơn RAG cơ bản +0,246. H2 và H3 thì chưa kiểm lại. (5.4, 5.10)
@@ -100,7 +100,7 @@ Chưa. Tình huống được đặt ngày để các Điều dùng làm căn c�
 Dùng lại: kho văn bản, bộ truy xuất và client gọi mô hình, làm cùng bạn Hoàng Sinh Hùng. Mới: tranh luận đa tác nhân, tra Điều độc lập với truy xuất, kiểm thứ bậc luật, cổng từ chối, bộ 150 tình huống, bộ chấm bốn tầng và toàn bộ thực nghiệm. (2.4.3, 4.2.1)
 
 **28. Chi phí chạy là bao nhiêu?**
-Gemini khoảng 82.000 đồng cho lần chạy chính và lần chạy B1 đọc rộng, chưa tính lần chạy k = 11; gpt-oss khoảng 0,34 USD. Phần chấm tốn hơn phần sinh: riêng bốn cấu hình của mô hình thứ hai là 1,92 USD. (5.1.6, 5.10)
+Gemini khoảng 79.000 đồng cho lần chạy chính và hai lần chạy bổ sung; gpt-oss khoảng 0,34 USD. Phần chấm tốn hơn phần sinh: riêng bốn cấu hình của mô hình thứ hai là 1,92 USD. (5.1.6, 5.10)
 
 **29. Nếu làm lại thì em đổi gì?**
 Ba việc: có đối chứng cùng số lượt gọi (lấy đa số nhiều câu của RAG), có hai người gán nhãn độc lập, và dùng một mô hình khác cho bộ kiểm chứng. (5.11.2, 6.3)

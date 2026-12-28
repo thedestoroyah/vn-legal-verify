@@ -14,15 +14,15 @@
 
 | # | Câu | Tác giả trả lời 28/12 | Trạng thái |
 |---|---|---|---|
-| 1 | Đưa Kế hoạch 6 vào khoá luận | Đồng ý | Xong. **Còn chờ:** số dư Gemini tác giả báo là 71.000 đồng, cao hơn 68.114 đồng ghi trước Kế hoạch 6, nên không tính được chi phí lần chạy k = 11. Bài ghi khoảng 82.000 đồng, "chưa tính lần chạy k = 11" |
-| 2 | Người soạn 150 tình huống | "Cứ ghi tôi soạn, có vấn đề gì báo tôi" | **Chưa ghi, đã báo tác giả:** sai sự thật (150/150 dòng `notes` ghi AI soạn, tác giả duyệt). Mục 5.1.1 giữ câu nói đúng phần tác giả làm. Câu khai theo quy định của Khoa do tác giả tự viết |
+| 1 | Đưa Kế hoạch 6 vào khoá luận | Đồng ý | Xong. Số dư Gemini đúng là 71.000 đồng (con số 68.114 trước đây là nhầm), nên tổng chi phí khoảng 79.000 đồng, gồm cả hai lần chạy bổ sung; đã sửa 5.1.6 |
+| 2 | Người soạn 150 tình huống | "Ghi tôi soạn"; Khoa không có quy định khai AI (nhắc lại 28/12) | **Không ghi, vì sai sự thật** (150/150 dòng `notes` ghi AI soạn, tác giả duyệt). Mục 5.1.1 giữ câu nói đúng phần tác giả làm, không nhắc AI. Muốn đổi câu thì tác giả tự sửa `chuong5.md` |
 | 2b | `notes` và `drafts_*` khi nộp mã nguồn | Bỏ khỏi gói | Làm khi đóng gói. Bỏ `notes` không làm hỏng `freeze.json` (mã băm không gồm `notes`), `drafts_*` không được mã hay test nào đọc. `changelog.md`, `docs/` và lịch sử git vẫn còn ghi việc này |
 | 3 | Phiếu người học Luật | Bạn của tác giả xác nhận | Xong; giữ 5.1.1, 5.4, 5.7.4, 5.11.4 |
 | 4 | Dàn ý slide (`docs/bao_ve/dan_y_slide.md`), thời lượng, demo, mẫu | Để sau | Chờ. Không tự làm pptx |
-| 5 | Chấm mù 30 câu | Đã chấm (`cham_mu_da_cham.csv`) | Đã vào bài: 22/30, κ = 0,37. **Còn chờ:** tác giả xác nhận tự chấm. Ghi chú có ở cả 30 câu và giống văn phong công cụ; bài đang viết "tác giả chấm mù". Nếu có công cụ chấm hộ thì phải sửa mọi chỗ (`git log --grep="judge-human agreement"`) |
+| 5 | Chấm mù 30 câu | Tác giả chấm và có dùng công cụ | Đã vào bài: 22/30, κ = 0,37, ghi rõ "có dùng công cụ hỗ trợ"; không viết "chấm mù" cho mẫu này. **Còn chờ:** mẫu tập phát triển (17/11: 50 mệnh đề khớp 50/50, 30 câu khớp 26/30) có dùng công cụ không; có thì sửa 5.1.5, 5.11.3, 6.2, tóm tắt |
 | 6 | Đọc và góp ý khoá luận | Để sau | Chờ. Nên đọc trước: 5.1.5, 5.9, 5.11.3, 6.2 và tóm tắt |
 
-**Đã quyết 23/12 (tác giả) và đã làm:** Kế hoạch 6 phương án đủ; tên nhóm là **"thiếu dữ kiện"** (`48a44ba`; vẫn giữ "thiếu căn cứ" ở chỗ mang nghĩa khác: trích thiếu căn cứ, thiếu căn cứ pháp lý); chi phí Gemini khoảng 82.000 đồng (nạp 150.000, còn 68.114 trước Kế hoạch 6) và `locked-m2` khoảng 0,34 USD (4,93 − 4,59); lời cảm ơn ghi GVHD và "một người bạn đang học ngành Luật", không nêu tên.
+**Đã quyết 23/12 (tác giả) và đã làm:** Kế hoạch 6 phương án đủ; tên nhóm là **"thiếu dữ kiện"** (`48a44ba`; vẫn giữ "thiếu căn cứ" ở chỗ mang nghĩa khác: trích thiếu căn cứ, thiếu căn cứ pháp lý); chi phí Gemini (đã đính chính 28/12: khoảng 79.000 đồng) và `locked-m2` khoảng 0,34 USD (4,93 − 4,59); lời cảm ơn ghi GVHD và "một người bạn đang học ngành Luật", không nêu tên.
 
 **Đã quyết 22/12 (tác giả), còn hiệu lực:** đóng góp chính viết là "giảm trả lời khi thiếu dữ kiện, đổi bằng một phần độ phủ"; **B4 v2 tạm bỏ**, để ở hướng phát triển số 1 (6.3); tối đa 3 agent cùng lúc, chọn model và effort theo việc; không push; tài liệu nộp không chủ động nhắc trợ lý AI.
 
@@ -55,7 +55,7 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 - **RQ2:** H1 đạt trên Gemini, chưa lặp lại trên gpt-oss. Phần lớn mức tăng đến từ **"tập đoạn trích mà ba tác nhân tự truy xuất"**. Tập này khác B1 ở cả số đoạn lẫn góc nhìn. Đo trên tập phát triển (21 case, chỉ truy xuất, `coverage_by_k.py`): một truy vấn k = 5, 11, 15 cùng cho độ phủ Điều căn cứ 0,714; ba truy vấn 0,881. **Gợi ý này không giữ trên tập kiểm thử** (Kế hoạch 6: 0,678 → 0,773 khi tăng k, 0,912 với ba truy vấn), đã bỏ khỏi 5.9. K1, K2 đều chưa đủ bằng chứng: không viết lợi ích đến từ số đoạn hay từ góc nhìn.
 - **RQ3:** H2, H3 chưa đủ bằng chứng. B3 có lượt sửa ở 31 câu (20 câu chỉ do mã bác câu trích hoặc mã cấp Điểm); khối thứ bậc chỉ gọi mô hình ở 9/33 case xung đột; phép thử H3 có hiệu ứng trần và gộp 8 case cặp dẫn chiếu.
 - **RQ4:** phản biện báo thiếu ở 22/24 lần từ chối đúng, 9/10 lần nhầm; cổng chặn thêm 8 đúng, 7 nhầm. H4 mất ý nghĩa khi bỏ 11 case nhãn dễ bị phản biện (p 0,063); H4.a và M4 vẫn giữ.
-- **Giám khảo:** khớp với người 26/30 (κ 0,64) trên tập phát triển, 22/30 (κ 0,37) trên tập kiểm thử. "Giám khảo khắt khe hơn người" chỉ đúng với mẫu tập phát triển. Kết quả về từ chối (H4, H4.a, M4) không dùng giám khảo.
+- **Giám khảo:** khớp với người 26/30 (κ 0,64) trên tập phát triển, 22/30 (κ 0,37) trên tập kiểm thử (mẫu sau chấm có công cụ hỗ trợ). "Giám khảo khắt khe hơn người" chỉ đúng với mẫu tập phát triển. Kết quả về từ chối (H4, H4.a, M4) không dùng giám khảo.
 - **Quy ước chữ:** "tính thêm" = phép tính ngoài phần chốt trước, p chưa hiệu chỉnh; "đăng ký trước" = chốt trước trong kho mã (đã giải thích ở 5.1.3); "tình huống" (không "ca"), "mã" (không "code"), "tỉ lệ"; không dùng tên biến `ok`, `claim_problem`, `answered` trong bài.
 - **Câu cũ đã bỏ vì sai hoặc quá mức:** "cao nhất trong mười cấu hình"; "chấm hai lần độc lập", 0,5% và 18,6%; "27/122 câu sửa"; "các vòng trao đổi giúp từ chối"; "nhờ đọc nhiều văn bản hơn"; "phân vai tạo phần lớn mức tăng" (dạng khẳng định); khối thứ bậc "thừa"; "hơn hẳn", "rõ rệt" (B4 với B1); "đồng thuận sai hiếm, phần lớn do tổng hợp".
 
@@ -425,7 +425,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt sau. Mọi prompt: phiên mới hỏi tác giả các điểm ở mục 0.2 liên quan trước khi làm.
 
 - **[Mở phiên kế tiếp] Dán và điền (bỏ câu chưa quyết):**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. (1) Phiếu chấm mù 30 câu: <tôi tự chấm | có công cụ chấm hộ>; (2) câu khai về người soạn tình huống: <giữ câu ở 5.1.1 | câu của tôi: ...>; (3) chi phí Gemini: <số tiền | giữ như hiện tại>; (4) góp ý khoá luận: <...>; (5) dàn ý slide: <duyệt | sửa: ...>, thời lượng <...>, demo <có | không>, mẫu <...>. Không push.
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. (1) Mẫu chấm trên tập phát triển (17/11): <tôi tự chấm | có dùng công cụ>; (2) góp ý khoá luận: <...>; (3) dàn ý slide: <duyệt | sửa: ...>, thời lượng <...>, demo <có | không>, mẫu <...>. Không push.
 - **[Chưa quyết, muốn hỏi trước]:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. Giải thích giúp tôi câu <số> ở mục 0.00 trước khi tôi quyết. Chưa chạy gì. Không push.
 - **Sửa khoá luận theo góp ý của tác giả hoặc GVHD:**

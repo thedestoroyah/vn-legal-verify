@@ -78,7 +78,7 @@ Tỉ lệ đồng ý thô giữa hai người chấm có thể cao chỉ vì m�
 
 κ = (p_o − p_e) / (1 − p_e)
 
-trong đó p_o là tỉ lệ đồng ý quan sát được và p_e là tỉ lệ đồng ý kỳ vọng nếu hai người chấm gán nhãn độc lập theo phân bố nhãn riêng của mỗi người. κ = 1 khi đồng ý hoàn toàn, κ = 0 khi đồng ý không hơn ngẫu nhiên. Khi một nhãn chiếm gần hết mẫu, p_e tiến gần 1 và κ dao động mạnh dù tỉ lệ đồng ý thô cao, nên đề tài báo cáo cả hai số. Đề tài đo độ khớp trên ba mẫu chấm mù: 50 cặp mệnh đề và Điều của tập phát triển để kiểm tra nhãn NLI, và hai mẫu 30 câu trả lời, một của tập phát triển và một của tập kiểm thử, để kiểm tra nhãn đúng sai của suy luận.
+trong đó p_o là tỉ lệ đồng ý quan sát được và p_e là tỉ lệ đồng ý kỳ vọng nếu hai người chấm gán nhãn độc lập theo phân bố nhãn riêng của mỗi người. κ = 1 khi đồng ý hoàn toàn, κ = 0 khi đồng ý không hơn ngẫu nhiên. Khi một nhãn chiếm gần hết mẫu, p_e tiến gần 1 và κ dao động mạnh dù tỉ lệ đồng ý thô cao, nên đề tài báo cáo cả hai số. Đề tài đo độ khớp trên ba mẫu, phiếu chấm không cho thấy nhãn của giám khảo: 50 cặp mệnh đề và Điều của tập phát triển để kiểm tra nhãn NLI, và hai mẫu 30 câu trả lời, một của tập phát triển và một của tập kiểm thử, để kiểm tra nhãn đúng sai của suy luận.
 
 ## 3.7 Kiểm định thống kê khi so sánh các cấu hình
 
