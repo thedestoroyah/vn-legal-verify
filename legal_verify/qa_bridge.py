@@ -1,13 +1,15 @@
 """Cầu nối tới bản chép vn-legal-qa trong vendor/: thêm nó vào sys.path và re-export các hàm dùng lại (không sửa mã trong đó)."""
 import contextlib
 import hashlib
+import os
 import sys
 from pathlib import Path
 
 from legal_verify.retrieval_cache import CachedRetriever
 
 ROOT = Path(__file__).resolve().parent.parent
-CALL_TIMEOUT = 300  # giây; DeepInfra thỉnh thoảng treo yêu cầu, mặc định 600 giây của SDK làm kẹt cả lượt chạy
+# Giây chờ mỗi yêu cầu: nhà cung cấp thỉnh thoảng treo yêu cầu, mặc định 600 giây của SDK làm kẹt cả lượt chạy (khoá Gemini miễn phí nên đặt 25)
+CALL_TIMEOUT = float(os.environ.get("LLM_CALL_TIMEOUT", 300))
 QA_DIR = ROOT / "vendor" / "vn-legal-qa"
 
 
