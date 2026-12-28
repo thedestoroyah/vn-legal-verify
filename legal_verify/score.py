@@ -32,7 +32,10 @@ COLUMNS = (("n", "n"), ("Coverage", "coverage"), ("FAR", "far"), ("FRR", "frr"),
            ("Điều đã đọc TB", "mean_seen_articles"), ("Lượt LLM TB", "mean_llm_requests"))
 
 
-def score_answer(case, answer, store, judge, k):
+CLAIMS_SKIPPED = "claims_skipped"  # judge_error của dòng chấm bằng --no-claims: chạy lại không có cờ thì được chấm bù
+
+
+def score_answer(case, answer, store, judge, k, with_claims=True):
     """Chấm một câu trả lời thành một dòng scores.jsonl.
 
     Giám khảo chỉ được gọi cho câu đã trả lời, không lỗi và ca trả lời được (các dòng còn lại bị loại khỏi
@@ -40,6 +43,8 @@ def score_answer(case, answer, store, judge, k):
 
     Args:
         case: Case; answer: Answer của cùng case; store: ArticleStore; judge: LLM của giám khảo; k: cho Recall/Precision@k.
+        with_claims: False thì không chấm từng mệnh đề (lượt tốn nhất); claims rỗng, f_claim None, judge_error=CLAIMS_SKIPPED,
+            và error_type không phân được E2.
 
     Returns:
         dict đúng schema scores.jsonl (JSON hoá được). Giám khảo không trả JSON hợp lệ thì `judge_error="invalid_json"`.
@@ -57,7 +62,7 @@ def score_answer(case, answer, store, judge, k):
         else:
             text = render(answer)
             try:
-                verdicts = judge_claims(judge, case, text, store)
+                verdicts, judge_error = (judge_claims(judge, case, text, store), None) if with_claims else ((), CLAIMS_SKIPPED)
             except ValueError:
                 judge_error = "invalid_json"
             try:
@@ -140,21 +145,23 @@ def _labels_by_id(cases_by_id):
     return {i: fingerprint(c)["labels"] for i, c in cases_by_id.items()}
 
 
-def _score_config(answers, cases_by_id, scores_path, store, judge, k, judge_name):
+def _score_config(answers, cases_by_id, scores_path, store, judge, k, judge_name, with_claims=True):
     """Chấm các câu trả lời chưa có trong scores_path, ghi nối tiếp từng dòng kèm `judge_model`; trả None hoặc "<tên lỗi>: <thông điệp>".
 
     Dòng cũ chấm theo nhãn khác nhãn hiện tại của case (sửa gold/kết luận/requires_abstention) coi như chưa chấm.
     """
     labels = _labels_by_id(cases_by_id)
-    # dòng giám khảo hỏng chấm lại ở lần chạy sau (chat_json đã xoá cache hỏng nên là lượt gọi mới)
+    # dòng giám khảo hỏng chấm lại ở lần chạy sau (chat_json đã xoá cache hỏng nên là lượt gọi mới);
+    # dòng bỏ chấm mệnh đề chỉ coi là xong khi lần này cũng bỏ
+    fine = {None} if with_claims else {None, CLAIMS_SKIPPED}
     seen = done_ids(scores_path, lambda row: row.get("labels_fingerprint") == labels.get(row["case_id"])
-                    and not row.get("judge_error"))
+                    and row.get("judge_error") in fine)
     with scores_path.open("a", encoding="utf-8") as f:
         for answer in answers:
             if answer.case_id in seen:
                 continue
             try:
-                row = {**score_answer(cases_by_id[answer.case_id], answer, store, judge, k), "judge_model": judge_name}
+                row = {**score_answer(cases_by_id[answer.case_id], answer, store, judge, k, with_claims), "judge_model": judge_name}
             except openai.APIError as e:
                 return f"{type(e).__name__}: {e}"
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
@@ -253,14 +260,14 @@ def _versioned_judge(judge, version):
     return qa_bridge.LLM(judge.client, judge.model, cache, judge.base_url, judge.min_interval)
 
 
-def _score_all(todo, ks, cases_by_id, tag_dir, judge):
+def _score_all(todo, ks, cases_by_id, tag_dir, judge, with_claims=True):
     """Dò phiên bản giám khảo rồi chấm lần lượt các config; trả (judge đã gắn cache theo phiên bản, tên phiên bản, lý do dừng do lỗi API hoặc None)."""
     store = ArticleStore.from_qa()
     try:
         judge_name = model_version(judge)  # gọi thật không cache; gọi trước khi chấm để mọi dòng mang đúng phiên bản
         judge = _versioned_judge(judge, judge_name)
         for config, answers in todo.items():
-            stopped = _score_config(answers, cases_by_id, tag_dir / config / "scores.jsonl", store, judge, ks[config], judge_name)
+            stopped = _score_config(answers, cases_by_id, tag_dir / config / "scores.jsonl", store, judge, ks[config], judge_name, with_claims)
             if stopped:
                 return judge, None, stopped
     except openai.APIError as e:
@@ -281,6 +288,7 @@ def main(argv=None):
     p.add_argument("--configs", default="b0,b1,b1plus")
     p.add_argument("--k", type=int, help="mặc định: k mà runner đã ghi trong answers.jsonl")
     p.add_argument("--tag")
+    p.add_argument("--no-claims", action="store_true", help="chỉ chấm lập luận (đủ cho các phép so theo ok); chạy lại không có cờ này để chấm bù mệnh đề")
     args = p.parse_args(argv)
     tag, configs = args.tag or args.split, args.configs.split(",")
     tag_dir = qa_bridge.ROOT / "results" / tag
@@ -300,7 +308,7 @@ def main(argv=None):
     ks = _resolve_ks(todo, args.k)
     if ks is None:
         return 2
-    judge, judge_name, stopped = _score_all(todo, ks, cases_by_id, tag_dir, qa_bridge.load_llm("JUDGE"))
+    judge, judge_name, stopped = _score_all(todo, ks, cases_by_id, tag_dir, qa_bridge.load_llm("JUDGE"), not args.no_claims)
     if stopped:
         print(_stop_message(args, tag, stopped))
     else:
