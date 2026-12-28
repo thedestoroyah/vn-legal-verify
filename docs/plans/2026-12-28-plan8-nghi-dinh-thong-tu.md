@@ -237,12 +237,12 @@ def test_main_refuses_a_tag_that_mixes_corpora(...):
 - Produces: `data/duoi_luat/kho/{data/raw/laws.json,data/processed/chunks.jsonl,chroma_db/}`: 13 văn bản, 6.102 đoạn.
 
 - [x] **Step 1:** Viết `dung_kho.py`: gộp `laws.json`, `chunks.jsonl` (kho cũ trước, 8 văn bản sau); chép `chroma_db` nếu chưa có; chỉ nạp những `chunk_id` chưa có trong collection; cuối cùng `assert col.count() == 6102`. Chạy lại phải nạp 0 đoạn.
-- [ ] **Step 2:** Chờ bước 4 của chuỗi Kế hoạch 7 xong (giải phóng RAM): `grep -q "##### 5\." results/plan7-chain.log`, và `free -g` còn ít nhất 5 GB.
-- [ ] **Step 3:** Run (nền, khoảng 30 phút): `python data/duoi_luat/dung_kho.py`. Expected: `13 văn bản, 6102 đoạn; đã nạp 1249 đoạn mới`.
+- [x] **Step 2:** Chờ bước 4 của chuỗi Kế hoạch 7 xong (giải phóng RAM): `grep -q "##### 5\." results/plan7-chain.log`, và `free -g` còn ít nhất 5 GB.
+- [x] **Step 3:** Run (nền, khoảng 30 phút): `python data/duoi_luat/dung_kho.py`. Expected: `13 văn bản, 6102 đoạn; đã nạp 1249 đoạn mới`.
 - [x] **Step 4:** Sửa `coverage_by_k.py`: phần ba truy vấn tìm lại bằng `trace["queries"]` đã lưu ở `results/dev-x/b1_wide/answers.jsonl`, qua `search_laws(..., _law_filter(agent, None), POOL)`, thay vì đọc `seen_articles`.
-- [ ] **Step 5:** Run với kho cũ: `python docs/thesis/coverage_by_k.py`. Expected: đúng số đã báo, 0,714 với một truy vấn k = 5 và 0,881 với ba truy vấn. Khác thì dừng, tìm nguyên nhân.
-- [ ] **Step 6:** Run với kho mới: `LEGAL_CORPUS=data/duoi_luat/kho python docs/thesis/coverage_by_k.py`. Ghi hai cột số vào thiết kế, mục "Phép so". Đây là số mô tả, không có ngưỡng đạt.
-- [ ] **Step 7:** Commit: `feat: build the extended corpus; retrieval coverage on dev for both corpora`
+- [x] **Step 5:** Run với kho cũ: `python docs/thesis/coverage_by_k.py`. Expected: đúng số đã báo, 0,714 với một truy vấn k = 5 và 0,881 với ba truy vấn. Khác thì dừng, tìm nguyên nhân.
+- [x] **Step 6:** Run với kho mới: `LEGAL_CORPUS=data/duoi_luat/kho python docs/thesis/coverage_by_k.py`. Ghi hai cột số vào thiết kế, mục "Phép so". Đây là số mô tả, không có ngưỡng đạt.
+- [x] **Step 7:** Commit: `feat: build the extended corpus; retrieval coverage on dev for both corpora`
 
 ### Task 6: Chạy thử toàn tuyến bằng hai tình huống mẫu
 

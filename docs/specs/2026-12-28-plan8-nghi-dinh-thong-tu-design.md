@@ -68,6 +68,19 @@ Báo mô tả: từ chối đúng và nhầm; tỉ lệ tìm được Điều c�
 
 Với 24 cặp, cần khoảng 8–0 hoặc 10–1 mới đạt sau Holm. N1 có khả năng đạt; N2, N3 thì không chắc.
 
+**Đo truy xuất ngày 29/12** (`docs/thesis/coverage_by_k.py`, không gọi mô hình ngôn ngữ), độ phủ Điều căn cứ trên 21 tình huống trả lời được trong 28 tình huống phát triển; trong ngoặc là số tình huống đọc đủ mọi Điều:
+
+| Cách tìm | Kho cũ (`e4dcf92b8a36`) | Kho mở rộng (`606194adf783`) |
+|---|---|---|
+| Một truy vấn, k = 5 | 0,714 (13/21) | 0,667 (12/21) |
+| Một truy vấn, k = 11 | 0,714 (13/21) | 0,690 (12/21) |
+| Một truy vấn, k = 50 | 0,810 (16/21) | 0,810 (16/21) |
+| Ba truy vấn, mỗi truy vấn k = 5 | 0,881 (16/21) | 0,833 (14/21) |
+
+- Kho cũ ra đúng số đã báo trong khoá luận (0,714 và 0,881), nên hai cột so được với nhau.
+- Với ba truy vấn, hai tình huống mất một Điều căn cứ, và danh sách đọc của cả hai có nghị định cùng chủ đề: `tm_mh_01` mất Điều 92 Luật Thương mại (có nghị định khuyến mại), `cf_D4_2` mất Điều 18 Luật Doanh nghiệp (có nghị định đăng ký doanh nghiệp). 8/21 tình huống đọc ít nhất một Điều dưới luật.
+- Chênh lệch chỉ là 1–2 trong 21 tình huống, chưa đủ để nói kho rộng hơn thì tìm kém hơn. Các tình huống này soạn khi kho chỉ có luật, nên Điều dưới luật được đọc thêm vẫn có thể liên quan.
+
 ## Phải sửa trong mã (sau khi duyệt)
 
 1. `qa_bridge.py`, `store.py`: chọn thư mục kho bằng biến môi trường, mặc định là kho cũ.
