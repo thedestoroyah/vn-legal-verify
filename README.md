@@ -2,14 +2,15 @@
 
 Khoá luận tốt nghiệp (Khoa CNTT, Đại học Tôn Đức Thắng, mã đề tài LV047): khung tự kiểm chứng đa tác nhân nhằm giảm hallucination của LLM trong suy luận văn bản quy phạm pháp luật Việt Nam.
 
-README đầy đủ sẽ viết khi hoàn thành dự án.
+Tính lại từng bảng, hình của khoá luận từ kết quả đã lưu (không cần khoá API): `docs/nop_bai/readme.txt`, mục 3. Gói nộp dựng bằng `docs/nop_bai/dong_goi.py`.
 
 ## Thư mục
 
 - `legal_verify/`: mã nguồn (bộ test, pipeline, chấm điểm)
 - `tests/`: test
 - `data/cases/`: bộ tình huống kiểm thử
-- `docs/`: thiết kế, kế hoạch, báo cáo cho Khoa, tư liệu
+- `data/duoi_luat/`: 8 nghị định, thông tư đã tách, chưa dùng trong thực nghiệm nào (Kế hoạch 8, đề xuất)
+- `docs/`: khoá luận (`docs/thesis/`), thiết kế, kế hoạch, báo cáo cho Khoa, tư liệu; trạng thái hiện hành ở `docs/HANDOFF.md`
 - `archive/`: demo và pilot cũ, chỉ để tham khảo
 - `vendor/vn-legal-qa/`: phần mã và kho luật của dự án công nghệ thông tin mà khoá luận dùng lại, chép nguyên văn (xem README trong đó)
 
@@ -33,7 +34,7 @@ $PY -m pytest
 
 ## Chạy thực nghiệm
 
-Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`. Ngoài 10 cấu hình đăng ký trước còn `b1_wide` (Kế hoạch 4, mục cuối).
+Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`. Ngoài 10 cấu hình đăng ký trước còn `b1_wide` (Kế hoạch 4, mục cuối), `b4_v2` và `b4_v2x` (Kế hoạch 7).
 
 ```fish
 $PY -m legal_verify.run --config b4 --split dev --tag <tag> --tau 0       # τ chốt 17/11 trên dev-v3; đổi prompt, mã pipeline, --k hoặc --tau thì dùng --tag mới
@@ -47,7 +48,7 @@ $PY -m legal_verify.analysis --split dev --tag <tag>    # bảng, kiểm định
 
 ## Chạy tập khoá (một lần)
 
-Điều kiện: `LLM_API_KEY` là khoá của project Gemini **đã bật thanh toán** (không dùng `run_rotate.sh`, không free tier); DeepSeek đủ tiền; chạy chấm ngoài giờ cao điểm DeepSeek (08–11 và 13–17 giờ Việt Nam, thứ Hai–Sáu).
+Điều kiện: `LLM_API_KEY` là khoá của project Gemini **đã bật thanh toán** (không dùng free tier); DeepSeek đủ tiền; chạy chấm ngoài giờ cao điểm DeepSeek (08–11 và 13–17 giờ Việt Nam, thứ Hai–Sáu).
 
 0. Kiểm tra trước: `PYTHONPATH=. $PY -m legal_verify.preflight` (mã thoát 0 mới chạy; `--offline` bỏ các mục gọi mạng). Kiểm cây mã, freeze, `.env`, khoá Gemini gọi được, phiên bản giám khảo, số dư DeepSeek, và in ước tính chi phí. Riêng việc khoá thuộc project đã bật thanh toán thì phải kiểm tay.
 1. Cây mã sạch: `git status --porcelain legal_verify` không in gì (`git_sha` trong trace không ghi thay đổi chưa commit).
@@ -80,3 +81,13 @@ PYTHONPATH=. $PY -m legal_verify.analysis.extra --split locked --main-tag locked
 ```
 
 Kiểm sau khi chạy: `seen_articles` của `b1_wide` phải trùng của B2 cùng split ở mọi case.
+
+## Các thực nghiệm bổ sung khác
+
+| Kế hoạch | Nội dung | Tag kết quả |
+|---|---|---|
+| 5 | Lặp lại trên `gpt-oss-120b` | `locked-m2` |
+| 6 | RAG một truy vấn k = 11; chấm lại bằng phiên bản giám khảo mới | `locked-v1-k11`, `locked-v1-j2` |
+| 7 | Qwen4-35B và B4 v2 (rút gọn, 5 lượt gọi) | `locked-q4`, `locked-v1-j2`, `locked-v1-jo`, `locked-m2` |
+
+Thiết kế, phép so chốt trước và cách đọc nằm trong file kế hoạch cùng số ở `docs/plans/`.
