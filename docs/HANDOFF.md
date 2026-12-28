@@ -1,16 +1,20 @@
-# HANDOFF — KLTN (cập nhật 28/12/2026)
+# HANDOFF — KLTN (cập nhật 29/12/2026, 00:40)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (22, 23…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Hai 28/12/2026)
+## 0. Điểm dừng (thứ Ba 29/12/2026, 00:40)
 
-**Đêm 28/12 (tác giả đã ngủ, cho phép làm mọi việc không cần quyết định, chạy xong thì báo):** chuỗi Kế hoạch 7 chạy nền từ 21:10, không dùng `systemd-inhibit` nữa (tác giả muốn màn hình tự tắt; máy đã đặt không ngủ khi cắm sạc); hẹn giờ 00:42 để làm tiếp nếu hết hạn mức. Trong lúc chuỗi chạy **không sửa `legal_verify/`**. **Kế hoạch 8** (tác giả duyệt 21:14): Task 1–4 xong ở worktree `.worktrees/plan8`, nhánh `plan8-decrees`; Task 5–6 do `.worktrees/plan8/results/run_plan8_prep.sh` tự chạy sau bước 4 của Kế hoạch 7 (log `results/plan8-prep.log` trong worktree). Sổ theo dõi: `.worktrees/plan8/.superpowers/sdd/2026-12-28-plan8-nghi-dinh-thong-tu/progress.md`. Kiểm toàn vẹn Kế hoạch 7: `results/check_plan7.py`. Đã xong: đối chiếu ba luật mới, script đóng gói `docs/nop_bai/`.
+**Đang dừng chờ tiền và quota.** Tài khoản DeepInfra hết tiền lúc khoảng 23:13 ngày 28/12 (lỗi 402). Script `results/plan7_wait.sh` chạy nền: cứ 5 phút kiểm một lần, có tiền (hoặc tới 15:05 ngày 29/12, khi quota Gemini miễn phí hồi) thì tự chạy tiếp chuỗi Kế hoạch 7 rồi thoát. **Tác giả cần nạp DeepInfra** (nên từ 2 USD; phần còn lại khoảng 435 lượt, ước dưới 1 USD). Máy tắt hoặc phiên đóng thì chạy lại: `results/plan7_wait.sh` (xem còn thiếu gì: `results/plan7_wait.sh --check`). Trong lúc chuỗi chạy **không sửa `legal_verify/`** ở cây chính.
 
-**Đã xong 28/12:** Kế hoạch 6 (Task 5) và kết quả chấm mù 30 câu đã vào khoá luận; dựng lại docx, pdf (111 trang, 0 cảnh báo). Không có gì chạy nền. Chưa push. Chi tiết ở NHAT_KY mục 22.
+**Kế hoạch 8:** Task 1–5 xong ở worktree `.worktrees/plan8`, nhánh `plan8-decrees` (438 test đạt). Kho mở rộng 13 văn bản, 6.102 đoạn; độ phủ căn cứ trên tập phát triển 0,881 → 0,833 với ba truy vấn. Task 6 còn lượt chạy thử với mô hình thật (Qwen nếu có tiền trước 15:05, không thì Gemini miễn phí); đã chạy khô bằng mô hình giả, luồng đúng. Task 7 chờ tác giả và người học Luật duyệt 32 tình huống, hạn 04/01. Sổ theo dõi: `.worktrees/plan8/.superpowers/sdd/2026-12-28-plan8-nghi-dinh-thong-tu/progress.md`.
 
-**Chiều 28/12: nghiên cứu B4 v2** (tác giả cho phép thử nghiệm). Kết luận, số liệu và cách chạy ở `docs/plans/2026-12-28-b4-v2-nghien-cuu.md`; chưa sửa mã chính, chưa đụng tập kiểm thử. Đang chờ câu 7 ở 0.00.
+**Tác giả cho phép (28/12, trước khi ngủ):** làm mọi việc không cần quyết định, chạy xong thì báo. Không dùng `systemd-inhibit`, không đổi thiết lập nguồn.
+
+**Đã xong 28/12:** Kế hoạch 6 (Task 5) và kết quả chấm mù 30 câu đã vào khoá luận; dựng lại docx, pdf (111 trang, 0 cảnh báo). Chưa push. Chi tiết ở NHAT_KY mục 22.
+
+**Chiều 28/12: nghiên cứu B4 v2** (tác giả cho phép thử nghiệm). Kết luận, số liệu và cách chạy ở `docs/plans/2026-12-28-b4-v2-nghien-cuu.md`; tác giả đồng ý chạy trên tập kiểm thử, nay là một phần của Kế hoạch 7.
 
 **Còn lại, theo thứ tự:** câu hỏi ở 0.00 → tác giả đọc và góp ý khoá luận → gửi Thầy → slide → gói `source_code` + `readme.txt`.
 
@@ -18,13 +22,16 @@
 
 | Việc | Nội dung | Ước tính và điều kiện | Trạng thái |
 |---|---|---|---|
-| **1. Qwen4-35B** | Chạy B1, `b1_wide`, B2, B4 trên tập kiểm thử, bốn phép so như M1–M4. Qwen là mô hình thứ hai trong bài; `gpt-oss` xuống phụ lục, vẫn báo đủ kết quả | Khoảng 6 giờ chạy, 1,3–1,5 USD DeepInfra; chấm lập luận khoảng 0,3 USD DeepSeek (còn 2,45); chấm từng mệnh đề có thể 2–5 USD, chờ nạp thêm | **Đã chuẩn bị xong, chờ tác giả về nhà và nhắn chạy** (tác giả dặn 28/12: không tự chạy nền) |
+| **1. Qwen4-35B** | Chạy B1, `b1_wide`, B2, B4 trên tập kiểm thử, bốn phép so như M1–M4. Qwen là mô hình thứ hai trong bài; `gpt-oss` xuống phụ lục, vẫn báo đủ kết quả | Khoảng 6 giờ chạy, 1,3–1,5 USD DeepInfra; chấm lập luận khoảng 0,3 USD DeepSeek (còn 2,45); chấm từng mệnh đề có thể 2–5 USD, chờ nạp thêm | **Chạy dở:** B2, `b1_wide` đủ 122 câu và đã chấm; B4 80/122; `b4_v2`, B1 chưa chạy. Chờ nạp DeepInfra |
 | **2. Nghị định, thông tư** | Phần mở rộng riêng: kho thứ hai (năm văn bản cũ cộng 6 nghị định, 2 thông tư) và 32 tình huống mới, chạy trên cả hai kho; thử lại khối thứ bậc | **Thiết kế `docs/specs/2026-12-28-plan8-nghi-dinh-thong-tu-design.md`, việc chia nhỏ `docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md`.** Người học Luật phải duyệt tình huống; đến 08/01 chưa xong thì chỉ báo phần kho và truy xuất | Đã tải, tách, kiểm hiệu lực 8 văn bản (353 Điều, 1.249 đoạn) và soạn nháp 32 tình huống. **Tác giả duyệt cách làm 28/12 (21:14).** Task 1–6 làm ở worktree `.worktrees/plan8`, nhánh `plan8-decrees`; Task 7 chờ tác giả và người học Luật kiểm 32 tình huống |
 | **3. Làm rõ từng nút trong biểu đồ** | Tác giả tự trình bày khi phản biện, không sửa sơ đồ | Không gấp | Đã có tờ ôn `docs/bao_ve/giai_thich_so_do.md` (từng nút của Hình 4.2, 4.1, ví dụ lấy từ vết chạy thật của tập phát triển). Tác giả chưa đọc |
 
-**ĐANG CHẠY từ 20:40 ngày 28/12 (tác giả đã cho phép): Kế hoạch 7**, `docs/plans/2026-12-28-plan7-qwen-and-b4-v2.md`; thiết kế và cách đọc ở `docs/specs/2026-12-28-plan7-qwen-b4-v2-design.md` (chốt 18:44, trước khi chạy). Lệnh: `START=now results/run_plan7_tonight.sh > results/plan7-chain.log 2>&1`. Script chạy lần lượt: `b4_v2` cho gpt-oss, `b4_v2x` cho Gemini, `b4_v2` cho Gemini bằng khoá miễn phí, năm cấu hình của Qwen, chấm, phân tích.
+**CHẠY DỞ, bắt đầu 20:40 ngày 28/12 (tác giả đã cho phép): Kế hoạch 7**, `docs/plans/2026-12-28-plan7-qwen-and-b4-v2.md`; thiết kế và cách đọc ở `docs/specs/2026-12-28-plan7-qwen-b4-v2-design.md` (chốt 18:44, trước khi chạy). Lệnh: `START=now results/run_plan7_tonight.sh > results/plan7-chain.log 2>&1`. Script chạy lần lượt: `b4_v2` cho gpt-oss, `b4_v2x` cho Gemini, `b4_v2` cho Gemini bằng khoá miễn phí, năm cấu hình của Qwen, chấm, phân tích.
 - **Xem tới đâu:** `cat results/plan7-chain.log`; log từng bước ở `results/plan7-*.log`.
-- **Bị ngắt thì** chạy lại đúng lệnh trên; phần đã xong được bỏ qua. Kiểm trước là không có tiến trình cũ: `pgrep -af run_plan7`.
+- **Bị ngắt thì** chạy lại đúng lệnh trên (thêm `>>` thay `>` để giữ log); phần đã xong được bỏ qua. Kiểm trước là không có tiến trình cũ: `pgrep -af "run_plan7|plan7_wait"`. Từ 29/12 chuỗi dừng ngay khi gặp 402 và tự chờ hết giờ cao điểm DeepSeek rồi mới chấm.
+- **Đã đủ và đã chấm (00:04 ngày 29/12):** `locked-m2/b4_v2`, `locked-v1-j2/b4_v2x`, `locked-q4/b2`, `locked-q4/b1_wide`; `locked-v1-jo/b4_v2x` đủ câu, chuỗi chấm khi tính hội đồng. `locked-v1-j2/b4_v2` 61/122. Một phiên bản giám khảo, 0 lỗi; điểm cũ trùng từng byte với bản sao lưu.
+- **Số tạm, không báo là kết luận vì Holm cần đủ bốn phép:** V3 72/122 so với 69/122 (+0,025 [−0,062; 0,110], p thô 0,557); V4 92/122 so với 98/122 (−0,049 [−0,119; 0,024], p thô 0,263). Đã tính lại độc lập bằng `results/audit-2026-12-29/recount.py`, khớp. Qwen: B2 đúng 86/89, `b1_wide` 80/89, cả hai chỉ từ chối đúng 6/33.
+- **Khi chốt kết quả:** `git checkout` lại 8 file `summary.json` cũ của `locked-m2` và `locked-v1-j2` (lệnh chấm chỉ đổi mốc `scored_at`), giữ `summary.md` có thêm dòng mới.
 - **Phần Gemini tự phản biện (V2)** có thể thiếu vì hết quota miễn phí: chạy lại script sau 15:00 ngày 29/12.
 - **Chỉ chấm lập luận** (`score --no-claims`), đủ cho cả tám phép so. Muốn có F_claim và lỗi E2 của Qwen thì nạp thêm khoảng 5 USD DeepSeek rồi chạy: `PYTHONPATH=. .venv/bin/python -m legal_verify.score --split locked --tag locked-q4 --configs b4,b1_wide,b4_v2,b2,b1` (chỉ chấm bù phần thiếu, ngoài 08–11 và 13–17 giờ).
 - **`results/locked-q4/lean.md` là bản tạm nếu chưa có V2:** Holm phải tính trên đủ bốn phép V1–V4. Khi phần Gemini đủ 122 câu thì chạy lại đúng script; nó tự chấm bù và tính lại mọi bảng.
