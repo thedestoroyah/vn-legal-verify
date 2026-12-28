@@ -25,8 +25,8 @@
 - **Bị ngắt thì** chạy lại đúng lệnh trên; phần đã xong được bỏ qua. Kiểm trước là không có tiến trình cũ: `pgrep -af run_plan7`.
 - **Phần Gemini tự phản biện (V2)** có thể thiếu vì hết quota miễn phí: chạy lại script sau 15:00 ngày 29/12.
 - **Chỉ chấm lập luận** (`score --no-claims`), đủ cho cả tám phép so. Muốn có F_claim và lỗi E2 của Qwen thì nạp thêm khoảng 5 USD DeepSeek rồi chạy: `PYTHONPATH=. .venv/bin/python -m legal_verify.score --split locked --tag locked-q4 --configs b4,b1_wide,b4_v2,b2,b1` (chỉ chấm bù phần thiếu, ngoài 08–11 và 13–17 giờ).
-- **`results/locked-q4/lean.md` là bản tạm nếu chưa có V2:** Holm phải tính trên đủ bốn phép V1–V4.
-- **Khi chấm xong cả ba tag:** `PYTHONPATH=. .venv/bin/python -m legal_verify.analysis.lean --split locked --out locked-q4 --runs "Qwen=locked-q4,Gemini=locked-v1-j2,gpt-oss=locked-m2,Gemini + Qwen=locked-v1-j2:b4_v2x"`, rồi `legal_verify.analysis.votes` (lệnh ở đầu file đó, có `--panel 2` để có thêm hội đồng 2/3 phiếu; sau đó `lean --runs "Hội đồng=locked-v1-j2:b4_v2p" --out <tag khác>` cho khoảng tin cậy). Đọc theo quy tắc trong kế hoạch, báo tác giả trước khi viết vào khoá luận.
+- **`results/locked-q4/lean.md` là bản tạm nếu chưa có V2:** Holm phải tính trên đủ bốn phép V1–V4. Khi phần Gemini đủ 122 câu thì chạy lại đúng script; nó tự chấm bù và tính lại mọi bảng.
+- **Đọc kết quả ở đâu:** Q1–Q4 `results/locked-q4/model2.md`; V1–V4 `results/locked-q4/lean.md`; phiếu phản biện `results/locked-q4/votes.md`; B4 thay phản biện bằng Qwen `results/locked-v1-jo/votes.md`; hội đồng 2/3 `results/locked-v1-jo/lean.md`; mọi bảng in cả vào `results/plan7-analysis.log`. Đọc theo quy tắc trong kế hoạch, báo tác giả trước khi viết vào khoá luận.
 
 **Thứ tự đề xuất:** 1, kèm B4 v2 (câu 7) trong cùng đợt chạy → 2 (tìm văn bản và soạn tình huống bắt đầu song song, vì phải chờ người duyệt) → 3. Lý do kèm B4 v2: câu trả lời của v2 chính là của `b1_wide`, nên chỉ thêm 122 lượt phản biện mỗi mô hình và không phải chấm thêm; Qwen lại là mô hình chưa ai xem kết quả trên tập kiểm thử. Phải chốt định nghĩa v2 và cách so trong cùng kế hoạch **trước khi** chạy Qwen.
 
