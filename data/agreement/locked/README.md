@@ -1,10 +1,18 @@
 # Đo độ khớp giám khảo với người trên tập kiểm thử (đã chấm 28/12/2026)
 
-**Cách chấm thực tế:** tác giả chấm, có dùng công cụ hỗ trợ.
+## Lần 1: tác giả chấm, có dùng công cụ hỗ trợ (số đang có trong khoá luận)
 
 **Kết quả:** khớp 22/30 (0,733), κ = 0,368. Giám khảo đúng, người sai: 5 câu (stt 7, 8, 14, 26, 27); người đúng, giám khảo sai: 3 câu (15, 22, 30). Ở stt 26, câu trả lời trích đến cấp Điểm nên phiếu ghi "không có trong kho" dù Điều có thật.
 
 - `cham_mu_da_cham.csv`: phiếu đã chấm, có ghi chú từng câu; cột `human_correct` đã chép sang `answers.csv`.
+
+## Lần 2: tác giả tự chấm lại, không dùng công cụ (28/12/2026, chưa đưa vào khoá luận)
+
+**Kết quả:** khớp với giám khảo 20/30 (0,667), κ = 0,211; khớp với lần 1 24/30 (κ = 0,55). Người sai, giám khảo đúng: stt 3, 7, 14, 19, 27, 29; người đúng, giám khảo sai: 15, 20, 22, 30. Nhãn ở `cham_mu_graded.csv`, giữ nguyên như tác giả chấm, không chép sang `answers.csv`.
+
+Tác giả chấm theo kiến thức của mình và không chắc đúng sai. Đối chiếu với `acceptable_conclusion` thì nhãn ở stt 3, 19, 20 không theo hướng dẫn chấm (3 và 19 trùng kết luận và Điều nhưng ghi sai; 20 thiếu tiền cấp dưỡng nhưng ghi đúng). Số này vì vậy phản ánh cả hạn chế của người chấm, không chỉ của giám khảo. Không sửa nhãn sau khi đã so. Nếu nộp, khoá luận phải nêu cả hai lần chấm.
+
+## File và cách làm
 
 - `cham_mu.csv`: 30 câu trả lời để chấm mù, không có tên cấu hình và nhãn giám khảo. **Chỉ mở file này khi chấm.** Điền cột `human_correct`: `true` khi kết luận phù hợp `acceptable_conclusion` và lập luận dựa đúng các Điều, không phạt khác biệt cách diễn đạt; ngược lại `false`. Không chắc thì vẫn chọn và ghi lý do ở `ghi_chu`.
 - `answers.csv`: cùng 30 câu, cùng thứ tự, có nhãn giám khảo. Không mở trước khi chấm xong.
