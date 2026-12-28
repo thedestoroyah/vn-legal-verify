@@ -473,3 +473,8 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Khó khăn:** hai lần báo số quá lạc quan rồi phải đính chính với tác giả (đối chiếu tự động dữ kiện thiếu; dự báo 0,82 và 0,65 trên tập kiểm thử, tính lại còn 0,79 và 0,58). Giám khảo gpt-oss hay chấm sai câu đúng kết luận nhưng trích thêm điều luật, nên phải báo thêm cách chấm chỉ xét kết luận.
 - **Chi phí:** khoảng 54.000 đồng Gemini trả phí trong buổi trưa, vượt mức dự định; sau đó chỉ dùng ba khoá miễn phí và `gpt-oss-120b`. Khoản này không nằm trong 79.000 đồng của khoá luận.
 - **Chưa làm:** chưa sửa mã chính, chưa chạy trên tập kiểm thử (chờ tác giả, HANDOFF 0.00 câu 7).
+
+### 22.2 Báo cáo tiến độ với GVHD (28/12, chiều; tác giả kể lại)
+
+- Thầy đồng ý phần lớn nội dung. Ba góp ý: làm rõ từng nút trong biểu đồ khi trình bày (tác giả tự lo, không sửa sơ đồ); thêm nghị định, thông tư; thêm mô hình mã nguồn mở Qwen4-35B, vì Thầy không thích `gpt-oss-120b`.
+- Đã kiểm tra khả thi, chưa chạy thực nghiệm: xem HANDOFF 0.00 câu 8, 9.
