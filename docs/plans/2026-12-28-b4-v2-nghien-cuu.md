@@ -155,6 +155,7 @@ Ký hiệu thêm: Q là `Qwen/Qwen4-35B-A3B`. Mọi số ở đây trên cùng �
 
 - v2x (Qwen phản biện) so với B4, cả hệ thống: +0,067 [0,000; +0,134], 8/3 cụm, p = 0,227; chỉ xét kết luận +0,060 [−0,008; +0,128], p = 0,146. **Chưa có ý nghĩa thống kê**, và quy tắc này chọn sau khi xem hai bộ đó.
 - Kiểm trên dữ liệu chưa dùng để chọn: 28 tình huống phát triển chính thức, v2x đúng 27, v2 26, B4 24. Trên 53 tình huống trả lời được của bộ lập luận và bộ nhiều Điều, từ chối nhầm 5 (v2x) so với 6 (v2): **lợi thế ở đây nhỏ hơn nhiều**.
+- **Phần hơn đến từ người phản biện, không phải từ việc rút gọn.** Nếu B4 cũng thay phản biện trong tranh luận bằng phản biện độc lập của Qwen thì quyết định đúng 130/134, bằng v2x (3/2 cụm, p = 1,0). Rút gọn giúp đạt mức đó với 5 lượt gọi thay vì khoảng 14.
 - Quy tắc 2/3 phiếu ở mục 4 lặp lại được khi thay phiếu gpt-oss bằng Qwen: 131/134, đúng bằng lần trước.
 
 ### 9.2 Cổng chỉnh được mức thận trọng

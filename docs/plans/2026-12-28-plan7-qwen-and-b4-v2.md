@@ -1,6 +1,6 @@
 # Kế hoạch 7: Qwen4-35B là mô hình mã nguồn mở, và B4 v2 trên tập kiểm thử
 
-> **Trạng thái (28/12/2026, tối):** chốt trước khi chạy. Tác giả đồng ý chạy Qwen lúc 20:00 ngày 28/12, kèm B4 v2. Lúc commit file này chưa có câu trả lời nào của Qwen hay của `b4_v2` trên tập kiểm thử. **Bổ sung 18:05, vẫn trước khi chạy:** thêm phép so V4 và cấu hình `b4_v2x`.
+> **Trạng thái (28/12/2026, tối):** chốt trước khi chạy. Tác giả đồng ý chạy Qwen lúc 20:00 ngày 28/12, kèm B4 v2. Lúc commit file này chưa có câu trả lời nào của Qwen hay của `b4_v2` trên tập kiểm thử. **Bổ sung 18:05 và 18:25, vẫn trước khi chạy:** thêm phép so V4, cấu hình `b4_v2x` và một phép mô tả.
 
 **Vì sao làm.** GVHD đề nghị (buổi 28/12) thêm một mô hình mã nguồn mở là Qwen4-35B, vì không thích `gpt-oss-120b`. B4 v2 đi kèm vì gần như không tốn thêm: câu trả lời của nó chính là của `b1_wide`.
 
@@ -39,7 +39,7 @@ Phương pháp như Kế hoạch 3: kiểm định dấu chính xác theo cụm,
 
 **Biên "không kém" là 0,10**, cùng biên đã dùng cho độ phủ ở H4. Với 122 tình huống, biên 0,05 gần như không thể kết luận được dù v2 thật sự ngang B4.
 
-**Báo mô tả, không kiểm định:** xử lý đúng theo bốn nhóm; từ chối đúng, từ chối nhầm; lượt gọi; số câu hỏng định dạng; đường đánh đổi giữa từ chối đúng và từ chối nhầm khi đòi 1, 2 hay 3 phản biện cùng nêu thiếu (phản biện của Gemini, Qwen, `gpt-oss-120b` trên cùng đoạn trích của Gemini).
+**Báo mô tả, không kiểm định:** xử lý đúng theo bốn nhóm; từ chối đúng, từ chối nhầm; lượt gọi; số câu hỏng định dạng; đường đánh đổi giữa từ chối đúng và từ chối nhầm khi đòi 1, 2 hay 3 phản biện cùng nêu thiếu (phản biện của Gemini, Qwen, `gpt-oss-120b` trên cùng đoạn trích của Gemini); và (bổ sung 18:25, trước khi chạy) B4 thay phản biện trong tranh luận bằng phản biện của Qwen, tính từ câu trả lời `b4_no_gate` đã chấm ở `locked-v1`, đặt cạnh `b4_v2x` tính từ `b1_wide` ở `locked-v1-x` (cùng phiên bản giám khảo cũ). Mục đích: tách phần do đổi người phản biện với phần do rút gọn. Trên bộ tự soạn hai bản bằng nhau (130/134).
 
 ## Cách đọc
 
