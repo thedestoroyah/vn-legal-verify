@@ -6,6 +6,8 @@
 
 ## 0. Điểm dừng (thứ Hai 28/12/2026)
 
+**Đêm 28/12 (tác giả đã ngủ, cho phép làm mọi việc không cần quyết định, chạy xong thì báo):** chuỗi Kế hoạch 7 chạy nền từ 21:01, chỉ chặn máy ngủ; hẹn giờ 00:42 để làm tiếp nếu hết hạn mức. Trong lúc chuỗi chạy **không sửa `legal_verify/`**. Đang làm: script đóng gói mã nguồn `docs/nop_bai/`.
+
 **Đã xong 28/12:** Kế hoạch 6 (Task 5) và kết quả chấm mù 30 câu đã vào khoá luận; dựng lại docx, pdf (111 trang, 0 cảnh báo). Không có gì chạy nền. Chưa push. Chi tiết ở NHAT_KY mục 22.
 
 **Chiều 28/12: nghiên cứu B4 v2** (tác giả cho phép thử nghiệm). Kết luận, số liệu và cách chạy ở `docs/plans/2026-12-28-b4-v2-nghien-cuu.md`; chưa sửa mã chính, chưa đụng tập kiểm thử. Đang chờ câu 7 ở 0.00.
@@ -96,8 +98,8 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 
 - Chưa mở `khoa_luan.docx` bằng Word thật (mới render bằng OnlyOffice).
 - [Xong 23/12] Đọc liền mạch Chương 2, 3; sửa sáu chỗ nhỏ (3.2.2 "bốn vị trí", 3.6.1 "cả hai mô hình sinh"…).
-- Luật 27/2026/QH16 (5.11.4) và Luật 32/2026/QH16 (3.4.1): nguồn chính thức, nhưng một số khoản của Luật 27 đọc từ bản quét; soi lại trước khi nộp (URL ở F1).
-- **Luật 52/2026/QH16** sửa Bộ luật Lao động, thông qua 21/11/2026, hiệu lực **01/03/2027 (tuần bảo vệ)**; phát hiện 28/12, đã thêm vào 5.11.4, tài liệu tham khảo và câu 26b của bộ hỏi đáp. Ngày hiệu lực: Quyết định 2559/QĐ-TTg (https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/2559_qdttg_21122026_8-signed.pdf). Danh sách Điều bị sửa đọc từ bản docx của LuatVietnam (https://static3.luatvietnam.vn/uploaded/vietlawfile/2026/12/04/52-2026-qh16-112756.docx), nên đối chiếu Văn bản hợp nhất 221/2026/VBHN-LQ-VPQH trước khi nộp. Chưa thấy luật nào năm 2026 sửa Bộ luật Dân sự hay Luật Doanh nghiệp, nhưng chưa tra được danh mục chính thức.
+- [Xong 28/12] Luật 27/2026/QH16 (5.11.4), Luật 32/2026/QH16 (3.4.1), Luật 52/2026/QH16 (5.11.4) đã đối chiếu bằng mắt với bản ký số hoặc toàn văn trên cổng Chính phủ, khớp với khoá luận (URL ở F1 và dòng dưới).
+- **Luật 52/2026/QH16** sửa Bộ luật Lao động, thông qua 21/11/2026, hiệu lực **01/03/2027 (tuần bảo vệ)**; phát hiện 28/12, đã thêm vào 5.11.4, tài liệu tham khảo và câu 26b của bộ hỏi đáp. Ngày hiệu lực: Quyết định 2559/QĐ-TTg (https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/2559_qdttg_21122026_8-signed.pdf). Danh sách Điều bị sửa đã đối chiếu với bản ký số (https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/luatso52suadoibosungmotsodieucuablld_luat.signed.pdf). Chưa thấy luật nào năm 2026 sửa Bộ luật Dân sự hay Luật Doanh nghiệp, nhưng chưa tra được danh mục chính thức.
 - [Xong 23/12] Bộ hỏi đáp viết lại theo số liệu hiện hành ở `docs/bao_ve/`; C1 và C3 là bản cũ, không dùng nữa.
 - Độ nhạy "chỉ xét kết luận" (C1-04: B1 0,708 so với B0 0,697; H1 vẫn giữ) chưa đưa vào bài, vì cần tác giả đọc lại các câu bị chấm sai.
 - Hai lỗi của bộ chấm (`scoring/judge.py:42` không gửi Điều khi mã đến cấp Điểm; câu trích gộp hai dữ kiện bị bác) đã khai ở 5.11.3. **Không sửa mã** để giữ kết quả tái lập.
