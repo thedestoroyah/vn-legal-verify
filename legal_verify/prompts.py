@@ -151,7 +151,7 @@ ROUND2_TASK = (
 # B4 ④: kiểm thứ bậc luật. Chỉ nêu quy tắc cấp văn bản, không nêu cặp Điều cụ thể nào.
 ROLES["hierarchy"] = "Bạn là người kiểm tra thứ bậc áp dụng giữa luật chung và luật chuyên ngành."
 
-HIERARCHY_RULES = (
+_HIERARCHY_TASK = (
     "\nQuy tắc thứ bậc áp dụng:\n"
     "- BLDS2015 (Bộ luật Dân sự) là luật chung; LTM2005, LDN2020, BLLD2019 là luật chuyên ngành.\n"
     "- Khi luật chuyên ngành có quy định riêng về cùng vấn đề thì áp dụng luật chuyên ngành, không áp dụng BLDS.\n"
@@ -161,9 +161,27 @@ HIERARCHY_RULES = (
     "khiến mệnh đề dựa trên BLDS không còn đúng; special_citation phải là mã nằm trong các đoạn của mệnh đề đó.\n"
     "Không báo xung đột khi đoạn luật chuyên ngành không áp dụng cho chủ thể hoặc sự việc trong tình huống, không nói về đúng điểm mà mệnh đề nêu, "
     "hoặc dẫn chiếu sang pháp luật dân sự về điểm đó (khi đó BLDS được áp dụng, luật chuyên ngành không đặt quy tắc khác).\n"
+)
+# Chỉ thêm khi kho có nghị định, thông tư (Kế hoạch 8)
+SUB_LAW_HIERARCHY = (
+    "Kho này có thêm nghị định, thông tư (mã bắt đầu bằng ND hoặc TT), mỗi văn bản quy định chi tiết một luật. "
+    "Mệnh đề trích luật nào thì các đoạn kèm theo có thể là đoạn của nghị định, thông tư hướng dẫn luật đó; xét chúng như đoạn luật chuyên ngành. "
+    "Báo xung đột khi luật giao Chính phủ hoặc Bộ quy định, hoặc luật chỉ nêu chung, "
+    "mà đoạn nghị định, thông tư quy định cụ thể về đúng điểm đó khiến mệnh đề không còn đúng. "
+    "Nghị định, thông tư trái với luật thì áp dụng luật, không báo xung đột.\n"
+)
+_HIERARCHY_SCHEMA = (
     "Chỉ trả về một đối tượng JSON, đúng schema (claim_index bắt đầu từ 0):\n"
     '{"conflicts": [{"claim_index": int, "special_citation": str, "reason": str}]}\n'
 )
+
+
+def hierarchy_rules(laws):
+    """Quy tắc của khối ④; `laws` có nghị định, thông tư (`parent_law`) thì thêm đoạn SUB_LAW_HIERARCHY."""
+    return _HIERARCHY_TASK + (SUB_LAW_HIERARCHY if any("parent_law" in law for law in laws.values()) else "") + _HIERARCHY_SCHEMA
+
+
+HIERARCHY_RULES = hierarchy_rules(LAWS)
 
 # B4 ①: phân tích tình huống trước khi giải quyết (chỉ `relation` được dùng ở các bước sau).
 ROLES["analyze"] = "Bạn là người phân tích tình huống pháp lý trước khi giải quyết."
