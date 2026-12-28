@@ -96,6 +96,8 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 
 ### 0.03 Chưa làm hoặc chưa kiểm
 
+- **Giới hạn trang (đo 28/12, `docs/thesis/dem_trang.py`): 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng**, tức là đã chạm trần của Trường (80 trang không tính bảng biểu, tài liệu tham khảo, phụ lục). Khoá luận chưa có phụ lục. Thêm Qwen, B4 v2 hay nghị định thì phải cắt trước. Chỗ chuyển được sang phụ lục hoặc rút, tính theo trang không kể bảng: 5.10 `gpt-oss` (2,5, sẽ thay bằng Qwen), 4.6 tái lập và ghi vết (1,5), một phần 5.1 (tham số, quy trình chấm; khoảng 2 trong 6,3), tiểu kết Chương 2, 3 (rút 1,4 mỗi mục còn một nửa), 5.9 phần k = 11 (khoảng 1), 5.11 chỗ trùng với 5.12 và 6.1 (khoảng 1,5). **Tác giả chọn.**
+
 - Chưa mở `khoa_luan.docx` bằng Word thật (mới render bằng OnlyOffice).
 - [Xong 23/12] Đọc liền mạch Chương 2, 3; sửa sáu chỗ nhỏ (3.2.2 "bốn vị trí", 3.6.1 "cả hai mô hình sinh"…).
 - [Xong 28/12] Luật 27/2026/QH16 (5.11.4), Luật 32/2026/QH16 (3.4.1), Luật 52/2026/QH16 (5.11.4) đã đối chiếu bằng mắt với bản ký số hoặc toàn văn trên cổng Chính phủ, khớp với khoá luận (URL ở F1 và dòng dưới).
