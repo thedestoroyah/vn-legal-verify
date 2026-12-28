@@ -15,11 +15,11 @@
 | # | Câu | Tác giả trả lời 28/12 | Trạng thái |
 |---|---|---|---|
 | 1 | Đưa Kế hoạch 6 vào khoá luận | Đồng ý | Xong. Số dư Gemini đúng là 71.000 đồng (con số 68.114 trước đây là nhầm), nên tổng chi phí khoảng 79.000 đồng, gồm cả hai lần chạy bổ sung; đã sửa 5.1.6 |
-| 2 | Người soạn 150 tình huống | "Ghi tôi soạn"; Khoa không có quy định khai AI (nhắc lại 28/12) | **Không ghi, vì sai sự thật** (150/150 dòng `notes` ghi AI soạn, tác giả duyệt). Mục 5.1.1 giữ câu nói đúng phần tác giả làm, không nhắc AI. Muốn đổi câu thì tác giả tự sửa `chuong5.md` |
+| 2 | Người soạn 150 tình huống | "Ghi tôi soạn"; Khoa không có quy định khai AI (nhắc lại 28/12) | **Không ghi, vì sai sự thật** (150/150 dòng `notes` ghi AI soạn, tác giả duyệt). Mục 5.1.1 viết "Tác giả xây dựng bộ dữ liệu và chịu trách nhiệm về nội dung: đặt ra cách xây bốn nhóm, đối chiếu, sửa và duyệt", không nhắc AI. Muốn đổi câu thì tác giả tự sửa `chuong5.md` |
 | 2b | `notes` và `drafts_*` khi nộp mã nguồn | Bỏ khỏi gói | Làm khi đóng gói. Bỏ `notes` không làm hỏng `freeze.json` (mã băm không gồm `notes`), `drafts_*` không được mã hay test nào đọc. `changelog.md`, `docs/` và lịch sử git vẫn còn ghi việc này |
 | 3 | Phiếu người học Luật | Bạn của tác giả xác nhận | Xong; giữ 5.1.1, 5.4, 5.7.4, 5.11.4 |
 | 4 | Dàn ý slide (`docs/bao_ve/dan_y_slide.md`), thời lượng, demo, mẫu | Để sau | Chờ. Không tự làm pptx |
-| 5 | Chấm mù 30 câu | Tác giả chấm và có dùng công cụ | Đã vào bài: 22/30, κ = 0,37, ghi rõ "có dùng công cụ hỗ trợ"; không viết "chấm mù" cho mẫu này. **Còn chờ:** mẫu tập phát triển (17/11: 50 mệnh đề khớp 50/50, 30 câu khớp 26/30) có dùng công cụ không; có thì sửa 5.1.5, 5.11.3, 6.2, tóm tắt |
+| 5 | Chấm mù 30 câu | Tác giả chấm và có dùng công cụ | Đã vào bài: 22/30, κ = 0,37, ghi "có dùng công cụ hỗ trợ" ở 5.1.5 và 5.11.3, không lặp ở tóm tắt và 6.2 (tác giả muốn hạn chế nhắc); không viết "chấm mù" cho mẫu này. **Còn chờ:** mẫu tập phát triển (17/11: 50 mệnh đề khớp 50/50, 30 câu khớp 26/30) có dùng công cụ không; có thì sửa 5.1.5, 5.11.3, 6.2, tóm tắt |
 | 6 | Đọc và góp ý khoá luận | Để sau | Chờ. Nên đọc trước: 5.1.5, 5.9, 5.11.3, 6.2 và tóm tắt |
 
 **Đã quyết 23/12 (tác giả) và đã làm:** Kế hoạch 6 phương án đủ; tên nhóm là **"thiếu dữ kiện"** (`48a44ba`; vẫn giữ "thiếu căn cứ" ở chỗ mang nghĩa khác: trích thiếu căn cứ, thiếu căn cứ pháp lý); chi phí Gemini (đã đính chính 28/12: khoảng 79.000 đồng) và `locked-m2` khoảng 0,34 USD (4,93 − 4,59); lời cảm ơn ghi GVHD và "một người bạn đang học ngành Luật", không nêu tên.
