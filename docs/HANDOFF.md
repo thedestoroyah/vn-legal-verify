@@ -6,7 +6,7 @@
 
 ## 0. Điểm dừng (thứ Hai 28/12/2026)
 
-**Đêm 28/12 (tác giả đã ngủ, cho phép làm mọi việc không cần quyết định, chạy xong thì báo):** chuỗi Kế hoạch 7 chạy nền từ 21:01, chỉ chặn máy ngủ; hẹn giờ 00:42 để làm tiếp nếu hết hạn mức. Trong lúc chuỗi chạy **không sửa `legal_verify/`**. Đang làm: script đóng gói mã nguồn `docs/nop_bai/`.
+**Đêm 28/12 (tác giả đã ngủ, cho phép làm mọi việc không cần quyết định, chạy xong thì báo):** chuỗi Kế hoạch 7 chạy nền từ 21:01, chỉ chặn máy ngủ; hẹn giờ 00:42 để làm tiếp nếu hết hạn mức. Trong lúc chuỗi chạy **không sửa `legal_verify/`**. Đã xong: đối chiếu ba luật mới, script đóng gói `docs/nop_bai/`.
 
 **Đã xong 28/12:** Kế hoạch 6 (Task 5) và kết quả chấm mù 30 câu đã vào khoá luận; dựng lại docx, pdf (111 trang, 0 cảnh báo). Không có gì chạy nền. Chưa push. Chi tiết ở NHAT_KY mục 22.
 
@@ -105,7 +105,8 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 - Hai lỗi của bộ chấm (`scoring/judge.py:42` không gửi Điều khi mã đến cấp Điểm; câu trích gộp hai dữ kiện bị bác) đã khai ở 5.11.3. **Không sửa mã** để giữ kết quả tái lập.
 - [Xong 23/12] Báo cáo tuần 19/12–25/12 và ô tuần 20 trong Excel (mục 6). Tác giả chưa đọc.
 - **Nhãn cần xem lại nếu công bố bộ dữ liệu** (người học Luật, 23/12; nhãn hiện giữ nguyên vì đã đóng băng): cặp L8 nhận cả Điều 600; `tm_mh_04`, `tm_in_04` (tập phát triển) xét khoản 3 Điều 134 Luật Thương mại; `ld_in_05` ghi rõ dữ kiện thiếu là trọng tài lao động có đang giải quyết hay không; `ds_in_03` thêm điều kiện về thủ tục ở khoản 2 Điều 620.
-- README của repo còn là bản tạm; chưa làm `readme.txt` và gói `source_code`. Đã quét phần mã, test, dữ liệu theo dõi trong git: không thấy khoá API.
+- **Gói nộp (28/12):** `docs/nop_bai/dong_goi.py` dựng `source_code/` (mã, test, dữ liệu, `results.zip`, `chroma_db.zip`, `docs/nop_bai/readme.txt`), khoảng 86 MB. Đã thử: 409 test đạt trong gói, các bảng tính lại trùng bản gốc. Lệnh: `.venv/bin/python docs/nop_bai/dong_goi.py <đích chưa có>/source_code --chroma ../../IT_Project/submission/chroma_db.zip`. Trước khi nộp: thêm tag mới của Kế hoạch 7 vào `RESULT_TAGS`. Không có trong gói: `notes`, `drafts_*` (tác giả quyết), và do Claude bỏ, chờ tác giả xem: `changelog.md`, `conflict_candidates.md`, `data/agreement/locked/README.md`, hai phiếu `cham_mu*.csv`, `docs/`, `archive/`. Quy định của Trường (mục ghi đĩa): thư mục `MSSV_Họ tên` gồm Readme, Word, Pdf, Resource, Source.
+- README của repo còn là bản tạm. Đã quét phần mã, test, dữ liệu theo dõi trong git: không thấy khoá API.
 
 ### 0.04 M1–M4 (đã viết vào mục 5.10)
 
