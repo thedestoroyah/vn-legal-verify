@@ -71,7 +71,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 ### 1.4.2 Phạm vi dữ liệu và thực nghiệm
 
 - **Văn bản pháp luật.** Bộ luật Dân sự 2015, Luật Thương mại 2005, Luật Doanh nghiệp 2020 và Bộ luật Lao động 2019, ở dạng văn bản gốc tách đến cấp Khoản. Bộ luật Lao động 2012, hết hiệu lực từ ngày 01/01/2021, cũng nằm trong kho để kiểm tra trích dẫn theo thời điểm.
-- **Bộ dữ liệu kiểm thử.** 150 tình huống chia thành tập phát triển 28 tình huống, dùng để chỉnh prompt và tham số, và tập kiểm thử 122 tình huống, đóng băng trước khi chạy bất kỳ cấu hình nào trên tập này. Mỗi cấu hình chạy một lần trên tập kiểm thử với mỗi mô hình.
+- **Bộ dữ liệu kiểm thử.** 150 tình huống chia thành tập phát triển 28 tình huống, dùng để chỉnh prompt và tham số, và tập kiểm thử 122 tình huống, đóng băng trước khi chạy bất kỳ cấu hình nào trên tập này. Mỗi cấu hình chạy một lần trên tập kiểm thử với mỗi mô hình; riêng RAG cơ bản chạy thêm một lần với k = 11 đoạn (mục 5.9).
 - **Mô hình.** Mô hình chính là `gemini-3.1-flash-lite`, dùng chung cho mọi cấu hình. Bốn cấu hình được chạy lại trên một mô hình sinh thứ hai, `gpt-oss-120b`, để xem kết luận nào lặp lại (mục 5.10). Mô hình giám khảo là DeepSeek V4.1 Flash, khác họ với cả hai mô hình sinh. Không tinh chỉnh hay huấn luyện mô hình nào.
 - **Phương pháp đối chứng.** Self-RAG, CRAG, CRITIC và tranh luận đa tác nhân được mô phỏng bằng prompt trên cùng mô hình nền, không cài lại mã gốc.
 

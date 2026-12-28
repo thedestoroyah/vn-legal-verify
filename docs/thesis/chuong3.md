@@ -12,7 +12,7 @@ L. Huang và cộng sự (2025) chia ảo giác của LLM thành hai nhóm. Ảo
 
 ### 3.2.1 Nguyên lý
 
-Truy xuất tăng cường sinh văn bản (Retrieval-Augmented Generation, RAG) bổ sung tri thức bên ngoài cho LLM (Lewis và cộng sự, 2020). Với đầu vào x, bộ truy xuất lấy k đoạn văn liên quan nhất từ một kho tài liệu, rồi bộ sinh tạo đầu ra y dựa trên x và các đoạn đó. Trong đề tài, kho gồm bốn văn bản luật đang được xét và Bộ luật Lao động 2012 đã hết hiệu lực, đều tách đến cấp Khoản. Bộ truy xuất lai kế thừa từ dự án công nghệ thông tin (mục 4.2.1), kết hợp BM25 (Robertson & Zaragoza, 2009), BGE-M3 (Chen và cộng sự, 2024) và bộ xếp hạng lại, có lọc theo ngày hiệu lực. Mọi cấu hình có truy xuất đều dùng k = 5 cho mỗi lượt truy xuất.
+Truy xuất tăng cường sinh văn bản (Retrieval-Augmented Generation, RAG) bổ sung tri thức bên ngoài cho LLM (Lewis và cộng sự, 2020). Với đầu vào x, bộ truy xuất lấy k đoạn văn liên quan nhất từ một kho tài liệu, rồi bộ sinh tạo đầu ra y dựa trên x và các đoạn đó. Trong đề tài, kho gồm bốn văn bản luật đang được xét và Bộ luật Lao động 2012 đã hết hiệu lực, đều tách đến cấp Khoản. Bộ truy xuất lai kế thừa từ dự án công nghệ thông tin (mục 4.2.1), kết hợp BM25 (Robertson & Zaragoza, 2009), BGE-M3 (Chen và cộng sự, 2024) và bộ xếp hạng lại, có lọc theo ngày hiệu lực. Mọi cấu hình có truy xuất đều dùng k = 5 cho mỗi lượt truy xuất, trừ một lần chạy bổ sung của RAG cơ bản với k = 11 (mục 5.9).
 
 ### 3.2.2 Hai điểm yếu của RAG cơ bản
 

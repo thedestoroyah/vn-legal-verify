@@ -115,7 +115,7 @@ The main finding is that the framework answers less often when a decisive fact i
 - Bảng 5.14. Kết quả trên chín tình huống dễ tranh cãi
 - Bảng 5.15. Tỉ lệ xử lý đúng trung bình theo cặp quy định xung đột
 - Bảng 5.16. Chi phí mỗi tình huống
-- Bảng 5.17. Hai phép so sánh bổ sung trên tình huống trả lời được
+- Bảng 5.17. Các phép so sánh bổ sung trên tình huống trả lời được
 - Bảng 5.18. B1 đọc rộng so với B1 và B2 trên tập kiểm thử
 - Bảng 5.19. Bốn phép so sánh trên mô hình sinh thứ hai
 - Bảng 5.20. Tỉ lệ xử lý đúng của bốn cấu hình trên hai mô hình
@@ -156,8 +156,9 @@ The main finding is that the framework answers less often when a decisive fact i
 | F_claim | Tỉ lệ mệnh đề được căn cứ hỗ trợ trong một câu trả lời |
 | H1–H4 | Bốn giả thuyết nghiên cứu |
 | M1–M4 | Bốn phép so sánh trên mô hình sinh thứ hai (mục 5.10) |
-| k | Số đoạn văn bản truy xuất mỗi lượt (k = 5) |
+| k | Số đoạn văn bản truy xuất mỗi lượt (k = 5; lần chạy bổ sung ở mục 5.9 dùng k = 11) |
 | K | Số vòng sửa tối đa (K = 2) |
-| X1, X2 | Hai phép so sánh của phân tích bổ sung (mục 5.9) |
+| K1, K2 | Hai phép so sánh tách số đoạn với cách tìm (mục 5.9) |
+| X1, X2 | Hai phép so sánh tách tranh luận với truy xuất (mục 5.9) |
 | κ | Hệ số kappa của Cohen, đo độ khớp giữa giám khảo và người chấm |
 | τ | Ngưỡng F_claim của cổng quyết định (chốt τ = 0) |

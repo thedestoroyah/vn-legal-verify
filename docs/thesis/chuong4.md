@@ -22,7 +22,7 @@ Một cấu hình phức tạp có thể thắng chỉ vì được đọc nhi�
 
 - **Cùng prompt nền.** Mọi lượt sinh câu trả lời dùng chung một bảng mã văn bản, cùng quy tắc trích dẫn và cùng câu cho phép từ chối khi thiếu căn cứ. Các cấu hình có truy xuất thêm một câu yêu cầu chỉ dựa vào đoạn trích được cung cấp; riêng lượt sửa có thêm hướng dẫn ở mục 4.4.5, còn B0 được dặn dùng hiểu biết sẵn có. Prompt không chứa ví dụ nào lấy từ bộ dữ liệu kiểm thử.
 - **Cùng định dạng đầu ra** (mục 4.2.3), nên bộ chấm đọc mọi cấu hình theo một cách.
-- **Cùng số đoạn mỗi lượt truy xuất,** k = 5. B2 và B4 truy xuất nhiều lượt hơn vì đó là một phần của phương pháp. Bù lại, mỗi câu trả lời ghi lại số Điều khác nhau đã được đưa vào prompt, để người đọc đánh giá được phần lợi thế do đọc nhiều hơn.
+- **Cùng số đoạn mỗi lượt truy xuất,** k = 5 (trừ lần chạy bổ sung k = 11 của B1 ở mục 5.9). B2 và B4 truy xuất nhiều lượt hơn vì đó là một phần của phương pháp. Bù lại, mỗi câu trả lời ghi lại số Điều khác nhau đã được đưa vào prompt, để người đọc đánh giá được phần lợi thế do đọc nhiều hơn.
 - **Tầng truy xuất đo trên lượt đầu tiên** bằng truy vấn chuẩn (câu hỏi nối các dữ kiện). Lượt này giống hệt nhau ở mọi cấu hình có truy xuất, nên Tầng 1 không phụ thuộc vào cách từng cấu hình viết truy vấn. Ở B2 và B4, lượt này chỉ dùng để đo, không đưa vào prompt.
 - **Không lọc trích dẫn trước khi chấm.** Mọi cấu hình đi qua cùng một bộ trích xuất mã trích dẫn và cùng bộ chấm. Bản thử trước đó của đề tài từng lọc trích dẫn riêng cho cấu hình đề xuất, khiến độ chính xác trích dẫn đạt 100% chỉ do cách đo. Thiết kế này loại bỏ lỗi đó.
 
