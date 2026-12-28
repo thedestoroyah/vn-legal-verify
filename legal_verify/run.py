@@ -78,6 +78,7 @@ def run_cases(pipeline, cases, out_path, llm, k=None, git_sha=None):
         llm: LLM dùng bởi pipeline; `llm_requests` ghi ra là chênh lệch `llm.requests` quanh case.
         k: số kết quả mỗi lượt truy xuất; ghi cùng tên model chính vào trace["k"], trace["model"] để bộ chấm đọc lại.
         git_sha: sha của mã đang chạy (None nếu không rõ); ghi vào trace["git_sha"] để bộ chấm phát hiện answers lẫn phiên bản.
+            Mã kho luật đang dùng cũng được ghi, vào trace["corpus"].
 
     Returns:
         {"done": số case mới chạy, "skipped": số case bỏ qua, "stopped": None hoặc "<tên lỗi>: <thông điệp>"}.
@@ -98,7 +99,7 @@ def run_cases(pipeline, cases, out_path, llm, k=None, git_sha=None):
             except openai.APIError as e:
                 return {"done": done, "skipped": skipped, "stopped": f"{type(e).__name__}: {e}"}
             answer = dataclasses.replace(answer, llm_requests=llm.requests - before,
-                                         trace={**answer.trace, "model": llm.model, "k": k, "git_sha": git_sha})
+                                         trace={**answer.trace, "model": llm.model, "k": k, "git_sha": git_sha, "corpus": qa_bridge.corpus_id()})
             f.write(json.dumps(answer.to_dict(), ensure_ascii=False) + "\n")
             f.flush()
             done += 1

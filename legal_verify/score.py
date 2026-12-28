@@ -260,9 +260,8 @@ def _versioned_judge(judge, version):
     return qa_bridge.LLM(judge.client, judge.model, cache, judge.base_url, judge.min_interval)
 
 
-def _score_all(todo, ks, cases_by_id, tag_dir, judge, with_claims=True):
+def _score_all(todo, ks, cases_by_id, tag_dir, store, judge, with_claims=True):
     """Dò phiên bản giám khảo rồi chấm lần lượt các config; trả (judge đã gắn cache theo phiên bản, tên phiên bản, lý do dừng do lỗi API hoặc None)."""
-    store = ArticleStore.from_qa()
     try:
         judge_name = model_version(judge)  # gọi thật không cache; gọi trước khi chấm để mọi dòng mang đúng phiên bản
         judge = _versioned_judge(judge, judge_name)
@@ -308,7 +307,12 @@ def main(argv=None):
     ks = _resolve_ks(todo, args.k)
     if ks is None:
         return 2
-    judge, judge_name, stopped = _score_all(todo, ks, cases_by_id, tag_dir, qa_bridge.load_llm("JUDGE"), not args.no_claims)
+    store = ArticleStore.from_qa()
+    missing = sorted({g for c in cases_by_id.values() for g in c.gold_citations if not store.exists(g)})
+    if missing:  # chấm nhầm kho thì giám khảo thiếu văn bản Điều căn cứ mà không ai biết
+        print(f"Lỗi: kho đang dùng không có Điều căn cứ {', '.join(missing)}; đặt LEGAL_CORPUS đúng kho rồi chấm lại.", file=sys.stderr)
+        return 2
+    judge, judge_name, stopped = _score_all(todo, ks, cases_by_id, tag_dir, store, qa_bridge.load_llm("JUDGE"), not args.no_claims)
     if stopped:
         print(_stop_message(args, tag, stopped))
     else:

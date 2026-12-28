@@ -119,6 +119,15 @@ def test_cli_scores_and_writes_summaries(cli, capsys):
     assert "b1" in captured.err and captured.out.splitlines()[-1] == "calls=0 requests=0"
 
 
+def test_cli_stops_before_judging_when_the_corpus_lacks_a_gold_article(cli, capsys, monkeypatch):
+    cases_file, *_ = cli
+    save_cases([make_case(id="d1", split="dev", gold_citations=("BLDS2015_Dieu468", "NDKM2018_Dieu7")), make_case(id="d2", split="dev", question="Câu khác?")], cases_file)
+    monkeypatch.setattr(score.qa_bridge, "load_llm", lambda prefix: pytest.fail("không được tải giám khảo"))
+    assert run_cli(cases_file, "--configs", "b0") == 2
+    err = capsys.readouterr().err
+    assert "LEGAL_CORPUS" in err and "NDKM2018_Dieu7" in err and "BLDS2015_Dieu468" not in err
+
+
 def test_cli_resumes_without_rescoring(cli):
     cases_file, out, _, _ = cli
     run_cli(cases_file, "--configs", "b0")

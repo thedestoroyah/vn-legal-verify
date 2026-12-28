@@ -1,7 +1,6 @@
 """Kho văn bản luật chỉ đọc: kiểm tra mã trích dẫn, lấy toàn văn Điều, kiểm tra hiệu lực."""
-import json
 
-from legal_verify.qa_bridge import QA_DIR, article_chunks, article_key
+from legal_verify.qa_bridge import CORPUS_DIR, LAWS, article_chunks, article_key
 from src.ingestion.legal_chunker import read_jsonl
 
 
@@ -20,10 +19,8 @@ class ArticleStore:
 
     @classmethod
     def from_qa(cls):
-        """Dựng kho từ chunks.jsonl và laws.json của vn-legal-qa."""
-        chunks = read_jsonl(QA_DIR / "data/processed/chunks.jsonl")
-        laws = json.loads((QA_DIR / "data/raw/laws.json").read_text(encoding="utf-8"))
-        return cls(chunks, laws)
+        """Dựng kho từ chunks.jsonl và laws.json của kho đang dùng (`qa_bridge.CORPUS_DIR`)."""
+        return cls(read_jsonl(CORPUS_DIR / "data/processed/chunks.jsonl"), LAWS)
 
     def exists(self, cid):
         """True nếu cid là mã Khoản hoặc mã Điều có trong kho."""
