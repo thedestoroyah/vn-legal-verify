@@ -1,6 +1,6 @@
 # Kế hoạch 7: Qwen4-35B là mô hình mã nguồn mở, và B4 v2 trên tập kiểm thử
 
-> **Trạng thái (28/12/2026, tối):** chốt trước khi chạy. Tác giả đồng ý chạy Qwen lúc 20:00 ngày 28/12, kèm B4 v2. Lúc commit file này chưa có câu trả lời nào của Qwen hay của `b4_v2` trên tập kiểm thử. **Bổ sung 18:05 và 18:25, vẫn trước khi chạy:** thêm phép so V4, cấu hình `b4_v2x` và một phép mô tả.
+> **Trạng thái (28/12/2026, tối):** chốt trước khi chạy. `dev-q4` xong 18:39: 28/28 câu ở năm cấu hình, 0 lỗi, 0 câu hỏng JSON; lượt tìm luật trùng 28/28 với lần chạy 21/12. Tác giả đồng ý chạy Qwen lúc 20:00 ngày 28/12, kèm B4 v2. Lúc commit file này chưa có câu trả lời nào của Qwen hay của `b4_v2` trên tập kiểm thử. **Bổ sung 18:05 và 18:25, vẫn trước khi chạy:** thêm phép so V4, cấu hình `b4_v2x` và một phép mô tả.
 
 **Vì sao làm.** GVHD đề nghị (buổi 28/12) thêm một mô hình mã nguồn mở là Qwen4-35B, vì không thích `gpt-oss-120b`. B4 v2 đi kèm vì gần như không tốn thêm: câu trả lời của nó chính là của `b1_wide`.
 
@@ -57,6 +57,7 @@ Phương pháp như Kế hoạch 3: kiểm định dấu chính xác theo cụm,
 
 - Q4 nhiều khả năng đạt. Q1 và Q3 dương, khả năng đạt khoảng một nửa. Q2 không đạt.
 - V1–V3: v2 gần ngang B4 (Gemini khoảng 0,79 so với 0,803; `gpt-oss` khoảng 0,58 so với 0,566; Qwen chưa có cơ sở để đoán mức, đoán chênh trong khoảng ±0,03). V4: khoảng 0,81.
+- **Hạ dự đoán lúc 18:45, sau khi chạy `dev-q4` và vẫn trước tập kiểm thử:** trên 7 tình huống thiếu dữ kiện của tập phát triển, Qwen tự phản biện chỉ từ chối đúng 3/7 (nhầm 1/21), bằng B4 của Qwen (3/7, 0/21); Gemini trả lời, Qwen phản biện được 5/7 (1/21), B4 của Gemini 6/7 (3/21). Thấp hơn nhiều so với bộ tự soạn (50/56 và 53/56), nên V1 và V4 có thể chỉ ngang hoặc thấp hơn B4. Không đổi phép so hay cách đọc nào.
 
 ## Cách chạy
 

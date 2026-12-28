@@ -158,6 +158,8 @@ Ký hiệu thêm: Q là `Qwen/Qwen4-35B-A3B`. Mọi số ở đây trên cùng �
 - **Phần hơn đến từ người phản biện, không phải từ việc rút gọn.** Nếu B4 cũng thay phản biện trong tranh luận bằng phản biện độc lập của Qwen thì quyết định đúng 130/134, bằng v2x (3/2 cụm, p = 1,0). Rút gọn giúp đạt mức đó với 5 lượt gọi thay vì khoảng 14.
 - Quy tắc 2/3 phiếu ở mục 4 lặp lại được khi thay phiếu gpt-oss bằng Qwen: 131/134, đúng bằng lần trước.
 
+**Cảnh báo từ tập phát triển chính thức** (chạy bằng mã thật, Qwen tự tìm luật; 7 tình huống thiếu dữ kiện, 21 trả lời được): Qwen tự phản biện từ chối đúng 3/7, nhầm 1/21; Gemini trả lời, Qwen phản biện 5/7 và 1/21; B4 của Gemini 6/7 và 3/21. Bộ tự soạn dễ hơn thật, và lợi thế của v2x có thể không giữ được trên tập kiểm thử.
+
 ### 9.2 Cổng chỉnh được mức thận trọng
 
 Ngưỡng τ của B4 không có tác dụng (τ = 0). Đếm số phản biện cùng nêu dữ kiện thiếu thì chỉnh được. Bốn lượt kiểm (phản biện và kiểm trước, của Gemini và Qwen):
