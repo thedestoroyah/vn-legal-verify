@@ -3,7 +3,7 @@ import json
 from dataclasses import dataclass
 
 from legal_verify.pipelines.base import case_prompt, format_context, parse_final
-from legal_verify.pipelines.common import RELATION_LAW, canonical_query, search_laws
+from legal_verify.pipelines.common import RELATION_LAW, canonical_query, search_laws, with_sub_laws
 from legal_verify.prompts import (AGENT_RULES, BASE_RULES, CRITIC_RULES, EXCERPTS_ONLY, QUERY_PERSPECTIVES, QUERY_RULES, ROLES,
                                   ROUND2_TASK)
 
@@ -29,8 +29,9 @@ class DebateResult:
 def _law_filter(agent, analysis):
     relation = (analysis or {}).get("relation")
     if agent == "special" and relation in RELATION_LAW and relation != "dan_su":
-        return frozenset({RELATION_LAW[relation]})
-    return DEFAULT_LAWS[agent]
+        return with_sub_laws({RELATION_LAW[relation]})
+    laws = DEFAULT_LAWS[agent]
+    return laws and with_sub_laws(laws)
 
 
 def _ask(llm, system, user):
