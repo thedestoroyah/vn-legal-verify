@@ -1,0 +1,90 @@
+{
+  "NDLD2020": {
+    "document": "Nghị định 145/2020/NĐ-CP về điều kiện lao động và quan hệ lao động",
+    "number": "145/2020/NĐ-CP",
+    "issued_date": "2020-12-14",
+    "effective_date": "2021-02-01",
+    "expiry_date": null,
+    "status": "Hết hiệu lực một phần",
+    "domain": "lao_dong",
+    "parent_law": "BLLD2019",
+    "source": "https://phapluat.gov.vn/legal-documents/152668"
+  },
+  "NDHUU2020": {
+    "document": "Nghị định 135/2020/NĐ-CP về tuổi nghỉ hưu",
+    "number": "135/2020/NĐ-CP",
+    "issued_date": "2020-11-18",
+    "effective_date": "2021-01-01",
+    "expiry_date": null,
+    "status": "Hết hiệu lực một phần",
+    "domain": "lao_dong",
+    "parent_law": "BLLD2019",
+    "source": "https://phapluat.gov.vn/legal-documents/152734"
+  },
+  "TTHDLD2020": {
+    "document": "Thông tư 10/2020/TT-BLĐTBXH về nội dung hợp đồng lao động",
+    "number": "10/2020/TT-BLĐTBXH",
+    "issued_date": "2020-11-12",
+    "effective_date": "2021-01-01",
+    "expiry_date": null,
+    "status": "Còn hiệu lực",
+    "domain": "lao_dong",
+    "parent_law": "BLLD2019",
+    "source": "https://phapluat.gov.vn/legal-documents/146696"
+  },
+  "TTCTN2020": {
+    "document": "Thông tư 09/2020/TT-BLĐTBXH về lao động chưa thành niên",
+    "number": "09/2020/TT-BLĐTBXH",
+    "issued_date": "2020-11-12",
+    "effective_date": "2021-03-15",
+    "expiry_date": null,
+    "status": "Hết hiệu lực một phần",
+    "domain": "lao_dong",
+    "parent_law": "BLLD2019",
+    "source": "https://phapluat.gov.vn/legal-documents/152670"
+  },
+  "NDKM2018": {
+    "document": "Nghị định 81/2018/NĐ-CP về hoạt động xúc tiến thương mại",
+    "number": "81/2018/NĐ-CP",
+    "issued_date": "2018-05-22",
+    "effective_date": "2018-07-15",
+    "expiry_date": null,
+    "status": "Hết hiệu lực một phần",
+    "domain": "thuong_mai",
+    "parent_law": "LTM2005",
+    "source": "https://phapluat.gov.vn/legal-documents/129582"
+  },
+  "NDLOG2017": {
+    "document": "Nghị định 163/2017/NĐ-CP về kinh doanh dịch vụ logistics",
+    "number": "163/2017/NĐ-CP",
+    "issued_date": "2017-12-30",
+    "effective_date": "2018-02-20",
+    "expiry_date": null,
+    "status": "Còn hiệu lực",
+    "domain": "thuong_mai",
+    "parent_law": "LTM2005",
+    "source": "https://phapluat.gov.vn/legal-documents/131285"
+  },
+  "NDBD2021": {
+    "document": "Nghị định 21/2021/NĐ-CP về bảo đảm thực hiện nghĩa vụ",
+    "number": "21/2021/NĐ-CP",
+    "issued_date": "2021-03-19",
+    "effective_date": "2021-05-15",
+    "expiry_date": null,
+    "status": "Còn hiệu lực",
+    "domain": "dan_su",
+    "parent_law": "BLDS2015",
+    "source": "https://phapluat.gov.vn/legal-documents/147004"
+  },
+  "NDDKDN2021": {
+    "document": "Nghị định 01/2021/NĐ-CP về đăng ký doanh nghiệp",
+    "number": "01/2021/NĐ-CP",
+    "issued_date": "2021-01-04",
+    "effective_date": "2021-01-04",
+    "expiry_date": "2025-07-01",
+    "status": "Hết hiệu lực toàn bộ",
+    "domain": "doanh_nghiep",
+    "parent_law": "LDN2020",
+    "source": "https://phapluat.gov.vn/legal-documents/153870"
+  }
+}
