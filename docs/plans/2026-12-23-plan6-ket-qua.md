@@ -1,4 +1,4 @@
-# Kết quả Kế hoạch 6 (chờ tác giả xem trước khi viết vào khoá luận)
+# Kết quả Kế hoạch 6 (tác giả duyệt 28/12, đã viết vào khoá luận)
 
 Chạy 23/12/2026, 01:22–04:24. Thiết kế và cách đọc chốt trước ở `2026-12-22-plan6-k11-and-rejudge.md`. Bảng đầy đủ: `results/locked-v1-k11/k11.md` (gitignore), sao lưu `~/backups/plan6-2026-12-23/`.
 
