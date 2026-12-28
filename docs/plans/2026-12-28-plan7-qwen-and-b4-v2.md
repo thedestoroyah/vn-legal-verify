@@ -39,7 +39,7 @@ Phương pháp như Kế hoạch 3: kiểm định dấu chính xác theo cụm,
 
 **Biên "không kém" là 0,10**, cùng biên đã dùng cho độ phủ ở H4. Với 122 tình huống, biên 0,05 gần như không thể kết luận được dù v2 thật sự ngang B4.
 
-**Báo mô tả, không kiểm định:** xử lý đúng theo bốn nhóm; từ chối đúng, từ chối nhầm; lượt gọi; số câu hỏng định dạng; đường đánh đổi giữa từ chối đúng và từ chối nhầm khi đòi 1, 2 hay 3 phản biện cùng nêu thiếu (phản biện của Gemini, Qwen, `gpt-oss-120b` trên cùng đoạn trích của Gemini); và (bổ sung 18:25, trước khi chạy) B4 thay phản biện trong tranh luận bằng phản biện của Qwen, tính từ câu trả lời `b4_no_gate` đã chấm ở `locked-v1`, đặt cạnh `b4_v2x` tính từ `b1_wide` ở `locked-v1-x` (cùng phiên bản giám khảo cũ). Mục đích: tách phần do đổi người phản biện với phần do rút gọn. Trên bộ tự soạn hai bản bằng nhau (130/134).
+**Báo mô tả, không kiểm định:** xử lý đúng theo bốn nhóm; từ chối đúng, từ chối nhầm; lượt gọi; số câu hỏng định dạng; đường đánh đổi giữa từ chối đúng và từ chối nhầm khi đòi 1, 2 hay 3 phản biện cùng nêu thiếu (phản biện của Gemini, Qwen, `gpt-oss-120b` trên cùng đoạn trích của Gemini), trong đó mức 2 trong 3 ("hội đồng", `b4_v2p`) báo kèm chênh lệch với B4 và khoảng tin cậy, p chưa hiệu chỉnh; và (bổ sung 18:25, trước khi chạy) B4 thay phản biện trong tranh luận bằng phản biện của Qwen, tính từ câu trả lời `b4_no_gate` đã chấm ở `locked-v1`, đặt cạnh `b4_v2x` tính từ `b1_wide` ở `locked-v1-x` (cùng phiên bản giám khảo cũ). Mục đích: tách phần do đổi người phản biện với phần do rút gọn. Trên bộ tự soạn hai bản bằng nhau (130/134).
 
 ## Cách đọc
 

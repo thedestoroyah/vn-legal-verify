@@ -171,6 +171,21 @@ Ngưỡng τ của B4 không có tác dụng (τ = 0). Đếm số phản biện
 | 3 phiếu | 53/56 | 0/78 | 131 |
 | 4 phiếu | 45/56 | 0/78 | 123 |
 
+**Hội đồng ba phản biện** (Gemini, Qwen, gpt-oss, cùng một prompt, cùng đoạn trích của Gemini; bảy lượt gọi). Từ chối khi ít nhất 2 trong 3 nêu thiếu:
+
+| Dữ liệu | Hội đồng 2/3 | v2x (Qwen phản biện) | B4 |
+|---|---|---|---|
+| 28 tình huống phát triển | 28 (7/7; 0 nhầm) | 27 (6/7; 0) | 24 (6/7; 3) |
+| 25 biến thể | 23 | 22 | 19 |
+| Bộ mới và bộ khó (134) | 129 | 130 | 124 |
+
+Hội đồng hơn B4 (180 so với 167/187, +0,070 [+0,016; +0,126], 14/3 cụm, p = 0,013, chưa hiệu chỉnh và gồm cả dữ liệu dùng để chỉnh; riêng 134 bản: p = 0,23). Nhưng **ngang v2x** (180 so với 179), nên chỉ đáng dùng thêm hai lượt gọi khi muốn chỉnh được mức thận trọng: đòi 1 phiếu thì bắt đủ 56/56 nhưng nhầm 7/78, đòi 2 phiếu 52/56 và 1/78, đòi cả 3 phiếu 49/56 và 1/78.
+
+**Phản biện bỏ sót vì đâu?** Thử trên 28 tình huống phát triển với Qwen:
+- *Do đoạn trích.* Cùng 7 tình huống thiếu dữ kiện, Qwen đọc đoạn trích do Gemini tìm thì bắt được 5–6, đọc đoạn trích tự tìm chỉ 3. Ở `ds_in_10`, điều luật then chốt (Điều 236 BLDS) chỉ truy vấn của Gemini tìm ra. Không thấy luật thì không thể biết còn thiếu dữ kiện gì.
+- *Do mỗi lần gọi một khác.* Gọi ba lần, chỉ cần một lần báo thiếu: từ 3/7 lên 5/7, từ chối nhầm vẫn 1/21.
+- *Do mô hình có thiên hướng khác nhau.* Gemini hay báo thừa nên hợp với quy tắc "cùng báo mới từ chối"; Qwen hay bỏ sót nên hợp với quy tắc "một lần báo là từ chối". **Số phiếu cần nên chọn theo mô hình trên tập phát triển,** giống cách chọn τ.
+
 ### 9.3 Các câu hỏi khác
 
 - **Phản biện có nên đọc câu trả lời không?** Qwen: có đọc đúng 126, không đọc 127/134. Không khác, nên giữ cách không đọc vì đơn giản và độc lập hơn.
@@ -184,7 +199,7 @@ Ngưỡng τ của B4 không có tác dụng (τ = 0). Đếm số phản biện
 ### 9.4 Đề xuất cập nhật
 
 1. **Bản nên dùng: `b4_v2x`**, năm lượt gọi như v2, chỉ đổi người phản biện sang một mô hình khác họ. Là phép so V4 tối nay. Lượt trả lời và lượt phản biện không phụ thuộc nhau nên chạy song song được: người dùng chỉ chờ hai bước nối tiếp (sinh truy vấn, rồi trả lời cùng lúc với phản biện), trong khi B4 có ít nhất bảy bước nối tiếp (phân tích, truy vấn, vòng 1, vòng 2, tổng hợp, kiểm chứng, thứ bậc).
-2. **Tuỳ chọn khi cần an toàn hơn:** thêm lượt kiểm và đòi từ 2 phiếu.
+2. **Bản mở rộng: hội đồng phản biện** gồm ba mô hình khác họ bỏ phiếu độc lập. Không chính xác hơn bản một phản biện, nhưng chỉnh được mức thận trọng, và giữ đúng tinh thần "đa tác nhân" của đề tài: các tác nhân độc lập và khác nhau thật sự, thay vì một mô hình đóng ba vai rồi trao đổi.
 3. **Khi từ chối:** nêu dữ kiện thiếu và hướng dẫn "nếu… thì…". Khi trả lời: đánh dấu căn cứ được hai mô hình cùng trích.
 
 Chi phí thử nghiệm buổi tối: khoảng 0,7 USD trên DeepInfra (Qwen khoảng 0,00064 USD mỗi lượt) và khoảng 110 lượt Gemini miễn phí.

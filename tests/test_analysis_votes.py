@@ -40,3 +40,24 @@ def test_main_rejects_critic_file_that_does_not_cover_all_cases(tmp_path, monkey
     folder.mkdir(parents=True)
     (folder / "answers.jsonl").write_text("", encoding="utf-8")
     assert votes.main(["--split", "locked", "--wide", "t", "--critics", "t:b4_v2", "--out", "t"]) == 2
+
+
+def test_panel_rows_refuse_at_threshold_and_keep_other_answers():
+    from legal_verify.analysis.outcomes import case_ok
+    rows = votes.panel_rows(ROWS, [{"in1", "a"}, {"in1"}, {"in1", "in2"}], need=2)
+    assert {i: r["answered"] for i, r in rows.items()} == {"a": True, "b": True, "c": False, "in1": False, "in2": True}
+    assert {i: case_ok(r) for i, r in rows.items()} == {"a": 1.0, "b": 0.0, "c": 0.0, "in1": 1.0, "in2": 0.0}
+    assert {r["config"] for r in rows.values()} == {votes.PANEL} and ROWS["in1"]["answered"]  # không sửa dòng gốc
+
+
+def test_main_writes_panel_scores_next_to_the_wide_config(tmp_path, monkeypatch):
+    monkeypatch.setattr(votes.qa_bridge, "ROOT", tmp_path)
+    monkeypatch.setattr(votes, "load_cases", lambda p: [make_case(id="in1", split="locked", group="insufficient", requires_abstention=True)])
+    monkeypatch.setattr(votes, "load_rows", lambda d, configs, by_id: {"b1_wide": {"in1": {**ROWS["in1"], "case_id": "in1"}}})
+    for name in ("b4_v2", "b4_v2x"):
+        folder = tmp_path / "results" / "t" / name
+        folder.mkdir(parents=True)
+        (folder / "answers.jsonl").write_text(json.dumps({"case_id": "in1", "trace": {"gate": {"missing_facts": ["ngày"]}}}) + "\n", encoding="utf-8")
+    assert votes.main(["--split", "locked", "--wide", "t", "--critics", "t:b4_v2,t:b4_v2x", "--out", "t", "--panel", "2"]) == 0
+    row = json.loads((tmp_path / "results" / "t" / votes.PANEL / "scores.jsonl").read_text(encoding="utf-8"))
+    assert row["case_id"] == "in1" and row["answered"] is False
