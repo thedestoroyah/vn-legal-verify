@@ -18,11 +18,13 @@ CONFIGS = {"b0": DirectPipeline, "b1": NaiveRagPipeline, "b1plus": SelfReflectPi
            "b4_v2": LeanFrameworkPipeline, "b4_v2x": CrossCriticPipeline,  # Kế hoạch 7: bản rút gọn của B4
            "b3": ToolVerifyPipeline,
            **{n: partial(FrameworkPipeline, name=n, **flags) for n, flags in B4_FLAGS.items()}}
+LEAN_CONFIGS = frozenset({"b4_v2", "b4_v2x"})  # nhận được câu trả lời b1_wide đã lưu qua `drafts`
 NEEDS_STORE = frozenset({"b3", *B4_FLAGS})  # cấu hình cần ArticleStore để kiểm chứng bằng công cụ
 
 
-def build_pipeline(name, llm, retriever=None, k=5, store=None, tau=0.0):
+def build_pipeline(name, llm, retriever=None, k=5, store=None, tau=0.0, drafts=None):
     """Dựng pipeline theo tên cấu hình; B0 bỏ qua retriever và k. `tau` là ngưỡng cổng ⑥ của B4, các cấu hình khác bỏ qua.
+    `drafts` ({case_id: Answer} của b1_wide) chỉ dùng cho LEAN_CONFIGS; có thì không cần retriever.
 
     Raises:
         ValueError: tên cấu hình không có trong CONFIGS, thiếu retriever, hoặc cấu hình thuộc NEEDS_STORE thiếu store.
@@ -31,6 +33,8 @@ def build_pipeline(name, llm, retriever=None, k=5, store=None, tau=0.0):
         raise ValueError(f"cấu hình '{name}' không tồn tại (có: {', '.join(sorted(CONFIGS))})")
     if name == "b0":
         return CONFIGS[name](llm)
+    if name in LEAN_CONFIGS and drafts is not None:
+        return CONFIGS[name](llm, retriever, k, drafts=drafts)
     if retriever is None:
         raise ValueError(f"cấu hình '{name}' cần retriever")
     if name in NEEDS_STORE:
