@@ -32,3 +32,11 @@ Mục tiêu: B4 bớt từ chối nhầm mà không mất từ chối đúng. Gi
 - **Dự đoán:** Gemini từ chối nhầm 10 còn 5–6, từ chối đúng 24 còn 21–23, xử lý đúng 98 lên 99–101. Qwen từ chối nhầm 4 còn 1, từ chối đúng giữ 22, xử lý đúng 105 lên 107–108.
 - Không sửa prompt hay quy tắc sau khi xem. Kết quả nào cũng báo.
 - Ngân sách: tối đa 20 lượt Gemini miễn phí, 0 đồng.
+
+## Bổ sung 30/12/2026 02:58: gpt-oss và ba câu của Qwen, trước khi gọi lượt nào
+Tác giả đồng ý chi khoảng 0,02 USD. Kết quả Gemini đã có; gpt-oss chưa có lượt K nào, ba câu mở lại của Qwen chưa chấm.
+- **Đã biết:** từ chối nhầm của gpt-oss gồm 8 lần do phản biện, 3 lần tự từ chối, 1 lần do xung đột. Dùng I thay cho K thì còn 5/89 và mất 2 lần từ chối đúng.
+- **Chạy:** 16 lượt K bằng `openai/gpt-oss-120b`, cùng prompt, temperature 0. Chấm bằng `score --no-claims` ở tag riêng (`locked-q4-cong`, `locked-m2-cong`), chỉ những câu được mở lại mà chưa có điểm: 3 câu Qwen, tối đa 9 câu gpt-oss. Phiên bản giám khảo phải là `73542ed2…` như điểm đang có; khác thì dừng và báo tác giả.
+- **Cách đọc:** như với Gemini, đáng đề xuất khi xử lý đúng không giảm và từ chối nhầm giảm ít nhất một nửa (gpt-oss: còn 6 trở xuống).
+- **Dự đoán:** gpt-oss từ chối nhầm 12 còn 4–6, từ chối đúng 19 còn 16–18, xử lý đúng 69 lên 70–73. Qwen 105 lên 107–108.
+- **Tính thêm, mô tả:** gộp ba mô hình (366 quyết định), các tình huống cùng cụm ở cả ba mô hình là một cụm.
