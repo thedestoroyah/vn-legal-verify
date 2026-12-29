@@ -1,6 +1,6 @@
 # Cổng "xác nhận trước khi từ chối": bớt từ chối nhầm cho B4 (30/12/2026)
 
-> **Trạng thái:** xong cả ba mô hình (30/12, 03:20). Chưa đưa vào khoá luận, chưa sửa mã trong `legal_verify/`. Quy tắc và cách đọc chốt trước ở `results/v2-thu-huong/CHOT_TRUOC_CONG_XAC_NHAN.md` (commit `a2ff290`, bổ sung `29d1e8d` trước khi chạy gpt-oss).
+> **Trạng thái:** xong cả ba mô hình (30/12, 03:03). Chưa đưa vào khoá luận. B4 không đổi; cổng mới có trong mã dưới tên cấu hình riêng `b4_xn`. Quy tắc và cách đọc chốt trước ở `results/v2-thu-huong/CHOT_TRUOC_CONG_XAC_NHAN.md` (commit `a2ff290`, bổ sung `29d1e8d` trước khi chạy gpt-oss).
 
 ## 1. Kết luận ngắn
 
@@ -69,7 +69,7 @@ Tính thêm sau khi thấy kết quả, p chưa hiệu chỉnh, Gemini: với B2
 ## 6. Đề nghị
 
 1. Giữ B4 và cổng hiện tại làm cấu hình đề xuất. Không chỉnh thêm trên tập kiểm thử: mỗi lần chọn lại quy tắc theo kết quả ở đây là một lần khớp quá mức.
-2. Phép thử mù duy nhất có sẵn là 32 tình huống nghị định, thông tư của Kế hoạch 8. Thêm cổng mới vào đó như một phân tích mô tả thì chỉ tốn vài lượt Gemini miễn phí, nhưng phải ghi vào thiết kế trước khi đóng băng.
+2. Phép thử mù duy nhất có sẵn là 32 tình huống nghị định, thông tư của Kế hoạch 8. **Đã thêm 30/12 (tác giả đồng ý):** cấu hình `b4_xn`, cách đọc chốt trước ở phần "Phân tích phụ" của `docs/specs/2026-12-28-plan8-nghi-dinh-thong-tu-design.md`; chạy cùng Kế hoạch 8 sau khi có phiếu người học Luật.
 3. Nếu đưa vào khoá luận thì chỉ một, hai câu ở 6.3, ghi rõ là thăm dò và nêu cả kết quả gpt-oss.
 
 ## 7. Chạy lại

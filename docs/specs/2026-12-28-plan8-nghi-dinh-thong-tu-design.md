@@ -56,7 +56,7 @@ Ví dụ chỗ đọc luật thôi dễ trả lời sai:
 
 ## Phép so (chốt khi tác giả duyệt, trước khi chạy)
 
-Cấu hình: B1, `b1_wide`, B4; mô hình Gemini. Kiểm định dấu chính xác, Holm trên 3 p, α = 0,05.
+Cấu hình: B1, `b1_wide`, B4 (và `b4_xn`, chỉ mô tả, xem phân tích phụ bên dưới); mô hình Gemini. Kiểm định dấu chính xác, Holm trên 3 p, α = 0,05.
 
 | Mã | So sánh | Chỉ số | Tập |
 |---|---|---|---|
@@ -81,6 +81,25 @@ Với 24 cặp, cần khoảng 8–0 hoặc 10–1 mới đạt sau Holm. N1 có
 - Cột kho mở rộng đo lại lúc 00:58, sau khi bỏ tiêu đề tiểu mục dính vào bảy Khoản của Nghị định 21/2021; số không đổi so với lần đo đầu.
 - Với ba truy vấn, hai tình huống mất một Điều căn cứ, và danh sách đọc của cả hai có nghị định cùng chủ đề: `tm_mh_01` mất Điều 92 Luật Thương mại (có nghị định khuyến mại), `cf_D4_2` mất Điều 18 Luật Doanh nghiệp (có nghị định đăng ký doanh nghiệp). 8/21 tình huống đọc ít nhất một Điều dưới luật.
 - Chênh lệch chỉ là 1–2 trong 21 tình huống, chưa đủ để nói kho rộng hơn thì tìm kém hơn. Các tình huống này soạn khi kho chỉ có luật, nên Điều dưới luật được đọc thêm vẫn có thể liên quan.
+
+## Phân tích phụ: cổng xác nhận trước khi từ chối (bổ sung 30/12, tác giả đồng ý)
+
+Lúc ghi: 32 tình huống chưa đóng băng, chưa mô hình nào chạy trên chúng.
+
+- **Vì sao:** trên tập kiểm thử, cổng mới bớt từ chối nhầm (26 xuống 11/267, gộp ba mô hình) nhưng xử lý đúng chỉ từ 272 lên 277/366 (p = 0,508), và phép thử đó không mù (`docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`). 32 tình huống này là dữ liệu mới duy nhất có sẵn.
+- **Cấu hình `b4_xn`:** câu trả lời giống hệt B4, chỉ khác cổng. Phản biện báo thiếu dữ kiện thì một lượt kiểm riêng phải đồng ý mới từ chối; xung đột luật không còn là lý do từ chối. Prompt của lượt kiểm giữ nguyên bản đã thử (có test băm).
+- **Quy mô:** lượt kiểm chạy ở 15/122 tình huống của tập kiểm thử, nên ở đây chỉ khoảng 4/32. Kết quả cho biết chiều, **không đủ để kết luận**. Không tính p, không vào Holm; N1–N3 giữ nguyên.
+- **Kho mở rộng (phần chính):** từ chối nhầm trên 24, từ chối đúng trên 8, xử lý đúng trên 32, so với B4.
+- **Kho cũ (chỗ dễ gây hại nhất):** ở đây phần lớn tình huống không đủ văn bản để trả lời đúng, nên từ chối là an toàn. Lượt kiểm chỉ hỏi dữ kiện đã đủ chưa, không hỏi văn bản đã đủ chưa. Đo số câu trả lời sai tăng thêm so với B4.
+
+| Đọc là | Khi |
+|---|---|
+| Lặp lại được | Kho mở rộng: mở lại ít nhất một câu và xử lý đúng không giảm. Kho cũ: câu trả lời sai tăng không quá 1 |
+| Không lặp lại | Xử lý đúng trên kho mở rộng giảm, hoặc câu trả lời sai trên kho cũ tăng từ 2 |
+| Không cho biết gì | Không mở lại câu nào ở cả hai kho |
+| Chưa rõ | Các trường hợp còn lại |
+
+**Dự đoán:** kho mở rộng mở lại 1–2 câu, xử lý đúng bằng hoặc hơn B4 một câu; kho cũ mở lại 1–3 câu, phần lớn sai. Dù kết quả thế nào, B4 vẫn là cấu hình đề xuất của khoá luận.
 
 ## Phải sửa trong mã (sau khi duyệt)
 

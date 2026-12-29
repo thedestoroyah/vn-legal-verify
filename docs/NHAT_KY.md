@@ -554,7 +554,7 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Gộp thử** `plan8-decrees` vào `main` bằng `git merge-tree`: không xung đột. Chưa gộp.
 - **Kết phiên:** không có tiến trình nền. HANDOFF mục 0 viết lại theo dạng: câu chờ quyết, làm gì tiếp, các bước còn lại của Kế hoạch 8, ràng buộc, tra cứu.
 
-## 23. Nhật ký phiên 30/12/2026, 02:35 – 03:20 (tuần đề tài 21: 24/12–30/12)
+## 23. Nhật ký phiên 30/12/2026, 02:35 – 03:13 (tuần đề tài 21: 24/12–30/12)
 
 - **Tác giả yêu cầu:** B4 v2 không cải thiện toàn diện thì thử việc nhỏ hơn, làm B4 bớt từ chối nhầm; ưu tiên tiết kiệm, đã thử rồi thì báo. Chưa trả lời câu nào ở HANDOFF 0-I.
 - **Đã thử từ trước (28–29/12):** đổi phản biện của B4 sang Qwen (nhầm 5/89, xử lý đúng 99/122), hội đồng ba phản biện trên B4 v2 (4/89, 95/122), các cách lọc lại danh sách dữ kiện. Chưa cách nào vừa giảm mạnh từ chối nhầm vừa tăng rõ xử lý đúng.
@@ -564,5 +564,7 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Gộp ba mô hình:** từ chối nhầm 26 xuống 11/267, từ chối đúng 65 xuống 61/99, xử lý đúng 272 lên 277/366, +0,014 [−0,005; +0,036], p 0,508. Giữ B4 hiện tại.
 - **Kiểm:** đếm lại từ JSON thô khớp cả ba mô hình; trên Gemini, gọi lại hai lần thì xử lý đúng là 101 và 102.
 - **Giới hạn:** không phải phép thử mù, chưa có ý nghĩa thống kê. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`.
-- **Chi phí:** 54 lượt Gemini miễn phí; 16 lượt gpt-oss qua DeepInfra (ước dưới 0,01 USD); chấm 11 câu bằng DeepSeek, số dư vẫn báo 2,03 USD. Không dùng agent.
+- **Chi phí:** 55 lượt Gemini miễn phí; 16 lượt gpt-oss qua DeepInfra (ước dưới 0,01 USD); chấm 11 câu bằng DeepSeek, số dư vẫn báo 2,03 USD. Không dùng agent.
+- **Thêm cổng mới vào Kế hoạch 8 (tác giả đồng ý):** cấu hình `b4_xn` ở nhánh `plan8-decrees`, viết test trước (439 → 446 đạt), prompt trùng từng byte với bản đã thử. Phát lại 15 lượt kiểm của tập kiểm thử qua mã mới từ cache: trùng 15/15, không gọi mạng. Hai ca mẫu chạy trọn trên kho mở rộng. Cách đọc chốt trong thiết kế khi 32 tình huống chưa đóng băng; **chưa chạy mô hình trên tình huống nào trong 32**. Script chạy chuyển sang `data/duoi_luat/run_nd.sh` để có trong git.
+- **Điều cần để ý khi đọc kết quả Kế hoạch 8:** cổng mới chỉ hỏi dữ kiện đã đủ chưa, không hỏi văn bản đã đủ chưa, nên trên kho cũ nó có thể làm tăng câu trả lời sai.
 - **Khó khăn:** cách này phụ thuộc vào chất lượng câu trả lời của mô hình, nên không lặp lại trên gpt-oss. **So với kế hoạch:** việc làm thêm, không đổi lịch.

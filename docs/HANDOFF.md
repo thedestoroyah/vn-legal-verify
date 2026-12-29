@@ -1,20 +1,20 @@
-# HANDOFF — KLTN (cập nhật 30/12/2026, 03:20)
+# HANDOFF — KLTN (cập nhật 30/12/2026, 03:13)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (24, 25…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Tư 30/12/2026, 03:20)
+## 0. Điểm dừng (thứ Tư 30/12/2026, 03:13)
 
 **Tóm tắt một phút**
 
 - **Kế hoạch 7 (Qwen4-35B, B4 v2) xong hẳn và đã vào khoá luận.** Khoá luận 116 trang, thân bài 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng (đúng trần của Trường). Không có gì đang chạy nền.
 - **Kế hoạch 8 (nghị định, thông tư) dừng ở Task 7:** tác giả đã duyệt 32 tình huống, không sửa, và đã gửi người học Luật 29/12. **Chờ phiếu trả lời, hạn 04/01**; đến hết 08/01 chưa có thì dùng phương án lùi.
 - **Hạn nộp 23:59 ngày 23/01/2027.** Việc chặn đường nhiều nhất: tác giả đọc và góp ý khoá luận.
-- **Cổng mới cho B4, "xác nhận trước khi từ chối" (30/12), xong cả ba mô hình:** từ chối nhầm 26 xuống 11/267, từ chối đúng 65 xuống 61/99, xử lý đúng 272 lên 277/366 (p 0,508). Gemini 98 lên 101, Qwen 105 lên 108, **gpt-oss 69 xuống 68, không đạt tiêu chí chốt trước**. Giữ B4 hiện tại; chưa vào khoá luận, chưa sửa mã, không chỉnh tiếp trên tập kiểm thử. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`; còn chờ câu M ở 0-I.
-- **Tác giả nói 30/12: vẫn chưa quyết câu nào ở 0-I** (C và I đã xong vì tác giả tự commit). Đừng coi câu nào là đã đồng ý; hỏi lại khi cần.
+- **Cổng mới cho B4, "xác nhận trước khi từ chối" (30/12), xong cả ba mô hình:** từ chối nhầm 26 xuống 11/267, từ chối đúng 65 xuống 61/99, xử lý đúng 272 lên 277/366 (p 0,508). Gemini 98 lên 101, Qwen 105 lên 108, **gpt-oss 69 xuống 68, không đạt tiêu chí chốt trước**. Giữ B4 hiện tại; chưa vào khoá luận, không chỉnh tiếp trên tập kiểm thử. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`. Cổng này nay có trong mã dưới tên `b4_xn` (B4 không đổi) và đã vào thiết kế Kế hoạch 8 làm phân tích phụ, chạy cùng đợt chính.
+- **0-I, tính đến 30/12:** xong C, I (tác giả tự commit), L, M. Các câu còn lại tác giả nói chưa quyết: đừng coi là đã đồng ý, hỏi lại khi cần.
 
-### 0-I Câu chờ tác giả quyết (chưa quyết câu nào, 30/12)
+### 0-I Câu chờ tác giả quyết (30/12: xong C, I, L, M; các câu khác chưa quyết)
 
 | # | Câu | Bối cảnh | Đề nghị |
 |---|---|---|---|
@@ -30,7 +30,7 @@
 | J | Lần theo câu "vì sao `ArticleStore` nối 14 cụm" trong đồ thị graphify | Chỉ để hiểu mã, không ảnh hưởng khoá luận | Bỏ qua cũng được |
 | K | Repo GitHub để công khai hay chuyển riêng tư | Repo đang PUBLIC (kiểm 29/12). HANDOFF, NHAT_KY, `notes` trong `cases.jsonl` và các file `drafts_*` ghi rõ phần công cụ hỗ trợ soạn; HANDOFF và NHAT_KY đã có trên GitHub từ các lần push trước. Không có khoá API nào lộ (đã quét 57 commit trước khi push) | Chuyển riêng tư đến khi bảo vệ xong; chỉ tác giả đổi được trong Settings của GitHub |
 | L | **[Xong 30/12, tác giả đồng ý]** Chi khoảng 0,02 USD để có đủ ba mô hình cho cổng mới của B4 | 16 lượt gpt-oss qua DeepInfra (dưới 0,01 USD) và tối đa 12 lượt chấm DeepSeek (khoảng 0,012 USD): 3 câu Qwen, tối đa 9 câu gpt-oss. Chấm ngoài 08–11 và 13–17 giờ | Nên làm; chưa đồng ý thì không gọi |
-| M | Thêm cổng mới vào thiết kế Kế hoạch 8 (32 tình huống) như một phân tích mô tả | Phép thử mù duy nhất có sẵn cho cổng mới; tốn vài lượt Gemini miễn phí. Phải ghi vào thiết kế trước khi đóng băng (0-III bước 4) | Nên làm |
+| M | **[Xong 30/12, tác giả đồng ý]** Thêm cổng mới vào thiết kế Kế hoạch 8 (32 tình huống) như một phân tích mô tả | Phép thử mù duy nhất có sẵn cho cổng mới; tốn vài lượt Gemini miễn phí. Phải ghi vào thiết kế trước khi đóng băng (0-III bước 4) | Cách đọc đã chốt ở phần "Phân tích phụ" của thiết kế; còn chờ phiếu để đóng băng rồi chạy |
 
 ### 0-II Làm gì tiếp, tuỳ tình huống
 
@@ -44,14 +44,14 @@
 
 Kế hoạch: `docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md`, thiết kế: `docs/specs/2026-12-28-plan8-nghi-dinh-thong-tu-design.md`. **Bản mới nhất của cả hai nằm ở nhánh `plan8-decrees`** (worktree `.worktrees/plan8`), bản trên `main` cũ hơn. Tác giả đã duyệt kế hoạch này. Sổ ghi: `.worktrees/plan8/.superpowers/sdd/2026-12-28-plan8-nghi-dinh-thong-tu/progress.md` (không trong git, sao lưu ở `~/backups/phien-2026-12-29/plan8/`).
 
-Đã xong Task 1–6 và Task 7 Step 1. Trạng thái: 439 test đạt; kho mở rộng 13 văn bản, 6.102 đoạn, mã `f02ba276c191` (kho cũ `e4dcf92b8a36`); độ phủ Điều căn cứ trên tập phát triển với ba truy vấn 0,881 → 0,833.
+Đã xong Task 1–6 và Task 7 Step 1. Trạng thái: 446 test đạt (30/12, thêm cấu hình `b4_xn`); kho mở rộng 13 văn bản, 6.102 đoạn, mã `f02ba276c191` (kho cũ `e4dcf92b8a36`); độ phủ Điều căn cứ trên tập phát triển với ba truy vấn 0,881 → 0,833.
 
-1. **Gộp nhánh vào `main`** (điều kiện "Kế hoạch 7 xong" đã đủ; thử ngày 29/12 không xung đột): `git merge plan8-decrees`, rồi `cp -r .worktrees/plan8/data/duoi_luat/kho data/duoi_luat/` (134 MB, gitignore), chạy hết test. Gộp trước vì các lệnh dưới đây cần mã đọc `LEGAL_CORPUS`.
+1. **Gộp nhánh vào `main`** (điều kiện "Kế hoạch 7 xong" đã đủ; ngày 30/12 nhánh đã gộp `main` vào, nên nếu `main` chưa có commit mới thì chỉ tiến thẳng): `git merge plan8-decrees`, rồi `cp -r .worktrees/plan8/data/duoi_luat/kho data/duoi_luat/` (134 MB, gitignore), chạy hết test. Gộp trước vì các lệnh dưới đây cần mã đọc `LEGAL_CORPUS`.
 2. **Task 7 Step 3:** đọc ô "Ý kiến" trong phiếu, sửa `data/cases/drafts_duoi_luat.jsonl`, mỗi chỗ sửa một dòng ở `data/duoi_luat/changelog.md`. Tình huống ghi "Không chắc" mà không có nguồn làm rõ thì bỏ.
 3. **Step 4:** chép sang `data/duoi_luat/cases.jsonl` với `split = "locked"`, `checked_by = "tac_gia"`, `reviewer_checked = True`; rồi `LEGAL_CORPUS=data/duoi_luat/kho PYTHONPATH=. .venv/bin/python -m legal_verify.cases validate --file data/duoi_luat/cases.jsonl`, sau đó `… cases freeze --file …`.
 4. **Step 5:** chép bảng N1–N3 và số tình huống cuối cùng vào thiết kế, commit **trước khi chạy**. N1: B4 kho mới với kho cũ (xử lý đúng, 24 trả lời được); N2: B4 với B1 trên kho cũ (tỉ lệ trả lời sai); N3: B4 với `b1_wide` trên kho mới (cả 32).
-5. **Task 8, chạy:** `results/run_nd.sh` (chạy nền; khoảng 1.300 lượt gọi, vài giờ). Bốn khoá miễn phí, 500 lượt/ngày mỗi khoá, đặt lại khoảng 15:00. Mã thoát 3 là hết quota: hôm sau chạy lại đúng lệnh. Script tự từ chối khi thiếu `data/duoi_luat/freeze.json`.
-6. **Chấm cả hai tag dưới kho mới**, trong cùng một lần, ngoài 08–11 và 13–17 giờ các ngày trong tuần, một tiến trình: `LEGAL_CORPUS=data/duoi_luat/kho PYTHONPATH=. .venv/bin/python -m legal_verify.score --split locked --cases data/duoi_luat/cases.jsonl --tag <nd-cu | nd-moi> --configs b1,b1_wide,b4 --no-claims`. Ước khoảng 0,15 USD (DeepSeek còn 2,03).
+5. **Task 8, chạy:** `data/duoi_luat/run_nd.sh` (có `b4_xn`; đừng dùng bản cũ `results/run_nd.sh`; chạy nền; khoảng 1.300 lượt gọi, vài giờ). Bốn khoá miễn phí, 500 lượt/ngày mỗi khoá, đặt lại khoảng 15:00. Mã thoát 3 là hết quota: hôm sau chạy lại đúng lệnh. Script tự từ chối khi thiếu `data/duoi_luat/freeze.json`.
+6. **Chấm cả hai tag dưới kho mới**, trong cùng một lần, ngoài 08–11 và 13–17 giờ các ngày trong tuần, một tiến trình: `LEGAL_CORPUS=data/duoi_luat/kho PYTHONPATH=. .venv/bin/python -m legal_verify.score --split locked --cases data/duoi_luat/cases.jsonl --tag <nd-cu | nd-moi> --configs b1,b1_wide,b4,b4_xn --no-claims`. Ước khoảng 0,15 USD (DeepSeek còn 2,03).
 7. **Phân tích:** `PYTHONPATH=. .venv/bin/python -m legal_verify.analysis.sub_law --cases data/duoi_luat/cases.jsonl --old nd-cu --new nd-moi`.
 8. **Task 9:** đọc tay từng xung đột khối thứ bậc báo; viết `docs/plans/2027-01-…-plan8-ket-qua.md`; **báo tác giả trước khi sửa khoá luận**. Vào bài thì cần khoảng một trang (chỗ lấy trang: 0.03), sửa 6.3 hướng 4 và 6, 5.11.1 đoạn khối thứ bậc, 1.4.3, 5.11.4; thêm `data/duoi_luat/` vào `KEEP` và `nd-cu`, `nd-moi` vào `RESULT_TAGS` của `dong_goi.py`.
 

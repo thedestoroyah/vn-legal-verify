@@ -281,12 +281,13 @@ def test_main_refuses_a_tag_that_mixes_corpora(...):
 
 ### Task 8: Chạy và chấm
 
-**Files:** `results/nd-cu/`, `results/nd-moi/`, `results/run_nd.sh` (không theo dõi trong git)
+**Files:** `results/nd-cu/`, `results/nd-moi/` (không theo dõi trong git), `data/duoi_luat/run_nd.sh`
 
 - [ ] **Step 1:** Nhánh `plan8-decrees` đã gộp vào `main`, cả bộ test PASS trên `main`.
-- [ ] **Step 2:** Viết `run_nd.sh`: với mỗi (tag, kho) trong (`nd-cu`, không đặt `LEGAL_CORPUS`), (`nd-moi`, `LEGAL_CORPUS=data/duoi_luat/kho`), chạy tuần tự `b1`, `b1_wide`, `b4` bằng `run --split locked --allow-locked --tau 0 --cases data/duoi_luat/cases.jsonl`; xoay ba khoá miễn phí như hàm `gemini()` của `run_plan7_tonight.sh`. Chạy sau 15:00, khoảng 1.200 lượt gọi.
-- [ ] **Step 3:** Chấm **cả hai tag dưới kho mới** (đáp án có Điều của nghị định), ngoài giờ cao điểm: `LEGAL_CORPUS=data/duoi_luat/kho python -m legal_verify.score --split locked --cases data/duoi_luat/cases.jsonl --tag <tag> --configs b1,b1_wide,b4 --no-claims`.
-- [ ] **Step 4:** Run: `python -m legal_verify.analysis.sub_law --cases data/duoi_luat/cases.jsonl --old nd-cu --new nd-moi`. Expected: mã thoát 0, `results/nd-moi/sub_law.md` có đủ ba phép so.
+- [ ] **Step 2:** Chạy `data/duoi_luat/run_nd.sh` (viết sẵn 30/12, thay cho `results/run_nd.sh` cũ chưa có `b4_xn`): với mỗi (tag, kho) trong (`nd-cu`, kho mặc định), (`nd-moi`, `LEGAL_CORPUS=data/duoi_luat/kho`), chạy tuần tự `b1`, `b1_wide`, `b4`, `b4_xn`; xoay bốn khoá miễn phí. Chạy sau 15:00, khoảng 1.300 lượt gọi; `b4_xn` dùng lại cache của `b4` nên chỉ thêm vài lượt.
+- [ ] **Step 2b:** Kiểm `b4_xn` chỉ khác `b4` ở quyết định, với cả hai tag; Expected `32 / 32` (hoặc số tình huống đã đóng băng): `python -c "import json;L=lambda c:{r['case_id']:(r['claims'],r['conclusion']) for r in map(json.loads,open(f'results/nd-moi/{c}/answers.jsonl'))};a,b=L('b4'),L('b4_xn');print(sum(a[i]==b[i] for i in a),'/',len(a))"`
+- [ ] **Step 3:** Chấm **cả hai tag dưới kho mới** (đáp án có Điều của nghị định), ngoài giờ cao điểm: `LEGAL_CORPUS=data/duoi_luat/kho python -m legal_verify.score --split locked --cases data/duoi_luat/cases.jsonl --tag <tag> --configs b1,b1_wide,b4,b4_xn --no-claims`.
+- [ ] **Step 4:** Run: `python -m legal_verify.analysis.sub_law --cases data/duoi_luat/cases.jsonl --old nd-cu --new nd-moi`. Expected: mã thoát 0, `results/nd-moi/sub_law.md` có đủ ba phép so, và danh sách câu cổng xác nhận mở lại (đọc theo bảng ở phần "Phân tích phụ" của thiết kế).
 
 ### Task 9: Viết kết quả
 
