@@ -4,7 +4,7 @@ from dataclasses import asdict, replace
 from legal_verify import debate as debate_engine
 from legal_verify.hierarchy import find_conflicts
 from legal_verify.pipelines.b1_rag import draft_answer
-from legal_verify.pipelines.base import Answer, case_prompt, format_context
+from legal_verify.pipelines.base import Answer, case_prompt, format_context, parse_final
 from legal_verify.pipelines.common import RELATION_LAW, SeenArticles, TracingLLM, canonical_query
 from legal_verify.prompts import ANALYZE_RULES, CONFIRM_RULES, ROLES
 from legal_verify.qa_bridge import article_ranking
@@ -12,6 +12,7 @@ from legal_verify.refine import refine
 from legal_verify.verify import internal_f_claim
 
 MAX_REVISIONS = 2
+MAX_CHECKS = 3  # số lần hỏi lượt kiểm điều kiện của b4_xn trước khi bác một lời từ chối
 
 
 def analyze(llm, case):
@@ -64,25 +65,38 @@ def apply_gate(answer, tau):
     return replace(answer, abstained=abstained, abstain_reason=reason, trace={**answer.trace, "tau": tau})
 
 
-def lacks_facts(llm, case, chunks):
-    """Lượt kiểm riêng của b4_xn: tự giải tình huống trên đủ đoạn trích của ba tác nhân, không thấy tranh luận hay câu trả lời.
+def two_sources(llm, case, chunks, fields, missing):
+    """Cổng "hai nguồn" của b4_xn: chỉ giữ lời từ chối khi một lượt kiểm ngoài tranh luận cũng báo thiếu.
+
+    Hai loại lượt kiểm, đều đọc đủ đoạn trích của ba tác nhân và không thấy tranh luận hay câu trả lời: một phản biện độc lập (cùng prompt
+    với tác nhân phản biện), rồi lượt kiểm điều kiện `CONFIRM_RULES`. Phản biện trong và ngoài tranh luận trùng ý vẫn chưa đủ, vì cùng một prompt.
 
     Args:
-        chunks: đoạn trích mà bước tổng hợp đã đọc; rỗng thì prompt ghi là không có.
+        chunks: đoạn trích mà bước tổng hợp đã đọc. fields: (claims, conclusion, abstained, reason) sau vòng sửa.
+        missing: dữ kiện thiếu do phản biện trong tranh luận nêu.
     Returns:
-        False khi lượt này kết luận được, tức dữ kiện đã đủ. True khi nó cũng từ chối, hoặc trả JSON hỏng hay thiếu `abstain`
-        (cổng giữ quyết định từ chối). Lỗi `openai.APIError` nổi lên.
+        (fields, missing). Cho trả lời thì `abstained` False và missing rỗng; khi bản tổng hợp tự từ chối mà không lượt nào đồng ý thì
+        fields là câu trả lời của lượt kiểm điều kiện. Lỗi `openai.APIError` nổi lên.
     """
-    context = format_context(chunks) if chunks else debate_engine.NO_CONTEXT
-    reply = debate_engine._ask(llm, ROLES["answer"] + CONFIRM_RULES, f"{context}\n\n{case_prompt(case)}")
-    return not (reply and reply.get("abstain") is False)
+    user = f"{format_context(chunks) if chunks else debate_engine.NO_CONTEXT}\n\n{case_prompt(case)}"
+    critic = debate_engine._missing_facts(debate_engine._ask(llm, debate_engine.AGENT_SYSTEM["critic"], user))
+    refused = fields[2]
+    if refused and critic or not (refused or missing or critic):
+        return fields, missing
+    replies = []
+    for n in range(MAX_CHECKS):  # mô hình có lúc bỏ sót nên hỏi lại; dấu cách cuối prompt để không trúng cache của lần trước
+        reply = debate_engine._ask(llm, ROLES["answer"] + CONFIRM_RULES + " " * n, user)
+        if not (reply and reply.get("abstain") is False):  # cũng báo thiếu, hoặc hỏng JSON: giữ lời từ chối
+            return fields, missing or critic
+        replies.append(reply)
+    return parse_final(replies[0]) if refused else fields, ()
 
 
 class FrameworkPipeline:
     """Cấu hình B4, các biến thể ablation (tắt ② `debate`, ③⑤ `verify`, ④ `hierarchy`, ⑥ `gate`) và b4_xn (`confirm`).
 
-    `confirm`: cổng "xác nhận trước khi từ chối". Phản biện báo thiếu dữ kiện thì `lacks_facts` phải đồng ý mới từ chối, và xung đột
-    luật chung – luật chuyên ngành không còn là lý do từ chối. Tín hiệu gốc nằm ở `trace["gate_signals"]`.
+    `confirm`: cổng "hai nguồn" (`two_sources`): không lần từ chối nào dựa vào một nguồn duy nhất, và xung đột luật chung – luật
+    chuyên ngành không còn là lý do từ chối. Tín hiệu gốc của B4 nằm ở `trace["gate_signals"]`.
     """
 
     def __init__(self, llm, retriever, store, k=5, tau=0.0, debate=True, verify=True, hierarchy=True, gate=True,
@@ -129,12 +143,12 @@ class FrameworkPipeline:
             seen.add_chunks(shown)
             seen.add_ids([c.special_citation for c in conflicts], self.store)
             trace["conflicts"] = [asdict(c) for c in conflicts]
-        claims, conclusion, abstained, reason = fields
         if self.confirm:
-            trace["gate_signals"] = {"conflicts_unresolved": len(conflicts), "missing_facts": list(missing)}
-            conflicts = ()
-            if missing and not abstained and not lacks_facts(llm, case, chunks):
-                missing = ()
+            trace["gate_signals"] = {"model_abstained": fields[2], "conflicts_unresolved": len(conflicts), "missing_facts": list(missing)}
+            kept, missing = two_sources(llm, case, chunks, fields, missing)
+            f_claim = f_claim if kept is fields else None  # câu trả lời của lượt kiểm chưa qua ③
+            fields, conflicts = kept, ()
+        claims, conclusion, abstained, reason = fields
         trace["gate"] = {"f_claim": f_claim, "conflicts_unresolved": len(conflicts), "missing_facts": list(missing),
                          "model_abstained": abstained}
         answer = Answer(case.id, self.name, claims, conclusion, abstained, reason, None,
