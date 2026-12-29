@@ -117,6 +117,39 @@ def test_b4_rate_limit_propagates_and_model_abstain_short_circuits(tmp_path, sto
     assert a.abstained and a.abstain_reason == ANSWER_ABSTAIN["abstain_reason"] and a.llm_requests == 11
 
 
+@pytest.mark.parametrize("replies, refused, calls", [([ANSWER_OK], False, 13), ([ANSWER_ABSTAIN], True, 13),
+                                                      ([{"claims": []}], True, 13), (["xx", "xx"], True, 14)])  # JSON hỏng: client hỏi lại một lần
+def test_b4_xn_refuses_for_missing_facts_only_when_a_separate_check_agrees(tmp_path, store, replies, refused, calls):
+    llm = _full_llm(tmp_path, critic=CRIT, answer=replies)
+    a = build_pipeline("b4_xn", llm, FakeRetriever([[], [chunk("BLDS2015_Dieu468")], [], []]), 5, store).run(make_case())
+    assert a.config == "b4_xn" and a.abstained is refused and a.llm_requests == calls  # trả lời hỏng thì vẫn từ chối
+    assert a.trace["gate_signals"] == {"conflicts_unresolved": 0, "missing_facts": ["ngày vay"]}
+    prompts = dict(llm.client.seen)
+    # lượt kiểm đọc đúng đoạn trích của bước tổng hợp, không thấy lập trường của tác nhân nào
+    assert "BLDS2015_Dieu468" in prompts["answer"][1]["content"]
+    assert prompts["synthesize"][1]["content"].startswith(prompts["answer"][1]["content"] + "\n\nLập trường của các tác nhân:")
+
+
+def test_b4_xn_asks_nothing_when_critic_is_satisfied_or_model_already_refused(tmp_path, store):
+    fine = build_pipeline("b4_xn", _full_llm(tmp_path / "a"), FakeRetriever(), 5, store).run(make_case())
+    assert not fine.abstained and fine.llm_requests == 12
+    llm = make_llm(tmp_path / "b", analyze=[ANALYSIS_CIVIL], query=[Q, Q, Q], agent_general=[POS, POS], agent_special=[POS, POS],
+                   agent_critic=[CRIT, CRIT], synthesize=[ANSWER_ABSTAIN])
+    own = build_pipeline("b4_xn", llm, FakeRetriever(), 5, store).run(make_case())
+    assert own.abstained and own.llm_requests == 11 and own.abstain_reason == ANSWER_ABSTAIN["abstain_reason"]
+
+
+def test_b4_xn_no_longer_refuses_for_an_unresolved_conflict(tmp_path, store):
+    conflict = {"conflicts": [{"claim_index": 0, "special_citation": "LTM2005_Dieu306", "reason": "riêng"}]}
+    def run(name):
+        llm = _commercial_llm(tmp_path / name, BLDS_ANSWER, verify=[OK_357] * 3, hierarchy=[conflict] * 3,
+                              fix=[{**BLDS_ANSWER, "conclusion": f"bản sửa {i}"} for i in (1, 2)])
+        return build_pipeline(name, llm, FakeRetriever([[], [], [], [], *[[chunk("LTM2005_Dieu306")]] * 3]), 5, store).run(make_case())
+    old, new = run("b4"), run("b4_xn")
+    assert old.abstained and not new.abstained and (new.claims, new.conclusion) == (old.claims, old.conclusion)
+    assert new.trace["gate_signals"]["conflicts_unresolved"] == 1
+
+
 def test_b4_sources_never_read_the_conflict_table():
     src = "".join(Path(p).read_text(encoding="utf-8") for p in
                   ("legal_verify/pipelines/b4_framework.py", "legal_verify/hierarchy.py", "legal_verify/debate.py", "legal_verify/refine.py"))

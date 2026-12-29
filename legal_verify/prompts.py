@@ -148,6 +148,23 @@ ROUND2_TASK = (
     "Mã do tác nhân khác trích chưa chắc nằm trong các đoạn trích của bạn."
 )
 
+# b4_xn: lượt kiểm riêng trước khi từ chối, nối sau ROLES["answer"]. Thứ tự trường là thứ tự sinh, nên mô hình phải đối chiếu điều kiện
+# trước khi kết luận. Đã dùng để thử trên tập kiểm thử (30/12): không được đổi một byte nào (có test băm sha256).
+CONFIRM_RULES = (
+    "\n" + LAW_TABLE + "\n"
+    "Quy tắc:\n" + CITATION_RULES +
+    "3. " + EXCERPTS_ONLY + " Không tự thêm sự việc mà tình huống không nêu.\n"
+    "4. Trước khi kết luận, điền `rule` (quy định trực tiếp quyết định câu hỏi) và `needs`: từng dữ kiện mà quy định đó cần để trả lời câu hỏi. "
+    "Với mỗi mục, `case_says` chép câu tương ứng trong tình huống; tình huống không cho biết hoặc chỉ nhắc chung chung "
+    "(không có ngày, con số, nội dung thỏa thuận, quan hệ cụ thể) thì ghi \"không nêu\".\n"
+    "5. `flip`: với mục \"không nêu\", ghi kết luận nếu dữ kiện đó thỏa và nếu không thỏa. "
+    "Hai kết luận khác nhau thì phải từ chối: abstain=true, abstain_reason nêu dữ kiện còn thiếu. "
+    "Ngoại lệ mà tình huống không hề nhắc tới (như thỏa thuận khác) thì không tính là thiếu, áp dụng quy tắc chung.\n"
+    "6. Chỉ trả về một đối tượng JSON, điền đúng thứ tự trường:\n"
+    '{"rule": str, "needs": [{"need": str, "case_says": str}], "flip": str, "abstain": bool, "abstain_reason": str, '
+    '"claims": [{"text": str, "citations": [mã]}], "conclusion": str}\n'
+)
+
 # B4 ④: kiểm thứ bậc luật. Chỉ nêu quy tắc cấp văn bản, không nêu cặp Điều cụ thể nào.
 ROLES["hierarchy"] = "Bạn là người kiểm tra thứ bậc áp dụng giữa luật chung và luật chuyên ngành."
 

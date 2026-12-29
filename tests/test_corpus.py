@@ -58,7 +58,8 @@ def test_legal_corpus_env_with_wrong_folder_fails_at_import(tmp_path):
 FROZEN = {"BASE_RULES": "f7754f964aad391192d5ba0b21ce51114485dda647efecf0ca6090046f6adab9",
           "AGENT_RULES": "fb59486e97620b6d11162dd71a8e8040218275e9f0a01c1b6044f5116dc8fa1e",
           "CRITIC_RULES": "191806a378957d4d3c3859cba4794de635b8398c2be486ae51062c1bb7a22319",
-          "HIERARCHY_RULES": "22dd3e413f91810b0d4f1a6f7c2030cd8448ab541e8d271be9ab0ff49c8b80d3"}
+          "HIERARCHY_RULES": "22dd3e413f91810b0d4f1a6f7c2030cd8448ab541e8d271be9ab0ff49c8b80d3",
+          "CONFIRM_RULES": "98d8572ead09bc12b4850d87c906f2437dcbe86a3e52340d8416b16f40b6faee"}
 
 
 def test_default_corpus_prompts_are_byte_identical():

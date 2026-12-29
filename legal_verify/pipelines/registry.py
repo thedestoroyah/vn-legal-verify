@@ -12,7 +12,8 @@ from legal_verify.pipelines.b4_v2 import CrossCriticPipeline, LeanFrameworkPipel
 
 # B4 và 4 biến thể ablation dùng chung một lớp, chỉ khác cờ tắt/bật khối
 B4_FLAGS = {"b4": {}, "b4_no_debate": {"debate": False}, "b4_no_verify": {"verify": False},
-            "b4_no_hierarchy": {"hierarchy": False}, "b4_no_gate": {"gate": False}}
+            "b4_no_hierarchy": {"hierarchy": False}, "b4_no_gate": {"gate": False},
+            "b4_xn": {"confirm": True}}  # Kế hoạch 8: cổng xác nhận trước khi từ chối, ngoài 10 cấu hình đăng ký trước
 CONFIGS = {"b0": DirectPipeline, "b1": NaiveRagPipeline, "b1plus": SelfReflectPipeline, "b2": DebatePipeline,
            "b1_wide": WideRagPipeline,  # Kế hoạch 4: thực nghiệm bổ sung, không thuộc 10 cấu hình đăng ký trước
            "b4_v2": LeanFrameworkPipeline, "b4_v2x": CrossCriticPipeline,  # Kế hoạch 7: bản rút gọn của B4

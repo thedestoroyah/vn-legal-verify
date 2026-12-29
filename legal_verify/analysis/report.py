@@ -8,7 +8,7 @@ from legal_verify.pipelines.registry import B4_FLAGS, CONFIGS
 from legal_verify.scoring.metrics import ERROR_TYPES, aggregate
 
 GROUPS = ("single_hop", "multi_hop", "conflict", "insufficient")
-ABLATIONS = tuple(n for n in B4_FLAGS if n != "b4")
+ABLATIONS = tuple(n for n in B4_FLAGS if n.startswith("b4_no_"))
 MAIN_COLUMNS = (("Coverage", "coverage"), ("FAR", "far"), ("FRR", "frr"), ("Selective Acc", "selective_accuracy"),
                 ("F_claim", "f_claim"), ("Cit P", "citation_precision"), ("Cit R", "citation_recall"),
                 ("Điều đã đọc TB", "mean_seen_articles"), ("Lượt LLM TB", "mean_llm_requests"))
