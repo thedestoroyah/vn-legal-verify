@@ -1,4 +1,4 @@
-# Kế hoạch 5: mô hình sinh thứ hai (locked-m2), tham chiếu locked-v1,locked-v1-x
+# Mô hình sinh thứ hai (locked-m2), tham chiếu locked-v1-j2
 
 Holm trên 4 phép thử, α = 0,05; M1–M3 chỉ số ok trên ca trả lời được, M4 tỉ lệ trả lời trên ca thiếu căn cứ (B4 thấp hơn là đạt).
 
@@ -14,6 +14,6 @@ Holm trên 4 phép thử, α = 0,05; M1–M3 chỉ số ok trên ca trả lời 
 | Cấu hình | Toàn tập | single_hop | multi_hop | conflict | insufficient |
 |---|---|---|---|---|---|
 | b1 | 0.451 / 0.557 | 0.625 / 0.792 | 0.500 / 0.594 | 0.424 / 0.576 | 0.303 / 0.333 |
-| b1_wide | 0.533 / 0.680 | 0.708 / 0.958 | 0.562 / 0.719 | 0.606 / 0.879 | 0.303 / 0.242 |
+| b1_wide | 0.533 / 0.672 | 0.708 / 0.917 | 0.562 / 0.719 | 0.606 / 0.879 | 0.303 / 0.242 |
 | b2 | 0.500 / 0.770 | 0.500 / 0.958 | 0.531 / 0.781 | 0.697 / 0.939 | 0.273 / 0.455 |
 | b4 | 0.566 / 0.803 | 0.542 / 1.000 | 0.438 / 0.719 | 0.697 / 0.818 | 0.576 / 0.727 |
