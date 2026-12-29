@@ -47,3 +47,11 @@ Ngân sách: khoảng 1.300 lượt Gemini miễn phí, 0 đồng.
 
 **Tập kiểm thử, chỉ tính U3, một lần.** Đã biết trước: 18 tình huống có D hoặc I báo mà S không, vì sáng 30/12 đã gọi K ba lần ở đó. Hai tình huống K đổi ý giữa các lần (`ld_in_07`, `ds_in_08`) sẽ thành từ chối đúng dưới U3, nên phép thử **không mù** ở phần này. Phần chưa biết là những lần S mà I không đồng ý.
 Dự đoán: từ chối đúng 23–24/33, nhầm 1–3/89, xử lý đúng 102–105/122.
+
+## Bổ sung 30/12/2026 04:34: thử trên Qwen4-35B, trước khi gọi lượt nào
+Tác giả đồng ý chi khoảng 0,13 USD (tối đa 69 lượt Qwen, dưới 10 lượt chấm). Trên Gemini, tập kiểm thử: U3 từ chối đúng 22/33, nhầm 1/89, xử lý đúng 101–103.
+- **Đã biết về Qwen trên tập kiểm thử:** B4 từ chối đúng 22/33, nhầm 4/89 (3 do xung đột luật, 1 do phản biện), xử lý đúng 105. Chỉ bỏ lý do xung đột: 22/33, 1/89, 108. Phản biện độc lập chỉ đồng ý 7/17 lần phản biện tranh luận báo thiếu, nên trên Qwen đòi nguồn thứ hai có thể làm mất từ chối đúng. Chưa có lượt K nào.
+- **Chạy:** đúng U3 như trên Gemini, không sửa prompt, K dừng ngay khi báo thiếu. Phản biện độc lập lấy từ `b4_v2`, gọi lại ở tình huống có đoạn trích khác.
+- **Cách đọc:** *lặp lại được* khi từ chối nhầm ít hơn B4 (dưới 4) **và** từ chối đúng không ít hơn B4 (từ 22). Không đạt thì Qwen chỉ nên bỏ lý do xung đột, và cổng hai nguồn được ghi là phụ thuộc mô hình.
+- **Dự đoán:** từ chối đúng 19–24/33, nhầm 0–1/89, xử lý đúng 105–110.
+- **Chấm:** chỉ các câu mở lại chưa có điểm, gồm `ds_mh_02`, `cf_T3_2` của Gemini. Giám khảo hiện hành (`73542ed2…`); khác thì dừng.
