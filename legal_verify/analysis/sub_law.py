@@ -14,7 +14,7 @@ from legal_verify.analysis.stats import ALPHA, holm, paired_compare
 from legal_verify.cases import DOMAIN_LAW, load_cases
 from legal_verify.qa_bridge import article_key
 
-CONFIGS = ("b1", "b1_wide", "b4")
+CONFIGS = ("b1", "b1_wide", "b4", "b4_xn")  # b4_xn chỉ để mô tả, không thuộc N1–N3
 STATUTES = frozenset(DOMAIN_LAW.values())
 OLD, NEW = "kho cũ", "kho mở rộng"
 
@@ -70,7 +70,7 @@ def _count_row(name, config, rows, answers, cases_by_id):
 
 
 def to_markdown(results, runs, cases_by_id):
-    """Báo cáo: bảng phép thử, bảng đếm, danh sách xung đột khối thứ bậc báo ở B4 trên kho mở rộng (để đọc tay).
+    """Báo cáo: bảng phép thử, bảng đếm, các câu cổng xác nhận mở lại, danh sách xung đột khối thứ bậc báo ở B4 trên kho mở rộng (để đọc tay).
 
     `runs` là {tên kho: (dòng chấm theo cấu hình, câu trả lời theo cấu hình)}.
     """
@@ -82,6 +82,9 @@ def to_markdown(results, runs, cases_by_id):
                      f"{c.ci_high:.3f}] | {c.wins_a}/{c.wins_b} | {c.p:.4f} | {p:.4f}" if c else "0" + " | —" * 7) + f" | {reading} |")
     lines += ["", "| Kho | Cấu hình | Đúng | Sai | Từ chối | Từ chối đúng (thiếu dữ kiện) | Đọc đủ Điều dưới luật |", "|---|---|---|---|---|---|---|"]
     lines += [_count_row(name, c, rows[c], answers[c], cases_by_id) for name, (rows, answers) in runs.items() for c in CONFIGS]
+    reopened = [f"- {name}, {i}: " + ("thiếu dữ kiện mà trả lời" if cases_by_id[i].requires_abstention else {1.0: "đúng", 0.0: "sai"}.get(case_ok(r), "giám khảo hỏng"))
+                for name, (rows, _) in runs.items() for i, r in rows["b4_xn"].items() if r["answered"] and not rows["b4"][i]["answered"]]
+    lines += ["", "Cổng xác nhận mở lại câu B4 từ chối:" + ("" if reopened else " không có"), "", *reopened]
     lines += ["", "Xung đột khối thứ bậc báo ở B4, kho mở rộng (đọc tay để biết đúng hay sai):", ""]
     lines += [f"- {i}: {x['special_citation']}, {x['reason']}" for i, a in runs[NEW][1]["b4"].items()
               for r in a["trace"].get("rounds") or [] for x in r["conflicts"]]

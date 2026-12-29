@@ -45,7 +45,7 @@ def runs(tmp_path, monkeypatch):
     monkeypatch.setattr(sub_law.qa_bridge, "ROOT", tmp_path)
     save_cases(CASES.values(), tmp_path / "cases.jsonl")
 
-    def write(tag, corpus, outcome, configs=("b1", "b1_wide", "b4"), rounds=(), seen=(), **row):
+    def write(tag, corpus, outcome, configs=("b1", "b1_wide", "b4", "b4_xn"), rounds=(), seen=(), **row):
         for config in configs:
             folder = tmp_path / "results" / tag / config
             folder.mkdir(parents=True, exist_ok=True)
@@ -70,6 +70,18 @@ def test_main_writes_tests_counts_and_conflicts(runs, tmp_path):
     assert "| N1 | B4: kho mở rộng với kho cũ | 12 |" in md and "| đạt |" in md
     assert "| kho cũ | b4 | 0 | 12 | 0 | 1/1 | 0/12 |" in md and "| kho mở rộng | b4 | 12 | 0 | 0 | 1/1 | 12/12 |" in md
     assert f"- c1: {DECREE}, nghị định giới hạn 50%" in md
+    assert "Cổng xác nhận mở lại câu B4 từ chối: không có" in md
+
+
+def test_main_lists_answers_reopened_by_the_confirming_gate(runs, tmp_path):
+    runs("cu", "khoA", "từ chối")
+    runs("cu", "khoA", "sai", configs=("b4_xn",))
+    runs("moi", "khoB", "từ chối")
+    runs("moi", "khoB", "đúng", configs=("b4_xn",))
+    assert _main(tmp_path) == 0
+    md = (tmp_path / "results" / "moi" / "sub_law.md").read_text(encoding="utf-8")
+    assert "- kho cũ, c0: sai" in md and "- kho mở rộng, c0: đúng" in md and "in0:" not in md
+    assert "| kho mở rộng | b4_xn | 12 | 0 | 0 | 1/1 |" in md
 
 
 @pytest.mark.parametrize("old, new, message", [

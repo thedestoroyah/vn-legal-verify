@@ -4,9 +4,9 @@ from dataclasses import asdict, replace
 from legal_verify import debate as debate_engine
 from legal_verify.hierarchy import find_conflicts
 from legal_verify.pipelines.b1_rag import draft_answer
-from legal_verify.pipelines.base import Answer, case_prompt
+from legal_verify.pipelines.base import Answer, case_prompt, format_context
 from legal_verify.pipelines.common import RELATION_LAW, SeenArticles, TracingLLM, canonical_query
-from legal_verify.prompts import ANALYZE_RULES, ROLES
+from legal_verify.prompts import ANALYZE_RULES, CONFIRM_RULES, ROLES
 from legal_verify.qa_bridge import article_ranking
 from legal_verify.refine import refine
 from legal_verify.verify import internal_f_claim
@@ -64,13 +64,32 @@ def apply_gate(answer, tau):
     return replace(answer, abstained=abstained, abstain_reason=reason, trace={**answer.trace, "tau": tau})
 
 
+def lacks_facts(llm, case, chunks):
+    """Lượt kiểm riêng của b4_xn: tự giải tình huống trên đủ đoạn trích của ba tác nhân, không thấy tranh luận hay câu trả lời.
+
+    Args:
+        chunks: đoạn trích mà bước tổng hợp đã đọc; rỗng thì prompt ghi là không có.
+    Returns:
+        False khi lượt này kết luận được, tức dữ kiện đã đủ. True khi nó cũng từ chối, hoặc trả JSON hỏng hay thiếu `abstain`
+        (cổng giữ quyết định từ chối). Lỗi `openai.APIError` nổi lên.
+    """
+    context = format_context(chunks) if chunks else debate_engine.NO_CONTEXT
+    reply = debate_engine._ask(llm, ROLES["answer"] + CONFIRM_RULES, f"{context}\n\n{case_prompt(case)}")
+    return not (reply and reply.get("abstain") is False)
+
+
 class FrameworkPipeline:
-    """Cấu hình B4 và các biến thể ablation (tắt ② `debate`, ③⑤ `verify`, ④ `hierarchy`, ⑥ `gate`)."""
+    """Cấu hình B4, các biến thể ablation (tắt ② `debate`, ③⑤ `verify`, ④ `hierarchy`, ⑥ `gate`) và b4_xn (`confirm`).
+
+    `confirm`: cổng "xác nhận trước khi từ chối". Phản biện báo thiếu dữ kiện thì `lacks_facts` phải đồng ý mới từ chối, và xung đột
+    luật chung – luật chuyên ngành không còn là lý do từ chối. Tín hiệu gốc nằm ở `trace["gate_signals"]`.
+    """
 
     def __init__(self, llm, retriever, store, k=5, tau=0.0, debate=True, verify=True, hierarchy=True, gate=True,
-                 name="b4"):
+                 confirm=False, name="b4"):
         self.llm, self.retriever, self.store, self.k, self.tau = llm, retriever, store, k, tau
         self.debate, self.verify, self.hierarchy, self.gate, self.name = debate, verify, hierarchy, gate, name
+        self.confirm = confirm
 
     def run(self, case):
         """Trả lời case; tổng hợp hỏng JSON thì error="invalid_json", không refine, không cổng.
@@ -111,6 +130,11 @@ class FrameworkPipeline:
             seen.add_ids([c.special_citation for c in conflicts], self.store)
             trace["conflicts"] = [asdict(c) for c in conflicts]
         claims, conclusion, abstained, reason = fields
+        if self.confirm:
+            trace["gate_signals"] = {"conflicts_unresolved": len(conflicts), "missing_facts": list(missing)}
+            conflicts = ()
+            if missing and not abstained and not lacks_facts(llm, case, chunks):
+                missing = ()
         trace["gate"] = {"f_claim": f_claim, "conflicts_unresolved": len(conflicts), "missing_facts": list(missing),
                          "model_abstained": abstained}
         answer = Answer(case.id, self.name, claims, conclusion, abstained, reason, None,
