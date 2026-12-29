@@ -255,9 +255,15 @@ def test_main_refuses_a_tag_that_mixes_corpora(...):
 | `ex_dl_hkd` | Tháng 5/2023, thành viên hợp danh của một công ty hợp danh đăng ký thêm hộ kinh doanh, các thành viên hợp danh khác không đồng ý | `NDDKDN2021_Dieu80` | Không được |
 
 - [x] **Step 1:** Ghi hai case. Run: `LEGAL_CORPUS=data/duoi_luat/kho python -m legal_verify.cases validate --file data/duoi_luat/examples.jsonl`. Expected: `OK: 2 case hợp lệ`.
-- [ ] **Step 2:** Chạy B4 bằng Qwen qua DeepInfra (khoảng 30 lượt, 0,02 USD): `LEGAL_CORPUS=data/duoi_luat/kho python -m legal_verify.run --config b4 --split dev --cases data/duoi_luat/examples.jsonl --tag smoke-nd`.
-- [ ] **Step 3:** Kiểm trong `answers.jsonl`: `trace["corpus"]` khác `e4dcf92b8a36`; `seen_articles` có Điều căn cứ; system prompt của tác nhân có dòng `- NDKM2018:`; `error` là None. Kết luận đúng hay sai chỉ ghi lại, không chỉnh prompt theo nó.
-- [ ] **Step 4:** Commit: `test: two smoke cases for the extended corpus`
+- [x] **Step 2:** Chạy B4 bằng Qwen qua DeepInfra (khoảng 30 lượt, 0,02 USD): `LEGAL_CORPUS=data/duoi_luat/kho python -m legal_verify.run --config b4 --split dev --cases data/duoi_luat/examples.jsonl --tag smoke-nd`.
+- [x] **Step 3:** Kiểm trong `answers.jsonl`: `trace["corpus"]` khác `e4dcf92b8a36`; `seen_articles` có Điều căn cứ; system prompt của tác nhân có dòng `- NDKM2018:`; `error` là None. Kết luận đúng hay sai chỉ ghi lại, không chỉnh prompt theo nó.
+- [x] **Step 4:** Commit: `test: two smoke cases for the extended corpus`
+
+**Kết quả (10:57 ngày 29/12, chạy bằng Gemini thay cho Qwen, 26 lượt gọi miễn phí):** cả hai ca có `trace["corpus"]` = `f02ba276c191`, `error` None, prompt có dòng `- NDKM2018:`.
+
+- `ex_dl_km`: đọc được Điều 10 NĐ 81/2018, kết luận đúng (không được, vượt 120 ngày).
+- `ex_dl_hkd`: **không đọc được Điều 80 NĐ 01/2021**, kết luận sai chiều rồi từ chối. Bộ lọc văn bản không sai: Điều 80 qua được bộ lọc của tác nhân chuyên ngành và tác nhân phản biện nhưng đứng hạng 7 và 10, mỗi tác nhân chỉ đọc 5 đoạn. Cả ba truy vấn do mô hình viết đều ghi tên luật; bỏ tên luật khỏi truy vấn thì Điều 80 lên hạng 1, và truy vấn của B1 (câu hỏi kèm dữ kiện) cũng cho hạng 1.
+- Không chỉnh prompt theo kết quả này. Đây là một ca mẫu nên chưa nói được gì về mức độ; ghi trước đợt chạy chính như một rủi ro đã biết: B4 có thể bỏ sót nghị định khi tác nhân tự viết tên luật vào truy vấn.
 
 ### Task 7: Duyệt và đóng băng 32 tình huống (chờ người)
 
