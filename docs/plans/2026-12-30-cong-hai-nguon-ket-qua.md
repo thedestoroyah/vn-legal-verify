@@ -1,6 +1,6 @@
 # Cổng "hai nguồn" cho B4: bớt từ chối nhầm, giữ từ chối đúng (30/12/2026)
 
-> **Trạng thái (04:37):** xong trên Gemini và Qwen4-35B, hai mô hình chính của khoá luận. Có trong mã dưới tên cấu hình `b4_xn` (thay cổng thử buổi sáng, `2026-12-30-cong-xac-nhan-ket-qua.md`); **B4 không đổi**. Chưa vào khoá luận. Bản chốt trước: `results/v2-thu-huong/CHOT_TRUOC_CONG_HAI_NGUON.md` (commit `62f7673`, bổ sung `8ea1010` trước khi mở tập kiểm thử, `ed1c1b5` trước khi gọi Qwen).
+> **Trạng thái (04:37):** xong trên Gemini và Qwen4-35B, hai mô hình chính của khoá luận. Có trong mã dưới tên cấu hình `b4_xn` (thay cổng thử buổi sáng, `2026-12-30-cong-xac-nhan-ket-qua.md`); **B4 không đổi**. **Đã vào khoá luận 30/12** (mục 5.10.2, Bảng 5.21, 6.1.1, 6.3) dưới tên "cổng cải tiến", là phiên bản đề xuất cuối cùng ở mức thăm dò. Bản chốt trước: `results/v2-thu-huong/CHOT_TRUOC_CONG_HAI_NGUON.md` (commit `62f7673`, bổ sung `8ea1010` trước khi mở tập kiểm thử, `ed1c1b5` trước khi gọi Qwen).
 
 ## 1. Kết luận ngắn
 
@@ -70,7 +70,7 @@ Xung đột luật chung – luật chuyên ngành không còn là lý do từ c
 
 ## 6. Việc tiếp theo
 
-1. Tác giả quyết có đưa vào khoá luận không. Đề nghị: một đoạn ngắn ở 6.3 hướng 1 kèm bảng nhỏ ở phụ lục, ghi rõ là thăm dò; B4 vẫn là cấu hình đã đăng ký trước, không thay số nào.
+1. Đã xong: đưa vào khoá luận, không thay số nào của B4. Còn chờ tác giả quyết giữ hay bỏ câu về 86 tình huống (HANDOFF 0-I câu Q).
 2. Không chỉnh thêm trên tập kiểm thử. Muốn khẳng định thì cần tình huống mới có người học Luật duyệt; 32 tình huống của Kế hoạch 8 đã có `b4_xn` trong thiết kế.
 
 ## 7. Chạy lại

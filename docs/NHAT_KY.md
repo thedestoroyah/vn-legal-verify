@@ -554,23 +554,52 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Gộp thử** `plan8-decrees` vào `main` bằng `git merge-tree`: không xung đột. Chưa gộp.
 - **Kết phiên:** không có tiến trình nền. HANDOFF mục 0 viết lại theo dạng: câu chờ quyết, làm gì tiếp, các bước còn lại của Kế hoạch 8, ràng buộc, tra cứu.
 
-## 23. Nhật ký phiên 30/12/2026, 02:35 – 05:27 (tuần đề tài 21: 24/12–30/12)
+## 23. Nhật ký phiên 30/12/2026, 02:35 – 06:09 (tuần đề tài 21: 24/12–30/12)
 
-- **Tác giả yêu cầu:** B4 v2 không cải thiện toàn diện thì thử việc nhỏ hơn, làm B4 bớt từ chối nhầm; ưu tiên tiết kiệm, đã thử rồi thì báo. Chưa trả lời câu nào ở HANDOFF 0-I.
-- **Đã thử từ trước (28–29/12):** đổi phản biện của B4 sang Qwen (nhầm 5/89, xử lý đúng 99/122), hội đồng ba phản biện trên B4 v2 (4/89, 95/122), các cách lọc lại danh sách dữ kiện. Chưa cách nào vừa giảm mạnh từ chối nhầm vừa tăng rõ xử lý đúng.
-- **Thử mới:** giữ câu trả lời của B4, chỉ từ chối khi một lượt kiểm độc lập cùng báo thiếu, và bỏ lý do "xung đột thứ bậc" khỏi cổng. Quy tắc chọn trên 377 quyết định ngoài tập kiểm thử (từ chối nhầm 24 xuống 8/231, từ chối đúng giữ 121/146), chốt và commit trước khi chạy (`a2ff290`).
-- **Kết quả Gemini, tập kiểm thử:** từ chối nhầm 10 xuống 3/89, từ chối đúng 24 xuống 22/33, xử lý đúng 98 lên 101/122, +0,025 [−0,016; +0,068], 5/2 cụm, p 0,453.
-- **Qwen và gpt-oss (tác giả đồng ý chi, dự đoán ghi trước ở `29d1e8d`):** Qwen chỉ bỏ lý do xung đột, nhầm 4 xuống 1/89, xử lý đúng 105 lên 108/122. gpt-oss nhầm 12 xuống 7/89, từ chối đúng 19 xuống 17/33, xử lý đúng 69 xuống 68/122: **không đạt** tiêu chí, vì năm câu mở lại chỉ một câu đúng.
-- **Gộp ba mô hình:** từ chối nhầm 26 xuống 11/267, từ chối đúng 65 xuống 61/99, xử lý đúng 272 lên 277/366, +0,014 [−0,005; +0,036], p 0,508. Giữ B4 hiện tại.
-- **Kiểm:** đếm lại từ JSON thô khớp cả ba mô hình; trên Gemini, gọi lại hai lần thì xử lý đúng là 101 và 102.
-- **Giới hạn:** không phải phép thử mù, chưa có ý nghĩa thống kê. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`.
-- **Chi phí:** khoảng 1.500 lượt Gemini miễn phí; 16 lượt gpt-oss qua DeepInfra (ước dưới 0,01 USD); 46 lượt Qwen (ước dưới 0,1 USD); chấm 14 câu bằng DeepSeek, số dư vẫn báo 2,03 USD sau 11 câu đầu. Không dùng agent.
-- **Tác giả hỏi có thay B4 chính bằng bản này được không.** Trả lời: không thay trong kết quả chính, vì cổng ra đời sau khi xem tập kiểm thử, còn bài nói phép thử chốt trước và chạy một lần; ghi là phiên bản đề xuất cuối cùng thì được. Muốn số chính thức thì cần bộ mới, chạy cả B1, B2, B4 và bản mới; tính lực kiểm định: khoảng 100 tình huống trả lời được cho từ chối nhầm (0,89), khoảng 400 cho tỉ lệ xử lý đúng (0,75). Tác giả đồng ý, để việc này sau khi nộp.
-- **Sửa khoá luận (tác giả duyệt):** bỏ B4 v2 (đoạn ở 5.10, Bảng 5.21 cũ, 6.3 hướng 2), thêm 5.10.2 và Bảng 5.21 mới, sửa 5.11.1, 6.1, 6.3, 1.4.2, 1.6.1, tóm tắt, Abstract; bỏ tiểu kết 2.6, 3.8, 4.6, 5.12 (hướng dẫn của Trường không yêu cầu). Câu khai lợi thế ở Tầng 2 của mục 4.6 chuyển sang 4.5.1. Bảy commit `9930859`..`debf944`. Dựng docx 0 cảnh báo, 115 trang, thân bài 78 trang khi bỏ bảng; mọi tham chiếu mục, bảng, hình đều đúng; trùng 8 từ với DACNTT không tăng. Chưa thử đóng gói lại, vì dữ liệu thô nằm ở `main`.
-- **Thêm cổng mới vào Kế hoạch 8 (tác giả đồng ý):** cấu hình `b4_xn` ở nhánh `plan8-decrees`, viết test trước (439 → 446 đạt), prompt trùng từng byte với bản đã thử. Phát lại 15 lượt kiểm của tập kiểm thử qua mã mới từ cache: trùng 15/15, không gọi mạng. Hai ca mẫu chạy trọn trên kho mở rộng. Cách đọc chốt trong thiết kế khi 32 tình huống chưa đóng băng; **chưa chạy mô hình trên tình huống nào trong 32**. Script chạy chuyển sang `data/duoi_luat/run_nd.sh` để có trong git.
-- **Điều cần để ý khi đọc kết quả Kế hoạch 8:** cổng mới chỉ hỏi dữ kiện đã đủ chưa, không hỏi văn bản đã đủ chưa, nên trên kho cũ nó có thể làm tăng câu trả lời sai.
-- **Cổng "hai nguồn" (tác giả bảo thử thêm cách bớt từ chối nhầm mà giữ chất lượng phần khác):** phát hiện chính là 59/59 lần B4 tự từ chối đúng được phản biện độc lập đồng ý, còn 4 lần tự từ chối nhầm chỉ 1, nên bắt mọi lần từ chối phải có nguồn thứ hai. Soạn bộ kiểm mới 86 bản (53 trả lời được, 33 xoá lặng lẽ một dữ kiện), chốt trước ở `62f7673`, chạy B4 của Gemini 40 phút bằng khoá miễn phí.
-- **Kết quả bộ kiểm mới:** bản hỏi một lần hụt điều kiện (từ chối đúng 20 so với 21 của B4); bản hỏi tối đa ba lần đạt (đúng 23, nhầm 5 so với 10). Khai chỗ lệch ở `8ea1010` rồi mới tính một lần trên tập kiểm thử: nhầm 10 xuống 1/89, đúng 24 xuống 22/33, xử lý đúng 98 lên 103 (chấm bù 2 câu, đều đúng).
-- **Qwen (tác giả đồng ý chi, chốt trước ở `ed1c1b5`):** đạt điều kiện lặp lại. Nhầm 4 xuống 0/89, từ chối đúng giữ 22/33, xử lý đúng 105 lên 109/122; phần lớn nhờ bỏ lý do xung đột luật (108). Gộp hai mô hình: 203 lên 212/244, p 0,092.
-- **Mã:** `b4_xn` đổi sang cổng này, test 446 → 454 đạt; phát lại 86 bản từ cache trùng 86/86. Bẫy: đừng đặt file tạm tên `select.py`, nó che thư viện chuẩn.
-- **Khó khăn:** cách này phụ thuộc vào chất lượng câu trả lời của mô hình, nên không lặp lại trên gpt-oss. **So với kế hoạch:** việc làm thêm, không đổi lịch.
+**Tác giả yêu cầu:** B4 v2 không cải thiện toàn diện thì thử việc nhỏ hơn, làm B4 bớt từ chối nhầm; tiết kiệm đặt lên đầu, đã thử rồi thì báo. Giữa phiên yêu cầu thử thêm cách khác mà vẫn giữ chất lượng các phần còn lại, rồi quyết cách đưa vào khoá luận.
+
+### 23.1 Cổng xác nhận, bản đầu (02:35 – 03:03)
+
+- **Đã thử từ trước (28–29/12), đã báo tác giả:** đổi phản biện của B4 sang Qwen (nhầm 5/89, xử lý đúng 99/122), hội đồng ba phản biện trên B4 v2 (4/89, 95/122), các cách lọc lại danh sách dữ kiện.
+- **Ý tưởng:** giữ câu trả lời của B4, chỉ từ chối vì phản biện khi một lượt kiểm riêng cùng báo thiếu, và bỏ lý do xung đột luật khỏi cổng. Chọn trên 377 quyết định ngoài tập kiểm thử (nhầm 24 xuống 8/231, đúng giữ 121/146). Chốt trước ở `a2ff290`, bổ sung `29d1e8d`.
+- **Kết quả, tập kiểm thử:** Gemini nhầm 10 xuống 3/89, đúng 24 xuống 22/33, xử lý đúng 98 lên 101/122 (p 0,453). Qwen, chỉ bỏ lý do xung đột: nhầm 4 xuống 1/89, 105 lên 108/122. gpt-oss: nhầm 12 xuống 7/89, đúng 19 xuống 17/33, 69 xuống 68/122, **không đạt** tiêu chí chốt trước vì năm câu mở lại chỉ một câu đúng. Gộp ba mô hình 272 lên 277/366 (p 0,508).
+- Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md` (`f7e2f36`, `0e8d0e3`). Đây là các commit cuối trên `main`.
+- **Tác giả hỏi** xung đột luật có phải lý do B4 cũ kém đi không. Trả lời: không, trên Gemini lý do này không chặn câu nào; nguyên nhân chính là phản biện đòi dữ kiện không cần thiết. Chỉ trên Qwen nó mới đáng kể (3 trong 4 lần).
+
+### 23.2 Đưa cổng vào thiết kế Kế hoạch 8 (03:03 – 03:16)
+
+- Từ đây làm trong worktree `.worktrees/plan8`, nhánh `plan8-decrees`, đã gộp `main` vào (`4a8e816`).
+- Cấu hình `b4_xn`, viết test trước (439 → 446 đạt, `b8be156`); prompt trùng từng byte với bản đã thử, phát lại 15/15 quyết định từ cache; hai ca mẫu chạy trọn trên kho mở rộng. Cách đọc chốt trong thiết kế khi 32 tình huống chưa đóng băng (`5535522`). **Chưa chạy mô hình trên tình huống nào trong 32.** Script chạy chuyển sang `data/duoi_luat/run_nd.sh` để có trong git.
+- **Điều cần để ý khi đọc kết quả Kế hoạch 8:** cổng chỉ hỏi dữ kiện đã đủ chưa, không hỏi văn bản đã đủ chưa, nên trên kho cũ nó có thể làm tăng câu trả lời sai.
+
+### 23.3 Cổng "hai nguồn", bản cuối (03:16 – 04:37)
+
+- **Phát hiện chính:** ngoài tập kiểm thử, 59/59 lần B4 tự từ chối đúng được phản biện độc lập đồng ý, còn 4 lần tự từ chối nhầm chỉ 1. Vì vậy bắt mọi lần từ chối, kể cả tự từ chối, phải có nguồn thứ hai.
+- **Bộ kiểm mới 86 bản:** 53 tình huống trả lời được (viết 28/12, B4 của Gemini chưa chạy) và 33 bản xoá lặng lẽ đúng một dữ kiện. Chốt trước ở `62f7673`, chạy khoảng 40 phút bằng khoá miễn phí. B4 đúng 21/33, nhầm 10/53. Bản hỏi một lần hụt điều kiện (đúng 20); bản hỏi tối đa ba lần đạt (đúng 23, nhầm 5). Khai chỗ lệch ở `8ea1010` rồi mới mở tập kiểm thử.
+- **Tập kiểm thử:** Gemini nhầm 10 xuống 1/89, đúng 24 xuống 22/33, xử lý đúng 98 lên 103/122 (chấm bù 2 câu, đều đúng). Qwen (chốt trước ở `ed1c1b5`) đạt điều kiện lặp lại: nhầm 4 xuống 0/89, đúng giữ 22/33, 105 lên 109/122, phần lớn nhờ bỏ lý do xung đột. Gộp hai mô hình 203 lên 212/244 (p 0,092).
+- **Mã:** `b4_xn` đổi sang cổng này (`a133bc0`), test 454 đạt, phát lại 86/86 từ cache. Đếm lại độc lập từ JSON thô khớp. Báo cáo: `docs/plans/2026-12-30-cong-hai-nguon-ket-qua.md` (`0bd290c`, `5c8c0af`).
+
+### 23.4 Có thay B4 chính bằng bản này không (sau 04:37)
+
+- **Trả lời tác giả:** không thay trong kết quả chính, vì cổng ra đời sau khi xem tập kiểm thử, còn bài nói phép thử chốt trước và chạy một lần; ghi là phiên bản đề xuất cuối cùng thì được. Muốn có số chính thức thì cần bộ mới, chạy B1, B2, B4 và bản mới; bộ 150 tình huống cũ không phải chạy lại. Lực kiểm định: khoảng 100 tình huống trả lời được cho từ chối nhầm (0,89), khoảng 400 cho tỉ lệ xử lý đúng (0,75).
+- **Tác giả quyết:** làm theo hướng đó, bỏ B4 v2 khỏi bài, bỏ tiểu kết mọi chương; bộ tình huống mới để sau khi nộp.
+
+### 23.5 Sửa khoá luận (xong lúc 05:27)
+
+- **Bỏ:** đoạn B4 v2 ở 5.10, Bảng 5.21 cũ, phần nhắc ở 6.3; tiểu kết 2.6, 3.8, 4.6, 5.12 (bản hướng dẫn trình bày của Trường không yêu cầu). Câu khai lợi thế ở Tầng 2 của mục 4.6 chuyển sang 4.5.1.
+- **Thêm và sửa:** mục 5.10.2 và Bảng 5.21 mới (`docs/thesis/gate_stats.py`), 5.10.1, 5.11.1, 4.4.6, 1.4.2, 1.6.1, 6.1, 6.3, tóm tắt, Abstract, danh mục bảng; bộ hỏi đáp (câu 2b, 2c, 2d), dàn ý slide, tờ giải thích sơ đồ, readme và script đóng gói. Bảy commit `9930859`..`debf944`.
+- **Kiểm:** dựng docx 0 cảnh báo, 115 trang, thân bài 78 trang khi bỏ bảng (trước là 80); mọi tham chiếu mục, bảng, hình đều đúng; trùng 8 từ với DACNTT không tăng; đã xem bằng mắt các trang đổi. Lỗi tự bắt được khi soát: câu "giữ 6 trong 8 lần đúng" ở 6.1.2 là số của cổng bản đầu, đã sửa thành 7.
+- **Chưa kiểm:** chưa mở bằng Word thật; chưa đóng gói thử lại vì dữ liệu thô nằm ở thư mục chính.
+
+### 23.6 Chi phí, khó khăn, so với kế hoạch
+
+- **Chi phí:** khoảng 1.500 lượt Gemini miễn phí (0 đồng); 16 lượt gpt-oss và 46 lượt Qwen qua DeepInfra (ước dưới 0,11 USD, khoá không xem được số dư); chấm 14 câu bằng DeepSeek, số dư còn khoảng 2,03 USD. Tác giả duyệt trước cả hai lần chi (0,02 và 0,13 USD). Không dùng agent.
+- **Khó khăn:** cách này phụ thuộc vào chất lượng câu trả lời của mô hình nên không có lợi trên gpt-oss; 10/33 bản khuyết của bộ kiểm mới không nguồn nào bắt được; bước tìm luật chạy bằng CPU, mỗi tiến trình cần gần 4 GB nên chỉ chạy được một.
+- **Bẫy kỹ thuật:** đừng đặt file tạm tên `select.py`, nó che thư viện chuẩn; lượt gọi từng trả JSON hỏng không có trong cache nên phát lại phải cho máy khách giả trả rỗng.
+- **So với kế hoạch tuần 21:** việc làm thêm, không đổi lịch. Vẫn chờ: tác giả đọc khoá luận, hai phiếu của người học Luật.
+
+### 23.7 Kết phiên (06:09)
+
+- Tác giả dừng phiên vì sắp hết ngữ cảnh, **chưa quyết câu nào** đang chờ (HANDOFF 0-I: P, Q, A, B, D, E, F, G, H, J, K, R), trong đó có việc gộp nhánh. Bản mới nhất của khoá luận và HANDOFF vì vậy nằm ở nhánh `plan8-decrees`, không ở `main`.
+- Quét 34 commit chưa push: không lộ khoá API hay giá trị bí mật nào trong `.env`. Tác giả tự push `main` và `plan8-decrees`.
+- Sao lưu: `~/backups/cong-xac-nhan-2026-12-30/`, `cong-hai-nguon-2026-12-30/`, `khoa-luan-2026-12-30/`.

@@ -1,46 +1,68 @@
-# HANDOFF — KLTN (cập nhật 30/12/2026, 05:27)
+# HANDOFF — KLTN (cập nhật 30/12/2026, 06:09)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (24, 25…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Tư 30/12/2026, 05:27)
+## 0. Điểm dừng (thứ Tư 30/12/2026, 06:09)
+
+### ĐỌC TRƯỚC: đang có hai bản, bản này mới hơn
+
+- **Bản mới nhất của mọi thứ** (khoá luận, mã, HANDOFF, NHAT_KY) nằm ở nhánh `plan8-decrees`, thư mục `vn-legal-verify/.worktrees/plan8/`.
+- `main` (thư mục `vn-legal-verify/`) dừng ở `0e8d0e3`, 03:03 ngày 30/12: chưa có cổng cải tiến bản cuối, chưa sửa khoá luận. `khoa_luan.pdf` ở đó là bản **cũ ngày 29/12**.
+- Tác giả **chưa quyết việc gộp nhánh** (câu P). Khi chưa gộp thì làm việc trong worktree và không sửa `docs/thesis/` ở `main`, để hai bản khỏi lệch nhau.
+- Nhánh đã chứa toàn bộ `main` tới `0e8d0e3`, nên gộp chỉ là tiến thẳng nếu `main` không có commit mới.
 
 **Tóm tắt một phút**
 
-- **Khoá luận (sửa 30/12, tác giả duyệt hướng):** 115 trang, thân bài 89 trang kể cả bảng, 78 trang khi bỏ bảng (trần của Trường là 80). Tác giả quyết: **bỏ B4 v2 khỏi bài**, chỉ còn một câu ở 5.10.2 nói đã thử các biến thể khác; **bỏ tiểu kết ở mọi chương**; thêm mục 5.10.2 về cổng cải tiến. Bản dựng mới ở nhánh `plan8-decrees`; `khoa_luan.pdf` trên `main` là bản cũ 29/12 cho tới khi gộp nhánh và dựng lại. Không có gì đang chạy nền.
-- **Kế hoạch 8 (nghị định, thông tư) dừng ở Task 7:** tác giả đã duyệt 32 tình huống, không sửa, và đã gửi người học Luật 29/12. **Chờ phiếu trả lời, hạn 04/01**; đến hết 08/01 chưa có thì dùng phương án lùi.
+- **Khoá luận:** 115 trang; thân bài 89 trang kể cả bảng, **78 trang khi bỏ bảng** (trần của Trường là 80). Sửa ngày 30/12 theo quyết định của tác giả: bỏ B4 v2, bỏ tiểu kết ở mọi chương, thêm mục 5.10.2 "Cải tiến cổng quyết định" và Bảng 5.21 mới. Tác giả **chưa đọc** bản này.
+- **Cải thiện B4:** cổng "hai nguồn" (trong bài gọi là "cổng cải tiến", trong mã là `b4_xn`). Tập kiểm thử, gộp Gemini và Qwen: từ chối nhầm 14 xuống 1/178, từ chối đúng 46 và 44/66, xử lý đúng 203 lên 212/244 (p 0,092). Là **phiên bản đề xuất cuối cùng, mức thăm dò**; H1–H4, các biến thể bỏ khối và mọi bảng khác vẫn là B4 với cổng ban đầu. Tra cứu ở 0-VII.
+- **Kế hoạch 8 (nghị định, thông tư) dừng ở Task 7:** tác giả đã duyệt 32 tình huống và gửi người học Luật 29/12. **Chờ phiếu, hạn 04/01**; hết 08/01 chưa có thì dùng phương án lùi (0-III).
 - **Hạn nộp 23:59 ngày 23/01/2027.** Việc chặn đường nhiều nhất: tác giả đọc và góp ý khoá luận.
-- **Cải thiện B4 (30/12): cổng "hai nguồn", cấu hình `b4_xn`, B4 gốc không đổi.** Tập kiểm thử, gộp Gemini và Qwen: từ chối nhầm 14 xuống 1/178, từ chối đúng 46 và 44/66, xử lý đúng 203 lên 212/244 (p 0,092). Gemini 98 lên 103/122, Qwen 105 lên 109/122. Bộ kiểm mới 86 bản (Gemini) cùng chiều: nhầm 10 xuống 5/53, đúng 21 lên 23/33. Thăm dò, không mù. Báo cáo: `docs/plans/2026-12-30-cong-hai-nguon-ket-qua.md`. Bản đầu cùng ngày (gpt-oss không đạt): `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`. Đã vào khoá luận ở mục 5.10.2, Bảng 5.21 (`docs/thesis/gate_stats.py`), 5.11.1, 6.1, 6.3 hướng 1, tóm tắt: là **phiên bản đề xuất cuối cùng, ở mức thăm dò**. H1–H4, các biến thể bỏ khối và mọi bảng khác vẫn là B4 với cổng ban đầu; **không thay số nào của B4**. Không chỉnh thêm trên tập kiểm thử.
-- **0-I, tính đến 30/12:** xong C, I (tác giả tự commit), L, M, N, O. Các câu còn lại tác giả nói chưa quyết: đừng coi là đã đồng ý, hỏi lại khi cần.
+- Không có tiến trình nền. Mọi thay đổi đã commit; tác giả tự push (lệnh ở 0-II).
 
-### 0-I Câu chờ tác giả quyết (30/12: xong C, I, L, M, N, O; các câu khác chưa quyết)
+### 0-I Câu chờ tác giả quyết
+
+**Kết phiên 30/12, tác giả nói chưa quyết câu nào dưới đây.** Đừng coi câu nào là đã đồng ý; hỏi lại khi cần.
 
 | # | Câu | Bối cảnh | Đề nghị |
 |---|---|---|---|
-| A | Đọc và góp ý khoá luận | Đọc trước 5.10.2 (mới 30/12), 5.10.1, 5.11.1, 6.1, 6.3, tóm tắt, rồi 5.1.5, 5.9, 6.2. File: `docs/thesis/khoa_luan.pdf` | Làm trước, vì gửi Thầy, slide và gói nộp đều chờ việc này |
-| B | Phiếu 30 câu trả lời và 47 mệnh đề (`docs/phieu_hoi_luat/phieu_cham_tap_kiem_thu.docx`) đã gửi người học Luật chưa | Em đã hỏi, tác giả chưa trả lời. Đây là điểm yếu dễ bị hỏi nhất: giám khảo khớp tác giả 22/30, κ 0,37, và lần chấm đó có dùng công cụ | Nếu người học Luật chỉ làm được một phiếu thì ưu tiên phiếu này. Cách dùng kết quả: dòng 5 ở 0.00 |
-| C | **[Xong: tác giả tự commit `9a7cc99` 29/12, đã push]** Commit đoạn định nghĩa "mệnh đề" tác giả tự thêm ở `docs/thesis/chuong3.md` mục 3.3.2 | Đoạn này đã có trong docx, pdf vì dựng từ file đang mở, nhưng chưa commit. Bản sao: `~/backups/phien-2026-12-29/chuong3-tac-gia-sua.diff` | Nên commit; nội dung đúng và không đụng số liệu |
-| D | Làm báo cáo tuần 26/12–01/01 không | Mới có slide (28/12), chưa có docx, chưa cập nhật Excel tuần 21. Phải sửa 82.000 đ → 79.000 đ và không viết "chấm mù". Nội dung lấy từ NHAT_KY mục 22 | Làm khi tác giả nhắn; cách làm ở mục 6 |
-| E | Slide bảo vệ: thời lượng, có demo không, mẫu nào | Dàn ý ở `docs/bao_ve/dan_y_slide.md` đã theo số liệu ba mô hình | Để sau khi nộp; không demo trực tiếp |
-| F | Gói nộp bỏ thêm những file nào | Em đã bỏ, chờ tác giả xác nhận: `changelog.md`, `conflict_candidates.md`, `data/agreement/locked/README.md`, `cham_mu*.csv`, `docs/`, `archive/` | Giữ như vậy |
-| G | Ghi chi phí gọi Qwen vào khoá luận không | Khoá DeepInfra không có quyền xem số dư; em chỉ ước khoảng 3,5–4 USD. Mục 5.10 chỉ ghi chi phí chấm (298 lượt, khoảng 0,3 USD) | Tác giả xem số thật trong tài khoản rồi cho em thêm một câu |
-| H | Chấm từng mệnh đề (F_claim) cho Qwen không | Tốn thêm 2–5 USD, chỉ để mô tả; DeepSeek còn 2,03 USD | Không làm |
-| I | **[Xong, cùng commit `9a7cc99`]** Các thay đổi khác của tác giả chưa commit | Trong `docs/managements/`: `Kịch bản…md` và pptx ở `Week 05.12-10.12/`; pptx và `_build/make_week_pptx.js` ở `Week-26.12-01.01/`. Ngoài ra: bốn file `docs/thesis/figures/cu/*` đã xoá; `docs/thesis/figures/old/` mới | Tác giả tự quyết; phiên sau **không** tự commit, khôi phục hay xoá |
+| **P** | Gộp nhánh `plan8-decrees` vào `main` trên máy, rồi dựng lại khoá luận ở thư mục chính | Xem "ĐỌC TRƯỚC". Gộp xong thì chỉ còn một bản | Làm ngay đầu phiên sau, lệnh ở 0-II việc 1 |
+| **Q** | Giữ hay bỏ câu về "86 tình huống viết thêm, chưa được rà soát như bộ dữ liệu chính" ở mục 5.10.2 | 53 bản đủ viết 28/12, 33 bản khuyết viết 30/12, đều do trợ lý viết; tác giả chưa đọc, người học Luật chưa duyệt. Hội đồng có thể hỏi. Bỏ câu này thì Bảng 5.21 không đổi | Tác giả đọc vài tình huống (`results/v2-thu-huong/cong_b4/bo_kiem.py`); giải thích được thì giữ. Nếu bỏ thì bỏ cả câu 2d ở `docs/bao_ve/hoi_dap_hoi_dong.md` |
+| A | Đọc và góp ý khoá luận | File: `.worktrees/plan8/docs/thesis/khoa_luan.pdf`. Đọc trước trang 77–78 (5.10.2), 85 (6.1.1), 88 (6.3), tóm tắt; rồi 5.10.1, 5.11.1, 5.1.5, 5.9, 6.2 | Làm trước, vì gửi Thầy, slide và gói nộp đều chờ việc này |
+| B | Phiếu 30 câu trả lời và 47 mệnh đề (`docs/phieu_hoi_luat/phieu_cham_tap_kiem_thu.docx`) đã gửi người học Luật chưa | Đã hỏi hai lần, tác giả chưa trả lời. Đây là điểm yếu dễ bị hỏi nhất: giám khảo khớp tác giả 22/30, κ 0,37, và lần chấm đó có dùng công cụ | Nếu người học Luật chỉ làm được một phiếu thì ưu tiên phiếu này. Cách dùng kết quả: dòng 5 ở 0.00 |
+| D | Làm báo cáo tuần 26/12–01/01 không | Mới có slide (28/12), chưa có docx, chưa cập nhật Excel tuần 21. Phải sửa 82.000 đ → 79.000 đ và không viết "chấm mù". Slide 28/12 chưa có việc của 28–30/12 | Làm khi tác giả nhắn; cách làm ở mục 6, nội dung lấy từ NHAT_KY mục 22 và 23 |
+| E | Slide bảo vệ: thời lượng, có demo không, mẫu nào | Dàn ý ở `docs/bao_ve/dan_y_slide.md`, đã theo số liệu 30/12 | Để sau khi nộp; không demo trực tiếp |
+| F | Gói nộp bỏ thêm những file nào | Đã bỏ, chờ tác giả xác nhận: `changelog.md`, `conflict_candidates.md`, `data/agreement/locked/README.md`, `cham_mu*.csv`, `docs/`, `archive/` | Giữ như vậy |
+| G | Ghi chi phí gọi Qwen vào khoá luận không | Khoá DeepInfra không xem được số dư; ước 3,5–4 USD cho Kế hoạch 7, dưới 0,1 USD cho 46 lượt ngày 30/12. Mục 5.10.1 chỉ ghi chi phí chấm (khoảng 0,3 USD) | Tác giả xem số thật trong tài khoản rồi thêm một câu |
+| H | Chấm từng mệnh đề (F_claim) cho Qwen không | Tốn thêm 2–5 USD, chỉ để mô tả; DeepSeek còn khoảng 2,03 USD | Không làm |
 | J | Lần theo câu "vì sao `ArticleStore` nối 14 cụm" trong đồ thị graphify | Chỉ để hiểu mã, không ảnh hưởng khoá luận | Bỏ qua cũng được |
-| K | Repo GitHub để công khai hay chuyển riêng tư | Repo đang PUBLIC (kiểm 29/12). HANDOFF, NHAT_KY, `notes` trong `cases.jsonl` và các file `drafts_*` ghi rõ phần công cụ hỗ trợ soạn; HANDOFF và NHAT_KY đã có trên GitHub từ các lần push trước. Không có khoá API nào lộ (đã quét 57 commit trước khi push) | Chuyển riêng tư đến khi bảo vệ xong; chỉ tác giả đổi được trong Settings của GitHub |
-| L | **[Xong 30/12, tác giả đồng ý]** Chi khoảng 0,02 USD để có đủ ba mô hình cho cổng mới của B4 | 16 lượt gpt-oss qua DeepInfra (dưới 0,01 USD) và tối đa 12 lượt chấm DeepSeek (khoảng 0,012 USD): 3 câu Qwen, tối đa 9 câu gpt-oss. Chấm ngoài 08–11 và 13–17 giờ | Nên làm; chưa đồng ý thì không gọi |
-| M | **[Xong 30/12, tác giả đồng ý]** Thêm cổng mới vào thiết kế Kế hoạch 8 (32 tình huống) như một phân tích mô tả | Phép thử mù duy nhất có sẵn cho cổng mới; tốn vài lượt Gemini miễn phí. Phải ghi vào thiết kế trước khi đóng băng (0-III bước 4) | Cách đọc đã chốt ở phần "Phân tích phụ" của thiết kế; còn chờ phiếu để đóng băng rồi chạy |
-| N | **[Xong 30/12, tác giả đồng ý]** Chi khoảng 0,13 USD để thử cổng "hai nguồn" trên Qwen và chấm hai câu còn lại của Gemini | Tối đa 69 lượt Qwen qua DeepInfra (khoảng 0,12 USD) và dưới 10 lượt chấm DeepSeek (khoảng 0,01 USD) | Nên làm: Qwen là mô hình thứ hai của khoá luận |
-| O | **[Xong 30/12]** Đưa cổng "hai nguồn" vào khoá luận | Tác giả chọn: ghi là phiên bản đề xuất cuối cùng, thăm dò; không thay B4 trong kết quả chính vì cổng mới ra đời sau khi xem tập kiểm thử | Nếu còn thời gian sau khi nộp: bộ khoảng 140 tình huống mới có người học Luật duyệt, chạy B1, B2, B4 và `b4_xn` một lần, mang vào buổi bảo vệ |
+| K | Repo GitHub để công khai hay chuyển riêng tư | Repo đang PUBLIC (kiểm 29/12). HANDOFF, NHAT_KY, các bản chốt trước, `notes` trong `cases.jsonl` và `drafts_*` ghi rõ phần công cụ hỗ trợ soạn. 34 commit chưa push đã quét 30/12: không lộ khoá API | Chuyển riêng tư tới khi bảo vệ xong; chỉ tác giả đổi được trong Settings của GitHub, nên đổi **trước khi push** |
+| R | Bộ khoảng 140 tình huống mới (100 trả lời được, 40 thiếu dữ kiện) sau khi nộp, để kiểm cổng cải tiến cho chắc | Tác giả đồng ý hướng này 30/12, chưa hỏi người học Luật. Chạy B1, B2, B4 và `b4_xn` một lần, khoảng 16 lượt gọi mỗi tình huống. Bộ 150 tình huống cũ không phải chạy lại | Hỏi người học Luật sau 23/01; mang kết quả vào buổi bảo vệ |
 
-### 0-II Làm gì tiếp, tuỳ tình huống
+**Đã xong, không hỏi lại:** C và I (tác giả tự commit `9a7cc99`), L và N (chi phí thử cổng, đã duyệt và đã chi), M (đưa cổng vào thiết kế Kế hoạch 8), O (đưa cổng vào khoá luận dưới dạng phiên bản đề xuất cuối cùng, không thay B4 trong kết quả chính).
 
-- **Có phiếu 32 tình huống:** làm theo 0-III.
-- **Có phiếu 30 câu và 47 mệnh đề:** làm theo dòng 5 ở 0.00 và quy ước ở `data/agreement/locked/README.md`.
-- **Có góp ý khoá luận:** sửa `docs/thesis/*.md`, mỗi chương một commit, dựng lại docx, chạy `dem_trang.py`, `check_overlap.py` (0.02). Sửa bảng 5.19–5.21, A.1, A.2 thì chạy `.venv/bin/python results/audit-2026-12-29/doi_chieu.py .`.
-- **Chưa có gì mới:** có thể đề nghị báo cáo tuần (câu D). Không cần chạy thêm thử nghiệm nào.
-- **Lịch:** gửi Thầy bản thảo trước 13/01; nộp 13–23/01; Thầy xác nhận ra hội đồng 18–22/01; gặp phản biện 15–20/02; bảo vệ 01–06/03/2027.
+### 0-II Làm gì tiếp
+
+1. **Tác giả đồng ý câu P:** từ `vn-legal-verify/` (thư mục chính, nhánh `main`, cây sạch):
+   ```
+   git merge plan8-decrees                                  # tiến thẳng nếu main vẫn ở 0e8d0e3
+   cp -r .worktrees/plan8/data/duoi_luat/kho data/duoi_luat/        # 134 MB, gitignore, cần cho Kế hoạch 8
+   cp -r .worktrees/plan8/results/cong-hai-nguon results/           # dữ liệu Bảng 5.21, cần cho gói nộp
+   cp -r .worktrees/plan8/results/smoke-nd results/
+   cp -r .worktrees/plan8/results/v2-thu-huong/cong_b4 results/v2-thu-huong/
+   sed -i 's/parents\[5\]/parents[3]/' results/v2-thu-huong/cong_b4/{tin_hieu,bo_kiem}.py   # đường dẫn đổi theo chỗ đặt
+   .venv/bin/python -m pytest -q tests                      # 454 đạt
+   PYTHONPATH=. .venv/bin/python docs/thesis/gate_stats.py  # 103/122, 109/122, 212/244
+   PYTHONPATH=. .venv/bin/python docs/thesis/build_docx.py --out docs/thesis/khoa_luan.docx --pdf docs/thesis/khoa_luan.pdf   # 0 cảnh báo, 115 trang
+   ```
+   Rồi đóng gói thử lại (`dong_goi.py`, 0.03), vì danh sách tag đã đổi mà chưa thử. **Chưa xoá worktree** cho tới khi chép đủ các mục trên và `.superpowers/` của nó. Sửa lại phần "ĐỌC TRƯỚC" ở trên.
+2. **Có góp ý khoá luận:** sửa `docs/thesis/*.md`, mỗi chương một commit, dựng lại docx, chạy `dem_trang.py`, `check_overlap.py` (0.02). Tiện tay thêm Bảng A.1, A.2 vào danh mục bảng ở `phan_dau.md` (thiếu từ 29/12; xem bộ dựng có điền được số trang phụ lục không).
+3. **Có phiếu 32 tình huống:** làm theo 0-III.
+4. **Có phiếu 30 câu và 47 mệnh đề:** làm theo dòng 5 ở 0.00 và quy ước ở `data/agreement/locked/README.md`.
+5. **Chưa có gì mới:** đề nghị báo cáo tuần (câu D). Không cần chạy thêm thử nghiệm nào.
+6. **Push (tác giả tự làm):** `git push origin main plan8-decrees`. Nhánh `plan8-decrees` chưa từng có trên GitHub; chỉ push `main` thì khoá luận mới và HANDOFF này không lên. Xem câu K trước.
+7. **Lịch:** gửi Thầy bản thảo trước 13/01; nộp 13–23/01; Thầy xác nhận ra hội đồng 18–22/01; gặp phản biện 15–20/02; bảo vệ 01–06/03/2027.
 
 ### 0-III Kế hoạch 8: các bước còn lại
 
@@ -48,7 +70,7 @@ Kế hoạch: `docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md`, thiết kế:
 
 Đã xong Task 1–6 và Task 7 Step 1. Trạng thái: 454 test đạt (30/12, thêm cấu hình `b4_xn`); kho mở rộng 13 văn bản, 6.102 đoạn, mã `f02ba276c191` (kho cũ `e4dcf92b8a36`); độ phủ Điều căn cứ trên tập phát triển với ba truy vấn 0,881 → 0,833.
 
-1. **Gộp nhánh vào `main`** (điều kiện "Kế hoạch 7 xong" đã đủ; ngày 30/12 nhánh đã gộp `main` vào, nên nếu `main` chưa có commit mới thì chỉ tiến thẳng): `git merge plan8-decrees`, rồi `cp -r .worktrees/plan8/data/duoi_luat/kho data/duoi_luat/` (134 MB, gitignore) và `cp -r .worktrees/plan8/results/cong-hai-nguon results/` (dữ liệu Bảng 5.21, cần cho gói nộp), chạy hết test, dựng lại docx. Gộp trước vì các lệnh dưới đây cần mã đọc `LEGAL_CORPUS`.
+1. **Gộp nhánh vào `main`** và chép dữ liệu: đúng các lệnh ở 0-II việc 1 (chờ tác giả đồng ý câu P). Phải làm trước, vì các lệnh dưới đây cần mã đọc `LEGAL_CORPUS`.
 2. **Task 7 Step 3:** đọc ô "Ý kiến" trong phiếu, sửa `data/cases/drafts_duoi_luat.jsonl`, mỗi chỗ sửa một dòng ở `data/duoi_luat/changelog.md`. Tình huống ghi "Không chắc" mà không có nguồn làm rõ thì bỏ.
 3. **Step 4:** chép sang `data/duoi_luat/cases.jsonl` với `split = "locked"`, `checked_by = "tac_gia"`, `reviewer_checked = True`; rồi `LEGAL_CORPUS=data/duoi_luat/kho PYTHONPATH=. .venv/bin/python -m legal_verify.cases validate --file data/duoi_luat/cases.jsonl`, sau đó `… cases freeze --file …`.
 4. **Step 5:** chép bảng N1–N3 và số tình huống cuối cùng vào thiết kế, commit **trước khi chạy**. N1: B4 kho mới với kho cũ (xử lý đúng, 24 trả lời được); N2: B4 với B1 trên kho cũ (tỉ lệ trả lời sai); N3: B4 với `b1_wide` trên kho mới (cả 32).
@@ -69,17 +91,19 @@ Kế hoạch: `docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md`, thiết kế:
 
 - **Tác giả tự push**, phiên làm việc chỉ commit. Tối đa 3 agent cùng lúc, chỉ dùng khi tác giả yêu cầu. Trả lời tiếng Việt, gọi "anh", xưng "em".
 - **Không đọc, in hay chép khoá trong `.env`.** Gemini chỉ dùng bốn khoá miễn phí `LLM_API_KEY3`, `LLM_API_KEY1`, `LLM_API_KEY2`, `LLM_API_KEY_OLD`; hết quota thì chờ, kể cả nhiều ngày. `python -m legal_verify.run` chạy trần đọc `LLM_API_KEY` là **khoá trả phí**: phải `export LLM_API_KEY` bằng khoá miễn phí trước, và đừng chép lệnh gợi ý trong log.
-- DeepSeek và DeepInfra chỉ dùng cho việc tác giả đã duyệt; ước tiền trước khi chạy đợt lớn.
+- DeepSeek và DeepInfra chỉ dùng cho việc tác giả đã duyệt; hỏi trước **mỗi lần** kèm số lượt và số tiền ước tính, kể cả khi chỉ vài xu (ngày 30/12 đã xin và được duyệt hai lần: 0,02 và 0,13 USD).
+- **Không tính thêm quy tắc cổng nào trên tập kiểm thử** (0-VII). Phép thử mới nào cũng ghi bản chốt trước và commit trước khi chạy, như các file `results/v2-thu-huong/CHOT_TRUOC_*.md`.
+- Khoá luận phải gọn: không tiểu kết chương, không đưa lại B4 v2, thêm phần mới thì thay chỗ phần cũ.
 - Không ghi đè câu trả lời và điểm trong `results/locked-*`. Không sửa `parse_json` hay lỗi đã biết của bộ chấm (giữ kết quả tái lập).
 - Báo kết quả cho tác giả trước khi viết vào khoá luận. Không viết "tác giả soạn 150 tình huống". Không chủ động nhắc trợ lý AI, cũng không viết sai sự thật. "Chưa đủ bằng chứng" không phải "không có tác dụng".
 - Không đưa `answers.csv`, `claims.csv` cho người học Luật. Không ghi đè pptx của tác giả. Không đổi thiết lập nguồn máy.
-- Mỗi lần commit trên `main` chỉ định rõ file, vì cây làm việc có thay đổi của tác giả (câu I).
+- Mỗi lần commit trên `main` chỉ định rõ file, vì tác giả có lúc sửa file ngay trong cây làm việc.
 
 ### 0-V Góp ý của GVHD, buổi 28/12
 
 | Việc | Nội dung | Trạng thái |
 |---|---|---|
-| **1. Qwen4-35B** | Mô hình mã nguồn mở thay `gpt-oss-120b` làm mô hình thứ hai trong bài | **Xong 29/12:** mục 5.10, Bảng 5.19–5.21; gpt-oss ở Phụ lục A, vẫn báo đủ |
+| **1. Qwen4-35B** | Mô hình mã nguồn mở thay `gpt-oss-120b` làm mô hình thứ hai trong bài | **Xong 29/12:** mục 5.10.1, Bảng 5.19, 5.20; gpt-oss ở Phụ lục A, vẫn báo đủ |
 | **2. Nghị định, thông tư** | Phần mở rộng riêng: kho thứ hai (thêm 6 nghị định, 2 thông tư) và 32 tình huống | Chờ phiếu người học Luật, xem 0-III |
 | **3. Làm rõ từng nút trong biểu đồ** | Tác giả tự trình bày khi phản biện, không sửa sơ đồ | Tờ ôn `docs/bao_ve/giai_thich_so_do.md`, tác giả chưa đọc |
 
@@ -88,10 +112,35 @@ Kế hoạch: `docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md`, thiết kế:
 Báo cáo: `docs/plans/2026-12-29-plan7-ket-qua.md`. Thiết kế chốt trước khi chạy: `docs/specs/2026-12-28-plan7-qwen-b4-v2-design.md`.
 
 - **Kết quả trên Qwen:** M1 +0,360, M3 +0,292, M4 −0,485 đều đạt. M2 +0,067 đạt sát ngưỡng (p 0,031) nhưng nhờ một câu thiếu dấu ngoặc trong JSON, sửa dấu thì p 0,063: **không kết luận từ M2**. B4 đúng 105/122, cao nhất trên Qwen. (Trong file kết quả, M1–M4 của Qwen có khi ghi là Q1–Q4.)
-- **B4 v2 với B4:** Qwen 94 so với 105; Gemini 91 so với 98; gpt-oss 72 so với 69; Gemini trả lời, Qwen phản biện 92 so với 98. Không phép nào có ý nghĩa sau Holm; chỉ gpt-oss "không kém quá 10 điểm". Giữ B4 là cấu hình đề xuất.
+- **B4 v2 với B4:** Qwen 94 so với 105; Gemini 91 so với 98; gpt-oss 72 so với 69; Gemini trả lời, Qwen phản biện 92 so với 98. Không phép nào có ý nghĩa sau Holm; chỉ gpt-oss "không kém quá 10 điểm". Giữ B4 là cấu hình đề xuất. **Phần này đã bỏ khỏi khoá luận 30/12**; mã và kết quả vẫn giữ.
 - **Bảng gốc:** `results/locked-q4/{model2,lean,votes}.md`, `results/locked-v1-jo/{votes,lean}.md`, `results/locked-m2/model2.md`; sau khi sửa dấu JSON: `results/locked-q4-sua/`.
 - **Kiểm lại:** `PYTHONPATH=. .venv/bin/python results/check_plan7.py`; `results/audit-2026-12-29/`: `recount.py` (đếm lại độc lập), `doi_chieu.py` (bảng khoá luận với file kết quả), `ngoac_nhon.py`, `json_hong.py`, `sua_json.py`. Số tính thêm: `docs/thesis/audit_stats.py`. Các script này không trong git; sao lưu `~/backups/plan7-2026-12-29/`, `~/backups/phien-2026-12-29/`.
 - **Đồ thị graphify** (`graphify-out/`, gitignore) cập nhật 29/12 12:10: 3.149 node. HANDOFF và NHAT_KY sửa sau đó nên lần `--update` sau sẽ đọc lại hai file này.
+
+### 0-VII Cải thiện B4 (30/12): tra cứu
+
+Báo cáo: `docs/plans/2026-12-30-cong-hai-nguon-ket-qua.md` (bản cuối), `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md` (bản đầu, đủ ba mô hình). Chốt trước: `results/v2-thu-huong/CHOT_TRUOC_CONG_HAI_NGUON.md`, `CHOT_TRUOC_CONG_XAC_NHAN.md`.
+
+- **Quy tắc bản cuối:** một phản biện độc lập đọc đủ đoạn trích của ba tác nhân, chạy ở mọi tình huống. Bản tổng hợp tự từ chối và phản biện này cùng báo thiếu thì từ chối; không ai nghi ngờ thì trả lời; còn lại hỏi lượt kiểm điều kiện tối đa ba lần, một lần báo thiếu là từ chối. Tự từ chối mà không lượt nào đồng ý thì dùng câu trả lời của lượt kiểm. Bỏ lý do xung đột luật. Thêm khoảng 1,4 lượt gọi.
+- **Mã:** `two_sources` trong `legal_verify/pipelines/b4_framework.py`, prompt `CONFIRM_RULES` (có test băm, không sửa một byte), cấu hình `b4_xn` trong `registry.py`. B4 gốc không đổi. Bảng 5.21: `docs/thesis/gate_stats.py`.
+- **Dữ liệu, chỉ có ở máy:** `results/cong-hai-nguon/` (ý kiến từng nguồn, điểm các câu mở lại); `results/v2-thu-huong/cong_b4/` (bộ kiểm 86 bản, mã chạy, cache tìm luật; `phat_lai.py` phát lại 86/86 từ cache); ở thư mục chính: `results/v2-thu-huong/ma_va_du_lieu/` (các script `xac_nhan*.py`, `cong_moi.py`), `results/locked-{q4,m2}-cong/`. Sao lưu: `~/backups/cong-hai-nguon-2026-12-30/`, `cong-xac-nhan-2026-12-30/`, `khoa-luan-2026-12-30/`.
+
+**Đã thử trên tập kiểm thử, đừng thử lại** (Gemini: xử lý đúng /122, từ chối đúng /33, nhầm /89):
+
+| Cách | Xử lý đúng | Đúng | Nhầm | Ghi chú |
+|---|---|---|---|---|
+| B4 cổng ban đầu | 98 | 24 | 10 | Qwen 105, 22, 4; gpt-oss 69, 19, 12 |
+| Bỏ hẳn cổng | 95 | 16 | 3 | |
+| B4 v2; Qwen phản biện; hội đồng 2/3 | 91; 92; 95 | 21; 19; 22 | 7; 3; 4 | Câu trả lời kém B4 (74–75 so với 79/89 khi bỏ cổng) |
+| Đổi phản biện của B4 sang Qwen | 99 | 22 | 5 | |
+| Cổng bản đầu: chỉ xác nhận ý kiến phản biện | 101 | 22 | 3 | Qwen (chỉ bỏ xung đột) 108, 22, 1; gpt-oss 68, 17, 7: **không đạt** |
+| Thêm cả khi chỉ phản biện độc lập báo | 102 | 23 | 3 | Không ổn định khi gọi lại |
+| **Hai nguồn, hỏi tối đa ba lần (bản cuối)** | **103** | **22** | **1** | **Qwen 109, 22, 0**; chưa chạy gpt-oss |
+
+- **Bộ kiểm mới 86 bản (Gemini):** B4 đúng 21/33, nhầm 10/53; bản cuối 23/33 và 5/53. Bản hỏi một lần hụt điều kiện đã chốt (đúng 20), nên việc đi tiếp với bản hỏi ba lần là một chỗ lệch, đã khai trước khi mở tập kiểm thử.
+- **Phát hiện đáng nhớ:** ngoài tập kiểm thử, 59/59 lần Gemini tự từ chối đúng được phản biện độc lập đồng ý, còn 4 lần tự từ chối nhầm chỉ 1. Lý do xung đột luật chặn 4 câu trên ba mô hình, cả 4 đều nhầm. Bớt từ chối nhầm chỉ có lợi khi câu trả lời đáng tin (gpt-oss đúng 50/77, Gemini 74/79, Qwen 83/85).
+- **Còn hở:** 10/33 bản khuyết của bộ kiểm mới không nguồn nào bắt được, phần lớn thiếu mốc ngày; trên Gemini câu trả lời sai tăng từ 14 lên 18.
+- **Không tính thêm quy tắc cổng nào trên tập kiểm thử:** riêng ngày 30/12 đã có hai cổng được tính ở đó. Muốn khẳng định thì cần tình huống mới (câu R). Lực kiểm định, nếu chênh lệch thật bằng mức đã đo trên Gemini: 100 tình huống trả lời được cho từ chối nhầm (0,89), 400 tình huống cho xử lý đúng (0,75).
 
 ### 0.00 Quyết định 28/12 (câu đang chờ: xem 0-I)
 
@@ -150,15 +199,15 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 
 ### 0.02 Dựng docx, tính số, vẽ hình
 
-- **Dựng:** `PYTHONPATH=. $PY docs/thesis/build_docx.py --out docs/thesis/khoa_luan.docx --pdf docs/thesis/khoa_luan.pdf` (khoảng 15 giây; `$PY` ở mục 5). Ra 116 trang (29/12, có Qwen và hai phụ lục), thân bài 90 trang kể cả bảng, hình (giới hạn của Trường 80 trang không tính bảng, phụ lục). Dùng lại `build_report.py`, `topdf.sh` của `vn-legal-qa` (chỉ đọc) và mẫu `TemplateCacMonDuAnVaThucTap_KhoaCNTT.dotx`. `khoa_luan.*` bị gitignore. **Markdown là nguồn duy nhất, không sửa tay docx** trước khi chốt nội dung. Mục lục phải cập nhật trong Word (Ctrl+A, F9).
+- **Dựng:** `PYTHONPATH=. $PY docs/thesis/build_docx.py --out docs/thesis/khoa_luan.docx --pdf docs/thesis/khoa_luan.pdf` (khoảng 15 giây; `$PY` ở mục 5). Ra 115 trang (30/12), thân bài 89 trang kể cả bảng, hình; 78 trang khi bỏ bảng (giới hạn của Trường 80 trang không tính bảng, phụ lục). Dùng lại `build_report.py`, `topdf.sh` của `vn-legal-qa` (chỉ đọc) và mẫu `TemplateCacMonDuAnVaThucTap_KhoaCNTT.dotx`. `khoa_luan.*` bị gitignore. **Markdown là nguồn duy nhất, không sửa tay docx** trước khi chốt nội dung. Mục lục phải cập nhật trong Word (Ctrl+A, F9).
 - **Số thêm sau kiểm toán:** `PYTHONPATH=. $PY docs/thesis/audit_stats.py` (vài giây). `docs/thesis/locked_stats.py` đã sửa cách đếm lượt sửa của B3. `docs/thesis/coverage_by_k.py` khoảng 5 phút, không gọi API. `section_l8` trong `audit_stats.py` (23/12): độ nhạy khi nhận Điều 600 ở `cf_L8_2` (H1 +0,258; B4 với B2 +0,025).
 - **Hình 5.2–5.5:** `PYTHONPATH=. $PY -m legal_verify.analysis --split locked --tag locked-v1 --configs <10 cấu hình, mục 0.4> --out <thư mục tạm>` rồi chép `fig_overall/groups/coverage/ablation.png` thành `figures/hinh_5_2…5_5*.png`. Hình 4.1, 4.2 sửa trong `.drawio` rồi xuất (mục 2).
-- **Kiểm trùng 8 từ với DACNTT (29/12; nguồn `../../IT_Project/vn-legal-qa/docs/report/LeAnhCuong_52300098_52300106.pdf`):** Chương 1 3,3%, 2 0,2% (đo 23/12), 3 0,7%, 4 0,3%, 5 0,1%, 6 1,5%, phụ lục 0%, phần đầu 9,0% (lời cam đoan theo mẫu). Đối chiếu bảng 5.19–5.21, A.1, A.2 với file kết quả: `results/audit-2026-12-29/doi_chieu.py`. Test: 409 đạt.
+- **Kiểm trùng 8 từ với DACNTT (30/12; nguồn `../../IT_Project/vn-legal-qa/docs/report/LeAnhCuong_52300098_52300106.pdf`):** Chương 1 3,3%, 2 0,2%, 3 0,8%, 4 0,3%, 5 0,1%, 6 1,4%, phụ lục 0% (29/12), phần đầu 8,7% (lời cam đoan theo mẫu). Script nhận file văn bản: `pdftotext -layout <pdf> dacntt.txt` trước. Đối chiếu bảng 5.19, 5.20, A.1, A.2 với file kết quả: `results/audit-2026-12-29/doi_chieu.py` (phần Bảng 5.21 trong đó là bảng cũ, nay dùng `docs/thesis/gate_stats.py`). Test: 454 đạt.
 - **Báo cáo kiểm** (`results/audit-2026-12-22/`, gitignore, sao lưu `~/backups/audit-2026-12-22/`): A–E đợt 1; F1 nguồn tài liệu và luật mới (kèm URL, câu trích); G1 soát số; G2 đọc phản biện (25 mục, đã sửa trừ mục 5 và 16 chờ tác giả); G3 hình thức; G4 đọc lại lần cuối (đã sửa hết).
 
 ### 0.03 Chưa làm hoặc chưa kiểm
 
-- **Giới hạn trang (đo 29/12, `docs/thesis/dem_trang.py`): 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng**, vừa chạm trần của Trường. **Quy định chính thức:** Quyết định 2284/2020 (trang 6 của file scan, mục 2.1): tối thiểu 30, không quá 80 trang, không gồm trang bìa, bảng biểu, từ viết tắt, mục lục, tài liệu tham khảo, phụ lục; hình vẫn tính. Đã đối chiếu bản scan 29/12, tác giả đồng ý theo mức này. Theo chương khi bỏ bảng: 9, 10, 9, 16, 31, 5. **Cập nhật 30/12: 89 trang kể cả bảng, 78 trang khi bỏ bảng, nên còn dư 2 trang cho Kế hoạch 8.** Cần thêm chỗ thì: một phần 5.1 (khoảng 2 trang), 5.9 phần k = 11 (khoảng 1), 5.11 chỗ trùng với 5.12 và 6.1 (khoảng 1,5).
+- **Giới hạn trang (đo 30/12, `docs/thesis/dem_trang.py`): 89 trang kể cả bảng, 78 trang khi bỏ bảng**, còn dư 2 trang (Kế hoạch 8 cần khoảng một trang). **Quy định chính thức:** Quyết định 2284/2020 (trang 6 của file scan, mục 2.1): tối thiểu 30, không quá 80 trang, không gồm trang bìa, bảng biểu, từ viết tắt, mục lục, tài liệu tham khảo, phụ lục; hình vẫn tính. Đã đối chiếu bản scan 29/12, tác giả đồng ý theo mức này. Cần thêm chỗ thì: một phần 5.1 (khoảng 2 trang), 5.9 phần k = 11 (khoảng 1), 5.11 chỗ trùng với 6.1 (khoảng 1,5).
 
 - Chưa mở `khoa_luan.docx` bằng Word thật (mới render bằng OnlyOffice).
 - [Xong 23/12] Đọc liền mạch Chương 2, 3; sửa sáu chỗ nhỏ (3.2.2 "bốn vị trí", 3.6.1 "cả hai mô hình sinh"…).
@@ -169,8 +218,8 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 - Hai lỗi của bộ chấm (`scoring/judge.py:42` không gửi Điều khi mã đến cấp Điểm; câu trích gộp hai dữ kiện bị bác) đã khai ở 5.11.3. **Không sửa mã** để giữ kết quả tái lập.
 - [Xong 23/12] Báo cáo tuần 19/12–25/12 và ô tuần 20 trong Excel (mục 6). Tác giả chưa đọc.
 - **Nhãn cần xem lại nếu công bố bộ dữ liệu** (người học Luật, 23/12; nhãn hiện giữ nguyên vì đã đóng băng): cặp L8 nhận cả Điều 600; `tm_mh_04`, `tm_in_04` (tập phát triển) xét khoản 3 Điều 134 Luật Thương mại; `ld_in_05` ghi rõ dữ kiện thiếu là trọng tài lao động có đang giải quyết hay không; `ds_in_03` thêm điều kiện về thủ tục ở khoản 2 Điều 620.
-- **Gói nộp (28/12):** `docs/nop_bai/dong_goi.py` dựng `source_code/` (mã, test, dữ liệu, `results.zip`, `chroma_db.zip`, `docs/nop_bai/readme.txt`), khoảng 86 MB. Đã thử: 409 test đạt trong gói, các bảng tính lại trùng bản gốc. Lệnh: `.venv/bin/python docs/nop_bai/dong_goi.py <đích chưa có>/source_code --chroma ../../IT_Project/submission/chroma_db.zip`. Tag của Kế hoạch 7 đã có trong `RESULT_TAGS`; nếu Kế hoạch 8 vào bài thì thêm `nd-cu`, `nd-moi` và `data/duoi_luat/`. Không có trong gói: `notes`, `drafts_*` (tác giả quyết), và do Claude bỏ, chờ tác giả xem: `changelog.md`, `conflict_candidates.md`, `data/agreement/locked/README.md`, hai phiếu `cham_mu*.csv`, `docs/`, `archive/`. Quy định của Trường (mục ghi đĩa): thư mục `MSSV_Họ tên` gồm Readme, Word, Pdf, Resource, Source.
-- README của repo còn là bản tạm. Đã quét phần mã, test, dữ liệu theo dõi trong git: không thấy khoá API.
+- **Gói nộp (28/12):** `docs/nop_bai/dong_goi.py` dựng `source_code/` (mã, test, dữ liệu, `results.zip`, `chroma_db.zip`, `docs/nop_bai/readme.txt`), khoảng 86 MB. Đã thử: 409 test đạt trong gói, các bảng tính lại trùng bản gốc. Lệnh: `.venv/bin/python docs/nop_bai/dong_goi.py <đích chưa có>/source_code --chroma ../../IT_Project/submission/chroma_db.zip`. **30/12:** thêm `gate_stats.py` và tag `cong-hai-nguon`, bỏ `locked-v1-jo`; **chưa đóng gói thử lại**, chỉ thử được sau khi gộp nhánh và chép dữ liệu (0-II việc 1). Tag của Kế hoạch 7 đã có trong `RESULT_TAGS`; nếu Kế hoạch 8 vào bài thì thêm `nd-cu`, `nd-moi` và `data/duoi_luat/`. Không có trong gói: `notes`, `drafts_*` (tác giả quyết), và do Claude bỏ, chờ tác giả xem: `changelog.md`, `conflict_candidates.md`, `data/agreement/locked/README.md`, hai phiếu `cham_mu*.csv`, `docs/`, `archive/`. Quy định của Trường (mục ghi đĩa): thư mục `MSSV_Họ tên` gồm Readme, Word, Pdf, Resource, Source.
+- README của repo là bản chính thức từ 29/12. Đã quét phần mã, test, dữ liệu theo dõi trong git: không thấy khoá API.
 
 ### 0.04 M1–M4 trên gpt-oss (nay ở Phụ lục A; M1–M4 trên Qwen ở `results/locked-q4/model2.md` và Bảng 5.19)
 
@@ -289,8 +338,8 @@ Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duy�
 | `docs/thesis/chuong2.md` | **Nháp Chương 2** (17/11), chờ tác giả duyệt (mục 8). `chuong2_draft.md` là bản 05/11, giữ làm vết |
 | `docs/thesis/chuong1.md` | **Nháp Chương 1** Tổng quan đề tài (05/12). Mục 1.6.1 còn chỗ tóm tắt kết quả tập khoá |
 | `docs/thesis/chuong2.md`, `chuong3.md` | **Chương 2 Tổng quan tài liệu, Chương 3 Cơ sở lý thuyết** (05/12): tách từ nháp Chương 2 cũ (17/11, bản gốc ở commit `06e9f76`), đánh số lại, sửa dẫn chéo; thêm mục 2.4.3 (DACNTT), 3.7 (kiểm định thống kê), hai tiểu kết mới |
-| `docs/thesis/chuong6.md` | **Chương 6** (viết lại 22/12 quanh đóng góp chính; B4 v2 là hướng phát triển số 1). Chờ duyệt |
-| `docs/thesis/chuong5.md` | **Chương 5** (sửa hai lượt 22/12, gồm mục 5.10): 5.1–5.12, Bảng 5.1–5.21, Hình 5.1–5.5; 29/12 viết lại 5.10 cho Qwen và bản rút gọn của B4, gpt-oss sang `phu_luc.md` (Phụ lục A), mục 4.6 cũ thành Phụ lục B. Số liệu: `locked_stats.py`, `audit_stats.py`, `coverage_by_k.py`. Chờ duyệt |
+| `docs/thesis/chuong6.md` | **Chương 6** (viết lại 22/12 quanh đóng góp chính; 30/12: thêm phiên bản đề xuất cuối cùng ở 6.1.1, hướng phát triển số 1 là kiểm lại cổng cải tiến). Chờ duyệt |
+| `docs/thesis/chuong5.md` | **Chương 5** (sửa hai lượt 22/12, gồm mục 5.10): 5.1–5.12, Bảng 5.1–5.21, Hình 5.1–5.5; 30/12: 5.10 tách thành 5.10.1 (Qwen) và 5.10.2 (cổng cải tiến), bỏ 5.12; 29/12 viết lại 5.10 cho Qwen, gpt-oss sang `phu_luc.md` (Phụ lục A), mục 4.6 cũ thành Phụ lục B. Số liệu: `locked_stats.py`, `audit_stats.py`, `coverage_by_k.py`. Chờ duyệt |
 | `docs/thesis/tai_lieu_tham_khao.md` | Danh mục tài liệu (A văn bản luật theo năm; B tiếng Việt, tiếng nước ngoài, APA theo ABC). 22/12 thêm 7 tài liệu và 3 luật; chưa xác nhận trang chính thức của Zalo 2021 (đang trích bản GreenNode) |
 | `docs/thesis/phan_dau.md` | **Phần đầu** (22/12: tóm tắt, abstract viết lại): lời cảm ơn (đã điền 23/12), trang xác nhận, lời cam đoan theo mẫu, danh mục hình, bảng, ký hiệu. Chờ duyệt |
 | `docs/thesis/figures/` | Hình 4.1, 4.2: file `.drawio` (nguồn, tác giả sửa bằng draw.io) và `.png` xuất bằng `drawio -x -f png -s 1.5 -b 6 -o <png> <drawio> --no-sandbox`. **Phong cách tác giả chốt 28/12** (khổ dọc, chỉ cho khoá luận và báo cáo; slide bảo vệ khổ ngang làm riêng sau): không thanh tiêu đề; mỗi nhóm một khung nét đứt nền nhạt có tên và biểu tượng tròn ở lề trái; lưới ba cột, bề ngang khoảng 850–890 để chữ in ra đủ lớn (chữ phụ 14, tiêu đề ô 15, Arial). **Hình ô mang nghĩa:** bo góc nền trắng viền màu = mô hình hoặc có gọi mô hình; vuông có màu nền = mã nguồn; đặc chữ trắng = dữ liệu, đầu vào, đầu ra. Màu Hình 4.2: ① xanh ngọc `#0B7F86`, ② cam `#E8590C`, ③④⑤ tím `#6B32BF`, ⑥ xanh dương `#1F5B99`, đầu vào `#0050EF` (tác giả chọn), trả lời `#178A2E`, đỏ `#D32020` chỉ cho đường tới từ chối; Hình 4.1 thêm vàng `#B45309` = phần kế thừa, xám `#5B6673` = dịch vụ ngoài. Mũi tên đậm 2,2, không cắt qua chữ. Bản cũ (phong cách DACNTT) ở `figures/cu/`, các bản thử ở `figures/thu_phong_cach/` |
@@ -363,7 +412,7 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 
 ## 5. Mã nguồn `vn-legal-verify/` (repo git riêng)
 
-- **Trạng thái git (cuối 17/11):** làm trên `main`. PR #4 (Kế hoạch 2) đã merge trên GitHub (`fdd8269`). `main` ở máy đi trước `origin/main` các commit: merge `plan3-analysis` (`9c53c48`), merge `plan2-final-review` (`1e6f865`), nháp Chương 2 (`06e9f76`), commit HANDOFF cuối phiên; **tác giả push `main`**. Commit cuối phiên cũng đưa vào git thư mục `docs/HƯỚNG DẪN BÁO CÁO/` (quy định, template của Khoa, 40 MB) và file docx báo cáo tuần 02/11–08/11 tác giả đã sửa. Fetch qua SSH không chạy được trong shell của Claude (không có khoá); dùng `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' fetch https://github.com/TheDestoroyah/vn-legal-verify.git main:refs/remotes/origin/main`. Nhánh cũ đã nằm trong `main`, xoá được: `plan2-b2-b3-b4`, `more-cases-150`, `plan1-foundation`, `week14-*`, `week15-*`. Remote **private**.
+- **Trạng thái git (cuối 17/11):** làm trên `main`. PR #4 (Kế hoạch 2) đã merge trên GitHub (`fdd8269`). `main` ở máy đi trước `origin/main` các commit: merge `plan3-analysis` (`9c53c48`), merge `plan2-final-review` (`1e6f865`), nháp Chương 2 (`06e9f76`), commit HANDOFF cuối phiên; **tác giả push `main`**. Commit cuối phiên cũng đưa vào git thư mục `docs/HƯỚNG DẪN BÁO CÁO/` (quy định, template của Khoa, 40 MB) và file docx báo cáo tuần 02/11–08/11 tác giả đã sửa. Fetch qua SSH không chạy được trong shell của Claude (không có khoá); dùng `git -c credential.helper= -c 'credential.helper=!gh auth git-credential' fetch https://github.com/TheDestoroyah/vn-legal-verify.git main:refs/remotes/origin/main`. Nhánh cũ đã nằm trong `main`, xoá được: `plan2-b2-b3-b4`, `more-cases-150`, `plan1-foundation`, `week14-*`, `week15-*`. Remote **PUBLIC** (kiểm 29/12, câu K ở 0-I). **Từ 30/12:** trạng thái nhánh xem "ĐỌC TRƯỚC" ở đầu mục 0.
 - **Bẫy:** các commit `51a5705`..`77be429` còn theo dõi `docs/HANDOFF.md`; checkout commit cũ hơn `ac5ea30` sẽ ghi đè HANDOFF ở máy. Chép ra ngoài trước.
 - **Git (05/12):** các thay đổi phiên 05/12 (preflight, README, HANDOFF, Chương 4, script kiểm trùng) và phần còn tồn từ phiên 20/11 (thư mục báo cáo tuần 16/11–22/11, dòng `graphify-out` trong `.gitignore` do tác giả thêm) được commit trên `main` cuối phiên; **tác giả push**.
 - **Test:** 376 test đạt (23/12; Kế hoạch 6 thêm `test_analysis_k11.py` 10, `test_drift.py` 2; `$PY -m pytest -q tests`, khoảng 10 giây). Trước đó 358 (14/12; 353 của 05/12 + 5 của Kế hoạch 4: `test_debate.py` thêm 1, `test_b1_wide.py` 2, `test_analysis_extra.py` 2; `test_pipelines_base.py` sửa danh sách cấu hình).
@@ -521,8 +570,8 @@ Các case dễ tranh cãi nhất (nếu cấu hình nào sai ở đây, đọc t
 
 Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt sau. Mọi prompt: phiên mới hỏi tác giả các câu ở mục 0-I liên quan trước khi làm.
 
-- **[Mở phiên kế tiếp] Dán và điền (bỏ câu chưa quyết):**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. Trả lời các câu ở 0-I: A (góp ý khoá luận): <...>; B (phiếu 30 câu và 47 mệnh đề): <đã gửi | chưa | file đã chấm ở ...>; C (commit đoạn 3.3.2): <có | không>; D (báo cáo tuần): <làm | để sau>; G (chi phí DeepInfra cho Qwen): <... USD>. Không push.
+- **[Mở phiên kế tiếp] Dán và điền (bỏ câu chưa quyết).** Chưa gộp nhánh nên đường dẫn là bản trong worktree; các prompt khác bên dưới cũng vậy cho tới khi làm xong câu P:
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/.worktrees/plan8/docs/HANDOFF.md` mục 0 (bản mới nhất, chưa gộp vào main) và bộ nhớ. Trả lời các câu ở 0-I: P (gộp nhánh plan8-decrees vào main): <có | không>; Q (câu 86 tình huống ở 5.10.2): <giữ | bỏ>; A (góp ý khoá luận): <...>; B (phiếu 30 câu và 47 mệnh đề): <đã gửi | chưa | file đã chấm ở ...>; D (báo cáo tuần): <làm | để sau>; G (chi phí DeepInfra cho Qwen): <... USD>. Không push.
 - **[Có phiếu 32 tình huống nghị định, thông tư]:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0-III và 0-IV. Phiếu người học Luật trả lời ở <đường dẫn docx>. Làm tiếp Kế hoạch 8 từ bước 1, dùng khoá miễn phí, chạy xong báo tôi trước khi sửa khoá luận. Không push.
 - **[Chưa quyết, muốn hỏi trước]:**
@@ -531,8 +580,8 @@ Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt 
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0. Góp ý: <...>. Sửa trong `docs/thesis/*.md`, mỗi chương một commit, dựng lại docx. Không push.
 - **Slide bảo vệ (sau khi duyệt dàn ý):**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0.01, 0.05 và `docs/bao_ve/`. Dàn ý slide: <duyệt | sửa: ...>; thời lượng <...> phút; mẫu <...>. Làm pptx, số liệu lấy từ `docs/thesis/*.md`. Không push.
-- **Việc làm thêm sau Kế hoạch 5 (B4 v2, demo; mục 8):**
-  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` (mục 0 và 8). Viết kế hoạch cho việc <B4 v2 | demo> để tôi duyệt trước khi sửa mã hay chạy. Không push.
+- **Bộ tình huống mới để kiểm cổng cải tiến (sau khi nộp, câu R):**
+  > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md` mục 0-VII và 0-I câu R. Người học Luật <đồng ý duyệt | chưa>. Viết kế hoạch cho bộ khoảng 140 tình huống mới (cách soạn, đóng băng, chạy B1, B2, B4, b4_xn một lần) để tôi duyệt trước khi soạn hay chạy. Không push.
 - **Duyệt và hoàn thiện khoá luận:**
   > Tiếp tục KLTN. Đọc `vn-legal-verify/docs/HANDOFF.md`. Tôi góp ý Chương <...>: <...>. Sửa theo góp ý, chạy `docs/thesis/check_overlap.py`, rồi <dựng docx theo template Khoa (kiểm 30–80 trang) | gói `source_code` + `readme.txt`>. Không sửa `legal_verify`. Không push.
 - **Báo cáo tuần:**
