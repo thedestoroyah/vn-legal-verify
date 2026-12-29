@@ -34,7 +34,7 @@ $PY -m pytest
 
 ## Chạy thực nghiệm
 
-Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`. Ngoài 10 cấu hình đăng ký trước còn `b1_wide` (Kế hoạch 4, mục cuối), `b4_v2` và `b4_v2x` (Kế hoạch 7), `b4_xn` (Kế hoạch 8: B4 với cổng xác nhận trước khi từ chối).
+Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`. Ngoài 10 cấu hình đăng ký trước còn `b1_wide` (Kế hoạch 4, mục cuối), `b4_v2` và `b4_v2x` (Kế hoạch 7), `b4_xn` (B4 với cổng "hai nguồn": mọi lần từ chối phải có một lượt kiểm ngoài tranh luận đồng ý).
 
 ```fish
 $PY -m legal_verify.run --config b4 --split dev --tag <tag> --tau 0       # τ chốt 17/11 trên dev-v3; đổi prompt, mã pipeline, --k hoặc --tau thì dùng --tag mới

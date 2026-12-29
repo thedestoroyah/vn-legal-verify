@@ -1,6 +1,6 @@
 #!/bin/bash
 # Kế hoạch 8, Task 8: b1, b1_wide, b4, b4_xn trên kho cũ (nd-cu) rồi kho mở rộng (nd-moi), bằng bốn khoá Gemini miễn phí (khoảng 1.300 lượt gọi;
-# b4_xn dùng lại cache của b4, chỉ thêm vài lượt). Chạy từ main sau 15:00; hết quota (mã 3) thì hôm sau chạy lại đúng lệnh này, phần đã xong được bỏ qua.
+# b4_xn dùng lại cache của b4, thêm khoảng 50 lượt mỗi kho). Chạy từ main sau 15:00; hết quota (mã 3) thì hôm sau chạy lại đúng lệnh này, phần đã xong được bỏ qua.
 cd "$(dirname "$0")/../.." || exit 1
 [ -f data/duoi_luat/freeze.json ] || { echo "DỪNG: 32 tình huống chưa được duyệt và đóng băng (Task 7)"; exit 1; }
 one(){ # tag, thư mục kho (rỗng là kho mặc định), cấu hình
