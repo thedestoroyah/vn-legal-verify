@@ -1,20 +1,20 @@
-# HANDOFF — KLTN (cập nhật 30/12/2026, 03:13)
+# HANDOFF — KLTN (cập nhật 30/12/2026, 04:37)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (24, 25…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Tư 30/12/2026, 03:13)
+## 0. Điểm dừng (thứ Tư 30/12/2026, 04:37)
 
 **Tóm tắt một phút**
 
 - **Kế hoạch 7 (Qwen4-35B, B4 v2) xong hẳn và đã vào khoá luận.** Khoá luận 116 trang, thân bài 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng (đúng trần của Trường). Không có gì đang chạy nền.
 - **Kế hoạch 8 (nghị định, thông tư) dừng ở Task 7:** tác giả đã duyệt 32 tình huống, không sửa, và đã gửi người học Luật 29/12. **Chờ phiếu trả lời, hạn 04/01**; đến hết 08/01 chưa có thì dùng phương án lùi.
 - **Hạn nộp 23:59 ngày 23/01/2027.** Việc chặn đường nhiều nhất: tác giả đọc và góp ý khoá luận.
-- **Cải thiện B4 (30/12): cổng "hai nguồn", cấu hình `b4_xn`, B4 gốc không đổi.** Trên Gemini, gộp bộ kiểm mới và tập kiểm thử: từ chối nhầm 20 xuống 6/142, từ chối đúng giữ 45/66, quyết định đúng 167 lên 181/208 (p 0,017, tính thêm, phần tập kiểm thử không mù). Riêng tập kiểm thử: nhầm 10 xuống 1/89, từ chối đúng 24 xuống 22/33, xử lý đúng 98 lên 101–103/122. Báo cáo: `docs/plans/2026-12-30-cong-hai-nguon-ket-qua.md`. Bản đầu cùng ngày (cổng xác nhận, thử cả ba mô hình, gpt-oss không đạt): `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`. Chưa vào khoá luận; không chỉnh thêm trên tập kiểm thử.
-- **0-I, tính đến 30/12:** xong C, I (tác giả tự commit), L, M; mới thêm N. Các câu còn lại tác giả nói chưa quyết: đừng coi là đã đồng ý, hỏi lại khi cần.
+- **Cải thiện B4 (30/12): cổng "hai nguồn", cấu hình `b4_xn`, B4 gốc không đổi.** Tập kiểm thử, gộp Gemini và Qwen: từ chối nhầm 14 xuống 1/178, từ chối đúng 46 và 44/66, xử lý đúng 203 lên 212/244 (p 0,092). Gemini 98 lên 103/122, Qwen 105 lên 109/122. Bộ kiểm mới 86 bản (Gemini) cùng chiều: nhầm 10 xuống 5/53, đúng 21 lên 23/33. Thăm dò, không mù. Báo cáo: `docs/plans/2026-12-30-cong-hai-nguon-ket-qua.md`. Bản đầu cùng ngày (gpt-oss không đạt): `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`. Chưa vào khoá luận (câu O ở 0-I); không chỉnh thêm trên tập kiểm thử.
+- **0-I, tính đến 30/12:** xong C, I (tác giả tự commit), L, M, N; mới thêm O. Các câu còn lại tác giả nói chưa quyết: đừng coi là đã đồng ý, hỏi lại khi cần.
 
-### 0-I Câu chờ tác giả quyết (30/12: xong C, I, L, M; các câu khác chưa quyết)
+### 0-I Câu chờ tác giả quyết (30/12: xong C, I, L, M, N; các câu khác chưa quyết)
 
 | # | Câu | Bối cảnh | Đề nghị |
 |---|---|---|---|
@@ -31,7 +31,8 @@
 | K | Repo GitHub để công khai hay chuyển riêng tư | Repo đang PUBLIC (kiểm 29/12). HANDOFF, NHAT_KY, `notes` trong `cases.jsonl` và các file `drafts_*` ghi rõ phần công cụ hỗ trợ soạn; HANDOFF và NHAT_KY đã có trên GitHub từ các lần push trước. Không có khoá API nào lộ (đã quét 57 commit trước khi push) | Chuyển riêng tư đến khi bảo vệ xong; chỉ tác giả đổi được trong Settings của GitHub |
 | L | **[Xong 30/12, tác giả đồng ý]** Chi khoảng 0,02 USD để có đủ ba mô hình cho cổng mới của B4 | 16 lượt gpt-oss qua DeepInfra (dưới 0,01 USD) và tối đa 12 lượt chấm DeepSeek (khoảng 0,012 USD): 3 câu Qwen, tối đa 9 câu gpt-oss. Chấm ngoài 08–11 và 13–17 giờ | Nên làm; chưa đồng ý thì không gọi |
 | M | **[Xong 30/12, tác giả đồng ý]** Thêm cổng mới vào thiết kế Kế hoạch 8 (32 tình huống) như một phân tích mô tả | Phép thử mù duy nhất có sẵn cho cổng mới; tốn vài lượt Gemini miễn phí. Phải ghi vào thiết kế trước khi đóng băng (0-III bước 4) | Cách đọc đã chốt ở phần "Phân tích phụ" của thiết kế; còn chờ phiếu để đóng băng rồi chạy |
-| N | Chi khoảng 0,13 USD để thử cổng "hai nguồn" trên Qwen và chấm hai câu còn lại của Gemini | Tối đa 69 lượt Qwen qua DeepInfra (khoảng 0,12 USD) và dưới 10 lượt chấm DeepSeek (khoảng 0,01 USD) | Nên làm: Qwen là mô hình thứ hai của khoá luận |
+| N | **[Xong 30/12, tác giả đồng ý]** Chi khoảng 0,13 USD để thử cổng "hai nguồn" trên Qwen và chấm hai câu còn lại của Gemini | Tối đa 69 lượt Qwen qua DeepInfra (khoảng 0,12 USD) và dưới 10 lượt chấm DeepSeek (khoảng 0,01 USD) | Nên làm: Qwen là mô hình thứ hai của khoá luận |
+| O | Đưa cổng "hai nguồn" vào khoá luận không | Kết quả thăm dò, chạy sau khi đã xem tập kiểm thử nhiều lần; thân bài đang đúng trần 80 trang | Một đoạn ngắn ở 6.3 hướng 1 và bảng nhỏ ở phụ lục; không thay số nào của B4 |
 
 ### 0-II Làm gì tiếp, tuỳ tình huống
 

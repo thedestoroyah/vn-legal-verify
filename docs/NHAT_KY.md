@@ -554,7 +554,7 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Gộp thử** `plan8-decrees` vào `main` bằng `git merge-tree`: không xung đột. Chưa gộp.
 - **Kết phiên:** không có tiến trình nền. HANDOFF mục 0 viết lại theo dạng: câu chờ quyết, làm gì tiếp, các bước còn lại của Kế hoạch 8, ràng buộc, tra cứu.
 
-## 23. Nhật ký phiên 30/12/2026, 02:35 – 04:25 (tuần đề tài 21: 24/12–30/12)
+## 23. Nhật ký phiên 30/12/2026, 02:35 – 04:37 (tuần đề tài 21: 24/12–30/12)
 
 - **Tác giả yêu cầu:** B4 v2 không cải thiện toàn diện thì thử việc nhỏ hơn, làm B4 bớt từ chối nhầm; ưu tiên tiết kiệm, đã thử rồi thì báo. Chưa trả lời câu nào ở HANDOFF 0-I.
 - **Đã thử từ trước (28–29/12):** đổi phản biện của B4 sang Qwen (nhầm 5/89, xử lý đúng 99/122), hội đồng ba phản biện trên B4 v2 (4/89, 95/122), các cách lọc lại danh sách dữ kiện. Chưa cách nào vừa giảm mạnh từ chối nhầm vừa tăng rõ xử lý đúng.
@@ -564,10 +564,11 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Gộp ba mô hình:** từ chối nhầm 26 xuống 11/267, từ chối đúng 65 xuống 61/99, xử lý đúng 272 lên 277/366, +0,014 [−0,005; +0,036], p 0,508. Giữ B4 hiện tại.
 - **Kiểm:** đếm lại từ JSON thô khớp cả ba mô hình; trên Gemini, gọi lại hai lần thì xử lý đúng là 101 và 102.
 - **Giới hạn:** không phải phép thử mù, chưa có ý nghĩa thống kê. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`.
-- **Chi phí:** khoảng 1.500 lượt Gemini miễn phí; 16 lượt gpt-oss qua DeepInfra (ước dưới 0,01 USD); chấm 11 câu bằng DeepSeek, số dư vẫn báo 2,03 USD. Không dùng agent.
+- **Chi phí:** khoảng 1.500 lượt Gemini miễn phí; 16 lượt gpt-oss qua DeepInfra (ước dưới 0,01 USD); 46 lượt Qwen (ước dưới 0,1 USD); chấm 14 câu bằng DeepSeek, số dư vẫn báo 2,03 USD sau 11 câu đầu. Không dùng agent.
 - **Thêm cổng mới vào Kế hoạch 8 (tác giả đồng ý):** cấu hình `b4_xn` ở nhánh `plan8-decrees`, viết test trước (439 → 446 đạt), prompt trùng từng byte với bản đã thử. Phát lại 15 lượt kiểm của tập kiểm thử qua mã mới từ cache: trùng 15/15, không gọi mạng. Hai ca mẫu chạy trọn trên kho mở rộng. Cách đọc chốt trong thiết kế khi 32 tình huống chưa đóng băng; **chưa chạy mô hình trên tình huống nào trong 32**. Script chạy chuyển sang `data/duoi_luat/run_nd.sh` để có trong git.
 - **Điều cần để ý khi đọc kết quả Kế hoạch 8:** cổng mới chỉ hỏi dữ kiện đã đủ chưa, không hỏi văn bản đã đủ chưa, nên trên kho cũ nó có thể làm tăng câu trả lời sai.
 - **Cổng "hai nguồn" (tác giả bảo thử thêm cách bớt từ chối nhầm mà giữ chất lượng phần khác):** phát hiện chính là 59/59 lần B4 tự từ chối đúng được phản biện độc lập đồng ý, còn 4 lần tự từ chối nhầm chỉ 1, nên bắt mọi lần từ chối phải có nguồn thứ hai. Soạn bộ kiểm mới 86 bản (53 trả lời được, 33 xoá lặng lẽ một dữ kiện), chốt trước ở `62f7673`, chạy B4 của Gemini 40 phút bằng khoá miễn phí.
-- **Kết quả bộ kiểm mới:** bản hỏi một lần hụt điều kiện (từ chối đúng 20 so với 21 của B4); bản hỏi tối đa ba lần đạt (đúng 23, nhầm 5 so với 10). Khai chỗ lệch ở `8ea1010` rồi mới tính một lần trên tập kiểm thử: nhầm 10 xuống 1/89, đúng 24 xuống 22/33, xử lý đúng 98 lên 101–103.
+- **Kết quả bộ kiểm mới:** bản hỏi một lần hụt điều kiện (từ chối đúng 20 so với 21 của B4); bản hỏi tối đa ba lần đạt (đúng 23, nhầm 5 so với 10). Khai chỗ lệch ở `8ea1010` rồi mới tính một lần trên tập kiểm thử: nhầm 10 xuống 1/89, đúng 24 xuống 22/33, xử lý đúng 98 lên 103 (chấm bù 2 câu, đều đúng).
+- **Qwen (tác giả đồng ý chi, chốt trước ở `ed1c1b5`):** đạt điều kiện lặp lại. Nhầm 4 xuống 0/89, từ chối đúng giữ 22/33, xử lý đúng 105 lên 109/122; phần lớn nhờ bỏ lý do xung đột luật (108). Gộp hai mô hình: 203 lên 212/244, p 0,092.
 - **Mã:** `b4_xn` đổi sang cổng này, test 446 → 454 đạt; phát lại 86 bản từ cache trùng 86/86. Bẫy: đừng đặt file tạm tên `select.py`, nó che thư viện chuẩn.
 - **Khó khăn:** cách này phụ thuộc vào chất lượng câu trả lời của mô hình, nên không lặp lại trên gpt-oss. **So với kế hoạch:** việc làm thêm, không đổi lịch.
