@@ -271,7 +271,7 @@ def test_main_refuses_a_tag_that_mixes_corpora(...):
 - Modify: `data/cases/drafts_duoi_luat.jsonl` (theo ý kiến)
 - Create: `data/duoi_luat/cases.jsonl`, `data/duoi_luat/freeze.json`, `data/duoi_luat/changelog.md`
 
-- [ ] **Step 1 (tác giả):** Đọc `docs/phieu_hoi_luat/phieu_duyet_duoi_luat.docx`, sửa tình huống nếu cần, rồi gửi người học Luật. Hạn 04/01.
+- [x] **Step 1 (tác giả):** (29/12: duyệt cả 32 tình huống, không sửa, đã gửi người học Luật) Đọc `docs/phieu_hoi_luat/phieu_duyet_duoi_luat.docx`, sửa tình huống nếu cần, rồi gửi người học Luật. Hạn 04/01.
 - [ ] **Step 2 (người học Luật):** Điền ô "Ý kiến" cho cả 32 tình huống.
 - [ ] **Step 3:** Sửa bản nháp theo phiếu. Mỗi chỗ sửa một dòng ở `changelog.md`: mã, sửa gì, theo ý kiến nào. Tình huống người học Luật ghi "Không chắc" và không có nguồn làm rõ thì bỏ, không giữ nhãn đoán.
 - [ ] **Step 4:** Chép sang `cases.jsonl` với `split = "locked"`, `checked_by = "tac_gia"`, `reviewer_checked = True`. Run dưới `LEGAL_CORPUS=data/duoi_luat/kho`: `cases validate`, rồi `cases freeze`, đều với `--file data/duoi_luat/cases.jsonl`.
