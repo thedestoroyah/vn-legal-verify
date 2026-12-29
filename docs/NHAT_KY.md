@@ -542,3 +542,14 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Phát hiện khi viết:** Qwen có lúc viết mã trích dẫn trong dấu `< >` nên bộ chấm không nhận ra (10–15 câu mỗi cấu hình); tính lại thì độ đầy đủ trích dẫn tăng nhiều nhất 0,046, số của B4 và tỉ lệ xử lý đúng không đổi (`results/audit-2026-12-29/ngoac_nhon.py`). Câu của B2, B4 trên Qwen dài gấp 2,4 lần câu của B1; ở cả 12 tổ hợp cấu hình và mô hình, câu bị chấm sai không ngắn hơn câu được chấm đúng. Cả hai đã ghi ở 5.11.3.
 - **Kiểm:** dựng docx, pdf 116 trang, 0 cảnh báo; thân bài 80 trang khi bỏ bảng; mọi ô của năm bảng mới khớp file kết quả; 409 test đạt. Bản dựng cũ sao lưu ở `~/backups/khoa-luan-2026-12-28/`.
 - **Kèm theo:** bộ hỏi đáp thêm 5 câu (vì sao hai mô hình mở, bản rút gọn, M2, lỗi JSON, độ dài câu), dàn ý slide, readme của gói nộp. `results/locked-m2/model2.md` tính lại với lần chấm mới để trùng Bảng A.2, M1–M4 không đổi.
+
+### 22.9 Đồ thị graphify, quy định số trang, kết phiên (29/12, 11:45 – 12:30)
+
+- **Commit của buổi sáng 29/12:** `main` có `8ce9090` (V2 và hội đồng phản biện), `bb7c400` (Qwen vào khoá luận); nhánh `plan8-decrees` có `0ed3f5c` (chạy thử B4 trên kho mở rộng), `cffa6c7` (tác giả duyệt 32 tình huống).
+- **Quy định 80 trang:** tác giả hỏi nguồn. Câu này nằm ở file hướng dẫn trình bày của Trường và ở Quyết định 2284/2020, trang 6 bản scan, mục 2.1; bảng biểu và phụ lục được trừ, hình thì không. Tác giả đồng ý theo mức này.
+- **Việc còn lại của khoá luận** đã liệt kê cho tác giả theo lịch đến ngày nộp (HANDOFF 0-I, 0-II). Tác giả hẹn quyết ở phiên sau, **chưa quyết câu nào**.
+- **`/graphify . --update`:** 192 file mới hoặc đổi, trích 114 file mã bằng AST và 70 tài liệu, hình bằng ba agent Sonnet (khoảng 686.000 token). Đồ thị 2.488 → 3.149 node, 7.685 cạnh, 161 cụm, không cạnh treo. Bỏ qua hai bản chuyển đổi trùng với phiếu gốc và hai hình trong `figures/old/`. Năm node cũ mất có chủ ý: ba ý không còn trong HANDOFF, hai node chuyển sang Phụ lục B.
+- **Thư mục `docs/thesis/figures/thu_phong_cach/`** không còn từ khoảng trưa 29/12; phiên này không xoá, có lẽ tác giả tự dọn.
+- **Sao lưu:** `~/backups/phien-2026-12-29/` (137 MB): script chạy và kiểm, sổ ghi và chỉ mục của Kế hoạch 8, docx, pdf, phần tác giả tự sửa ở `chuong3.md`.
+- **Gộp thử** `plan8-decrees` vào `main` bằng `git merge-tree`: không xung đột. Chưa gộp.
+- **Kết phiên:** không có tiến trình nền. HANDOFF mục 0 viết lại theo dạng: câu chờ quyết, làm gì tiếp, các bước còn lại của Kế hoạch 8, ràng buộc, tra cứu.
