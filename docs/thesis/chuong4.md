@@ -186,7 +186,7 @@ Cổng quyết định được cài bằng mã, không gọi mô hình, và ch�
 
 Khi từ chối, lý do ghi lại các điều kiện đã kích hoạt; nếu mô hình tự từ chối thì chỉ ghi lý do của mô hình. Ngưỡng τ được chọn trên tập phát triển theo quy tắc chốt trước: lấy τ cho tỉ lệ xử lý đúng cao nhất (số tình huống trả lời được mà trả lời đúng cộng số tình huống phải từ chối mà từ chối, chia cho tổng số), hoà thì lấy τ nhỏ hơn. Trên tập phát triển, mọi τ > 0 chỉ chặn thêm câu trả lời đúng mà không chặn câu sai nào, nên τ được chốt bằng 0. Hệ quả là trong thực nghiệm, cổng hoạt động nhờ ý kiến phản biện, xung đột chưa giải quyết và quy tắc không có mệnh đề, không nhờ ngưỡng F_claim. Đường cong độ phủ – độ chính xác theo τ được trình bày ở Chương 5.
 
-Thiết kế ban đầu muốn cổng sinh thêm hướng dẫn có điều kiện ("nếu … thì …") khi từ chối. Bản cài đặt chỉ nêu lý do từ chối. Ngoài ra, cổng không chặn câu trả lời còn lỗi trích dẫn chưa sửa được sau K lượt; tác giả quyết định giữ nguyên điểm này và nêu trong phần giới hạn.
+Thiết kế ban đầu muốn cổng sinh thêm hướng dẫn có điều kiện ("nếu … thì …") khi từ chối. Bản cài đặt chỉ nêu lý do từ chối. Ngoài ra, cổng không chặn câu trả lời còn lỗi trích dẫn chưa sửa được sau K lượt; tác giả quyết định giữ nguyên điểm này và nêu trong phần giới hạn. Mục 5.10.2 trình bày một bản cải tiến của cổng, xây dựng sau khi phân tích kết quả trên tập kiểm thử.
 
 ### 4.4.7 Các biến thể ablation
 
@@ -212,7 +212,7 @@ Nếu bộ chấm dùng lại chính bộ kiểm chứng ③, B3 và B4 sẽ có
 - **Mô hình giám khảo khác họ với mô hình chính.** Đề tài dùng DeepSeek V4.1 Flash cho phần chấm NLI và chấm suy luận, để giảm thiên lệch khi mô hình tự chấm đầu ra của mình. Nhà cung cấp có thể đổi phiên bản phía sau cùng một tên mô hình. Vì vậy trước mỗi đợt chấm, bộ chấm gọi một lượt thử để lấy dấu vân tay hệ thống (*system fingerprint*) và ghi kèm mọi dòng điểm. Cache của giám khảo tách riêng theo phiên bản, để nhận xét của phiên bản cũ không lẫn sang phiên bản mới.
 - **Prompt riêng.** Giám khảo dùng prompt riêng và không được biết câu trả lời do cấu hình nào sinh ra.
 - **Tự tách mệnh đề.** Giám khảo tự tách mệnh đề từ văn bản câu trả lời, không dùng danh sách mệnh đề do pipeline khai.
-- **Cùng quy tắc câu trích nguyên văn.** Giám khảo phải trích câu bằng chứng, và câu trích được kiểm bằng mã tương tự khối ③, nhưng nguồn có thể là bất kỳ Điều nào câu trả lời đã trích. Do đó B3 và B4, vốn đã sửa theo quy tắc gần giống, vẫn có một lợi thế ở Tầng 2.
+- **Cùng quy tắc câu trích nguyên văn.** Giám khảo phải trích câu bằng chứng, và câu trích được kiểm bằng mã tương tự khối ③, nhưng nguồn có thể là bất kỳ Điều nào câu trả lời đã trích. Do đó B3 và B4, vốn đã sửa theo quy tắc gần giống, vẫn có một lợi thế ở Tầng 2; các phép thử H1, H3 và H4 không dùng chỉ số của tầng này.
 
 Độ tin cậy của giám khảo được đo bằng cách so với người chấm: 50 cặp mệnh đề – Điều và 30 câu trả lời của tập phát triển, cùng 30 câu trả lời của tập kiểm thử (mục 5.1.5).
 
@@ -252,7 +252,3 @@ Mỗi câu trả lời được gán tối đa một mã lỗi bằng mã nguồ
 | 8 | Khác | Suy luận sai mà không trích Điều căn cứ bắt buộc nào |
 
 Hai điểm của bảng phân loại cần lưu ý khi đọc kết quả. Thứ nhất, E4 được gán cho mọi tình huống xung đột có suy luận sai, không xét câu trả lời sai theo chiều nào; tác giả quyết định giữ cách gán này và nêu trong phần giới hạn. Thứ hai, khi giám khảo ghi phần dữ kiện của đề bài làm nguồn bằng chứng, nguồn này không bị tính là dẫn sai. Quy tắc này được thêm sau khi rà soát mã phát hiện 10 trên 18 lỗi E2 trên tập phát triển là báo nhầm vì lý do đó.
-
-## 4.6 Tóm tắt chương
-
-Mọi cấu hình dùng chung mô hình, kho văn bản, prompt nền, định dạng đầu ra và bộ chấm, chỉ khác nhau ở cơ chế kiểm chứng được bật. Bộ chấm tách khỏi pipeline: mô hình, prompt và cách tách mệnh đề đều khác. B3 và B4 vẫn có một lợi thế ở Tầng 2, vì bước sửa của chúng dùng quy tắc trích dẫn và câu trích gần giống quy tắc của bộ chấm; các phép thử H1, H3 và H4 không dùng chỉ số của tầng này. Cache, vết thực thi và các cơ chế bảo vệ tập kiểm thử (Phụ lục B) giúp mọi con số ở Chương 5 tái lập được.
