@@ -93,7 +93,3 @@ Kiểm định trên giả định các tình huống độc lập với nhau. B
 Ngoài giá trị p, đề tài báo cáo độ lớn của chênh lệch kèm khoảng tin cậy. Bootstrap (Efron & Tibshirani, 1993) ước lượng phân phối của một thống kê bằng cách lấy mẫu lặp có hoàn lại từ chính dữ liệu quan sát. Với dữ liệu có cụm, đơn vị lấy mẫu là cụm chứ không phải tình huống, để giữ nguyên sự phụ thuộc bên trong cụm. Khoảng tin cậy 95% theo phương pháp phân vị lấy phân vị 2,5% và 97,5% của chênh lệch tính trên các mẫu lặp.
 
 Khi kiểm định nhiều giả thuyết, xác suất có ít nhất một kết luận dương tính giả tăng theo số phép thử. Phương pháp Holm (1979) kiểm soát xác suất này ở mức α cho cả họ phép thử. Sắp các giá trị p tăng dần p₍₁₎ ≤ … ≤ p₍ₘ₎, rồi so p₍ᵢ₎ với α/(m − i + 1) theo thứ tự, dừng ở phép thử đầu tiên không đạt; mọi phép thử trước đó bị bác giả thuyết không. Holm luôn bác được ít nhất bằng hiệu chỉnh Bonferroni, nên mạnh hơn mà vẫn không cần giả định về sự phụ thuộc giữa các phép thử. Cách đề tài áp dụng các phương pháp này cho bốn giả thuyết H1–H4 được trình bày ở mục 5.1.3.
-
-## 3.8 Tiểu kết
-
-Chương này đã trình bày các khái niệm nền của đề tài: ảo giác của mô hình ngôn ngữ lớn, truy xuất tăng cường sinh văn bản và hai điểm yếu của nó, suy luận ngôn ngữ tự nhiên và phân rã mệnh đề để kiểm chứng câu trả lời, cách đo trích dẫn, quy định về quan hệ giữa luật chung và luật chuyên ngành, từ chối có chọn lọc, mô hình ngôn ngữ làm giám khảo, và các phương pháp thống kê cho dữ liệu ghép cặp có cụm. Chương 4 dùng các khái niệm này để thiết kế khung đề xuất và bộ chấm điểm.
