@@ -87,8 +87,8 @@ Với 24 cặp, cần khoảng 8–0 hoặc 10–1 mới đạt sau Holm. N1 có
 Lúc ghi: 32 tình huống chưa đóng băng, chưa mô hình nào chạy trên chúng.
 
 - **Vì sao:** trên tập kiểm thử, cổng mới bớt từ chối nhầm (26 xuống 11/267, gộp ba mô hình) nhưng xử lý đúng chỉ từ 272 lên 277/366 (p = 0,508), và phép thử đó không mù (`docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`). 32 tình huống này là dữ liệu mới duy nhất có sẵn.
-- **Cấu hình `b4_xn`:** câu trả lời giống hệt B4, chỉ khác cổng. Phản biện báo thiếu dữ kiện thì một lượt kiểm riêng phải đồng ý mới từ chối; xung đột luật không còn là lý do từ chối. Prompt của lượt kiểm giữ nguyên bản đã thử (có test băm).
-- **Quy mô:** lượt kiểm chạy ở 15/122 tình huống của tập kiểm thử, nên ở đây chỉ khoảng 4/32. Kết quả cho biết chiều, **không đủ để kết luận**. Không tính p, không vào Holm; N1–N3 giữ nguyên.
+- **Cấu hình `b4_xn`:** như B4, chỉ khác cổng. *Đổi lúc 04:25 ngày 30/12, vẫn trước khi đóng băng:* dùng cổng "hai nguồn" thay cho bản đầu, vì tốt hơn trên một bộ kiểm mới (`docs/plans/2026-12-30-cong-hai-nguon-ket-qua.md`). Mọi lần từ chối, kể cả khi bản tổng hợp tự từ chối, phải có một lượt kiểm ngoài tranh luận đồng ý; xung đột luật không còn là lý do từ chối. Câu trả lời giữ nguyên của B4, trừ khi B4 tự từ chối mà không lượt nào đồng ý thì lấy câu của lượt kiểm.
+- **Quy mô:** lượt kiểm chạy ở 15/122 tình huống của tập kiểm thử, nên ở đây chỉ khoảng 4–6/32. Kết quả cho biết chiều, **không đủ để kết luận**. Không tính p, không vào Holm; N1–N3 giữ nguyên.
 - **Kho mở rộng (phần chính):** từ chối nhầm trên 24, từ chối đúng trên 8, xử lý đúng trên 32, so với B4.
 - **Kho cũ (chỗ dễ gây hại nhất):** ở đây phần lớn tình huống không đủ văn bản để trả lời đúng, nên từ chối là an toàn. Lượt kiểm chỉ hỏi dữ kiện đã đủ chưa, không hỏi văn bản đã đủ chưa. Đo số câu trả lời sai tăng thêm so với B4.
 

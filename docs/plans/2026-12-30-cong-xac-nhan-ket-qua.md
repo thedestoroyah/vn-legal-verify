@@ -1,5 +1,7 @@
 # Cổng "xác nhận trước khi từ chối": bớt từ chối nhầm cho B4 (30/12/2026)
 
+> **Đã có bản tốt hơn cùng ngày:** cổng "hai nguồn", `2026-12-30-cong-hai-nguon-ket-qua.md`; cấu hình `b4_xn` trong mã nay là bản đó. File này giữ kết quả của bản đầu.
+>
 > **Trạng thái:** xong cả ba mô hình (30/12, 03:03). Chưa đưa vào khoá luận. B4 không đổi; cổng mới có trong mã dưới tên cấu hình riêng `b4_xn`. Quy tắc và cách đọc chốt trước ở `results/v2-thu-huong/CHOT_TRUOC_CONG_XAC_NHAN.md` (commit `a2ff290`, bổ sung `29d1e8d` trước khi chạy gpt-oss).
 
 ## 1. Kết luận ngắn

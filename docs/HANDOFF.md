@@ -11,8 +11,8 @@
 - **Kế hoạch 7 (Qwen4-35B, B4 v2) xong hẳn và đã vào khoá luận.** Khoá luận 116 trang, thân bài 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng (đúng trần của Trường). Không có gì đang chạy nền.
 - **Kế hoạch 8 (nghị định, thông tư) dừng ở Task 7:** tác giả đã duyệt 32 tình huống, không sửa, và đã gửi người học Luật 29/12. **Chờ phiếu trả lời, hạn 04/01**; đến hết 08/01 chưa có thì dùng phương án lùi.
 - **Hạn nộp 23:59 ngày 23/01/2027.** Việc chặn đường nhiều nhất: tác giả đọc và góp ý khoá luận.
-- **Cổng mới cho B4, "xác nhận trước khi từ chối" (30/12), xong cả ba mô hình:** từ chối nhầm 26 xuống 11/267, từ chối đúng 65 xuống 61/99, xử lý đúng 272 lên 277/366 (p 0,508). Gemini 98 lên 101, Qwen 105 lên 108, **gpt-oss 69 xuống 68, không đạt tiêu chí chốt trước**. Giữ B4 hiện tại; chưa vào khoá luận, không chỉnh tiếp trên tập kiểm thử. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`. Cổng này nay có trong mã dưới tên `b4_xn` (B4 không đổi) và đã vào thiết kế Kế hoạch 8 làm phân tích phụ, chạy cùng đợt chính.
-- **0-I, tính đến 30/12:** xong C, I (tác giả tự commit), L, M. Các câu còn lại tác giả nói chưa quyết: đừng coi là đã đồng ý, hỏi lại khi cần.
+- **Cải thiện B4 (30/12): cổng "hai nguồn", cấu hình `b4_xn`, B4 gốc không đổi.** Trên Gemini, gộp bộ kiểm mới và tập kiểm thử: từ chối nhầm 20 xuống 6/142, từ chối đúng giữ 45/66, quyết định đúng 167 lên 181/208 (p 0,017, tính thêm, phần tập kiểm thử không mù). Riêng tập kiểm thử: nhầm 10 xuống 1/89, từ chối đúng 24 xuống 22/33, xử lý đúng 98 lên 101–103/122. Báo cáo: `docs/plans/2026-12-30-cong-hai-nguon-ket-qua.md`. Bản đầu cùng ngày (cổng xác nhận, thử cả ba mô hình, gpt-oss không đạt): `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`. Chưa vào khoá luận; không chỉnh thêm trên tập kiểm thử.
+- **0-I, tính đến 30/12:** xong C, I (tác giả tự commit), L, M; mới thêm N. Các câu còn lại tác giả nói chưa quyết: đừng coi là đã đồng ý, hỏi lại khi cần.
 
 ### 0-I Câu chờ tác giả quyết (30/12: xong C, I, L, M; các câu khác chưa quyết)
 
@@ -31,6 +31,7 @@
 | K | Repo GitHub để công khai hay chuyển riêng tư | Repo đang PUBLIC (kiểm 29/12). HANDOFF, NHAT_KY, `notes` trong `cases.jsonl` và các file `drafts_*` ghi rõ phần công cụ hỗ trợ soạn; HANDOFF và NHAT_KY đã có trên GitHub từ các lần push trước. Không có khoá API nào lộ (đã quét 57 commit trước khi push) | Chuyển riêng tư đến khi bảo vệ xong; chỉ tác giả đổi được trong Settings của GitHub |
 | L | **[Xong 30/12, tác giả đồng ý]** Chi khoảng 0,02 USD để có đủ ba mô hình cho cổng mới của B4 | 16 lượt gpt-oss qua DeepInfra (dưới 0,01 USD) và tối đa 12 lượt chấm DeepSeek (khoảng 0,012 USD): 3 câu Qwen, tối đa 9 câu gpt-oss. Chấm ngoài 08–11 và 13–17 giờ | Nên làm; chưa đồng ý thì không gọi |
 | M | **[Xong 30/12, tác giả đồng ý]** Thêm cổng mới vào thiết kế Kế hoạch 8 (32 tình huống) như một phân tích mô tả | Phép thử mù duy nhất có sẵn cho cổng mới; tốn vài lượt Gemini miễn phí. Phải ghi vào thiết kế trước khi đóng băng (0-III bước 4) | Cách đọc đã chốt ở phần "Phân tích phụ" của thiết kế; còn chờ phiếu để đóng băng rồi chạy |
+| N | Chi khoảng 0,13 USD để thử cổng "hai nguồn" trên Qwen và chấm hai câu còn lại của Gemini | Tối đa 69 lượt Qwen qua DeepInfra (khoảng 0,12 USD) và dưới 10 lượt chấm DeepSeek (khoảng 0,01 USD) | Nên làm: Qwen là mô hình thứ hai của khoá luận |
 
 ### 0-II Làm gì tiếp, tuỳ tình huống
 
@@ -44,7 +45,7 @@
 
 Kế hoạch: `docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md`, thiết kế: `docs/specs/2026-12-28-plan8-nghi-dinh-thong-tu-design.md`. **Bản mới nhất của cả hai nằm ở nhánh `plan8-decrees`** (worktree `.worktrees/plan8`), bản trên `main` cũ hơn. Tác giả đã duyệt kế hoạch này. Sổ ghi: `.worktrees/plan8/.superpowers/sdd/2026-12-28-plan8-nghi-dinh-thong-tu/progress.md` (không trong git, sao lưu ở `~/backups/phien-2026-12-29/plan8/`).
 
-Đã xong Task 1–6 và Task 7 Step 1. Trạng thái: 446 test đạt (30/12, thêm cấu hình `b4_xn`); kho mở rộng 13 văn bản, 6.102 đoạn, mã `f02ba276c191` (kho cũ `e4dcf92b8a36`); độ phủ Điều căn cứ trên tập phát triển với ba truy vấn 0,881 → 0,833.
+Đã xong Task 1–6 và Task 7 Step 1. Trạng thái: 454 test đạt (30/12, thêm cấu hình `b4_xn`); kho mở rộng 13 văn bản, 6.102 đoạn, mã `f02ba276c191` (kho cũ `e4dcf92b8a36`); độ phủ Điều căn cứ trên tập phát triển với ba truy vấn 0,881 → 0,833.
 
 1. **Gộp nhánh vào `main`** (điều kiện "Kế hoạch 7 xong" đã đủ; ngày 30/12 nhánh đã gộp `main` vào, nên nếu `main` chưa có commit mới thì chỉ tiến thẳng): `git merge plan8-decrees`, rồi `cp -r .worktrees/plan8/data/duoi_luat/kho data/duoi_luat/` (134 MB, gitignore), chạy hết test. Gộp trước vì các lệnh dưới đây cần mã đọc `LEGAL_CORPUS`.
 2. **Task 7 Step 3:** đọc ô "Ý kiến" trong phiếu, sửa `data/cases/drafts_duoi_luat.jsonl`, mỗi chỗ sửa một dòng ở `data/duoi_luat/changelog.md`. Tình huống ghi "Không chắc" mà không có nguồn làm rõ thì bỏ.
