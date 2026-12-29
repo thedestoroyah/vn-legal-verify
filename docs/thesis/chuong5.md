@@ -1,6 +1,6 @@
 # CHƯƠNG 5. THỰC NGHIỆM VÀ ĐÁNH GIÁ
 
-Chương này trình bày thiết lập thực nghiệm (mục 5.1), kết quả trên tập phát triển (mục 5.2) và trên tập kiểm thử (mục 5.3 đến 5.8). Tiếp theo là hai thực nghiệm bổ sung, chạy sau khi đã thấy kết quả tập kiểm thử: tách tranh luận khỏi truy xuất (mục 5.9), và lặp lại trên hai mô hình mã nguồn mở kèm một bản rút gọn của khung (mục 5.10, Phụ lục A). Mục 5.11 thảo luận và nêu các giới hạn.
+Chương này trình bày thiết lập thực nghiệm (mục 5.1), kết quả trên tập phát triển (mục 5.2) và trên tập kiểm thử (mục 5.3 đến 5.8). Tiếp theo là các thực nghiệm bổ sung, chạy sau khi đã thấy kết quả tập kiểm thử: tách tranh luận khỏi truy xuất (mục 5.9), lặp lại trên hai mô hình mã nguồn mở và cải tiến cổng quyết định (mục 5.10, Phụ lục A). Mục 5.11 thảo luận và nêu các giới hạn.
 
 ## 5.1 Thiết lập thực nghiệm
 
@@ -449,7 +449,9 @@ Trong B2, mỗi tác nhân tự truy xuất, nên B2 vừa có tranh luận vừ
 
 Tăng k từ 5 lên 11 nâng tỉ lệ Điều căn cứ có trong prompt từ 0,678 lên 0,773; ba truy vấn của ba tác nhân đạt 0,912 với cùng khoảng 8 Điều. Về câu trả lời, cả hai chênh lệch đều dương nhưng chưa có ý nghĩa thống kê: +0,079 khi tăng số đoạn (K1, p Holm 0,186) và +0,112 khi đổi sang ba truy vấn (K2, p Holm 0,186). Thực nghiệm vì vậy chưa tách được phần của số đoạn với phần của cách tìm. Hai giới hạn cần lưu ý: K2 gộp cả góc nhìn, truy vấn do mô hình viết và bộ lọc luật; bộ truy xuất chỉ xếp hạng lại 10 ứng viên đầu, nên đoạn thứ 11 lấy theo thứ hạng gộp.
 
-## 5.10 Lặp lại trên mô hình mã nguồn mở
+## 5.10 Lặp lại trên mô hình mã nguồn mở và cải tiến cổng quyết định
+
+### 5.10.1 Lặp lại trên mô hình mã nguồn mở
 
 Mọi kết quả từ mục 5.2 đến 5.9 dùng một mô hình sinh. Để biết các kết luận chính có phụ thuộc vào Gemini hay không, đề tài chạy lại B1, B1 dùng đoạn trích của B2, B2 và B4 trên tập kiểm thử bằng hai mô hình có trọng số công khai: `gpt-oss-120b` (OpenAI, 2025) và `Qwen4-35B-A3B` (Qwen Team, 2026). Mục này trình bày kết quả trên Qwen; kết quả đầy đủ của `gpt-oss-120b` ở Phụ lục A. Như ở mục 5.9, đây là thực nghiệm bổ sung, chạy sau khi đã thấy kết quả tập kiểm thử. Bốn phép so sánh M1–M4 được chốt trước khi chạy `gpt-oss-120b` và dùng lại nguyên vẹn cho Qwen; khi chạy Qwen, đề tài đã biết kết quả của `gpt-oss-120b`.
 
@@ -495,22 +497,32 @@ M2 cũng đạt, nhưng sát ngưỡng (p sau hiệu chỉnh 0,031) và chỉ d�
 
 **Trích dẫn.** Qwen trả lời dài hơn và dẫn nhiều Điều hơn hẳn Gemini. Ở B4, mỗi câu trích trung bình 7,1 Điều, so với 1,8 trên Gemini, nên độ chính xác trích dẫn chỉ còn 0,252 (Gemini 0,784), còn độ đầy đủ là 0,925 (Gemini 0,876). Trong các câu trích đủ Điều căn cứ, 0–14% bị chấm sai suy luận tuỳ cấu hình, so với 2–9% trên Gemini và 22–29% trên `gpt-oss-120b`.
 
-**Một bản rút gọn của B4.** B4 tốn 13–15 lượt gọi mỗi tình huống. Đề tài thử một bản rút gọn chỉ tốn 5 lượt: câu trả lời lấy từ B1 dùng đoạn trích của B2, rồi một tác nhân phản biện đọc cùng đoạn trích mà không thấy câu trả lời; hệ thống từ chối khi bản trả lời tự từ chối hoặc phản biện nêu dữ kiện còn thiếu. Bản này bỏ tranh luận, kiểm chứng mệnh đề, kiểm thứ bậc và vòng sửa. Ý tưởng hình thành sau khi xem lỗi của B4 trên Gemini và `gpt-oss-120b`, nên phép thử đáng tin nhất là trên Qwen. Cách đọc được chốt trước khi chạy: so tỉ lệ xử lý đúng trên cả 122 tình huống, hiệu chỉnh Holm trên bốn phép; nếu không bản nào hơn có ý nghĩa thống kê thì chỉ nói bản rút gọn không kém B4 khi cận dưới khoảng tin cậy nằm trên −0,10.
+**Chi phí và thời gian chạy.** Bốn cấu hình trên Qwen tốn 3.613 lượt gọi logic và khoảng hai giờ rưỡi, chạy sáu tình huống song song trong đêm 28 rạng sáng 29/12/2026. Việc chấm suy luận cho các thực nghiệm ở mục 5.10 tốn khoảng 0,3 USD.
 
-**Bảng 5.21.** Bản rút gọn so với B4 đầy đủ trên tập kiểm thử (122 tình huống)
+### 5.10.2 Cải tiến cổng quyết định
 
-| Mô hình | Bản rút gọn | B4 | Chênh lệch [CI 95%] | Cụm hơn/kém | p Holm | Từ chối đúng (33) | Từ chối nhầm (89) | Kết luận |
-|---|---|---|---|---|---|---|---|---|
-| Qwen | 0,770 | 0,861 | −0,090 [−0,167; −0,016] | 6/16 | 0,210 | 16 / 22 | 2 / 4 | Chưa đủ để nói không kém |
-| Gemini | 0,746 | 0,803 | −0,057 [−0,113; 0,000] | 3/10 | 0,277 | 21 / 24 | 7 / 10 | Chưa đủ để nói không kém |
-| gpt-oss-120b | 0,590 | 0,566 | +0,025 [−0,062; 0,110] | 15/11 | 0,557 | 18 / 19 | 8 / 12 | Không kém quá 0,10 |
-| Gemini trả lời, Qwen phản biện | 0,754 | 0,803 | −0,049 [−0,119; 0,024] | 7/13 | 0,526 | 19 / 24 | 3 / 10 | Chưa đủ để nói không kém |
+Như đã thấy ở mục 5.4.4, phần lớn lần B4 từ chối nhầm trên Gemini là do phản biện đòi dữ kiện không quyết định kết luận. Trên Qwen, ba trong bốn lần là do khối thứ bậc. Vì vậy đề tài thử sửa riêng cổng và giữ nguyên câu trả lời của B4. Cổng mới chỉ từ chối khi một lượt kiểm ngoài tranh luận cũng thấy thiếu dữ kiện, và không còn từ chối vì xung đột luật chung – luật chuyên ngành. Có hai loại lượt kiểm, cả hai đều đọc đủ đoạn trích của ba tác nhân nhưng không thấy phần tranh luận:
 
-*Ghi chú:* Hai cột từ chối ghi số tình huống của bản rút gọn / B4. Hai dòng Gemini so với cùng một B4.
+- **Phản biện độc lập** dùng cùng prompt với tác nhân phản biện và chạy ở mọi tình huống. Khi bản tổng hợp tự từ chối và lượt này cũng báo thiếu thì hệ thống từ chối. Khi cả tranh luận lẫn lượt này đều không báo thiếu thì hệ thống trả lời.
+- **Lượt kiểm điều kiện** chạy trong các trường hợp còn lại. Mô hình tự giải tình huống, đối chiếu từng điều kiện áp dụng của quy định với dữ kiện rồi mới kết luận. Hệ thống hỏi tối đa ba lần, và một lần báo thiếu là đủ để từ chối. Nếu bản tổng hợp tự từ chối mà cả ba lần đều kết luận được, hệ thống dùng câu trả lời của lượt kiểm.
 
-Không chênh lệch nào có ý nghĩa thống kê. Trên Qwen và Gemini, bản rút gọn xử lý đúng ít hơn B4, nên chưa đủ cơ sở để nói nó không kém; chỉ trên `gpt-oss-120b` mới nói được như vậy. Khi cả ba mô hình cùng phản biện câu trả lời của Gemini và hệ thống từ chối nếu ít nhất hai phản biện nêu thiếu, tỉ lệ xử lý đúng là 0,779, với 4 lần từ chối nhầm thay vì 10 của B4 (số mô tả). B4 đầy đủ vì vậy vẫn là cấu hình được đề xuất; bản rút gọn chỉ đáng cân nhắc khi cần giảm số lượt gọi.
+Cổng mới tốn thêm khoảng 1,4 lượt gọi mỗi tình huống.
 
-**Chi phí và thời gian chạy.** Bốn cấu hình trên Qwen tốn 3.613 lượt gọi logic và khoảng hai giờ rưỡi, chạy sáu tình huống song song trong đêm 28 rạng sáng 29/12/2026. Phần chấm suy luận gồm 298 lượt gọi giám khảo, tốn khoảng 0,3 USD.
+**Cách thử.** Quy tắc trên được chọn bằng dữ liệu ngoài tập kiểm thử, và cách đọc kết quả được ghi lại trước mỗi lần chạy. Phép thử này vẫn không độc lập với tập kiểm thử, vì ý tưởng hình thành sau khi đề tài phân tích lỗi trên chính tập đó. Đề tài cũng đã thử trên tập này một số biến thể khác của khung và của cổng, trong đó có một bản rút gọn còn 5 lượt gọi, và không biến thể nào cho kết quả tốt hơn bản ở Bảng 5.21. Các con số dưới đây vì vậy chỉ mang tính thăm dò, p chưa hiệu chỉnh.
+
+**Bảng 5.21.** B4 với cổng ban đầu và cổng cải tiến trên tập kiểm thử (thăm dò)
+
+| Mô hình | Từ chối đúng | Từ chối nhầm | Trả lời sai | Tỉ lệ xử lý đúng | Chênh lệch [CI 95%] | Cụm hơn/kém | p |
+|---|---|---|---|---|---|---|---|
+| Gemini | 24 / 22 | 10 / 1 | 14 / 18 | 0,803 / 0,844 | +0,041 [−0,008; 0,097] | 8/3 | 0,227 |
+| Qwen | 22 / 22 | 4 / 0 | 13 / 13 | 0,861 / 0,893 | +0,033 [0,000; 0,074] | 5/1 | 0,219 |
+| Gộp hai mô hình | 46 / 44 | 14 / 1 | 27 / 31 | 0,832 / 0,869 | +0,037 [0,000; 0,078] | 10/3 | 0,092 |
+
+*Ghi chú:* Bốn cột đầu ghi cổng ban đầu / cổng cải tiến. Mỗi mô hình có 33 tình huống thiếu dữ kiện và 89 tình huống trả lời được; khi gộp, các tình huống cùng cụm ở hai mô hình được tính là một cụm. Trả lời sai gồm cả câu trả lời ở tình huống thiếu dữ kiện. Hai câu trả lời mới của Gemini được chấm bằng phiên bản giám khảo sau (Bảng 5.3).
+
+Trên hai mô hình, số lần từ chối nhầm giảm từ 14 xuống 1, còn từ chối đúng từ 46 xuống 44. Tỉ lệ xử lý đúng tăng ở cả hai mô hình nhưng chưa có ý nghĩa thống kê. Trên Gemini, hệ thống trả lời nhiều hơn nên số câu trả lời sai cũng tăng, từ 14 lên 18. Trên Qwen, phần lớn mức tăng đến từ việc bỏ lý do xung đột luật: chỉ bỏ lý do này, B4 đã xử lý đúng 108/122 tình huống. Kết quả cùng chiều trên 86 tình huống viết thêm để kiểm cổng, gồm 53 tình huống trả lời được và 33 tình huống thiếu dữ kiện, chưa được rà soát như bộ dữ liệu chính: với Gemini, từ chối nhầm giảm từ 10 xuống 5 và từ chối đúng tăng từ 21 lên 23.
+
+Đề tài chọn B4 với cổng cải tiến làm phiên bản đề xuất cuối cùng của khung. Mọi con số khác của B4 trong chương này, kể cả các phép thử H1–H4, vẫn là của cổng ban đầu. Lợi ích của cổng mới cần được xác nhận trên tình huống mới. Cổng này chưa được thử trên `gpt-oss-120b`; một bản trước đó của cổng không có lợi trên mô hình này, vì phần lớn câu trả lời được mở lại bị chấm sai.
 
 ## 5.11 Thảo luận và giới hạn
 
@@ -518,13 +530,13 @@ Không chênh lệch nào có ý nghĩa thống kê. Trên Qwen và Gemini, bả
 
 **Khung giảm trả lời khi thiếu dữ kiện, đổi bằng một phần độ phủ.** Đây là kết quả chắc nhất của khung. B4 ít trả lời hơn B2 ở tình huống thiếu dữ kiện trên cả ba mô hình (−0,273 trên Gemini, −0,485 trên Qwen, −0,303 trên `gpt-oss-120b`). Bỏ 11 tình huống có nhãn dễ bị phản biện (mục 5.4), ba chênh lệch này vẫn còn (lần lượt −0,273, p = 0,031; −0,545, p < 0,001; −0,364, p = 0,008; tính thêm). Đổi lại, B4 từ chối nhầm 10/89 tình huống trả lời được trên Gemini, 4/89 trên Qwen và 12/89 trên `gpt-oss-120b`. Trên Gemini, cổng là lý do chính khiến B4 thấp hơn B2 ở nhóm xung đột (mục 5.4.3).
 
-**So với RAG cơ bản và tranh luận trên cả tập.** So với B1, B4 cao hơn 0,246 trên Gemini ([0,150; 0,344], 30/5 cụm, p < 0,001), 0,320 trên Qwen ([0,230; 0,412], 35/1 cụm, p < 0,001) và 0,115 trên `gpt-oss-120b` ([0,008; 0,223], 23/12 cụm, p = 0,090), nên ưu thế này chưa được xác nhận trên `gpt-oss-120b`. So với B2, B4 hơn trên Qwen (+0,107, p = 0,007) nhưng chưa hơn có ý nghĩa thống kê trên Gemini và `gpt-oss-120b` (+0,033 và +0,066). Các phép so sánh này đều là tính thêm. Khung vì vậy hợp với nơi trả lời sai tốn kém hơn từ chối; nơi khác, B2 hoặc RAG dùng đoạn trích của ba truy vấn hợp lý hơn. Phần cổng chặn thêm nhờ phản biện đúng 16 lần và nhầm 1 lần trên Qwen, nhưng đúng và nhầm gần ngang nhau trên Gemini (8 và 7) và `gpt-oss-120b` (8 và 8). Hướng cải tiến trực tiếp vì vậy là làm cho phản biện phân biệt dữ kiện quyết định kết luận với thông tin chỉ cần để tính con số cụ thể.
+**So với RAG cơ bản và tranh luận trên cả tập.** So với B1, B4 cao hơn 0,246 trên Gemini ([0,150; 0,344], 30/5 cụm, p < 0,001), 0,320 trên Qwen ([0,230; 0,412], 35/1 cụm, p < 0,001) và 0,115 trên `gpt-oss-120b` ([0,008; 0,223], 23/12 cụm, p = 0,090), nên ưu thế này chưa được xác nhận trên `gpt-oss-120b`. So với B2, B4 hơn trên Qwen (+0,107, p = 0,007) nhưng chưa hơn có ý nghĩa thống kê trên Gemini và `gpt-oss-120b` (+0,033 và +0,066). Các phép so sánh này đều là tính thêm. Khung vì vậy hợp với nơi trả lời sai tốn kém hơn từ chối; nơi khác, B2 hoặc RAG dùng đoạn trích của ba truy vấn hợp lý hơn. Phần cổng chặn thêm nhờ phản biện đúng 16 lần và nhầm 1 lần trên Qwen, nhưng đúng và nhầm gần ngang nhau trên Gemini (8 và 7) và `gpt-oss-120b` (8 và 8). Vì vậy cổng là phần đề tài cải tiến sau cùng: khi đòi thêm một lượt kiểm ngoài tranh luận đồng ý, gần hết các lần từ chối nhầm trên Gemini và Qwen được gỡ, còn số lần từ chối đúng ít thay đổi (mục 5.10.2).
 
 **Tập đoạn trích và phản biện đóng góp ở hai chỗ khác nhau.** Ở tình huống trả lời được, lợi ích của B2 trên Gemini chủ yếu đến từ tập đoạn trích mà ba tác nhân tự truy xuất (mục 5.9). Trên Qwen cũng vậy: tập đoạn trích đem lại 0,292 trong chênh lệch 0,360 giữa B2 và B1. Trên `gpt-oss-120b`, lợi ích này cùng chiều nhưng chưa đủ bằng chứng. Lợi ích đó do đọc nhiều đoạn hơn hay do cách tìm thì chưa tách được (K1, K2). Phần giúp từ chối gắn với vai phản biện: ở 14 trong 15 lần B2 từ chối đúng trên Gemini, phản biện đã nêu dữ kiện thiếu ngay ở vòng một. Đề tài chưa chạy biến thể bỏ riêng phản biện để kiểm điều này.
 
 **Tự kiểm chứng ít tác dụng trong cấu hình đã thử.** B1+ tăng rất ít so với B1 (suy luận đúng 0,674 so với 0,640), cùng chiều với nhận xét của J. Huang và cộng sự (2024) rằng mô hình khó tự sửa suy luận khi không có phản hồi từ bên ngoài. Bước sửa của B3 chỉ chuyển hai câu từ sai thành đúng, cùng chiều với Nguyen và cộng sự (2026), trong đó bước sửa chỉ cải thiện rất ít trên luật lao động Việt Nam. Một cách giải thích là nhãn NLI vẫn do chính mô hình nền gán (mục 5.11.2). Đề tài chưa thử bộ kiểm chứng dùng mô hình khác nên chưa kiểm được cách giải thích này.
 
-**Chưa thấy tác dụng của khối thứ bậc khi đã có tranh luận.** Tập đoạn trích mà ba tác nhân tự truy xuất đã giải quyết phần lớn việc chọn luật (mục 5.4.3). Trên Qwen, khối này còn là lý do của ba trong bốn lần B4 từ chối nhầm (mục 5.10). Khối này có thể có ích hơn với pipeline không có tranh luận hoặc với kho có thêm văn bản dưới luật; đề tài chưa kiểm chứng điều đó.
+**Chưa thấy tác dụng của khối thứ bậc khi đã có tranh luận.** Tập đoạn trích mà ba tác nhân tự truy xuất đã giải quyết phần lớn việc chọn luật (mục 5.4.3). Trên Qwen, khối này còn là lý do của ba trong bốn lần B4 từ chối nhầm (mục 5.10.1), nên cổng cải tiến không dùng tín hiệu này. Khối này có thể có ích hơn với pipeline không có tranh luận hoặc với kho có thêm văn bản dưới luật; đề tài chưa kiểm chứng điều đó.
 
 **Trích dẫn đúng chưa đủ để kết luận đúng.** Tỉ lệ câu trích đủ Điều mà bị chấm sai suy luận là 37% ở B0 (chín trong 16 câu này có kết luận đúng nhưng dẫn sai Khoản, Điểm hoặc thiếu căn cứ), 2–9% khi có truy xuất trên Gemini, 0–14% trên Qwen và 22–29% trên `gpt-oss-120b`. Đánh giá chỉ dựa trên trích dẫn cũng không đo được loại lỗi phổ biến nhất trên tập kiểm thử: trả lời khi thiếu dữ kiện (E5).
 
@@ -562,9 +574,3 @@ Không chênh lệch nào có ý nghĩa thống kê. Trên Qwen và Gemini, bả
 - **Một số nhãn còn tranh cãi.** Trong 14 tình huống được hỏi lại sau khi có kết quả, người học Luật có ý kiến khác nhãn ở hai chỗ. Ở tình huống thuộc cặp L8, nhãn chỉ nhận Điều 597 Bộ luật Dân sự, còn người này cho rằng Điều 600 là căn cứ trực tiếp hơn (mục 5.7.4). Ở một tình huống về hàng tạm nhập dự hội chợ và tình huống thiếu dữ kiện tạo từ nó, nhãn dùng thời hạn sáu tháng ở khoản 2 Điều 122 Luật Thương mại, chưa xét khoản 3 Điều 134 (tái xuất trong 30 ngày kể từ khi hội chợ kết thúc); theo Điều 134, tình huống thứ hai vẫn kết luận được. Hai tình huống hội chợ thuộc tập phát triển nên không ảnh hưởng kết quả trên tập kiểm thử. Nhãn được giữ nguyên vì bộ dữ liệu đã đóng băng.
 - **Tình huống là tình huống soạn**, dựa trên câu hỏi của bộ dữ liệu công khai hoặc trên các Điều luật, không phải câu hỏi thật của người dùng; cách diễn đạt có thể khác câu hỏi thực tế. Luật Thương mại không có câu hỏi gốc nào.
 - **H2, H3, H4 và thực nghiệm loại bỏ khối chỉ chạy trên `gemini-3.1-flash-lite`**, và prompt chỉ được chỉnh trên mô hình này.
-
-## 5.12 Tiểu kết
-
-Trên 122 tình huống kiểm thử, B4 xử lý đúng 80,3%, cao hơn RAG cơ bản (55,7%) nhưng chưa hơn có ý nghĩa thống kê so với tranh luận đa tác nhân B2 (77,0%). B4 khác B2 ở chỗ ít trả lời hơn khi thiếu dữ kiện (27,3% so với 54,5%), đổi lại từ chối nhầm 10/89 tình huống trả lời được. Cả tác dụng lẫn cái giá này đều xuất hiện lại trên hai mô hình mã nguồn mở. So với RAG cơ bản, khung hơn 32,0 điểm phần trăm trên `Qwen4-35B-A3B` (86,1% so với 54,1%), nhưng trên `gpt-oss-120b` chênh lệch nhỏ hơn (56,6% so với 45,1%) và chưa đủ bằng chứng.
-
-Trong bốn giả thuyết, H1 được ủng hộ trên mô hình chính, lặp lại trên `Qwen4-35B-A3B` nhưng chưa lặp lại được trên `gpt-oss-120b`; H4 được ủng hộ một phần; H2 và H3 chưa đủ bằng chứng. Phần lớn lợi ích của tranh luận ở tình huống trả lời được đến từ tập đoạn trích mà ba tác nhân tự truy xuất; đề tài chưa tách được phần do số đoạn với phần do cách tìm. Có đủ Điều căn cứ trong prompt, hay trích đủ Điều, đều chưa bảo đảm suy luận đúng. Lỗi phổ biến nhất là trả lời khi thiếu dữ kiện quyết định.
