@@ -72,7 +72,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 
 - **Văn bản pháp luật.** Bộ luật Dân sự 2015, Luật Thương mại 2005, Luật Doanh nghiệp 2020 và Bộ luật Lao động 2019, ở dạng văn bản gốc tách đến cấp Khoản. Bộ luật Lao động 2012, hết hiệu lực từ ngày 01/01/2021, cũng nằm trong kho để kiểm tra trích dẫn theo thời điểm.
 - **Bộ dữ liệu kiểm thử.** 150 tình huống chia thành tập phát triển 28 tình huống, dùng để chỉnh prompt và tham số, và tập kiểm thử 122 tình huống, đóng băng trước khi chạy bất kỳ cấu hình nào trên tập này. Mỗi cấu hình chạy một lần trên tập kiểm thử với mỗi mô hình; riêng RAG cơ bản chạy thêm một lần với k = 11 đoạn (mục 5.9).
-- **Mô hình.** Mô hình chính là `gemini-3.1-flash-lite`, dùng chung cho mọi cấu hình. Bốn cấu hình được chạy lại trên một mô hình sinh thứ hai, `gpt-oss-120b`, để xem kết luận nào lặp lại (mục 5.10). Mô hình giám khảo là DeepSeek V4.1 Flash, khác họ với cả hai mô hình sinh. Không tinh chỉnh hay huấn luyện mô hình nào.
+- **Mô hình.** Mô hình chính là `gemini-3.1-flash-lite`, dùng chung cho mọi cấu hình. Bốn cấu hình được chạy lại trên hai mô hình mã nguồn mở, `Qwen4-35B-A3B` và `gpt-oss-120b`, để xem kết luận nào lặp lại (mục 5.10, Phụ lục A). Mô hình giám khảo là DeepSeek V4.1 Flash, khác họ với cả ba mô hình sinh. Không tinh chỉnh hay huấn luyện mô hình nào.
 - **Phương pháp đối chứng.** Self-RAG, CRAG, CRITIC và tranh luận đa tác nhân được mô phỏng bằng prompt trên cùng mô hình nền, không cài lại mã gốc.
 
 ### 1.4.3 Giới hạn
@@ -91,7 +91,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 2. **Xây dựng bộ dữ liệu kiểm thử.** Tình huống một bước được viết lại từ câu hỏi của các bộ dữ liệu công khai (ALQAC, Zalo); tình huống nhiều bước ghép các Điều có dẫn chiếu chéo; tình huống xung đột được soạn từ các cặp quy định giữa Bộ luật Dân sự và luật chuyên ngành; tình huống thiếu dữ kiện được tạo bằng cách xoá dữ kiện quyết định của một tình huống có sẵn. Trừ nhóm xung đột, nguồn được chọn bằng rút ngẫu nhiên có hạt giống cố định. Mọi tình huống được tác giả đối chiếu với văn bản gốc và được một người học Luật xem lại cùng nhãn (mục 5.1.1).
 3. **Thiết kế và cài đặt** khung đề xuất cùng năm cấu hình đối chứng và bốn biến thể loại bỏ khối, trên cùng hạ tầng và cùng mô hình (Chương 4).
 4. **Xây dựng bộ chấm và kiểm tra độ tin cậy.** Bộ chấm bốn tầng dùng mã cho các chỉ số trích dẫn, truy xuất, từ chối và dùng mô hình giám khảo cho nhãn mệnh đề và suy luận. Tác giả chấm các mẫu rút từ tập phát triển và tập kiểm thử, không xem nhãn của giám khảo, để đo độ khớp giữa giám khảo và người.
-5. **Thực nghiệm và phân tích.** Chỉnh prompt và chốt tham số trên tập phát triển; chốt phương pháp thống kê trước khi chạy tập kiểm thử; chạy tập kiểm thử một lần; kiểm định giả thuyết, phân tích loại bỏ khối, phân tích lỗi, và chạy hai thực nghiệm bổ sung có cách đọc chốt trước (Chương 5).
+5. **Thực nghiệm và phân tích.** Chỉnh prompt và chốt tham số trên tập phát triển; chốt phương pháp thống kê trước khi chạy tập kiểm thử; chạy tập kiểm thử một lần; kiểm định giả thuyết, phân tích loại bỏ khối, phân tích lỗi, và chạy các thực nghiệm bổ sung có cách đọc chốt trước (Chương 5).
 
 ## 1.6 Đóng góp của đề tài
 
@@ -100,7 +100,7 @@ Bốn giả thuyết tương ứng với các câu hỏi RQ2–RQ4. RQ1 được
 - **Bộ dữ liệu kiểm thử** 150 tình huống pháp lý tiếng Việt trên bốn lĩnh vực, có nhóm xung đột giữa luật chung và luật chuyên ngành (21 cặp quy định, xét cả hai chiều áp dụng) và nhóm thiếu dữ kiện được tạo có kiểm soát. Mỗi tình huống có căn cứ bắt buộc ở cấp Điều, kết luận chấp nhận được và nhãn từ chối, đã được người học Luật kiểm tra.
 - **Khung tự kiểm chứng đa tác nhân** sáu khối cho pháp luật Việt Nam, trong đó khối kiểm tra thứ bậc luật không dựa vào bảng cặp xung đột viết tay và cổng quyết định từ chối dựa trên nhiều tín hiệu (mức hỗ trợ của mệnh đề, xung đột chưa giải quyết, dữ kiện còn thiếu).
 - **Quy trình đánh giá công bằng và tái lập được:** sáu cấu hình và bốn biến thể loại bỏ khối chạy trên cùng mô hình, cùng prompt nền và cùng bộ chấm; bộ chấm tách khỏi pipeline và có đo độ khớp với người; phương pháp thống kê đăng ký trước; mọi lượt gọi mô hình được lưu cache và vết thực thi.
-- **Kết quả thực nghiệm** về đóng góp của từng cơ chế, kể cả những cơ chế chưa thấy cải thiện kết quả (Chương 5). Kết quả chắc nhất là khung giảm việc trả lời khi thiếu dữ kiện trên cả hai mô hình sinh, đổi bằng một phần độ phủ. Trên mô hình chính, phần lớn lợi ích của tranh luận đến từ tập đoạn trích mà ba tác nhân tự truy xuất; lợi ích về độ đúng này chưa lặp lại được trên mô hình thứ hai. Chưa đủ bằng chứng về tác dụng của kiểm chứng bằng công cụ và kiểm tra thứ bậc luật.
+- **Kết quả thực nghiệm** về đóng góp của từng cơ chế, kể cả những cơ chế chưa thấy cải thiện kết quả (Chương 5). Kết quả chắc nhất là khung giảm việc trả lời khi thiếu dữ kiện trên cả ba mô hình sinh, đổi bằng một phần độ phủ. Trên mô hình chính, phần lớn lợi ích của tranh luận đến từ tập đoạn trích mà ba tác nhân tự truy xuất; lợi ích về độ đúng này lặp lại trên `Qwen4-35B-A3B` nhưng chưa lặp lại được trên `gpt-oss-120b`. Chưa đủ bằng chứng về tác dụng của kiểm chứng bằng công cụ và kiểm tra thứ bậc luật.
 
 ### 1.6.2 Phần kế thừa từ dự án công nghệ thông tin
 
@@ -119,6 +119,8 @@ Phần nội dung chính chia thành sáu chương, đặt giữa phần mở đ
 - **Chương 1. Tổng quan đề tài:** bối cảnh, mục tiêu, câu hỏi nghiên cứu, giả thuyết, phạm vi, phương pháp và đóng góp.
 - **Chương 2. Tổng quan tài liệu:** nghiên cứu về ảo giác pháp lý, các phương pháp tự kiểm chứng, tranh luận đa tác nhân, các nghiên cứu trên pháp luật Việt Nam, đối chiếu và hướng tiếp cận của đề tài.
 - **Chương 3. Cơ sở lý thuyết:** ảo giác của LLM, truy xuất tăng cường sinh văn bản, kiểm chứng mệnh đề và trích dẫn, quan hệ giữa luật chung và luật chuyên ngành, từ chối có chọn lọc, giám khảo LLM và kiểm định thống kê.
-- **Chương 4. Phân tích và thiết kế khung:** yêu cầu, kiến trúc, các cấu hình đối chứng, sáu khối của khung đề xuất, bộ chấm và cơ chế tái lập.
+- **Chương 4. Phân tích và thiết kế khung:** yêu cầu, kiến trúc, các cấu hình đối chứng, sáu khối của khung đề xuất và bộ chấm.
 - **Chương 5. Thực nghiệm và đánh giá:** bộ dữ liệu, thiết lập thực nghiệm, kết quả theo từng giả thuyết, phân tích loại bỏ khối, phân tích lỗi, thảo luận và giới hạn.
 - **Chương 6. Kết luận và hướng phát triển:** tóm tắt kết quả, trả lời các câu hỏi nghiên cứu, hạn chế và hướng phát triển.
+
+Sau danh mục tài liệu tham khảo có hai phụ lục: Phụ lục A ghi đủ kết quả trên `gpt-oss-120b`, Phụ lục B mô tả cách tái lập và ghi vết.

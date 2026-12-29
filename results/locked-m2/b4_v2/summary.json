@@ -1,0 +1,34 @@
+{
+  "n": 122,
+  "coverage": 0.7868852459016393,
+  "far": 0.45454545454545453,
+  "frr": 0.0898876404494382,
+  "selective_accuracy": 0.5625,
+  "reasoning_accuracy": 0.6067415730337079,
+  "citation_precision": 0.691358024691358,
+  "citation_recall": 0.7757201646090536,
+  "f_claim": 0.8458762773577588,
+  "retrieval_recall": 0.6779026217228464,
+  "retrieval_precision": 0.299250936329588,
+  "mean_seen_articles": 8.868852459016393,
+  "mean_llm_requests": 5.0,
+  "errors": {
+    "E1": 1,
+    "E2": 8,
+    "E3": 8,
+    "E4": 10,
+    "E5": 15,
+    "OTHER": 2
+  },
+  "judge_failures": 0,
+  "judge_model": "deepseek-flash@73542ed2c8053d571c85d712aa4ac397",
+  "judge_models": [
+    "deepseek-flash@73542ed2c8053d571c85d712aa4ac397"
+  ],
+  "main_model": "openai/gpt-oss-120b",
+  "main_models": [
+    "openai/gpt-oss-120b"
+  ],
+  "scored_at": "2026-12-29T04:00:41.280188+00:00",
+  "cases_file_sha256": "324cccde5b3173706ec243a842b3c24d6c0abe44474e3554bb3dd58b3aaf985a"
+}

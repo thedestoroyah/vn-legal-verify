@@ -1,20 +1,26 @@
 # Hỏi đáp trước hội đồng
 
-Tài liệu ôn riêng, không nộp. Số liệu theo khoá luận bản 28/12/2026; số trong ngoặc là mục cần mở nếu bị hỏi sâu. Câu có dấu ★ là câu dễ bị hỏi nhất hoặc khó nhất.
+Tài liệu ôn riêng, không nộp. Số liệu theo khoá luận bản 29/12/2026; số trong ngoặc là mục cần mở nếu bị hỏi sâu. Câu có dấu ★ là câu dễ bị hỏi nhất hoặc khó nhất.
 
 **Ba câu phải thuộc**
 
-1. Khung làm mô hình ít trả lời bừa hơn khi tình huống thiếu dữ kiện: 27,3% so với 54,5% của tranh luận trên Gemini, 42,4% so với 72,7% trên gpt-oss.
-2. Cái giá là từ chối nhầm 10/89 và 12/89 tình huống trả lời được.
-3. Trên cả tập, khung hơn RAG cơ bản trên Gemini, nhưng chưa hơn tranh luận có ý nghĩa thống kê trên mô hình nào.
+1. Khung làm mô hình ít trả lời bừa hơn khi tình huống thiếu dữ kiện, trên cả ba mô hình: 27,3% so với 54,5% của tranh luận trên Gemini, 33,3% so với 81,8% trên Qwen, 42,4% so với 72,7% trên gpt-oss.
+2. Cái giá là từ chối nhầm 10/89 tình huống trả lời được trên Gemini, 4/89 trên Qwen và 12/89 trên gpt-oss.
+3. Trên cả tập, khung hơn RAG cơ bản trên Gemini và Qwen. So với tranh luận, khung chỉ hơn có ý nghĩa thống kê trên Qwen (phép tính thêm), chưa hơn trên Gemini và gpt-oss.
 
 ## A. Đóng góp và kết quả chính
 
-**1. ★ Kết quả của tranh luận không lặp lại trên mô hình thứ hai. Vậy đề tài chứng minh được gì?**
-H1 đạt trên Gemini (+0,247, p Holm 0,001) và chưa đạt trên gpt-oss (+0,079, p Holm 0,754). Em báo đúng như vậy vì phép thử đã chốt trước. Phần lặp lại được là từ chối: trên cả hai mô hình, khung trả lời ít hơn tranh luận khoảng 27 đến 30 điểm phần trăm ở nhóm thiếu dữ kiện. Đó là đóng góp em khẳng định; mức tăng độ đúng thì phải kiểm lại với từng mô hình. (5.10, 6.1)
+**1. ★ Kết quả của tranh luận không lặp lại trên gpt-oss. Vậy đề tài chứng minh được gì?**
+H1 đạt trên Gemini (+0,247, p Holm 0,001), lặp lại trên Qwen (+0,360, p Holm < 0,001) và chưa đạt trên gpt-oss (+0,079, p Holm 0,754). Em báo đủ cả ba vì phép so và cách đọc đã chốt trước. Phần có trên cả ba mô hình là từ chối: khung trả lời ít hơn tranh luận từ 27 đến 49 điểm phần trăm ở nhóm thiếu dữ kiện. Đó là đóng góp em khẳng định; mức tăng độ đúng thì phải kiểm lại với từng mô hình. (5.10, 6.1, Phụ lục A)
+
+**1b. ★ Vì sao có tới hai mô hình mã nguồn mở, và vì sao chọn Qwen4-35B?**
+gpt-oss-120b chạy trước, từ 21/12. Giảng viên hướng dẫn góp ý thêm Qwen4-35B, nên em chạy lại đúng bốn phép so sánh đó và không đổi prompt. Em giữ cả hai vì kết quả khác nhau: lợi ích của tranh luận lặp lại trên Qwen nhưng chưa lặp lại trên gpt-oss. Nếu chỉ nêu Qwen, người đọc sẽ tưởng kết quả lặp lại ở mọi mô hình đã thử. (5.10, Phụ lục A)
 
 **2. ★ Khung tốn 13 lượt gọi, chỉ hơn tranh luận 3,3 điểm. Có đáng không?**
-Trên cả tập thì chênh lệch đó không có ý nghĩa thống kê: khoảng tin cậy từ −3,3 đến 9,4 điểm, p = 0,455. Hai cấu hình khác nhau ở kiểu lỗi. Khung trả lời sai 14 lần, tranh luận 26 lần; đổi lại khung từ chối nhầm 10 lần, tranh luận 2 lần. Khung hợp với nơi trả lời sai tốn kém hơn từ chối; nơi khác thì dùng tranh luận hoặc RAG dùng đoạn trích của ba truy vấn. (5.3, 5.11.1)
+Trên cả tập thì chênh lệch đó không có ý nghĩa thống kê: khoảng tin cậy từ −3,3 đến 9,4 điểm, p = 0,455. Hai cấu hình khác nhau ở kiểu lỗi. Khung trả lời sai 14 lần, tranh luận 26 lần; đổi lại khung từ chối nhầm 10 lần, tranh luận 2 lần. Khung hợp với nơi trả lời sai tốn kém hơn từ chối; nơi khác thì dùng tranh luận hoặc RAG dùng đoạn trích của ba truy vấn. Các số này là trên Gemini; trên Qwen, khung hơn tranh luận 10,7 điểm (p = 0,007, tính thêm). (5.3, 5.10, 5.11.1)
+
+**2b. Đã thử cách nào rẻ hơn chưa?**
+Rồi. Em thử một bản rút gọn 5 lượt gọi: lấy câu trả lời của RAG đọc đoạn trích ba tác nhân, thêm một tác nhân phản biện độc lập. Bản này xử lý đúng 77,0% trên Qwen và 74,6% trên Gemini, so với 86,1% và 80,3% của khung. Chỉ trên gpt-oss mới nói được là nó không kém quá 10 điểm. Vì vậy em giữ khung đầy đủ. (5.10, Bảng 5.21)
 
 **3. Nhóm thiếu dữ kiện chiếm 27% là do em đặt. Đổi tỉ lệ thì sao?**
 Khung hơn tranh luận khi nhóm này chiếm trên khoảng 17%; thấp hơn thì tranh luận đứng đầu. Vì vậy nên đọc kết quả theo từng nhóm ở Bảng 5.7 chứ không chỉ đọc số tổng. Tần suất ngoài thực tế em chưa đo. (5.3, 6.2)
@@ -31,7 +37,10 @@ Tự kiểm chứng trong khung gồm phản biện, kiểm mệnh đề và c�
 ## B. Thiết kế thực nghiệm
 
 **7. ★ Tranh luận có ích thật, hay chỉ vì đọc nhiều hơn?**
-Ở tình huống trả lời được trên Gemini: RAG cơ bản 0,640, RAG đọc đúng tập đoạn trích của ba tác nhân 0,843, tranh luận 0,888. Vậy phần lớn mức tăng đến từ tập đoạn trích đó. Phần còn lại +0,045 chưa có ý nghĩa thống kê. Em tự chạy phép kiểm này và báo cáo dù nó làm yếu giả thuyết của mình. (5.9)
+Ở tình huống trả lời được trên Gemini: RAG cơ bản 0,640, RAG đọc đúng tập đoạn trích của ba tác nhân 0,843, tranh luận 0,888. Vậy phần lớn mức tăng đến từ tập đoạn trích đó. Phần còn lại +0,045 chưa có ý nghĩa thống kê. Em tự chạy phép kiểm này và báo cáo dù nó làm yếu giả thuyết của mình. Trên Qwen, ba số tương ứng là 0,607, 0,899 và 0,966. (5.9, 5.10)
+
+**7b. ★ Trên Qwen, phép so M2 đạt (p = 0,031). Sao em không kết luận các vòng trao đổi có đóng góp riêng?**
+Vì kết quả chỉ dựa vào sáu cụm, và một cụm là do Qwen thiếu một dấu ngoặc kép trong JSON nên câu trả lời đúng bị đọc thành rỗng. Em bổ sung dấu rồi chấm lại thì còn 5/0 cụm, p = 0,063. Số chính em vẫn báo theo đúng quy tắc đã chốt, kèm phép kiểm này để người đọc tự đánh giá. (5.10)
 
 **8. ★ Sao không so với RAG k = 10 hay 15?**
 Em đã chạy k = 11 trên tập kiểm thử, xấp xỉ số đoạn của ba tác nhân. Kết quả đi từ 0,640 (k = 5) lên 0,719 (k = 11) rồi 0,831 (ba truy vấn), nhưng cả hai bước đều chưa có ý nghĩa thống kê (p Holm 0,186). Vì vậy em không khẳng định lợi ích đến từ số đoạn hay từ cách tìm. Phần thấy được là truy xuất: cùng khoảng 8 Điều, ba truy vấn đưa được 91% Điều căn cứ vào prompt, một truy vấn được 77%. (5.9)
@@ -43,9 +52,9 @@ Các thực nghiệm thêm được ghi rõ là bổ sung. Phép so và cách đ
 Không phải trên hệ thống công khai. Phương pháp được viết thành văn bản trong kho mã ngày 17/11/2026, trước khi chạy tập kiểm thử từ 09/12, và lịch sử kho mã kiểm tra được. (5.1.3)
 
 **11. Các tác nhân dùng cùng một mô hình thì có thật là đa tác nhân?**
-Chúng khác nhau ở vai, ở bộ lọc luật và ở đoạn trích đọc được, không khác ở trọng số. Hệ quả là lỗi chung khó được sửa: trong tám câu trả lời sai của tranh luận, lỗi thường gặp nhất là cả ba cùng thiếu căn cứ đúng. Dùng ba mô hình khác nhau là hướng hợp lý, em chưa thử. (5.4.1)
+Chúng khác nhau ở vai, ở bộ lọc luật và ở đoạn trích đọc được, không khác ở trọng số. Hệ quả là lỗi chung khó được sửa: trong tám câu trả lời sai của tranh luận, lỗi thường gặp nhất là cả ba cùng thiếu căn cứ đúng. Dùng ba mô hình khác nhau là hướng hợp lý, nhưng em mới thử ở riêng bước phản biện: cho ba mô hình cùng phản biện câu trả lời của Gemini và từ chối khi ít nhất hai mô hình nêu thiếu thì từ chối nhầm còn 4 lần thay vì 10, xử lý đúng 77,9% (số mô tả). Em chưa thử cho cả ba vai tranh luận. (5.4.1, 5.10)
 
-**12. Prompt chỉnh trên Gemini rồi đem sang gpt-oss có công bằng không?**
+**12. Prompt chỉnh trên Gemini rồi đem sang Qwen và gpt-oss có công bằng không?**
 Mọi phép so nằm trong cùng một mô hình, nên các cấu hình cùng chịu bất lợi đó. Có thể prompt nhiều bước chịu thiệt hơn prompt một lượt; em không loại được khả năng này. Em cố ý không chỉnh lại, vì chỉnh sau khi đã mở tập kiểm thử sẽ làm hỏng phép kiểm. (5.10)
 
 **13. 122 tình huống có đủ không?**
@@ -60,7 +69,7 @@ Không kết luận gì về bản gốc. Mục đích là so cơ chế trên c�
 Em đo hai lần, mỗi lần 30 câu: tập phát triển khớp 26/30 (κ = 0,64), tập kiểm thử khớp 22/30 (κ = 0,37). Em báo cả hai. Em có dùng công cụ hỗ trợ khi chấm nên nhãn không hoàn toàn độc lập, và bài ghi rõ điều đó. (Chuẩn bị sẵn câu trả lời cho "công cụ gì, em kiểm lại thế nào".) Trên tập kiểm thử, tám câu lệch gồm năm câu em chấm sai mà giám khảo cho đúng, và ba câu ngược lại. Vì vậy các tỉ lệ xử lý đúng có sai số của giám khảo, và mẫu quá nhỏ để biết sai số có nghiêng về cấu hình nào không. Kết quả chính về từ chối không dùng giám khảo, vì chỉ đếm có trả lời hay không. (5.1.5, 5.11.3)
 
 **16. Giám khảo đổi phiên bản giữa chừng thì sao?**
-Nhà cung cấp cập nhật mô hình trong khoảng 14/12 đến 21/12. Mười cấu hình chính cùng được chấm bằng phiên bản cũ, bốn cấu hình của mô hình thứ hai cùng được chấm bằng phiên bản mới, nên không phép so nào trộn hai phiên bản. Em còn chấm lại bốn cấu hình Gemini bằng phiên bản mới: nhãn đổi 9/334 lượt, tranh luận vẫn hơn RAG cơ bản +0,247, khung vẫn hơn RAG cơ bản +0,246. H2 và H3 thì chưa kiểm lại. (5.4, 5.10)
+Nhà cung cấp cập nhật mô hình trong khoảng 14/12 đến 21/12. Mười cấu hình chính cùng được chấm bằng phiên bản cũ, bốn cấu hình trên Qwen và bốn cấu hình trên gpt-oss cùng được chấm bằng phiên bản mới, nên không phép so nào trộn hai phiên bản. Em còn chấm lại bốn cấu hình Gemini bằng phiên bản mới: nhãn đổi 9/334 lượt, tranh luận vẫn hơn RAG cơ bản +0,247, khung vẫn hơn RAG cơ bản +0,246. H2 và H3 thì chưa kiểm lại. (5.4, 5.10)
 
 **17. ★ 37% câu trích đúng mà suy luận sai: sai kết luận hay chỉ sai số Khoản?**
 Trong 16/43 câu đó, chín câu có kết luận đúng nhưng dẫn sai Khoản, Điểm hoặc thiếu căn cứ; bảy câu sai ở kết luận hoặc áp dụng nhầm. Vậy sai thật ở kết luận là khoảng 16%. Cả hai loại đều là lỗi mà chấm theo trích dẫn không thấy được. (5.6, 6.1.2)
@@ -69,7 +78,10 @@ Trong 16/43 câu đó, chín câu có kết luận đúng nhưng dẫn sai Kho�
 Quy ước này chốt trước và áp cho mọi cấu hình: thiếu dữ kiện quyết định thì phải nêu dữ kiện thiếu và chưa kết luận. Em thừa nhận tỉ lệ chấp nhận sai vì vậy có phần đo hình thức trả lời, và đã khai ở 5.11.3. Hướng tiếp theo là cho cổng sinh câu trả lời có điều kiện. (5.11.3, 6.3)
 
 **19. Có lỗi nào trong bộ chấm không?**
-Có hai lỗi nhỏ em tự tìm ra và đã khai: mã trích đến cấp Điểm bị tính là trích dẫn bịa, và câu trích gộp hai dữ kiện bị bác nhầm. Em tính lại khi sửa thì H2 vẫn chưa đủ bằng chứng. Em giữ điểm gốc để kết quả tái lập được. (5.11.3)
+Có hai lỗi nhỏ em tự tìm ra và đã khai: mã trích đến cấp Điểm bị tính là trích dẫn bịa, và câu trích gộp hai dữ kiện bị bác nhầm. Em tính lại khi sửa thì H2 vẫn chưa đủ bằng chứng. Em giữ điểm gốc để kết quả tái lập được. Khi chạy Qwen, em tìm thêm một lỗi của bộ đọc JSON: hai câu hỏng định dạng bị đọc thành rỗng mà không báo. Em đã khai và báo cả kết quả sau khi sửa. (5.10, 5.11.3)
+
+**19b. Câu trả lời của Qwen rất dài. Giám khảo có chuộng câu dài không?**
+Trên Qwen, câu của tranh luận và của khung dài khoảng 2,4 lần câu của RAG cơ bản. Trong từng cấu hình, câu bị chấm sai không ngắn hơn câu được chấm đúng, nên em chưa thấy dấu hiệu đó, nhưng đây chỉ là kiểm tra gián tiếp. Kết quả về từ chối không dùng giám khảo nên không bị ảnh hưởng. (5.11.3)
 
 ## D. Dữ liệu và pháp lý
 
@@ -103,7 +115,7 @@ Còn. Luật số 52/2026/QH16 chủ yếu sửa quy định về cho thuê lạ
 Dùng lại: kho văn bản, bộ truy xuất và client gọi mô hình, làm cùng bạn Hoàng Sinh Hùng. Mới: tranh luận đa tác nhân, tra Điều độc lập với truy xuất, kiểm thứ bậc luật, cổng từ chối, bộ 150 tình huống, bộ chấm bốn tầng và toàn bộ thực nghiệm. (2.4.3, 4.2.1)
 
 **28. Chi phí chạy là bao nhiêu?**
-Gemini khoảng 79.000 đồng cho lần chạy chính và hai lần chạy bổ sung; gpt-oss khoảng 0,34 USD. Phần chấm tốn hơn phần sinh: riêng bốn cấu hình của mô hình thứ hai là 1,92 USD. (5.1.6, 5.10)
+Gemini khoảng 79.000 đồng cho lần chạy chính và hai lần chạy bổ sung; gpt-oss khoảng 0,34 USD. Phần chấm tốn hơn: riêng bốn cấu hình của gpt-oss là 1,92 USD. Với Qwen, phần chấm khoảng 0,3 USD vì chỉ chấm suy luận; phần gọi mô hình thì xem số thật trong tài khoản DeepInfra trước ngày bảo vệ, khoá luận chưa ghi. (5.1.6, 5.10, Phụ lục A)
 
 **29. Nếu làm lại thì em đổi gì?**
 Ba việc: có đối chứng cùng số lượt gọi (lấy đa số nhiều câu của RAG), có hai người gán nhãn độc lập, và dùng một mô hình khác cho bộ kiểm chứng. (5.11.2, 6.3)
@@ -111,5 +123,5 @@ Ba việc: có đối chứng cùng số lượt gọi (lấy đa số nhiều c
 ## Việc nên làm trước ngày bảo vệ
 
 - Tự đọc lại 16 câu của B0 ở câu 17 để kể được một ví dụ mỗi loại.
-- Mở sẵn Bảng 5.7, 5.8, 5.17, 5.19 và Hình 4.1.
+- Mở sẵn Bảng 5.7, 5.8, 5.17, 5.19, 5.21, A.1 và Hình 4.1.
 - Chốt cách trả lời câu 20 cho khớp với quy định của Khoa và với bản nộp.

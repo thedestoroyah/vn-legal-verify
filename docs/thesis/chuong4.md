@@ -1,6 +1,6 @@
 # CHƯƠNG 4. PHÂN TÍCH VÀ THIẾT KẾ KHUNG
 
-Chương này trình bày thiết kế của khung tự kiểm chứng đa tác nhân (cấu hình B4), năm cấu hình đối chứng chạy trên cùng hạ tầng, bộ chấm điểm và cơ chế tái lập kết quả. Bộ dữ liệu kiểm thử, cách chia tập và phương pháp thống kê được trình bày ở Chương 5.
+Chương này trình bày thiết kế của khung tự kiểm chứng đa tác nhân (cấu hình B4), năm cấu hình đối chứng chạy trên cùng hạ tầng và bộ chấm điểm. Cơ chế cache, ghi vết và bảo vệ tập kiểm thử nằm ở Phụ lục B. Bộ dữ liệu kiểm thử, cách chia tập và phương pháp thống kê được trình bày ở Chương 5.
 
 ## 4.1 Yêu cầu và nguyên tắc thiết kế
 
@@ -8,9 +8,9 @@ Chương này trình bày thiết kế của khung tự kiểm chứng đa tác 
 
 Câu hỏi nghiên cứu của đề tài đòi hỏi so sánh nhiều phương pháp tự kiểm chứng trên cùng một bài toán. Từ đó khung phải đáp ứng năm yêu cầu sau.
 
-1. Sáu cấu hình (B0, B1, B1+, B2, B3, B4) chạy trên cùng mô hình ngôn ngữ, cùng kho văn bản và cùng bộ chấm. Mô hình chính là `gemini-3.1-flash-lite` với temperature 0, cố định cho mọi cấu hình. Mọi so sánh chỉ thực hiện giữa các cấu hình chạy trên cùng một mô hình; thực nghiệm lặp lại trên mô hình sinh thứ hai (mục 5.10) theo cùng nguyên tắc này.
+1. Sáu cấu hình (B0, B1, B1+, B2, B3, B4) chạy trên cùng mô hình ngôn ngữ, cùng kho văn bản và cùng bộ chấm. Mô hình chính là `gemini-3.1-flash-lite` với temperature 0, cố định cho mọi cấu hình. Mọi so sánh chỉ thực hiện giữa các cấu hình chạy trên cùng một mô hình; thực nghiệm lặp lại trên hai mô hình mã nguồn mở (mục 5.10) theo cùng nguyên tắc này.
 2. B4 được cài đặt đủ sáu khối: phân tích tình huống, tranh luận, kiểm chứng, kiểm thứ bậc luật, sửa và cổng quyết định. Mỗi khối tắt được độc lập để làm thực nghiệm loại bỏ (ablation).
-3. Mọi con số báo cáo đều tái lập được từ cache và nhật ký chạy.
+3. Mọi con số báo cáo đều tái lập được từ cache và nhật ký chạy (Phụ lục B).
 4. Bộ chấm tách khỏi các khối kiểm chứng bên trong pipeline, và độ tin cậy của nó được đo đối chiếu với người chấm.
 5. Không prompt, quy tắc cứng hay dữ liệu nào trong B4 được viết dựa trên nội dung tập kiểm thử.
 
@@ -253,35 +253,6 @@ Mỗi câu trả lời được gán tối đa một mã lỗi bằng mã nguồ
 
 Hai điểm của bảng phân loại cần lưu ý khi đọc kết quả. Thứ nhất, E4 được gán cho mọi tình huống xung đột có suy luận sai, không xét câu trả lời sai theo chiều nào; tác giả quyết định giữ cách gán này và nêu trong phần giới hạn. Thứ hai, khi giám khảo ghi phần dữ kiện của đề bài làm nguồn bằng chứng, nguồn này không bị tính là dẫn sai. Quy tắc này được thêm sau khi rà soát mã phát hiện 10 trên 18 lỗi E2 trên tập phát triển là báo nhầm vì lý do đó.
 
-## 4.6 Tái lập và ghi vết
+## 4.6 Tóm tắt chương
 
-### 4.6.1 Cache và chạy tiếp
-
-Mọi lượt gọi mô hình được lưu cache trên đĩa. Khoá cache là mã băm SHA-256 của địa chỉ API, tên mô hình, toàn bộ tin nhắn và tham số gọi. Khoá cache không chứa khoá API, nên đổi sang khoá của một tài khoản khác trên cùng địa chỉ API và cùng mô hình vẫn dùng lại được cache. Phản hồi rỗng không được lưu, để lần chạy sau còn gọi lại. Phản hồi có JSON hỏng bị xoá khỏi cache trước khi thử lại. File cache được ghi theo kiểu nguyên tử (ghi file tạm rồi đổi tên), nên một lần chạy bị dừng giữa chừng không để lại file hỏng.
-
-Cache có hai tác dụng. Thứ nhất, kết quả tái lập được từ cache mà gần như không cần gọi lại API (trừ vài lượt trả JSON hỏng). Thứ hai, các cấu hình dùng chung được bước đầu: B3 dùng lại đúng bản nháp của B1, các ablation dùng lại lượt tranh luận của B4. Bộ chạy ghi từng câu trả lời ngay khi xong và bỏ qua tình huống đã có kết quả. Khi gặp lỗi API, chẳng hạn hết hạn mức, bộ chạy dừng với mã thoát riêng và in lệnh để chạy tiếp từ tình huống kế tiếp.
-
-Bên cạnh số lượt gọi thật, bộ chạy đếm số lượt gọi logic, tức số lượt mà pipeline yêu cầu kể cả khi trúng cache. Số lượt gọi mỗi tình huống ở Bảng 4.1 và 4.2 là số lượt gọi logic, nên phản ánh chi phí của phương pháp mà không phụ thuộc vào thứ tự chạy.
-
-### 4.6.2 Vết thực thi và bảo vệ tập kiểm thử
-
-Mỗi câu trả lời được lưu kèm vết thực thi gồm:
-
-- toàn bộ tin nhắn và phản hồi của mọi lượt gọi (từ B2 trở đi; B0, B1 và B1+ chỉ lưu đoạn trích, bản nháp và nhận xét tự rà soát);
-- kết quả từng vòng kiểm chứng: nhãn, câu trích, lỗi trích dẫn, xung đột;
-- bốn giá trị đầu vào của cổng quyết định;
-- tên mô hình, giá trị k, ngưỡng τ và mã commit của mã nguồn lúc chạy;
-- danh sách Điều đã đưa vào prompt và danh sách Điều của lượt truy xuất đầu.
-
-Mỗi dòng điểm ghi phiên bản giám khảo và dấu vân tay của nhãn chuẩn của tình huống. Nhờ đó điểm cũ không bị dùng lẫn sau khi nhãn được sửa.
-
-Tập kiểm thử được bảo vệ bằng bốn cơ chế:
-
-1. Khi đóng băng, mỗi tình huống được lưu hai mã băm: một cho phần nội dung (câu hỏi, dữ kiện, ngày, lĩnh vực, nhóm), một cho phần nhãn. Bộ chạy và bộ chấm đều từ chối tập kiểm thử nếu có tình huống bị thêm, bị xoá hoặc đổi nội dung. Nhãn chỉ được sửa khi mã tình huống có trong nhật ký thay đổi.
-2. Muốn chạy tập kiểm thử phải bật cờ tường minh.
-3. Khi chạy tập kiểm thử với B4 và các biến thể, bắt buộc truyền τ tường minh, để tránh vô tình chạy B4 với ngưỡng mặc định.
-4. Trước lần chạy duy nhất, một script kiểm tra cây mã nguồn sạch, bản đóng băng còn hợp lệ, cấu hình mô hình đúng, khoá API gọi được, phiên bản giám khảo trùng với phiên bản đã dùng trên tập phát triển, và số dư đủ cho phần chấm.
-
-## 4.7 Tóm tắt chương
-
-Mọi cấu hình dùng chung mô hình, kho văn bản, prompt nền, định dạng đầu ra và bộ chấm, chỉ khác nhau ở cơ chế kiểm chứng được bật. Bộ chấm tách khỏi pipeline: mô hình, prompt và cách tách mệnh đề đều khác. B3 và B4 vẫn có một lợi thế ở Tầng 2, vì bước sửa của chúng dùng quy tắc trích dẫn và câu trích gần giống quy tắc của bộ chấm; các phép thử H1, H3 và H4 không dùng chỉ số của tầng này. Cache, vết thực thi và các cơ chế bảo vệ tập kiểm thử giúp mọi con số ở Chương 5 tái lập được.
+Mọi cấu hình dùng chung mô hình, kho văn bản, prompt nền, định dạng đầu ra và bộ chấm, chỉ khác nhau ở cơ chế kiểm chứng được bật. Bộ chấm tách khỏi pipeline: mô hình, prompt và cách tách mệnh đề đều khác. B3 và B4 vẫn có một lợi thế ở Tầng 2, vì bước sửa của chúng dùng quy tắc trích dẫn và câu trích gần giống quy tắc của bộ chấm; các phép thử H1, H3 và H4 không dùng chỉ số của tầng này. Cache, vết thực thi và các cơ chế bảo vệ tập kiểm thử (Phụ lục B) giúp mọi con số ở Chương 5 tái lập được.

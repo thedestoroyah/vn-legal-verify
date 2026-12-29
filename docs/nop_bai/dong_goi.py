@@ -18,7 +18,7 @@ KEEP = ("legal_verify/", "tests/", "vendor/vn-legal-qa/src/", "vendor/vn-legal-q
         "data/cases/cases.jsonl", "data/cases/examples.jsonl", "data/cases/freeze.json",
         "data/agreement/claims_dat_graded.csv", "data/agreement/answers_dat_graded.csv", "data/agreement/locked/answers.csv",
         "pytest.ini", "requirements.txt", ".env.example")
-RESULT_TAGS = ("dev-v3", "dev-x", "locked-v1", "locked-v1-x", "locked-v1-k11", "locked-v1-j2", "locked-m2")
+RESULT_TAGS = ("dev-v3", "dev-x", "locked-v1", "locked-v1-x", "locked-v1-k11", "locked-v1-j2", "locked-v1-jo", "locked-m2", "locked-q4", "locked-q4-sua")
 SECRET = re.compile(r"AIza[0-9A-Za-z_-]{30,}|\bsk-[0-9A-Za-z]{20,}")
 
 

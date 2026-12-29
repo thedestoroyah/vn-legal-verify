@@ -70,8 +70,8 @@
 
 - [x] **Step 1:** Kiểm trước khi chạy: `git status --porcelain legal_verify` rỗng, không có tiến trình cũ (`pgrep -af 'run_plan7|legal_verify\.'`), máy cắm sạc.
 - [x] **Step 2:** Khởi động nền: `START=now results/run_plan7_tonight.sh >> results/plan7-chain.log 2>&1`.
-- [ ] **Step 3:** Chờ dòng `##### XONG chuỗi đêm` trong `results/plan7-chain.log`. Thứ tự: 1 gpt-oss `b4_v2`; 2, 3 `b4_v2x`; 3b Gemini `b4_v2`; 4 Qwen năm cấu hình; 5, 6 chấm; 7, 8 phân tích.
-- [ ] **Step 4:** Chuỗi dừng sớm thì đọc log của bước đó. Lỗi 402 (hết tiền): báo tác giả nạp thêm. Lỗi khác: sửa nguyên nhân. Chạy lại đúng lệnh ở Step 2; phần đã xong được bỏ qua.
+- [x] **Step 3:** Chờ dòng `##### XONG chuỗi đêm` trong `results/plan7-chain.log`. Thứ tự: 1 gpt-oss `b4_v2`; 2, 3 `b4_v2x`; 3b Gemini `b4_v2`; 4 Qwen năm cấu hình; 5, 6 chấm; 7, 8 phân tích.
+- [x] **Step 4:** Chuỗi dừng sớm thì đọc log của bước đó. Lỗi 402 (hết tiền): báo tác giả nạp thêm. Lỗi khác: sửa nguyên nhân. Chạy lại đúng lệnh ở Step 2; phần đã xong được bỏ qua.
 
 ### Task 4: Kiểm tính toàn vẹn trước khi đọc kết quả
 
@@ -82,7 +82,7 @@
 - Consumes: các file của Task 3.
 - Produces: in một dòng cho mỗi cấu hình rồi `ĐẠT`, hoặc dừng ở `AssertionError` nêu cấu hình sai.
 
-- [ ] **Step 1:** Viết script với đúng các điều kiện sau.
+- [x] **Step 1:** Viết script với đúng các điều kiện sau.
 
 ```python
 QWEN, OSS, GEM = "Qwen/Qwen4-35B-A3B", "openai/gpt-oss-120b", "gemini-3.1-flash-lite"
@@ -98,16 +98,16 @@ RUNS = {("locked-q4", c): (QWEN, None, None, True) for c in ("b1", "b1_wide", "b
 # In thêm: số câu có chữ Hán ([一-鿿]) trong claims hoặc conclusion.
 ```
 
-- [ ] **Step 2:** Run: `PYTHONPATH=. .venv/bin/python results/check_plan7.py`
+- [x] **Step 2:** Run: `PYTHONPATH=. .venv/bin/python results/check_plan7.py`
 Expected: chín dòng cấu hình rồi `ĐẠT`. Trước Task 5, chỉ `locked-v1-j2/b4_v2` được phép báo thiếu câu.
 
 ### Task 5: Bổ sung V2 (sau 15:00 ngày 29/12, khi quota Gemini miễn phí hồi)
 
 **Files:** `results/locked-v1-j2/b4_v2/`, `results/locked-q4/lean.md`.
 
-- [ ] **Step 1:** Chạy lại lệnh ở Task 3, Step 2. Expected: `3b đủ` trong `plan7-chain.log`, `lean.md` có bốn dòng mô hình và dòng "Holm trên 4 phép thử".
-- [ ] **Step 2:** Chạy lại Task 4, Step 2. Expected: `ĐẠT`, không còn mục nào thiếu.
-- [ ] **Step 3:** Sao lưu: `cp -r results/locked-q4 results/locked-v1-jo results/plan7-*.log ~/backups/plan7-2026-12-29/`, kèm `results/locked-m2/b4_v2`, `results/locked-v1-j2/{b4_v2,b4_v2x}`.
+- [x] **Step 1:** Chạy lại lệnh ở Task 3, Step 2. Expected: `3b đủ` trong `plan7-chain.log`, `lean.md` có bốn dòng mô hình và dòng "Holm trên 4 phép thử".
+- [x] **Step 2:** Chạy lại Task 4, Step 2. Expected: `ĐẠT`, không còn mục nào thiếu.
+- [x] **Step 3:** Sao lưu: `cp -r results/locked-q4 results/locked-v1-jo results/plan7-*.log ~/backups/plan7-2026-12-29/`, kèm `results/locked-m2/b4_v2`, `results/locked-v1-j2/{b4_v2,b4_v2x}`.
 
 ### Task 6: Viết kết quả
 
@@ -115,9 +115,9 @@ Expected: chín dòng cấu hình rồi `ĐẠT`. Trước Task 5, chỉ `locked
 - Create: `docs/plans/2026-12-29-plan7-ket-qua.md`
 - Modify: `docs/HANDOFF.md`, `docs/NHAT_KY.md`
 
-- [ ] **Step 1:** Viết các mục, theo thứ tự: tóm tắt ba câu; kiểm tính toàn vẹn (Task 4); bảng Q1–Q4 và câu đọc theo đúng "Cách đọc" của thiết kế; bảng V1–V4 và câu đọc; ba bảng mô tả; so với "Dự đoán ghi trước" (ghi rõ chỗ sai); chi phí; câu soạn sẵn cho khoá luận (mục 5.10 mới, Phụ lục A cho gpt-oss, đoạn B4 v2, sửa 6.1–6.3 và tóm tắt).
-- [ ] **Step 2:** Mọi số trong bảng chép từ `model2.md`, `lean.md`, `votes.md`; tính lại độc lập từ `scores.jsonl` tỉ lệ xử lý đúng của B4 và `b4_v2` ở `locked-q4`. Expected: khớp đến ba chữ số.
-- [ ] **Step 3:** Báo tác giả bảng kết quả bằng tin nhắn, kèm việc cần chọn ở Task 7. Commit: `docs: plan 7 results`.
+- [x] **Step 1:** Viết các mục, theo thứ tự: tóm tắt ba câu; kiểm tính toàn vẹn (Task 4); bảng Q1–Q4 và câu đọc theo đúng "Cách đọc" của thiết kế; bảng V1–V4 và câu đọc; ba bảng mô tả; so với "Dự đoán ghi trước" (ghi rõ chỗ sai); chi phí; câu soạn sẵn cho khoá luận (mục 5.10 mới, Phụ lục A cho gpt-oss, đoạn B4 v2, sửa 6.1–6.3 và tóm tắt).
+- [x] **Step 2:** Mọi số trong bảng chép từ `model2.md`, `lean.md`, `votes.md`; tính lại độc lập từ `scores.jsonl` tỉ lệ xử lý đúng của B4 và `b4_v2` ở `locked-q4`. Expected: khớp đến ba chữ số.
+- [x] **Step 3:** Báo tác giả bảng kết quả bằng tin nhắn, kèm việc cần chọn ở Task 7. Commit: `docs: plan 7 results`.
 
 ### Task 7: Đưa vào khoá luận (chờ tác giả đọc kết quả và chọn chỗ cắt)
 
@@ -125,7 +125,7 @@ Expected: chín dòng cấu hình rồi `ĐẠT`. Trước Task 5, chỉ `locked
 - Modify: `docs/thesis/chuong5.md` (5.10, 5.11.3), `chuong1.md`, `chuong6.md`, `phan_dau.md`, `tai_lieu_tham_khao.md`, `docs/bao_ve/hoi_dap_hoi_dong.md`, `docs/nop_bai/dong_goi.py` (`RESULT_TAGS`)
 - Create: `docs/thesis/phu_luc.md` (Phụ lục A: gpt-oss, giữ đủ số liệu M1–M4)
 
-- [ ] **Step 1:** Chuyển nội dung gpt-oss của 5.10 sang `phu_luc.md`, đổi Bảng 5.19, 5.20 thành A.1, A.2; viết 5.10 cho Qwen từ câu soạn sẵn.
-- [ ] **Step 2:** Cắt theo lựa chọn của tác giả ở HANDOFF mục 0.03. Run: `PYTHONPATH=. .venv/bin/python docs/thesis/dem_trang.py`. Expected: "không kể bảng" không quá 80.
-- [ ] **Step 3:** Run: `PYTHONPATH=. .venv/bin/python docs/thesis/build_docx.py --pdf docs/thesis/khoa_luan.pdf`. Expected: 0 cảnh báo. Rồi với từng chương đã sửa và `phu_luc.md`: `python3 docs/thesis/check_overlap.py <DACNTT.txt> <file>` (cách tạo `DACNTT.txt` ở đầu script, PDF nguồn ở HANDOFF mục 0.02). Expected: tỉ lệ không cao hơn số ghi ở HANDOFF.
-- [ ] **Step 4:** Commit: `docs: Qwen4-35B as the second generator, gpt-oss to appendix A`.
+- [x] **Step 1:** Chuyển nội dung gpt-oss của 5.10 sang `phu_luc.md`, đổi Bảng 5.19, 5.20 thành A.1, A.2; viết 5.10 cho Qwen từ câu soạn sẵn.
+- [x] **Step 2:** Cắt theo lựa chọn của tác giả ở HANDOFF mục 0.03. Run: `PYTHONPATH=. .venv/bin/python docs/thesis/dem_trang.py`. Expected: "không kể bảng" không quá 80.
+- [x] **Step 3:** Run: `PYTHONPATH=. .venv/bin/python docs/thesis/build_docx.py --pdf docs/thesis/khoa_luan.pdf`. Expected: 0 cảnh báo. Rồi với từng chương đã sửa và `phu_luc.md`: `python3 docs/thesis/check_overlap.py <DACNTT.txt> <file>` (cách tạo `DACNTT.txt` ở đầu script, PDF nguồn ở HANDOFF mục 0.02). Expected: tỉ lệ không cao hơn số ghi ở HANDOFF.
+- [x] **Step 4:** Commit: `docs: Qwen4-35B as the second generator, gpt-oss to appendix A`.

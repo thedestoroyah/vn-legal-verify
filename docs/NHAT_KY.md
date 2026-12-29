@@ -508,8 +508,61 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Chấm:** 178 lượt DeepSeek, 0,20 USD, còn 2,13 USD. Chỉ chấm lập luận.
 - **Số tạm (chưa phải kết luận):** B4 v2 của gpt-oss 72/122 so với B4 69/122; Gemini với phản biện Qwen 92/122 so với 98/122. Mô tả thêm (giám khảo cũ): đặt phản biện Qwen lên câu trả lời B4 bỏ cổng được 99/122, lên câu trả lời rút gọn được 93/122, nên phần tụt đi cùng việc rút gọn chứ không phải việc đổi người phản biện.
 - **Qwen trả lời khác hẳn hai mô hình kia:** B2 đúng 86/89, `b1_wide` 80/89, nhưng chỉ từ chối đúng 6/33. Bài dài gấp khoảng 6 lần Gemini. Chưa thấy dấu hiệu giám khảo dễ với câu dài (trong cùng cấu hình câu đúng không dài hơn câu sai; tỉ lệ được chấm đúng khi trích đủ căn cứ là 0,99 so với 0,95 của Gemini). Có một câu giám khảo không nhất quán: `cf_L8_2`, cùng dựa vào Điều 600 mà Gemini bị chấm sai, Qwen được chấm đúng. 7/244 câu lẫn vài chữ Hán.
-- **Kế hoạch 8, Task 1–5 xong** ở nhánh `plan8-decrees`: chọn kho bằng `LEGAL_CORPUS`, ghi mã kho vào từng câu trả lời, bảng mã và bộ lọc tác nhân có nghị định, khối thứ bậc đối chiếu luật với văn bản hướng dẫn, bộ phân tích N1–N3. Test 409 → 438 đạt. Với kho cũ, prompt không đổi một byte.
+- **Kế hoạch 8, Task 1–5 xong** ở nhánh `plan8-decrees`: chọn kho bằng `LEGAL_CORPUS`, ghi mã kho vào từng câu trả lời, bảng mã và bộ lọc tác nhân có nghị định, khối thứ bậc đối chiếu luật với văn bản hướng dẫn, bộ phân tích N1–N3. Test 409 → 439 đạt. Với kho cũ, prompt không đổi một byte.
 - **Phát hiện khi viết kế hoạch:** hai trong ba tác nhân bị lọc cứng theo bốn luật, nên chỉ thêm văn bản vào kho thì chúng không bao giờ đọc được nghị định. Đã bổ sung vào thiết kế và sửa.
 - **Đo truy xuất:** kho cũ ra đúng số đã báo (0,714 và 0,881); kho mở rộng 0,667 và 0,833. Hai tình huống mất một Điều căn cứ (`tm_mh_01`, `cf_D4_2`), danh sách đọc của cả hai có nghị định cùng chủ đề. Số mô tả trên 21 tình huống.
+- **Soát lại 32 tình huống nháp** trước khi người duyệt đọc: sửa `dl_ld_06`, `dl_ts_03` (thiếu loại trừ người nuôi con dưới 12 tháng tuổi, điểm d khoản 4 Điều 122 BLLĐ) và `dl_ds_03` (đổi căn nhà thành xe tải, tránh vướng Luật Nhà ở). Bảy Khoản của Nghị định 21/2021 dính tiêu đề tiểu mục của phần sau; đã sửa bộ tách, thêm chốt chặn, nạp lại, đo lại, số không đổi. Phiếu duyệt dựng lại, 26 trang.
 - **Chuẩn bị nộp bài:** script đóng gói `docs/nop_bai/dong_goi.py` (test đạt ngay trong gói), đếm trang `docs/thesis/dem_trang.py` (thân bài 90 trang tính cả bảng, đúng 80 trang không tính bảng), `build_docx.py` nhận thêm phụ lục, README bản chính thức. Luật 27, 32, 52/2026 đã đối chiếu bằng mắt với bản gốc có chữ ký, khớp.
 - **Chờ tác giả:** nạp DeepInfra; duyệt 32 tình huống dưới luật rồi gửi người học Luật (hạn 04/01); chọn phần cắt để thân bài còn chỗ cho kết quả mới.
+
+### 22.6 Qwen chạy xong, kết quả Kế hoạch 7 (29/12, 03:00 – 03:57)
+
+- **DeepInfra có tiền lại lúc 03:00**, script chờ tự chạy tiếp: B4 (42 câu còn lại), `b4_v2`, B1 của Qwen xong 03:36, chấm xong 03:45 (120 lượt DeepSeek). Đủ 122 câu ở cả năm cấu hình.
+- **Kết quả chính:** B2 hơn B1 (+0,360), `b1_wide` hơn B1 (+0,292), B4 trả lời ít hơn B2 khi thiếu dữ kiện (−0,485), đều đạt sau Holm. B4 là cấu hình tốt nhất trên Qwen, 105/122; tính thêm, B4 hơn B2 trên cả tập +0,107 (p 0,007), điều chưa đạt trên Gemini và gpt-oss. B4 v2 trên Qwen 94/122, không nói được là không kém B4.
+- **Phát hiện khi kiểm:** Q2 (B2 với `b1_wide`) đạt sát ngưỡng nhờ 6 cụm, trong đó `tm_sh_06` bị tính sai vì Qwen thiếu một dấu ngoặc kép: `parse_json` lấy nhầm mệnh đề con đầu tiên nên câu trả lời thành rỗng mà không báo lỗi. Sửa dấu, chấm lại bằng cùng giám khảo ở tag riêng: Q2 còn 5/0, p 0,063, không đạt. Đã quét mọi lượt gọi: Gemini, gpt-oss và giám khảo không bị, nên số trong khoá luận không đổi. `check_plan7.py` nay đếm cả câu đọc ra rỗng.
+- **Kiểm chứng:** đếm lại độc lập từ JSON thô khớp cả tám dòng đã có; mã chạy giống hệt nhau giữa các commit ghi trong vết.
+- **Mã:** `docs/thesis/audit_stats.py` gộp phần riêng của gpt-oss thành một hàm dùng cho cả Qwen, số cũ giữ nguyên; `dong_goi.py` thêm tag mới.
+- **Chi phí:** DeepSeek 0,10 USD (cả kế hoạch 0,30), còn 2,03 USD. DeepInfra chưa đo được.
+- **Tác giả nhắc:** chạy Gemini thì ưu tiên khoá miễn phí, lâu cũng được. Đã kiểm mọi script còn phải chạy: chỉ dùng ba khoá miễn phí.
+- **Còn lại:** V2 (60 câu Gemini, sau 15:05), chạy thử Kế hoạch 8 bằng Gemini miễn phí, tác giả đọc kết quả và chọn chỗ cắt.
+
+### 22.7 V2 xong, chạy thử Kế hoạch 8 (29/12, 10:45 – 11:15)
+
+- Tác giả thêm khoá Gemini miễn phí thứ tư (`LLM_API_KEY3`) nên không phải chờ 15:05. 60 câu Gemini tự phản biện chạy 10:46–10:51, chấm 11:00, mọi điểm đã có trong cache nên không tốn thêm DeepSeek.
+- **V2:** B4 v2 91/122, B4 98/122, −0,057 [−0,113; 0,000], 3/10 cụm, p 0,092 (Holm 0,277): chưa đủ để nói không kém. p Holm của V1, V3, V4: 0,210; 0,557; 0,526. Cách đọc V1, V3, V4 không đổi.
+- **Hội đồng ba phản biện, 2 trong 3 phiếu (mô tả):** 95/122, −0,025 [−0,086; 0,039]; từ chối nhầm 4 so với 10 của B4, từ chối đúng 22 so với 24.
+- **Kiểm chứng:** `check_plan7.py` ĐẠT cả chín cấu hình; đếm lại độc lập khớp cả tám phép. Sao lưu ở `~/backups/plan7-2026-12-29/du-v2/`.
+- **Kế hoạch 8, Task 6:** chạy thử B4 trên hai ca mẫu với kho mở rộng, 26 lượt gọi miễn phí. Một ca đúng. Ca kia không đọc được Điều 80 NĐ 01/2021: cả ba truy vấn do mô hình viết đều có tên luật nên Điều này đứng hạng 7 và 10, bỏ tên luật thì lên hạng 1. Không chỉnh prompt; ghi thành rủi ro đã biết trước đợt chạy chính.
+
+### 22.8 Đưa kết quả Qwen vào khoá luận (29/12, 11:15 – 11:40)
+
+- **Tác giả đồng ý** viết kết quả Qwen và bản rút gọn của B4 vào khoá luận, chuyển phần gpt-oss và mục 4.6 sang phụ lục. Tác giả cũng đã duyệt 32 tình huống nghị định, thông tư (không sửa) và gửi người học Luật.
+- **Khoá luận:** mục 5.10 viết lại cho `Qwen4-35B-A3B` (Bảng 5.19, 5.20), thêm bản rút gọn của B4 (Bảng 5.21, đủ bốn phép V1–V4); Phụ lục A giữ đủ số của gpt-oss; Phụ lục B là nguyên văn mục 4.6 cũ. Sửa theo ở tóm tắt, Abstract, 1.4.2, 1.6.1, 1.8, 3.6.1, 4.1, 5.4.1, 5.6, 5.11, 5.12, 6.1–6.3, danh mục bảng, ký hiệu, tài liệu tham khảo.
+- **Khác câu soạn sẵn trong báo cáo Kế hoạch 7:** (1) số tham số của Qwen ghi theo model card, "phần chính 35 tỉ, mỗi token kích hoạt khoảng 3 tỉ" (kho Hugging Face hiện 56,8 tỉ vì có thêm bảng nhúng n-gram 20 tỉ và phần MTP 2 tỉ); (2) "dài gấp sáu lần" chỉ đúng với B2 và B4, đổi thành số Điều trích mỗi câu (7,1 so với 1,8); (3) thêm phép V4 và hội đồng phản biện, vì thiết kế yêu cầu báo đủ; (4) ghi temperature 0 khác mức 1,0 nhà phát hành khuyến nghị.
+- **Phát hiện khi viết:** Qwen có lúc viết mã trích dẫn trong dấu `< >` nên bộ chấm không nhận ra (10–15 câu mỗi cấu hình); tính lại thì độ đầy đủ trích dẫn tăng nhiều nhất 0,046, số của B4 và tỉ lệ xử lý đúng không đổi (`results/audit-2026-12-29/ngoac_nhon.py`). Câu của B2, B4 trên Qwen dài gấp 2,4 lần câu của B1; ở cả 12 tổ hợp cấu hình và mô hình, câu bị chấm sai không ngắn hơn câu được chấm đúng. Cả hai đã ghi ở 5.11.3.
+- **Kiểm:** dựng docx, pdf 116 trang, 0 cảnh báo; thân bài 80 trang khi bỏ bảng; mọi ô của năm bảng mới khớp file kết quả; 409 test đạt. Bản dựng cũ sao lưu ở `~/backups/khoa-luan-2026-12-28/`.
+- **Kèm theo:** bộ hỏi đáp thêm 5 câu (vì sao hai mô hình mở, bản rút gọn, M2, lỗi JSON, độ dài câu), dàn ý slide, readme của gói nộp. `results/locked-m2/model2.md` tính lại với lần chấm mới để trùng Bảng A.2, M1–M4 không đổi.
+
+### 22.9 Đồ thị graphify, quy định số trang, kết phiên (29/12, 11:45 – 12:30)
+
+- **Commit của buổi sáng 29/12:** `main` có `8ce9090` (V2 và hội đồng phản biện), `bb7c400` (Qwen vào khoá luận); nhánh `plan8-decrees` có `0ed3f5c` (chạy thử B4 trên kho mở rộng), `cffa6c7` (tác giả duyệt 32 tình huống).
+- **Quy định 80 trang:** tác giả hỏi nguồn. Câu này nằm ở file hướng dẫn trình bày của Trường và ở Quyết định 2284/2020, trang 6 bản scan, mục 2.1; bảng biểu và phụ lục được trừ, hình thì không. Tác giả đồng ý theo mức này.
+- **Việc còn lại của khoá luận** đã liệt kê cho tác giả theo lịch đến ngày nộp (HANDOFF 0-I, 0-II). Tác giả hẹn quyết ở phiên sau, **chưa quyết câu nào**.
+- **`/graphify . --update`:** 192 file mới hoặc đổi, trích 114 file mã bằng AST và 70 tài liệu, hình bằng ba agent Sonnet (khoảng 686.000 token). Đồ thị 2.488 → 3.149 node, 7.685 cạnh, 161 cụm, không cạnh treo. Bỏ qua hai bản chuyển đổi trùng với phiếu gốc và hai hình trong `figures/old/`. Năm node cũ mất có chủ ý: ba ý không còn trong HANDOFF, hai node chuyển sang Phụ lục B.
+- **Thư mục `docs/thesis/figures/thu_phong_cach/`** không còn từ khoảng trưa 29/12; phiên này không xoá, có lẽ tác giả tự dọn.
+- **Sao lưu:** `~/backups/phien-2026-12-29/` (137 MB): script chạy và kiểm, sổ ghi và chỉ mục của Kế hoạch 8, docx, pdf, phần tác giả tự sửa ở `chuong3.md`.
+- **Gộp thử** `plan8-decrees` vào `main` bằng `git merge-tree`: không xung đột. Chưa gộp.
+- **Kết phiên:** không có tiến trình nền. HANDOFF mục 0 viết lại theo dạng: câu chờ quyết, làm gì tiếp, các bước còn lại của Kế hoạch 8, ràng buộc, tra cứu.
+
+## 23. Nhật ký phiên 30/12/2026, 02:35 – 03:20 (tuần đề tài 21: 24/12–30/12)
+
+- **Tác giả yêu cầu:** B4 v2 không cải thiện toàn diện thì thử việc nhỏ hơn, làm B4 bớt từ chối nhầm; ưu tiên tiết kiệm, đã thử rồi thì báo. Chưa trả lời câu nào ở HANDOFF 0-I.
+- **Đã thử từ trước (28–29/12):** đổi phản biện của B4 sang Qwen (nhầm 5/89, xử lý đúng 99/122), hội đồng ba phản biện trên B4 v2 (4/89, 95/122), các cách lọc lại danh sách dữ kiện. Chưa cách nào vừa giảm mạnh từ chối nhầm vừa tăng rõ xử lý đúng.
+- **Thử mới:** giữ câu trả lời của B4, chỉ từ chối khi một lượt kiểm độc lập cùng báo thiếu, và bỏ lý do "xung đột thứ bậc" khỏi cổng. Quy tắc chọn trên 377 quyết định ngoài tập kiểm thử (từ chối nhầm 24 xuống 8/231, từ chối đúng giữ 121/146), chốt và commit trước khi chạy (`a2ff290`).
+- **Kết quả Gemini, tập kiểm thử:** từ chối nhầm 10 xuống 3/89, từ chối đúng 24 xuống 22/33, xử lý đúng 98 lên 101/122, +0,025 [−0,016; +0,068], 5/2 cụm, p 0,453.
+- **Qwen và gpt-oss (tác giả đồng ý chi, dự đoán ghi trước ở `29d1e8d`):** Qwen chỉ bỏ lý do xung đột, nhầm 4 xuống 1/89, xử lý đúng 105 lên 108/122. gpt-oss nhầm 12 xuống 7/89, từ chối đúng 19 xuống 17/33, xử lý đúng 69 xuống 68/122: **không đạt** tiêu chí, vì năm câu mở lại chỉ một câu đúng.
+- **Gộp ba mô hình:** từ chối nhầm 26 xuống 11/267, từ chối đúng 65 xuống 61/99, xử lý đúng 272 lên 277/366, +0,014 [−0,005; +0,036], p 0,508. Giữ B4 hiện tại.
+- **Kiểm:** đếm lại từ JSON thô khớp cả ba mô hình; trên Gemini, gọi lại hai lần thì xử lý đúng là 101 và 102.
+- **Giới hạn:** không phải phép thử mù, chưa có ý nghĩa thống kê. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`.
+- **Chi phí:** 54 lượt Gemini miễn phí; 16 lượt gpt-oss qua DeepInfra (ước dưới 0,01 USD); chấm 11 câu bằng DeepSeek, số dư vẫn báo 2,03 USD. Không dùng agent.
+- **Khó khăn:** cách này phụ thuộc vào chất lượng câu trả lời của mô hình, nên không lặp lại trên gpt-oss. **So với kế hoạch:** việc làm thêm, không đổi lịch.

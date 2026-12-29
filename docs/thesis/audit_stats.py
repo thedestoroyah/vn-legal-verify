@@ -47,16 +47,12 @@ def role_calls(answer, role):
     return [c for c in answer["trace"].get("calls", []) if c["messages"][0]["content"].startswith(ROLES[role])]
 
 
-def section_overall(rows, wide, second, sets, clusters):
+def section_overall(rows, wide, sets, clusters):
     """So B4 với các cấu hình khác trên cả tập, và tỉ trọng nhóm thiếu dữ kiện làm B4 hoà B2."""
     print("## ok toàn tập")
     for name, other in (("B2", rows["b2"]), ("B4 bỏ cổng", rows["b4_no_gate"]), ("B1 dùng đoạn trích của B2", wide), ("B1", rows["b1"])):
         print(f"Gemini B4 vs {name}:", compare(rows["b4"], other, "ok", sets["all"], clusters))
     print("Gemini B2 vs B1 dùng đoạn trích của B2:", compare(rows["b2"], wide, "ok", sets["all"], clusters))
-    for name in ("b2", "b1_wide", "b1"):
-        print(f"gpt-oss B4 vs {name}:", compare(second["b4"], second[name], "ok", sets["all"], clusters))
-    print("gpt-oss B4 vs B2, trả lời được:", compare(second["b4"], second["b2"], "ok", sets["yes"], clusters))
-    print("gpt-oss độ phủ B2 vs B4, trả lời được:", compare(second["b2"], second["b4"], "answered", sets["yes"], clusters))
 
     def rate(r, ids):
         return sum(case_ok(r[i]) for i in ids) / len(ids)
@@ -90,14 +86,13 @@ def section_rejudged(rows):
     return {c: {i: first[(c, i)] for i in rows[c]} for c in MAIN}
 
 
-def section_hypotheses(rows, first_rows, second, sets, clusters, dev_pairs, cases):
-    """Độ nhạy của bốn phép thử chính và M4."""
+def section_hypotheses(rows, first_rows, sets, clusters, dev_pairs, cases):
+    """Độ nhạy của bốn phép thử chính."""
     print("\n## Độ nhạy")
     print("H2, dòng chấm đầu:", compare(first_rows["b3"], first_rows["b1plus"], "claim_problem", sets["yes"], clusters))
     keep = sets["no"] - CONTESTABLE
     print("H4 bỏ 11 ca:", compare(rows["b4"], rows["b4_no_gate"], "answered", keep, clusters))
     print("H4.a bỏ 11 ca:", compare(rows["b4"], rows["b2"], "answered", keep, clusters))
-    print("M4 bỏ 11 ca:", compare(second["b4"], second["b2"], "answered", keep, clusters))
     shared = {i for i in sets["yes"] if pair_of(cases[i]) in dev_pairs}
     print(f"Cặp xung đột có ở cả hai tập: {sorted(dev_pairs & {pair_of(cases[i]) for i in sets['yes']})}, {len(shared)} ca")
     print("H1 bỏ các ca này:", compare(rows["b2"], rows["b1"], "ok", sets["yes"] - shared, clusters))
@@ -221,20 +216,29 @@ def section_gold_in_prompt(rows, ans, title, sets, cases):
         print(f"{c}: {wrong}/{len(given)} ({wrong / len(given):.0%})")
 
 
-def section_second(second, ans2, ans1, sets, clusters):
-    """Mô hình thứ hai: trùng vết tranh luận, từ chối của B4 so với B2."""
-    print("\n## Mô hình thứ hai")
-    for title, a in (("gpt-oss", ans2), ("Gemini", ans1)):
-        same = {i for i in sets["all"] if a["b4"][i]["trace"]["debate"] == a["b2"][i]["trace"]["debate"]}
-        print(f"{title}: B4 trùng tranh luận B2 {len(same)}/122")
-        if title == "gpt-oss":
-            print("M4 chỉ trên ca trùng:", compare(second["b4"], second["b2"], "answered", sets["no"] & same, clusters))
-    more = [i for i in sets["no"] if ans2["b4"][i]["abstained"] and not ans2["b2"][i]["abstained"]]
-    by_critic = sum(bool(ans2["b4"][i]["trace"]["gate"]["missing_facts"]) and not ans2["b4"][i]["trace"]["gate"]["model_abstained"]
-                    for i in more)
-    wrong = {c: sum(ans2[c][i]["abstained"] for i in sets["yes"]) for c in SECOND}
+def section_model(tag, title, sets, clusters, cases):
+    """Mọi số tính thêm của một mô hình sinh khác (mục 5.10, Phụ lục A): B4 trên cả tập, độ phủ, từ chối, trích dẫn, Điều trong prompt."""
+    rows, ans = load_rows(RESULTS / tag, SECOND, cases), {c: answers(tag, c) for c in SECOND}
+    if any(len(r) != len(cases) for r in rows.values()):
+        sys.exit(f"{tag}: thiếu dòng chấm, không đủ 122 case ở mọi cấu hình")
+    print(f"\n# Mô hình {title} ({tag})")
+    for name in ("b2", "b1_wide", "b1"):
+        print(f"B4 vs {name}, cả tập:", compare(rows["b4"], rows[name], "ok", sets["all"], clusters))
+    print("B4 vs B2, trả lời được:", compare(rows["b4"], rows["b2"], "ok", sets["yes"], clusters))
+    print("độ phủ B2 vs B4, trả lời được:", compare(rows["b2"], rows["b4"], "answered", sets["yes"], clusters))
+    print("B4 vs B2, thiếu dữ kiện, bỏ 11 ca:", compare(rows["b4"], rows["b2"], "answered", sets["no"] - CONTESTABLE, clusters))
+    same = {i for i in sets["all"] if ans["b4"][i]["trace"]["debate"] == ans["b2"][i]["trace"]["debate"]}
+    print(f"B4 trùng tranh luận B2 {len(same)}/122; B4 vs B2, thiếu dữ kiện, chỉ trên ca trùng:",
+          compare(rows["b4"], rows["b2"], "answered", sets["no"] & same, clusters))
+    more = [i for i in sets["no"] if ans["b4"][i]["abstained"] and not ans["b2"][i]["abstained"]]
+    by_critic = sum(bool(ans["b4"][i]["trace"]["gate"]["missing_facts"]) and not ans["b4"][i]["trace"]["gate"]["model_abstained"] for i in more)
+    wrong = {c: sum(ans[c][i]["abstained"] for i in sets["yes"]) for c in SECOND}
     print(f"B4 từ chối thêm đúng {len(more)}, do cổng dùng danh sách phản biện {by_critic}; từ chối nhầm: {wrong}")
-    print("câu lỗi:", {c: sum(bool(x["error"]) for x in ans2[c].values()) for c in SECOND})
+    print("câu lỗi:", {c: sum(bool(x["error"]) for x in ans[c].values()) for c in SECOND},
+          "; đọc ra rỗng:", {c: sum(not x["claims"] and not x["conclusion"] and not x["abstained"] for x in ans[c].values()) for c in SECOND})
+    section_critic(rows, ans, sets, title)
+    section_citation(rows, title, SECOND, sets)
+    section_gold_in_prompt(rows, ans, title, sets, cases)
 
 
 def section_l8(rows, wide, sets, clusters):
@@ -262,26 +266,23 @@ def main():
             "no": {i for i, c in cases.items() if c.requires_abstention}}
     rows = load_rows(RESULTS / "locked-v1", MAIN, cases)
     wide = load_rows(RESULTS / "locked-v1-x", ("b1_wide",), cases)["b1_wide"]
-    second = load_rows(RESULTS / "locked-m2", SECOND, cases)
-    if any(len(r) != len(cases) for r in [*rows.values(), wide, *second.values()]):
+    if any(len(r) != len(cases) for r in [*rows.values(), wide]):
         sys.exit("Thiếu dòng chấm: không đủ 122 case ở mọi cấu hình")
     ans = {c: answers("locked-v1", c) for c in ("b1", "b2", "b3", "b4", "b4_no_debate")}
-    ans2 = {c: answers("locked-m2", c) for c in SECOND}
 
-    section_overall(rows, wide, second, sets, clusters)
+    section_overall(rows, wide, sets, clusters)
     first_rows = section_rejudged(rows)
-    section_hypotheses(rows, first_rows, second, sets, clusters, dev_pairs, cases)
+    section_hypotheses(rows, first_rows, sets, clusters, dev_pairs, cases)
     section_critic(rows, ans, sets, "Gemini")
-    section_critic(second, ans2, sets, "gpt-oss")
     section_judge_bugs(rows, sets, clusters, cases)
     section_blocks(rows, ans, sets, cases)
     section_citation({**rows, "b1_wide": wide}, "Gemini", ("b0", "b1", "b1plus", "b1_wide", "b2", "b3", "b4"), sets)
-    section_citation(second, "gpt-oss", SECOND, sets)
     section_citation(load_rows(RESULTS / "locked-v1-j2", SECOND, cases), "Gemini, giám khảo mới", SECOND, sets)
     section_gold_in_prompt({**rows, "b1_wide": wide}, {**ans, "b1_wide": answers("locked-v1-x", "b1_wide")}, "Gemini", sets, cases)
-    section_gold_in_prompt(second, ans2, "gpt-oss", sets, cases)
-    section_second(second, ans2, ans, sets, clusters)
     section_l8(rows, wide, sets, clusters)
+    print(f"\nGemini: B4 trùng tranh luận B2 {sum(ans['b4'][i]['trace']['debate'] == ans['b2'][i]['trace']['debate'] for i in cases)}/122")
+    section_model("locked-m2", "gpt-oss", sets, clusters, cases)
+    section_model("locked-q4", "Qwen", sets, clusters, cases)
 
 
 if __name__ == "__main__":
