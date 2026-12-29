@@ -1,33 +1,36 @@
-# HANDOFF — KLTN (cập nhật 29/12/2026, 12:30)
+# HANDOFF — KLTN (cập nhật 30/12/2026, 03:00)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
-**Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (22, 23…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
+**Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (24, 25…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Ba 29/12/2026, 12:30)
+## 0. Điểm dừng (thứ Tư 30/12/2026, 03:00)
 
 **Tóm tắt một phút**
 
 - **Kế hoạch 7 (Qwen4-35B, B4 v2) xong hẳn và đã vào khoá luận.** Khoá luận 116 trang, thân bài 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng (đúng trần của Trường). Không có gì đang chạy nền.
 - **Kế hoạch 8 (nghị định, thông tư) dừng ở Task 7:** tác giả đã duyệt 32 tình huống, không sửa, và đã gửi người học Luật 29/12. **Chờ phiếu trả lời, hạn 04/01**; đến hết 08/01 chưa có thì dùng phương án lùi.
 - **Hạn nộp 23:59 ngày 23/01/2027.** Việc chặn đường nhiều nhất: tác giả đọc và góp ý khoá luận.
-- **Tác giả nói cuối phiên 29/12: chưa quyết câu nào ở 0-I.** Đừng coi câu nào là đã đồng ý; hỏi lại khi cần.
+- **Cổng mới cho B4, "xác nhận trước khi từ chối" (30/12):** trên Gemini từ chối nhầm 10 xuống 3/89, từ chối đúng 24 xuống 22/33, xử lý đúng 98 lên 101/122 (p 0,453, thăm dò, không mù). Chưa vào khoá luận, chưa sửa mã. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`; còn chờ câu L, M ở 0-I.
+- **Tác giả nói 30/12: vẫn chưa quyết câu nào ở 0-I** (C và I đã xong vì tác giả tự commit). Đừng coi câu nào là đã đồng ý; hỏi lại khi cần.
 
-### 0-I Câu chờ tác giả quyết (chưa quyết câu nào, 29/12)
+### 0-I Câu chờ tác giả quyết (chưa quyết câu nào, 30/12)
 
 | # | Câu | Bối cảnh | Đề nghị |
 |---|---|---|---|
 | A | Đọc và góp ý khoá luận | Đọc trước 5.10, 5.11, 5.12, 6.1 (viết lại 29/12), rồi 5.1.5, 5.9, 6.2, tóm tắt. File: `docs/thesis/khoa_luan.pdf` | Làm trước, vì gửi Thầy, slide và gói nộp đều chờ việc này |
 | B | Phiếu 30 câu trả lời và 47 mệnh đề (`docs/phieu_hoi_luat/phieu_cham_tap_kiem_thu.docx`) đã gửi người học Luật chưa | Em đã hỏi, tác giả chưa trả lời. Đây là điểm yếu dễ bị hỏi nhất: giám khảo khớp tác giả 22/30, κ 0,37, và lần chấm đó có dùng công cụ | Nếu người học Luật chỉ làm được một phiếu thì ưu tiên phiếu này. Cách dùng kết quả: dòng 5 ở 0.00 |
-| C | Commit đoạn định nghĩa "mệnh đề" tác giả tự thêm ở `docs/thesis/chuong3.md` mục 3.3.2 | Đoạn này đã có trong docx, pdf vì dựng từ file đang mở, nhưng chưa commit. Bản sao: `~/backups/phien-2026-12-29/chuong3-tac-gia-sua.diff` | Nên commit; nội dung đúng và không đụng số liệu |
+| C | **[Xong: tác giả tự commit `9a7cc99` 29/12, đã push]** Commit đoạn định nghĩa "mệnh đề" tác giả tự thêm ở `docs/thesis/chuong3.md` mục 3.3.2 | Đoạn này đã có trong docx, pdf vì dựng từ file đang mở, nhưng chưa commit. Bản sao: `~/backups/phien-2026-12-29/chuong3-tac-gia-sua.diff` | Nên commit; nội dung đúng và không đụng số liệu |
 | D | Làm báo cáo tuần 26/12–01/01 không | Mới có slide (28/12), chưa có docx, chưa cập nhật Excel tuần 21. Phải sửa 82.000 đ → 79.000 đ và không viết "chấm mù". Nội dung lấy từ NHAT_KY mục 22 | Làm khi tác giả nhắn; cách làm ở mục 6 |
 | E | Slide bảo vệ: thời lượng, có demo không, mẫu nào | Dàn ý ở `docs/bao_ve/dan_y_slide.md` đã theo số liệu ba mô hình | Để sau khi nộp; không demo trực tiếp |
 | F | Gói nộp bỏ thêm những file nào | Em đã bỏ, chờ tác giả xác nhận: `changelog.md`, `conflict_candidates.md`, `data/agreement/locked/README.md`, `cham_mu*.csv`, `docs/`, `archive/` | Giữ như vậy |
 | G | Ghi chi phí gọi Qwen vào khoá luận không | Khoá DeepInfra không có quyền xem số dư; em chỉ ước khoảng 3,5–4 USD. Mục 5.10 chỉ ghi chi phí chấm (298 lượt, khoảng 0,3 USD) | Tác giả xem số thật trong tài khoản rồi cho em thêm một câu |
 | H | Chấm từng mệnh đề (F_claim) cho Qwen không | Tốn thêm 2–5 USD, chỉ để mô tả; DeepSeek còn 2,03 USD | Không làm |
-| I | Các thay đổi khác của tác giả chưa commit | Trong `docs/managements/`: `Kịch bản…md` và pptx ở `Week 05.12-10.12/`; pptx và `_build/make_week_pptx.js` ở `Week-26.12-01.01/`. Ngoài ra: bốn file `docs/thesis/figures/cu/*` đã xoá; `docs/thesis/figures/old/` mới | Tác giả tự quyết; phiên sau **không** tự commit, khôi phục hay xoá |
+| I | **[Xong, cùng commit `9a7cc99`]** Các thay đổi khác của tác giả chưa commit | Trong `docs/managements/`: `Kịch bản…md` và pptx ở `Week 05.12-10.12/`; pptx và `_build/make_week_pptx.js` ở `Week-26.12-01.01/`. Ngoài ra: bốn file `docs/thesis/figures/cu/*` đã xoá; `docs/thesis/figures/old/` mới | Tác giả tự quyết; phiên sau **không** tự commit, khôi phục hay xoá |
 | J | Lần theo câu "vì sao `ArticleStore` nối 14 cụm" trong đồ thị graphify | Chỉ để hiểu mã, không ảnh hưởng khoá luận | Bỏ qua cũng được |
 | K | Repo GitHub để công khai hay chuyển riêng tư | Repo đang PUBLIC (kiểm 29/12). HANDOFF, NHAT_KY, `notes` trong `cases.jsonl` và các file `drafts_*` ghi rõ phần công cụ hỗ trợ soạn; HANDOFF và NHAT_KY đã có trên GitHub từ các lần push trước. Không có khoá API nào lộ (đã quét 57 commit trước khi push) | Chuyển riêng tư đến khi bảo vệ xong; chỉ tác giả đổi được trong Settings của GitHub |
+| L | Chi khoảng 0,02 USD để có đủ ba mô hình cho cổng mới của B4 | 16 lượt gpt-oss qua DeepInfra (dưới 0,01 USD) và tối đa 12 lượt chấm DeepSeek (khoảng 0,012 USD): 3 câu Qwen, tối đa 9 câu gpt-oss. Chấm ngoài 08–11 và 13–17 giờ | Nên làm; chưa đồng ý thì không gọi |
+| M | Thêm cổng mới vào thiết kế Kế hoạch 8 (32 tình huống) như một phân tích mô tả | Phép thử mù duy nhất có sẵn cho cổng mới; tốn vài lượt Gemini miễn phí. Phải ghi vào thiết kế trước khi đóng băng (0-III bước 4) | Nên làm |
 
 ### 0-II Làm gì tiếp, tuỳ tình huống
 
@@ -536,4 +539,4 @@ Mở phiên mới tại `Graduation_Thesis/` rồi dán một trong các prompt 
 
 ## 10. Nhật ký các phiên → `docs/NHAT_KY.md`
 
-Các mục 10–17 (nhật ký tuần 14 đến phiên 21–22/12) đã chuyển sang `docs/NHAT_KY.md` ngày 22/12, giữ nguyên số mục. Mục mới nhất là 22 (phiên 28/12). Phiên mới ghi tiếp từ mục 23, không ghi vào file này.
+Các mục 10–17 (nhật ký tuần 14 đến phiên 21–22/12) đã chuyển sang `docs/NHAT_KY.md` ngày 22/12, giữ nguyên số mục. Mục mới nhất là 23 (phiên 30/12). Phiên mới ghi tiếp từ mục 24, không ghi vào file này.
