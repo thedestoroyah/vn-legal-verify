@@ -554,7 +554,7 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Gộp thử** `plan8-decrees` vào `main` bằng `git merge-tree`: không xung đột. Chưa gộp.
 - **Kết phiên:** không có tiến trình nền. HANDOFF mục 0 viết lại theo dạng: câu chờ quyết, làm gì tiếp, các bước còn lại của Kế hoạch 8, ràng buộc, tra cứu.
 
-## 23. Nhật ký phiên 30/12/2026, 02:35 – 04:37 (tuần đề tài 21: 24/12–30/12)
+## 23. Nhật ký phiên 30/12/2026, 02:35 – 05:27 (tuần đề tài 21: 24/12–30/12)
 
 - **Tác giả yêu cầu:** B4 v2 không cải thiện toàn diện thì thử việc nhỏ hơn, làm B4 bớt từ chối nhầm; ưu tiên tiết kiệm, đã thử rồi thì báo. Chưa trả lời câu nào ở HANDOFF 0-I.
 - **Đã thử từ trước (28–29/12):** đổi phản biện của B4 sang Qwen (nhầm 5/89, xử lý đúng 99/122), hội đồng ba phản biện trên B4 v2 (4/89, 95/122), các cách lọc lại danh sách dữ kiện. Chưa cách nào vừa giảm mạnh từ chối nhầm vừa tăng rõ xử lý đúng.
@@ -565,6 +565,8 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Kiểm:** đếm lại từ JSON thô khớp cả ba mô hình; trên Gemini, gọi lại hai lần thì xử lý đúng là 101 và 102.
 - **Giới hạn:** không phải phép thử mù, chưa có ý nghĩa thống kê. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`.
 - **Chi phí:** khoảng 1.500 lượt Gemini miễn phí; 16 lượt gpt-oss qua DeepInfra (ước dưới 0,01 USD); 46 lượt Qwen (ước dưới 0,1 USD); chấm 14 câu bằng DeepSeek, số dư vẫn báo 2,03 USD sau 11 câu đầu. Không dùng agent.
+- **Tác giả hỏi có thay B4 chính bằng bản này được không.** Trả lời: không thay trong kết quả chính, vì cổng ra đời sau khi xem tập kiểm thử, còn bài nói phép thử chốt trước và chạy một lần; ghi là phiên bản đề xuất cuối cùng thì được. Muốn số chính thức thì cần bộ mới, chạy cả B1, B2, B4 và bản mới; tính lực kiểm định: khoảng 100 tình huống trả lời được cho từ chối nhầm (0,89), khoảng 400 cho tỉ lệ xử lý đúng (0,75). Tác giả đồng ý, để việc này sau khi nộp.
+- **Sửa khoá luận (tác giả duyệt):** bỏ B4 v2 (đoạn ở 5.10, Bảng 5.21 cũ, 6.3 hướng 2), thêm 5.10.2 và Bảng 5.21 mới, sửa 5.11.1, 6.1, 6.3, 1.4.2, 1.6.1, tóm tắt, Abstract; bỏ tiểu kết 2.6, 3.8, 4.6, 5.12 (hướng dẫn của Trường không yêu cầu). Câu khai lợi thế ở Tầng 2 của mục 4.6 chuyển sang 4.5.1. Bảy commit `9930859`..`debf944`. Dựng docx 0 cảnh báo, 115 trang, thân bài 78 trang khi bỏ bảng; mọi tham chiếu mục, bảng, hình đều đúng; trùng 8 từ với DACNTT không tăng. Chưa thử đóng gói lại, vì dữ liệu thô nằm ở `main`.
 - **Thêm cổng mới vào Kế hoạch 8 (tác giả đồng ý):** cấu hình `b4_xn` ở nhánh `plan8-decrees`, viết test trước (439 → 446 đạt), prompt trùng từng byte với bản đã thử. Phát lại 15 lượt kiểm của tập kiểm thử qua mã mới từ cache: trùng 15/15, không gọi mạng. Hai ca mẫu chạy trọn trên kho mở rộng. Cách đọc chốt trong thiết kế khi 32 tình huống chưa đóng băng; **chưa chạy mô hình trên tình huống nào trong 32**. Script chạy chuyển sang `data/duoi_luat/run_nd.sh` để có trong git.
 - **Điều cần để ý khi đọc kết quả Kế hoạch 8:** cổng mới chỉ hỏi dữ kiện đã đủ chưa, không hỏi văn bản đã đủ chưa, nên trên kho cũ nó có thể làm tăng câu trả lời sai.
 - **Cổng "hai nguồn" (tác giả bảo thử thêm cách bớt từ chối nhầm mà giữ chất lượng phần khác):** phát hiện chính là 59/59 lần B4 tự từ chối đúng được phản biện độc lập đồng ý, còn 4 lần tự từ chối nhầm chỉ 1, nên bắt mọi lần từ chối phải có nguồn thứ hai. Soạn bộ kiểm mới 86 bản (53 trả lời được, 33 xoá lặng lẽ một dữ kiện), chốt trước ở `62f7673`, chạy B4 của Gemini 40 phút bằng khoá miễn phí.

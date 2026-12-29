@@ -1,24 +1,24 @@
-# HANDOFF — KLTN (cập nhật 30/12/2026, 04:37)
+# HANDOFF — KLTN (cập nhật 30/12/2026, 05:27)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (24, 25…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Tư 30/12/2026, 04:37)
+## 0. Điểm dừng (thứ Tư 30/12/2026, 05:27)
 
 **Tóm tắt một phút**
 
-- **Kế hoạch 7 (Qwen4-35B, B4 v2) xong hẳn và đã vào khoá luận.** Khoá luận 116 trang, thân bài 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng (đúng trần của Trường). Không có gì đang chạy nền.
+- **Khoá luận (sửa 30/12, tác giả duyệt hướng):** 115 trang, thân bài 89 trang kể cả bảng, 78 trang khi bỏ bảng (trần của Trường là 80). Tác giả quyết: **bỏ B4 v2 khỏi bài**, chỉ còn một câu ở 5.10.2 nói đã thử các biến thể khác; **bỏ tiểu kết ở mọi chương**; thêm mục 5.10.2 về cổng cải tiến. Bản dựng mới ở nhánh `plan8-decrees`; `khoa_luan.pdf` trên `main` là bản cũ 29/12 cho tới khi gộp nhánh và dựng lại. Không có gì đang chạy nền.
 - **Kế hoạch 8 (nghị định, thông tư) dừng ở Task 7:** tác giả đã duyệt 32 tình huống, không sửa, và đã gửi người học Luật 29/12. **Chờ phiếu trả lời, hạn 04/01**; đến hết 08/01 chưa có thì dùng phương án lùi.
 - **Hạn nộp 23:59 ngày 23/01/2027.** Việc chặn đường nhiều nhất: tác giả đọc và góp ý khoá luận.
-- **Cải thiện B4 (30/12): cổng "hai nguồn", cấu hình `b4_xn`, B4 gốc không đổi.** Tập kiểm thử, gộp Gemini và Qwen: từ chối nhầm 14 xuống 1/178, từ chối đúng 46 và 44/66, xử lý đúng 203 lên 212/244 (p 0,092). Gemini 98 lên 103/122, Qwen 105 lên 109/122. Bộ kiểm mới 86 bản (Gemini) cùng chiều: nhầm 10 xuống 5/53, đúng 21 lên 23/33. Thăm dò, không mù. Báo cáo: `docs/plans/2026-12-30-cong-hai-nguon-ket-qua.md`. Bản đầu cùng ngày (gpt-oss không đạt): `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`. Chưa vào khoá luận (câu O ở 0-I); không chỉnh thêm trên tập kiểm thử.
-- **0-I, tính đến 30/12:** xong C, I (tác giả tự commit), L, M, N; mới thêm O. Các câu còn lại tác giả nói chưa quyết: đừng coi là đã đồng ý, hỏi lại khi cần.
+- **Cải thiện B4 (30/12): cổng "hai nguồn", cấu hình `b4_xn`, B4 gốc không đổi.** Tập kiểm thử, gộp Gemini và Qwen: từ chối nhầm 14 xuống 1/178, từ chối đúng 46 và 44/66, xử lý đúng 203 lên 212/244 (p 0,092). Gemini 98 lên 103/122, Qwen 105 lên 109/122. Bộ kiểm mới 86 bản (Gemini) cùng chiều: nhầm 10 xuống 5/53, đúng 21 lên 23/33. Thăm dò, không mù. Báo cáo: `docs/plans/2026-12-30-cong-hai-nguon-ket-qua.md`. Bản đầu cùng ngày (gpt-oss không đạt): `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`. Đã vào khoá luận ở mục 5.10.2, Bảng 5.21 (`docs/thesis/gate_stats.py`), 5.11.1, 6.1, 6.3 hướng 1, tóm tắt: là **phiên bản đề xuất cuối cùng, ở mức thăm dò**. H1–H4, các biến thể bỏ khối và mọi bảng khác vẫn là B4 với cổng ban đầu; **không thay số nào của B4**. Không chỉnh thêm trên tập kiểm thử.
+- **0-I, tính đến 30/12:** xong C, I (tác giả tự commit), L, M, N, O. Các câu còn lại tác giả nói chưa quyết: đừng coi là đã đồng ý, hỏi lại khi cần.
 
-### 0-I Câu chờ tác giả quyết (30/12: xong C, I, L, M, N; các câu khác chưa quyết)
+### 0-I Câu chờ tác giả quyết (30/12: xong C, I, L, M, N, O; các câu khác chưa quyết)
 
 | # | Câu | Bối cảnh | Đề nghị |
 |---|---|---|---|
-| A | Đọc và góp ý khoá luận | Đọc trước 5.10, 5.11, 5.12, 6.1 (viết lại 29/12), rồi 5.1.5, 5.9, 6.2, tóm tắt. File: `docs/thesis/khoa_luan.pdf` | Làm trước, vì gửi Thầy, slide và gói nộp đều chờ việc này |
+| A | Đọc và góp ý khoá luận | Đọc trước 5.10.2 (mới 30/12), 5.10.1, 5.11.1, 6.1, 6.3, tóm tắt, rồi 5.1.5, 5.9, 6.2. File: `docs/thesis/khoa_luan.pdf` | Làm trước, vì gửi Thầy, slide và gói nộp đều chờ việc này |
 | B | Phiếu 30 câu trả lời và 47 mệnh đề (`docs/phieu_hoi_luat/phieu_cham_tap_kiem_thu.docx`) đã gửi người học Luật chưa | Em đã hỏi, tác giả chưa trả lời. Đây là điểm yếu dễ bị hỏi nhất: giám khảo khớp tác giả 22/30, κ 0,37, và lần chấm đó có dùng công cụ | Nếu người học Luật chỉ làm được một phiếu thì ưu tiên phiếu này. Cách dùng kết quả: dòng 5 ở 0.00 |
 | C | **[Xong: tác giả tự commit `9a7cc99` 29/12, đã push]** Commit đoạn định nghĩa "mệnh đề" tác giả tự thêm ở `docs/thesis/chuong3.md` mục 3.3.2 | Đoạn này đã có trong docx, pdf vì dựng từ file đang mở, nhưng chưa commit. Bản sao: `~/backups/phien-2026-12-29/chuong3-tac-gia-sua.diff` | Nên commit; nội dung đúng và không đụng số liệu |
 | D | Làm báo cáo tuần 26/12–01/01 không | Mới có slide (28/12), chưa có docx, chưa cập nhật Excel tuần 21. Phải sửa 82.000 đ → 79.000 đ và không viết "chấm mù". Nội dung lấy từ NHAT_KY mục 22 | Làm khi tác giả nhắn; cách làm ở mục 6 |
@@ -32,7 +32,7 @@
 | L | **[Xong 30/12, tác giả đồng ý]** Chi khoảng 0,02 USD để có đủ ba mô hình cho cổng mới của B4 | 16 lượt gpt-oss qua DeepInfra (dưới 0,01 USD) và tối đa 12 lượt chấm DeepSeek (khoảng 0,012 USD): 3 câu Qwen, tối đa 9 câu gpt-oss. Chấm ngoài 08–11 và 13–17 giờ | Nên làm; chưa đồng ý thì không gọi |
 | M | **[Xong 30/12, tác giả đồng ý]** Thêm cổng mới vào thiết kế Kế hoạch 8 (32 tình huống) như một phân tích mô tả | Phép thử mù duy nhất có sẵn cho cổng mới; tốn vài lượt Gemini miễn phí. Phải ghi vào thiết kế trước khi đóng băng (0-III bước 4) | Cách đọc đã chốt ở phần "Phân tích phụ" của thiết kế; còn chờ phiếu để đóng băng rồi chạy |
 | N | **[Xong 30/12, tác giả đồng ý]** Chi khoảng 0,13 USD để thử cổng "hai nguồn" trên Qwen và chấm hai câu còn lại của Gemini | Tối đa 69 lượt Qwen qua DeepInfra (khoảng 0,12 USD) và dưới 10 lượt chấm DeepSeek (khoảng 0,01 USD) | Nên làm: Qwen là mô hình thứ hai của khoá luận |
-| O | Đưa cổng "hai nguồn" vào khoá luận không | Kết quả thăm dò, chạy sau khi đã xem tập kiểm thử nhiều lần; thân bài đang đúng trần 80 trang | Một đoạn ngắn ở 6.3 hướng 1 và bảng nhỏ ở phụ lục; không thay số nào của B4 |
+| O | **[Xong 30/12]** Đưa cổng "hai nguồn" vào khoá luận | Tác giả chọn: ghi là phiên bản đề xuất cuối cùng, thăm dò; không thay B4 trong kết quả chính vì cổng mới ra đời sau khi xem tập kiểm thử | Nếu còn thời gian sau khi nộp: bộ khoảng 140 tình huống mới có người học Luật duyệt, chạy B1, B2, B4 và `b4_xn` một lần, mang vào buổi bảo vệ |
 
 ### 0-II Làm gì tiếp, tuỳ tình huống
 
@@ -48,7 +48,7 @@ Kế hoạch: `docs/plans/2026-12-28-plan8-nghi-dinh-thong-tu.md`, thiết kế:
 
 Đã xong Task 1–6 và Task 7 Step 1. Trạng thái: 454 test đạt (30/12, thêm cấu hình `b4_xn`); kho mở rộng 13 văn bản, 6.102 đoạn, mã `f02ba276c191` (kho cũ `e4dcf92b8a36`); độ phủ Điều căn cứ trên tập phát triển với ba truy vấn 0,881 → 0,833.
 
-1. **Gộp nhánh vào `main`** (điều kiện "Kế hoạch 7 xong" đã đủ; ngày 30/12 nhánh đã gộp `main` vào, nên nếu `main` chưa có commit mới thì chỉ tiến thẳng): `git merge plan8-decrees`, rồi `cp -r .worktrees/plan8/data/duoi_luat/kho data/duoi_luat/` (134 MB, gitignore), chạy hết test. Gộp trước vì các lệnh dưới đây cần mã đọc `LEGAL_CORPUS`.
+1. **Gộp nhánh vào `main`** (điều kiện "Kế hoạch 7 xong" đã đủ; ngày 30/12 nhánh đã gộp `main` vào, nên nếu `main` chưa có commit mới thì chỉ tiến thẳng): `git merge plan8-decrees`, rồi `cp -r .worktrees/plan8/data/duoi_luat/kho data/duoi_luat/` (134 MB, gitignore) và `cp -r .worktrees/plan8/results/cong-hai-nguon results/` (dữ liệu Bảng 5.21, cần cho gói nộp), chạy hết test, dựng lại docx. Gộp trước vì các lệnh dưới đây cần mã đọc `LEGAL_CORPUS`.
 2. **Task 7 Step 3:** đọc ô "Ý kiến" trong phiếu, sửa `data/cases/drafts_duoi_luat.jsonl`, mỗi chỗ sửa một dòng ở `data/duoi_luat/changelog.md`. Tình huống ghi "Không chắc" mà không có nguồn làm rõ thì bỏ.
 3. **Step 4:** chép sang `data/duoi_luat/cases.jsonl` với `split = "locked"`, `checked_by = "tac_gia"`, `reviewer_checked = True`; rồi `LEGAL_CORPUS=data/duoi_luat/kho PYTHONPATH=. .venv/bin/python -m legal_verify.cases validate --file data/duoi_luat/cases.jsonl`, sau đó `… cases freeze --file …`.
 4. **Step 5:** chép bảng N1–N3 và số tình huống cuối cùng vào thiết kế, commit **trước khi chạy**. N1: B4 kho mới với kho cũ (xử lý đúng, 24 trả lời được); N2: B4 với B1 trên kho cũ (tỉ lệ trả lời sai); N3: B4 với `b1_wide` trên kho mới (cả 32).
@@ -136,6 +136,7 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 
 ### 0.01 Khoá luận đang nói gì (đừng viết lại cách nói cũ)
 
+- **Quyết định 30/12 của tác giả:** không có tiểu kết ở chương nào; không viết lại phần B4 v2; phiên bản đề xuất cuối cùng là B4 với cổng cải tiến (5.10.2), mọi kết quả chính vẫn của cổng ban đầu. Trong bài gọi là "cổng cải tiến", không dùng tên `b4_xn` hay "hai nguồn". 86 tình huống viết thêm được ghi là "chưa được rà soát như bộ dữ liệu chính". Bảng A.1, A.2 chưa có trong danh mục bảng (từ 29/12).
 - **Kết quả chính:** ở nhóm thiếu dữ kiện, B4 trả lời 27,3% so với 54,5% của B2 trên Gemini, 33,3% so với 81,8% trên Qwen, 42,4% so với 72,7% trên gpt-oss; cái giá là từ chối nhầm 10/89, 4/89 và 12/89.
 - **B4 với B2 trên cả tập** (Gemini, Qwen, gpt-oss): +0,033 (p 0,455), +0,107 (p 0,007), +0,066 (p 0,096); chỉ có ý nghĩa trên Qwen, là phép tính thêm. **B4 với B1:** +0,246 [0,150; 0,344] (p < 0,001), +0,320 [0,230; 0,412] (p < 0,001), +0,115 [0,008; 0,223] (p 0,090).
 - **RQ1:** B0 trích đủ Điều mà bị chấm sai 16/43 (37%), trong đó 9 câu kết luận đúng nhưng dẫn sai Khoản, Điểm hoặc thiếu căn cứ; có truy xuất 2–9% (Gemini), 0–14% (Qwen), 22–29% (gpt-oss). Đủ Điều **trong prompt** mà vẫn sai: 5–11%, 0–15% và 27–32%.
@@ -157,7 +158,7 @@ p rất nhỏ in ra `0.0000` trong `k11.md`: viết là p < 0,001.
 
 ### 0.03 Chưa làm hoặc chưa kiểm
 
-- **Giới hạn trang (đo 29/12, `docs/thesis/dem_trang.py`): 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng**, vừa chạm trần của Trường. **Quy định chính thức:** Quyết định 2284/2020 (trang 6 của file scan, mục 2.1): tối thiểu 30, không quá 80 trang, không gồm trang bìa, bảng biểu, từ viết tắt, mục lục, tài liệu tham khảo, phụ lục; hình vẫn tính. Đã đối chiếu bản scan 29/12, tác giả đồng ý theo mức này. Theo chương khi bỏ bảng: 9, 10, 9, 16, 31, 5. **Kế hoạch 8 cần thêm khoảng một trang; lấy chỗ rẻ nhất:** trang cuối Chương 2 chỉ có 3 dòng và Chương 3 có 8 dòng, gọt bấy nhiêu là bớt được một trang mỗi chương. Chỗ khác: một phần 5.1 (khoảng 2 trang), 5.9 phần k = 11 (khoảng 1), 5.11 chỗ trùng với 5.12 và 6.1 (khoảng 1,5).
+- **Giới hạn trang (đo 29/12, `docs/thesis/dem_trang.py`): 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng**, vừa chạm trần của Trường. **Quy định chính thức:** Quyết định 2284/2020 (trang 6 của file scan, mục 2.1): tối thiểu 30, không quá 80 trang, không gồm trang bìa, bảng biểu, từ viết tắt, mục lục, tài liệu tham khảo, phụ lục; hình vẫn tính. Đã đối chiếu bản scan 29/12, tác giả đồng ý theo mức này. Theo chương khi bỏ bảng: 9, 10, 9, 16, 31, 5. **Cập nhật 30/12: 89 trang kể cả bảng, 78 trang khi bỏ bảng, nên còn dư 2 trang cho Kế hoạch 8.** Cần thêm chỗ thì: một phần 5.1 (khoảng 2 trang), 5.9 phần k = 11 (khoảng 1), 5.11 chỗ trùng với 5.12 và 6.1 (khoảng 1,5).
 
 - Chưa mở `khoa_luan.docx` bằng Word thật (mới render bằng OnlyOffice).
 - [Xong 23/12] Đọc liền mạch Chương 2, 3; sửa sáu chỗ nhỏ (3.2.2 "bốn vị trí", 3.6.1 "cả hai mô hình sinh"…).
