@@ -34,7 +34,7 @@ $PY -m pytest
 
 ## Chạy thực nghiệm
 
-Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`. Ngoài 10 cấu hình đăng ký trước còn `b1_wide` (Kế hoạch 4, mục cuối), `b4_v2` và `b4_v2x` (Kế hoạch 7).
+Cấu hình: `b0`, `b1`, `b1plus`, `b2`, `b3`, `b4`, `b4_no_debate`, `b4_no_verify`, `b4_no_hierarchy`, `b4_no_gate`. Ngoài 10 cấu hình đăng ký trước còn `b1_wide` (Kế hoạch 4, mục cuối), `b4_v2` và `b4_v2x` (Kế hoạch 7), `b4_xn` (B4 với cổng "hai nguồn": mọi lần từ chối phải có một lượt kiểm ngoài tranh luận đồng ý).
 
 ```fish
 $PY -m legal_verify.run --config b4 --split dev --tag <tag> --tau 0       # τ chốt 17/11 trên dev-v3; đổi prompt, mã pipeline, --k hoặc --tau thì dùng --tag mới
@@ -45,6 +45,8 @@ $PY -m legal_verify.agreement export --tag <tag> --configs b0,b1,b1plus,b2,b3,b4
 $PY -m legal_verify.agreement report --file data/agreement/claims.csv
 $PY -m legal_verify.analysis --split dev --tag <tag>    # bảng, kiểm định H1–H4, biểu đồ → results/<tag>/analysis/
 ```
+
+Kho luật mặc định là 5 văn bản trong `vendor/`. Đặt `LEGAL_CORPUS=data/duoi_luat/kho` cho mọi lệnh `run`, `score`, `cases` để dùng kho có thêm 8 nghị định, thông tư (dựng một lần bằng `data/duoi_luat/dung_kho.py`, khoảng 30 phút CPU). Mỗi câu trả lời ghi mã kho vào `trace["corpus"]`.
 
 ## Chạy tập khoá (một lần)
 

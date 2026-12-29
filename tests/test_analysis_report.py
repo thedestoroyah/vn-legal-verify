@@ -59,6 +59,7 @@ def test_missing_config_shows_dash(tiny):
     tests = {t["id"]: t for t in data["tests"]}
     assert tests["H4"]["verdict"] == "thiếu dữ liệu" and tests["H4"]["cmp"] is None
     assert "| b4_no_gate | — |" in md
+    assert set(data["ablation"]) == {"b4_no_debate", "b4_no_verify", "b4_no_hierarchy", "b4_no_gate"}  # biến thể thêm sau không vào bảng đăng ký trước
     assert {t["id"] for t in data["sensitivity"]} == {"H1", "H2", "H3", "H4"}
 
 

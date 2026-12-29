@@ -117,6 +117,64 @@ def test_b4_rate_limit_propagates_and_model_abstain_short_circuits(tmp_path, sto
     assert a.abstained and a.abstain_reason == ANSWER_ABSTAIN["abstain_reason"] and a.llm_requests == 11
 
 
+def _run_xn(tmp_path, store, debate_critic=POS, own_critic=POS, synthesis=ANSWER_OK, checks=()):
+    """Chạy b4_xn: phản biện trong tranh luận, phản biện độc lập, bản tổng hợp, rồi các lượt kiểm điều kiện (role "answer")."""
+    llm = make_llm(tmp_path, analyze=[ANALYSIS_CIVIL], query=[Q, Q, Q], agent_general=[POS, POS], agent_special=[POS, POS],
+                   agent_critic=[debate_critic, debate_critic, own_critic], synthesize=[synthesis], answer=list(checks),
+                   **({} if synthesis["abstain"] else {"verify": [GOOD]}))
+    return build_pipeline("b4_xn", llm, FakeRetriever([[], [chunk("BLDS2015_Dieu468")], [], []]), 5, store).run(make_case()), llm
+
+
+@pytest.mark.parametrize("own_critic", [POS, CRIT])
+@pytest.mark.parametrize("checks, refused, asked", [([ANSWER_OK] * 3, False, 3), ([ANSWER_ABSTAIN], True, 1), ([ANSWER_OK, ANSWER_ABSTAIN], True, 2),
+                                                     ([{"claims": []}], True, 1), (["xx", "xx"], True, 2)])
+def test_b4_xn_keeps_the_critics_refusal_only_if_a_check_agrees(tmp_path, store, own_critic, checks, refused, asked):
+    # hai phản biện dùng chung một prompt nên trùng ý vẫn chưa đủ; lượt kiểm hỏng thì giữ lời từ chối
+    a, llm = _run_xn(tmp_path, store, CRIT, own_critic, checks=checks)
+    assert a.config == "b4_xn" and a.abstained is refused and a.llm_requests == 12 + 1 + asked
+    assert a.trace["gate_signals"] == {"model_abstained": False, "conflicts_unresolved": 0, "missing_facts": ["ngày vay"]}
+    assert a.conclusion == ANSWER_OK["conclusion"]
+    asked_with = {role: m[1]["content"] for role, m in llm.client.seen}
+    # cả hai lượt đọc đúng đoạn trích của bước tổng hợp, không thấy lập trường của tác nhân nào
+    assert "BLDS2015_Dieu468" in asked_with["answer"] and asked_with["agent_critic"] == asked_with["answer"]
+    assert asked_with["synthesize"].startswith(asked_with["answer"] + "\n\nLập trường của các tác nhân:")
+
+
+def test_b4_xn_can_refuse_what_the_debate_missed(tmp_path, store):
+    a, _ = _run_xn(tmp_path / "a", store, own_critic=CRIT, checks=[ANSWER_ABSTAIN])
+    assert a.abstained and "Thiếu dữ kiện: ngày vay" in a.abstain_reason and a.trace["gate_signals"]["missing_facts"] == []
+    b, _ = _run_xn(tmp_path / "b", store, own_critic=CRIT, checks=[ANSWER_OK] * 3)
+    assert not b.abstained
+
+
+def test_b4_xn_overrules_a_self_refusal_nobody_shares(tmp_path, store):
+    own = {**ANSWER_OK, "conclusion": "Lượt kiểm trả lời."}
+    a, _ = _run_xn(tmp_path / "a", store, synthesis=ANSWER_ABSTAIN, checks=[own, ANSWER_OK, ANSWER_OK])
+    assert not a.abstained and a.conclusion == own["conclusion"] and a.claims and a.trace["gate"]["f_claim"] is None
+    assert a.trace["gate_signals"]["model_abstained"]
+    kept, _ = _run_xn(tmp_path / "b", store, synthesis=ANSWER_ABSTAIN, own_critic=CRIT)  # phản biện độc lập đồng ý: không hỏi thêm
+    assert kept.abstained and kept.abstain_reason == ANSWER_ABSTAIN["abstain_reason"] and kept.llm_requests == 12
+    agreed, _ = _run_xn(tmp_path / "c", store, synthesis=ANSWER_ABSTAIN, checks=[ANSWER_ABSTAIN])
+    assert agreed.abstained and agreed.abstain_reason == ANSWER_ABSTAIN["abstain_reason"]
+
+
+def test_b4_xn_asks_only_one_extra_question_when_nobody_doubts(tmp_path, store):
+    a, _ = _run_xn(tmp_path, store)
+    assert not a.abstained and a.llm_requests == 13
+
+
+def test_b4_xn_no_longer_refuses_for_an_unresolved_conflict(tmp_path, store):
+    conflict = {"conflicts": [{"claim_index": 0, "special_citation": "LTM2005_Dieu306", "reason": "riêng"}]}
+    def run(name, critics):
+        llm = make_llm(tmp_path / name, analyze=[{**ANALYSIS_CIVIL, "relation": "thuong_mai"}], query=[Q, Q, Q], agent_general=[POS, POS],
+                       agent_special=[POS, POS], agent_critic=[POS] * critics, synthesize=[BLDS_ANSWER], verify=[OK_357] * 3,
+                       hierarchy=[conflict] * 3, fix=[{**BLDS_ANSWER, "conclusion": f"bản sửa {i}"} for i in (1, 2)])
+        return build_pipeline(name, llm, FakeRetriever([[], [], [], [], *[[chunk("LTM2005_Dieu306")]] * 3]), 5, store).run(make_case())
+    old, new = run("b4", 2), run("b4_xn", 3)
+    assert old.abstained and not new.abstained and (new.claims, new.conclusion) == (old.claims, old.conclusion)
+    assert new.trace["gate_signals"]["conflicts_unresolved"] == 1
+
+
 def test_b4_sources_never_read_the_conflict_table():
     src = "".join(Path(p).read_text(encoding="utf-8") for p in
                   ("legal_verify/pipelines/b4_framework.py", "legal_verify/hierarchy.py", "legal_verify/debate.py", "legal_verify/refine.py"))

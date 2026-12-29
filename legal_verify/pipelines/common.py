@@ -1,8 +1,14 @@
 """Khối dùng chung cho các cấu hình nhiều bước (B2-B4): truy vấn chuẩn, tìm theo luật, ghi vết LLM, Điều đã thấy."""
+from legal_verify import qa_bridge
 from legal_verify.qa_bridge import article_key
 
 # Văn bản gốc của từng quan hệ pháp lý (tra theo định danh, không dùng nhãn của bộ test).
 RELATION_LAW = {"dan_su": "BLDS2015", "thuong_mai": "LTM2005", "lao_dong": "BLLD2019", "doanh_nghiep": "LDN2020"}
+
+
+def with_sub_laws(law_ids):
+    """`law_ids` cộng mọi nghị định, thông tư hướng dẫn các luật đó trong kho đang dùng (kho mặc định không có văn bản nào như vậy)."""
+    return frozenset(law_ids) | {code for code, law in qa_bridge.LAWS.items() if law.get("parent_law") in law_ids}
 
 
 def canonical_query(case):

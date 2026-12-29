@@ -26,6 +26,7 @@ def test_run_stamps_main_model_and_k_in_trace(tmp_path):
     run_cases(DirectPipeline(llm), [make_case(id="a")], out, llm, k=3)
     trace = json.loads(out.read_text())["trace"]
     assert trace["model"] == "fake" and trace["k"] == 3
+    assert trace["corpus"] == run.qa_bridge.corpus_id()
 
 
 def test_run_stops_on_api_error_and_resumes(tmp_path):
@@ -171,6 +172,17 @@ def test_cli_reads_git_sha_once_and_passes_it_down(cli, tmp_path, monkeypatch):
     assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0])]) == 0
     row = json.loads((tmp_path / "results" / "dev" / "b0" / "answers.jsonl").read_text(encoding="utf-8"))
     assert row["trace"]["git_sha"] == "abc1234" and reads == [1]
+
+
+@pytest.mark.parametrize("corpus, code", [("kho khác", 2), (None, 0)])  # câu ghi trước khi có trường này thì không biết kho nào, cho qua
+def test_cli_refuses_to_resume_answers_from_another_corpus(cli, tmp_path, monkeypatch, capsys, corpus, code):
+    out = tmp_path / "results" / "dev" / "b0" / "answers.jsonl"
+    out.parent.mkdir(parents=True)
+    out.write_text(json.dumps({"case_id": "đã xong", "trace": {"corpus": corpus} if corpus else {}}) + "\n", encoding="utf-8")
+    llm = make_llm(tmp_path / "cache", answer=[ANSWER_OK])
+    monkeypatch.setattr(run.qa_bridge, "load_llm", lambda prefix: llm)
+    assert run.main(["--config", "b0", "--split", "dev", "--cases", str(cli[0])]) == code
+    assert llm.requests == (0 if code else 1) and ("LEGAL_CORPUS" in capsys.readouterr().err) is bool(code)
 
 
 def test_git_sha_is_short_head_or_none_without_git(monkeypatch):

@@ -78,6 +78,7 @@ def run_cases(pipeline, cases, out_path, llm, k=None, git_sha=None):
         llm: LLM dùng bởi pipeline; `llm_requests` ghi ra là chênh lệch `llm.requests` quanh case.
         k: số kết quả mỗi lượt truy xuất; ghi cùng tên model chính vào trace["k"], trace["model"] để bộ chấm đọc lại.
         git_sha: sha của mã đang chạy (None nếu không rõ); ghi vào trace["git_sha"] để bộ chấm phát hiện answers lẫn phiên bản.
+            Mã kho luật đang dùng cũng được ghi, vào trace["corpus"].
 
     Returns:
         {"done": số case mới chạy, "skipped": số case bỏ qua, "stopped": None hoặc "<tên lỗi>: <thông điệp>"}.
@@ -98,7 +99,7 @@ def run_cases(pipeline, cases, out_path, llm, k=None, git_sha=None):
             except openai.APIError as e:
                 return {"done": done, "skipped": skipped, "stopped": f"{type(e).__name__}: {e}"}
             answer = dataclasses.replace(answer, llm_requests=llm.requests - before,
-                                         trace={**answer.trace, "model": llm.model, "k": k, "git_sha": git_sha})
+                                         trace={**answer.trace, "model": llm.model, "k": k, "git_sha": git_sha, "corpus": qa_bridge.corpus_id()})
             f.write(json.dumps(answer.to_dict(), ensure_ascii=False) + "\n")
             f.flush()
             done += 1
@@ -145,6 +146,15 @@ def locked_violations(cases, cases_path):
         return [f"thiếu {folder / 'freeze.json'}: tập locked chưa được đóng băng"]
 
 
+def _other_corpora(path):
+    """Mã các kho luật khác kho đang dùng đã ghi trong answers.jsonl; file chưa có, hoặc câu cũ không ghi mã kho, thì bỏ qua."""
+    if not path.exists():
+        return set()
+    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+    recorded = {json.loads(line)["trace"].get("corpus") for line in lines if line.endswith("\n")}  # dòng cuối ghi dở để done_ids xử lý
+    return recorded - {None, qa_bridge.corpus_id()}
+
+
 def _select_cases(args):
     """Trả (cases của split, danh sách vi phạm cần chặn); split locked cần --allow-locked và freeze hợp lệ."""
     cases = load_cases(args.cases)
@@ -156,7 +166,7 @@ def _select_cases(args):
 
 
 def main(argv=None):
-    """Điểm vào CLI; trả mã thoát: 0 xong, 2 bị chặn bởi guard locked, 3 dừng do lỗi API."""
+    """Điểm vào CLI; trả mã thoát: 0 xong, 2 bị chặn (guard locked, hoặc tag đã có câu chạy trên kho luật khác), 3 dừng do lỗi API."""
     p = argparse.ArgumentParser(prog="legal_verify.run")
     p.add_argument("--config", required=True, choices=sorted(CONFIGS))
     p.add_argument("--split", required=True, choices=["dev", "locked"])
@@ -180,6 +190,9 @@ def main(argv=None):
     tag = args.tag or args.split
 
     cases, violations = _select_cases(args)
+    out_path = qa_bridge.ROOT / "results" / tag / args.config / "answers.jsonl"
+    if other := _other_corpora(out_path):
+        violations = [*violations, f"{out_path} có câu trả lời chạy trên kho khác ({', '.join(sorted(other))}): đặt LEGAL_CORPUS đúng kho đó, hoặc dùng --tag mới"]
     if violations:  # guard chạy trước khi tải LLM/retriever (chậm, tốn quota)
         print("\n".join(violations), file=sys.stderr)
         return 2
@@ -192,9 +205,8 @@ def main(argv=None):
     def build(llm):
         return build_pipeline(args.config, llm, retriever, args.k, store, args.tau, drafts)
 
-    out_dir = qa_bridge.ROOT / "results" / tag / args.config
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_path, git_sha = out_dir / "answers.jsonl", _git_sha()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    git_sha = _git_sha()
     if args.workers > 1:
         seen = done_ids(out_path)
         todo = [c for c in cases if c.id not in seen]
