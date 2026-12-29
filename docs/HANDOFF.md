@@ -1,17 +1,17 @@
-# HANDOFF — KLTN (cập nhật 30/12/2026, 03:00)
+# HANDOFF — KLTN (cập nhật 30/12/2026, 03:20)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (24, 25…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Tư 30/12/2026, 03:00)
+## 0. Điểm dừng (thứ Tư 30/12/2026, 03:20)
 
 **Tóm tắt một phút**
 
 - **Kế hoạch 7 (Qwen4-35B, B4 v2) xong hẳn và đã vào khoá luận.** Khoá luận 116 trang, thân bài 90 trang kể cả bảng, đúng 80 trang khi bỏ bảng (đúng trần của Trường). Không có gì đang chạy nền.
 - **Kế hoạch 8 (nghị định, thông tư) dừng ở Task 7:** tác giả đã duyệt 32 tình huống, không sửa, và đã gửi người học Luật 29/12. **Chờ phiếu trả lời, hạn 04/01**; đến hết 08/01 chưa có thì dùng phương án lùi.
 - **Hạn nộp 23:59 ngày 23/01/2027.** Việc chặn đường nhiều nhất: tác giả đọc và góp ý khoá luận.
-- **Cổng mới cho B4, "xác nhận trước khi từ chối" (30/12):** trên Gemini từ chối nhầm 10 xuống 3/89, từ chối đúng 24 xuống 22/33, xử lý đúng 98 lên 101/122 (p 0,453, thăm dò, không mù). Chưa vào khoá luận, chưa sửa mã. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`; còn chờ câu L, M ở 0-I.
+- **Cổng mới cho B4, "xác nhận trước khi từ chối" (30/12), xong cả ba mô hình:** từ chối nhầm 26 xuống 11/267, từ chối đúng 65 xuống 61/99, xử lý đúng 272 lên 277/366 (p 0,508). Gemini 98 lên 101, Qwen 105 lên 108, **gpt-oss 69 xuống 68, không đạt tiêu chí chốt trước**. Giữ B4 hiện tại; chưa vào khoá luận, chưa sửa mã, không chỉnh tiếp trên tập kiểm thử. Báo cáo: `docs/plans/2026-12-30-cong-xac-nhan-ket-qua.md`; còn chờ câu M ở 0-I.
 - **Tác giả nói 30/12: vẫn chưa quyết câu nào ở 0-I** (C và I đã xong vì tác giả tự commit). Đừng coi câu nào là đã đồng ý; hỏi lại khi cần.
 
 ### 0-I Câu chờ tác giả quyết (chưa quyết câu nào, 30/12)
@@ -29,7 +29,7 @@
 | I | **[Xong, cùng commit `9a7cc99`]** Các thay đổi khác của tác giả chưa commit | Trong `docs/managements/`: `Kịch bản…md` và pptx ở `Week 05.12-10.12/`; pptx và `_build/make_week_pptx.js` ở `Week-26.12-01.01/`. Ngoài ra: bốn file `docs/thesis/figures/cu/*` đã xoá; `docs/thesis/figures/old/` mới | Tác giả tự quyết; phiên sau **không** tự commit, khôi phục hay xoá |
 | J | Lần theo câu "vì sao `ArticleStore` nối 14 cụm" trong đồ thị graphify | Chỉ để hiểu mã, không ảnh hưởng khoá luận | Bỏ qua cũng được |
 | K | Repo GitHub để công khai hay chuyển riêng tư | Repo đang PUBLIC (kiểm 29/12). HANDOFF, NHAT_KY, `notes` trong `cases.jsonl` và các file `drafts_*` ghi rõ phần công cụ hỗ trợ soạn; HANDOFF và NHAT_KY đã có trên GitHub từ các lần push trước. Không có khoá API nào lộ (đã quét 57 commit trước khi push) | Chuyển riêng tư đến khi bảo vệ xong; chỉ tác giả đổi được trong Settings của GitHub |
-| L | Chi khoảng 0,02 USD để có đủ ba mô hình cho cổng mới của B4 | 16 lượt gpt-oss qua DeepInfra (dưới 0,01 USD) và tối đa 12 lượt chấm DeepSeek (khoảng 0,012 USD): 3 câu Qwen, tối đa 9 câu gpt-oss. Chấm ngoài 08–11 và 13–17 giờ | Nên làm; chưa đồng ý thì không gọi |
+| L | **[Xong 30/12, tác giả đồng ý]** Chi khoảng 0,02 USD để có đủ ba mô hình cho cổng mới của B4 | 16 lượt gpt-oss qua DeepInfra (dưới 0,01 USD) và tối đa 12 lượt chấm DeepSeek (khoảng 0,012 USD): 3 câu Qwen, tối đa 9 câu gpt-oss. Chấm ngoài 08–11 và 13–17 giờ | Nên làm; chưa đồng ý thì không gọi |
 | M | Thêm cổng mới vào thiết kế Kế hoạch 8 (32 tình huống) như một phân tích mô tả | Phép thử mù duy nhất có sẵn cho cổng mới; tốn vài lượt Gemini miễn phí. Phải ghi vào thiết kế trước khi đóng băng (0-III bước 4) | Nên làm |
 
 ### 0-II Làm gì tiếp, tuỳ tình huống
