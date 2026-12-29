@@ -125,7 +125,7 @@ Expected: chín dòng cấu hình rồi `ĐẠT`. Trước Task 5, chỉ `locked
 - Modify: `docs/thesis/chuong5.md` (5.10, 5.11.3), `chuong1.md`, `chuong6.md`, `phan_dau.md`, `tai_lieu_tham_khao.md`, `docs/bao_ve/hoi_dap_hoi_dong.md`, `docs/nop_bai/dong_goi.py` (`RESULT_TAGS`)
 - Create: `docs/thesis/phu_luc.md` (Phụ lục A: gpt-oss, giữ đủ số liệu M1–M4)
 
-- [ ] **Step 1:** Chuyển nội dung gpt-oss của 5.10 sang `phu_luc.md`, đổi Bảng 5.19, 5.20 thành A.1, A.2; viết 5.10 cho Qwen từ câu soạn sẵn.
-- [ ] **Step 2:** Cắt theo lựa chọn của tác giả ở HANDOFF mục 0.03. Run: `PYTHONPATH=. .venv/bin/python docs/thesis/dem_trang.py`. Expected: "không kể bảng" không quá 80.
-- [ ] **Step 3:** Run: `PYTHONPATH=. .venv/bin/python docs/thesis/build_docx.py --pdf docs/thesis/khoa_luan.pdf`. Expected: 0 cảnh báo. Rồi với từng chương đã sửa và `phu_luc.md`: `python3 docs/thesis/check_overlap.py <DACNTT.txt> <file>` (cách tạo `DACNTT.txt` ở đầu script, PDF nguồn ở HANDOFF mục 0.02). Expected: tỉ lệ không cao hơn số ghi ở HANDOFF.
-- [ ] **Step 4:** Commit: `docs: Qwen4-35B as the second generator, gpt-oss to appendix A`.
+- [x] **Step 1:** Chuyển nội dung gpt-oss của 5.10 sang `phu_luc.md`, đổi Bảng 5.19, 5.20 thành A.1, A.2; viết 5.10 cho Qwen từ câu soạn sẵn.
+- [x] **Step 2:** Cắt theo lựa chọn của tác giả ở HANDOFF mục 0.03. Run: `PYTHONPATH=. .venv/bin/python docs/thesis/dem_trang.py`. Expected: "không kể bảng" không quá 80.
+- [x] **Step 3:** Run: `PYTHONPATH=. .venv/bin/python docs/thesis/build_docx.py --pdf docs/thesis/khoa_luan.pdf`. Expected: 0 cảnh báo. Rồi với từng chương đã sửa và `phu_luc.md`: `python3 docs/thesis/check_overlap.py <DACNTT.txt> <file>` (cách tạo `DACNTT.txt` ở đầu script, PDF nguồn ở HANDOFF mục 0.02). Expected: tỉ lệ không cao hơn số ghi ở HANDOFF.
+- [x] **Step 4:** Commit: `docs: Qwen4-35B as the second generator, gpt-oss to appendix A`.

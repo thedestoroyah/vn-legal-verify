@@ -59,8 +59,13 @@ Giải nén results.zip tại thư mục này, rồi:
     python -m legal_verify.analysis.extra --split locked --main-tag locked-v1 --extra-tag locked-v1-x
     python -m legal_verify.analysis.k11 --split locked --k11-tag locked-v1-k11
         --rejudge-tags locked-v1-j2 --ref-tags locked-v1,locked-v1-x      (viết trên một dòng)
-  Bảng 5.19, 5.20 (mô hình sinh thứ hai):
+  Bảng 5.19, 5.20 (Qwen4-35B-A3B; thêm -sua vào tên tag để có kết quả sau khi sửa hai câu hỏng JSON):
+    python -m legal_verify.analysis.model2 --split locked --tag locked-q4 --ref-tags locked-v1-j2
+  Bảng A.1, A.2 (gpt-oss-120b):
     python -m legal_verify.analysis.model2 --split locked --tag locked-m2 --ref-tags locked-v1-j2
+  Bảng 5.21 (bản rút gọn của B4), viết trên một dòng:
+    python -m legal_verify.analysis.lean --split locked --out locked-q4
+        --runs "Qwen=locked-q4,Gemini=locked-v1-j2,gpt-oss=locked-m2,Gemini + Qwen=locked-v1-j2:b4_v2x"
   Các số hậu kiểm khác ở Chương 5:
     python -m docs.thesis.audit_stats
   Bảng 5.4 (độ khớp của giám khảo):

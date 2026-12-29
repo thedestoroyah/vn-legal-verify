@@ -1,6 +1,6 @@
 # Kết quả Kế hoạch 7: Qwen4-35B và B4 v2 (29/12/2026)
 
-> **Trạng thái:** xong cả tám phép so (V2 chạy nốt và chấm lúc 10:45–11:01 ngày 29/12). Chưa sửa gì vào khoá luận.
+> **Trạng thái:** xong cả tám phép so (V2 chạy nốt và chấm lúc 10:45–11:01 ngày 29/12). Tác giả đồng ý và kết quả đã vào khoá luận ngày 29/12 (mục 5.10, Phụ lục A); chỗ khác với câu soạn sẵn ở mục 9 ghi ở NHAT_KY 22.8.
 
 Thiết kế và cách đọc chốt trước lúc 18:44 ngày 28/12: `docs/specs/2026-12-28-plan7-qwen-b4-v2-design.md`. Bảng gốc: `results/locked-q4/model2.md`, `results/locked-q4/lean.md`, `results/plan7-analysis.log`. Sao lưu: `~/backups/plan7-2026-12-29/sau-qwen/`.
 
@@ -114,7 +114,7 @@ Tỉ lệ xử lý đúng theo nhóm, Qwen / Gemini, cùng phiên bản giám kh
 
 DeepSeek 0,30 USD (300 lượt chấm, còn 2,03 USD; V2 không tốn thêm vì mọi điểm đã có trong cache). Gemini chỉ dùng khoá miễn phí cho V2. DeepInfra không đo được vì khoá không có quyền xem số dư; phần chạy tới 23:13 ngày 28/12 ước khoảng 3,5 USD. Chưa chấm từng mệnh đề của Qwen (2–5 USD, chỉ để mô tả), nên không có F_claim cho mô hình này.
 
-## 9. Câu soạn sẵn cho khoá luận (chờ tác giả duyệt)
+## 9. Câu soạn sẵn cho khoá luận (tác giả đã duyệt 29/12)
 
 Trong bài giữ mã M1–M4 cho cả hai mô hình, vì đó là cùng bốn phép so sánh. **Kết quả không lặp lại trên `gpt-oss-120b` phải còn một câu ở tóm tắt, 5.10, 5.12 và 6.1, dù bảng số chuyển sang phụ lục;** nếu chỉ nêu Qwen thì người đọc sẽ tưởng kết quả lặp lại ở mọi mô hình đã thử.
 

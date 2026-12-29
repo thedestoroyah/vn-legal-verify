@@ -11,13 +11,13 @@ Giả định trình bày khoảng 15 phút, 13 slide chính và 5 slide dự ph
 | 5 | Ba tác nhân tự tìm luật theo ba góc nhìn | Luật chung, luật chuyên ngành, phản biện; mỗi tác nhân tự viết truy vấn | Hình 4.2 (cắt phần tranh luận) | 1 |
 | 6 | 150 tình huống, bốn nhóm, có nhóm phải từ chối | Bảng số tình huống; 122 tình huống đóng băng | Bảng 5.1 | 1 |
 | 7 | Phép thử được chốt trước khi mở tập kiểm thử | H1–H4, cách so theo cụm, Holm | Bảng 5.2 | 1 |
-| 8 | Khung ít trả lời bừa hơn khi thiếu dữ kiện, trên cả hai mô hình | 27,3% và 54,5%; 42,4% và 72,7%; cái giá 10/89 và 12/89 | Biểu đồ mới: hai cặp cột | 2 |
-| 9 | Trên cả tập, khung hơn RAG cơ bản nhưng chưa hơn tranh luận | 80,3%; 55,7%; 77,0%; khoảng tin cậy | Hình 5.2 hoặc 5.3 | 1 |
-| 10 | Phần lớn lợi ích của tranh luận đến từ đoạn trích tìm được | 0,640 → 0,843 → 0,888; ghi chú: chưa tách được số đoạn với cách tìm (Kế hoạch 6) | Bảng 5.17 | 1 |
+| 8 | Khung ít trả lời bừa hơn khi thiếu dữ kiện, trên cả ba mô hình | Gemini 27,3% và 54,5%; Qwen 33,3% và 81,8%; gpt-oss 42,4% và 72,7%; cái giá 10/89, 4/89 và 12/89 | Biểu đồ mới: ba cặp cột | 2 |
+| 9 | Trên cả tập, khung hơn RAG cơ bản nhưng chưa hơn tranh luận | Gemini 80,3%; 55,7%; 77,0%; khoảng tin cậy. Ghi chú: trên Qwen khung hơn cả tranh luận (86,1% và 75,4%, tính thêm) | Hình 5.2 hoặc 5.3 | 1 |
+| 10 | Phần lớn lợi ích của tranh luận đến từ đoạn trích tìm được | 0,640 → 0,843 → 0,888; trên Qwen 0,607 → 0,899 → 0,966; ghi chú: chưa tách được số đoạn với cách tìm (Kế hoạch 6) | Bảng 5.17 | 1 |
 | 11 | Kiểm chứng và thứ bậc luật: chưa đủ bằng chứng | H2, H3; nói rõ "chưa đủ bằng chứng" khác "không có tác dụng" | Hình 5.5 | 1 |
 | 12 | Hạn chế | Quy mô nhỏ, một người kiểm nhãn, một mô hình giám khảo, kho là bản gốc | Mục 6.2 | 1 |
 | 13 | Kết luận và hướng phát triển | Ba câu phải thuộc trong bộ hỏi đáp; cải tiến phản biện và cổng | Mục 6.1, 6.3 | 1 |
 
-**Slide dự phòng (chỉ mở khi được hỏi):** Bảng 5.8 (bốn phép thử đủ số); Bảng 5.19 (mô hình thứ hai); κ của giám khảo (Bảng 5.4); chi phí (Bảng 5.16); cặp L8 và các nhãn còn tranh cãi (5.11.4).
+**Slide dự phòng (chỉ mở khi được hỏi):** Bảng 5.8 (bốn phép thử đủ số); Bảng 5.19 (Qwen) và Bảng A.1 (gpt-oss); Bảng 5.21 (bản rút gọn của khung); κ của giám khảo (Bảng 5.4); chi phí (Bảng 5.16); cặp L8 và các nhãn còn tranh cãi (5.11.4).
 
 **Cần tác giả chọn:** (1) thời lượng thật; (2) có demo trực tiếp không, đề nghị không, thay bằng một ví dụ đi qua sáu khối; (3) mẫu slide của Khoa hay mẫu đã dùng ở báo cáo tuần.

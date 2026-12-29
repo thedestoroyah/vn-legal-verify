@@ -68,6 +68,10 @@ Nguyen, C., Bui, M.-Q., Do, D.-T., Le, N.-K., Nguyen, D.-H., Nguyen, T.-T., Nguy
 
 Nguyen, M. C., El-Haj, M., Nguyen, H. T., Knight, D., & Rayson, P. (2026). Cross-lingual legal QA for Vietnamese labour law: Retrieval, translation, and verifier-guided correction. In *Proceedings of the Natural Legal Language Processing Workshop 2026* (p. 257; toàn văn: arXiv:2609.27376). https://doi.org/10.18653/2026.nllp-1.21
 
+OpenAI. (2025). *gpt-oss-120b & gpt-oss-20b model card*. arXiv:2508.10925.
+
+Qwen Team. (2026). *Qwen4-35B-A3B* [Large language model]. Hugging Face. https://huggingface.co/Qwen/Qwen4-35B-A3B
+
 Robertson, S., & Zaragoza, H. (2009). The probabilistic relevance framework: BM25 and beyond. *Foundations and Trends in Information Retrieval, 3*(4), 333–389. https://doi.org/10.1561/1500000019
 
 Yan, S.-Q., Gu, J.-C., Zhu, Y., & Ling, Z.-H. (2024). *Corrective retrieval augmented generation*. arXiv:2401.15884.
