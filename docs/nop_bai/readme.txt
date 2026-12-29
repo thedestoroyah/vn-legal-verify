@@ -49,7 +49,7 @@ Chạy kiểm thử, không cần khóa API, mô hình hay chỉ mục:
 Giải nén results.zip tại thư mục này, rồi:
 
   Bảng 5.6-5.9, 5.11, 5.14, 5.15 và Hình 5.2-5.5 (ghi vào results/locked-v1/analysis/; cảnh
-  báo thiếu b1_wide, b4_v2, b4_v2x là bình thường, ba cấu hình này nằm ở tag khác):
+  báo thiếu b1_wide, b4_v2, b4_v2x, b4_xn là bình thường, các cấu hình này không nằm ở tag đó):
     python -m legal_verify.analysis --split locked --tag locked-v1
   Bảng 5.5 (tập phát triển): có sẵn trong results/dev-v3/analysis/analysis.md
   Bảng 5.13 (số lỗi E1-E5): có sẵn trong results/locked-v1/summary.md
@@ -63,9 +63,8 @@ Giải nén results.zip tại thư mục này, rồi:
     python -m legal_verify.analysis.model2 --split locked --tag locked-q4 --ref-tags locked-v1-j2
   Bảng A.1, A.2 (gpt-oss-120b):
     python -m legal_verify.analysis.model2 --split locked --tag locked-m2 --ref-tags locked-v1-j2
-  Bảng 5.21 (bản rút gọn của B4), viết trên một dòng:
-    python -m legal_verify.analysis.lean --split locked --out locked-q4
-        --runs "Qwen=locked-q4,Gemini=locked-v1-j2,gpt-oss=locked-m2,Gemini + Qwen=locked-v1-j2:b4_v2x"
+  Bảng 5.21 (B4 với cổng ban đầu và cổng cải tiến, cấu hình b4_xn):
+    python -m docs.thesis.gate_stats
   Các số hậu kiểm khác ở Chương 5:
     python -m docs.thesis.audit_stats
   Bảng 5.4 (độ khớp của giám khảo):

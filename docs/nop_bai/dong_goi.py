@@ -14,11 +14,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 KEEP = ("legal_verify/", "tests/", "vendor/vn-legal-qa/src/", "vendor/vn-legal-qa/eval/", "vendor/vn-legal-qa/data/", "vendor/vn-legal-qa/README.md",
-        "docs/thesis/locked_stats.py", "docs/thesis/audit_stats.py", "docs/thesis/coverage_by_k.py", "docs/thesis/hinh_5_1_tau.py",
+        "docs/thesis/locked_stats.py", "docs/thesis/audit_stats.py", "docs/thesis/gate_stats.py", "docs/thesis/coverage_by_k.py", "docs/thesis/hinh_5_1_tau.py",
         "data/cases/cases.jsonl", "data/cases/examples.jsonl", "data/cases/freeze.json",
         "data/agreement/claims_dat_graded.csv", "data/agreement/answers_dat_graded.csv", "data/agreement/locked/answers.csv",
         "pytest.ini", "requirements.txt", ".env.example")
-RESULT_TAGS = ("dev-v3", "dev-x", "locked-v1", "locked-v1-x", "locked-v1-k11", "locked-v1-j2", "locked-v1-jo", "locked-m2", "locked-q4", "locked-q4-sua")
+RESULT_TAGS = ("dev-v3", "dev-x", "locked-v1", "locked-v1-x", "locked-v1-k11", "locked-v1-j2", "locked-m2", "locked-q4", "locked-q4-sua", "cong-hai-nguon")
 SECRET = re.compile(r"AIza[0-9A-Za-z_-]{30,}|\bsk-[0-9A-Za-z]{20,}")
 
 

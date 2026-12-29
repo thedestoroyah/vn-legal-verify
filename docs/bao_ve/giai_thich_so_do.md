@@ -69,6 +69,7 @@ Ví dụ dễ hiểu hơn khi nói về thứ bậc: hợp đồng mua bán gi�
 
 - **Sao cần ba tác nhân?** Để mỗi bên đọc một phần luật khác nhau. Đọc chung một ngữ cảnh thì một đoạn gây hiểu nhầm kéo cả nhóm sai theo.
 - **Phần tranh luận có tác dụng không?** Lợi ích ở câu trả lời được có thể đến từ việc đọc nhiều đoạn luật hơn; khoá luận chưa tách được đóng góp riêng của các vòng trao đổi (5.9).
+- **Hình 4.2 vẽ cổng nào?** Cổng ban đầu, dùng cho mọi kết quả chính. Bản cải tiến ở mục 5.10.2 thêm các lượt kiểm trước cổng và bỏ lý do xung đột luật; năm khối còn lại không đổi.
 - **Khối nào có bằng chứng rõ nhất?** Cổng. Bỏ cổng thì tỉ lệ trả lời khi thiếu dữ kiện tăng từ 27% lên 52% (5.4.4).
 - **Khối thứ bậc?** Chưa thấy tác dụng: chỉ gọi mô hình ở 9/33 tình huống xung đột, vì phần lớn bản nháp đã không dựa vào Bộ luật Dân sự.
 - **Mô hình tự kiểm chính nó thì tin được không?** Đó là giới hạn, đã nêu ở 5.11. Vì vậy hai trong ba bước của khối ③ là mã nguồn, không hỏi mô hình.

@@ -16,8 +16,8 @@ Giả định trình bày khoảng 15 phút, 13 slide chính và 5 slide dự ph
 | 10 | Phần lớn lợi ích của tranh luận đến từ đoạn trích tìm được | 0,640 → 0,843 → 0,888; trên Qwen 0,607 → 0,899 → 0,966; ghi chú: chưa tách được số đoạn với cách tìm (Kế hoạch 6) | Bảng 5.17 | 1 |
 | 11 | Kiểm chứng và thứ bậc luật: chưa đủ bằng chứng | H2, H3; nói rõ "chưa đủ bằng chứng" khác "không có tác dụng" | Hình 5.5 | 1 |
 | 12 | Hạn chế | Quy mô nhỏ, một người kiểm nhãn, một mô hình giám khảo, kho là bản gốc | Mục 6.2 | 1 |
-| 13 | Kết luận và hướng phát triển | Ba câu phải thuộc trong bộ hỏi đáp; cải tiến phản biện và cổng | Mục 6.1, 6.3 | 1 |
+| 13 | Kết luận và hướng phát triển | Ba câu phải thuộc trong bộ hỏi đáp; bản đề xuất cuối dùng cổng cải tiến (thăm dò: từ chối nhầm 14 xuống 1 trên Gemini và Qwen), cần kiểm lại trên tình huống mới | Mục 6.1, 6.3; Bảng 5.21 | 1 |
 
-**Slide dự phòng (chỉ mở khi được hỏi):** Bảng 5.8 (bốn phép thử đủ số); Bảng 5.19 (Qwen) và Bảng A.1 (gpt-oss); Bảng 5.21 (bản rút gọn của khung); κ của giám khảo (Bảng 5.4); chi phí (Bảng 5.16); cặp L8 và các nhãn còn tranh cãi (5.11.4).
+**Slide dự phòng (chỉ mở khi được hỏi):** Bảng 5.8 (bốn phép thử đủ số); Bảng 5.19 (Qwen) và Bảng A.1 (gpt-oss); Bảng 5.21 (cổng cải tiến); κ của giám khảo (Bảng 5.4); chi phí (Bảng 5.16); cặp L8 và các nhãn còn tranh cãi (5.11.4).
 
 **Cần tác giả chọn:** (1) thời lượng thật; (2) có demo trực tiếp không, đề nghị không, thay bằng một ví dụ đi qua sáu khối; (3) mẫu slide của Khoa hay mẫu đã dùng ở báo cáo tuần.

@@ -19,8 +19,14 @@ gpt-oss-120b chạy trước, từ 21/12. Giảng viên hướng dẫn góp ý t
 **2. ★ Khung tốn 13 lượt gọi, chỉ hơn tranh luận 3,3 điểm. Có đáng không?**
 Trên cả tập thì chênh lệch đó không có ý nghĩa thống kê: khoảng tin cậy từ −3,3 đến 9,4 điểm, p = 0,455. Hai cấu hình khác nhau ở kiểu lỗi. Khung trả lời sai 14 lần, tranh luận 26 lần; đổi lại khung từ chối nhầm 10 lần, tranh luận 2 lần. Khung hợp với nơi trả lời sai tốn kém hơn từ chối; nơi khác thì dùng tranh luận hoặc RAG dùng đoạn trích của ba truy vấn. Các số này là trên Gemini; trên Qwen, khung hơn tranh luận 10,7 điểm (p = 0,007, tính thêm). (5.3, 5.10, 5.11.1)
 
-**2b. Đã thử cách nào rẻ hơn chưa?**
-Rồi. Em thử một bản rút gọn 5 lượt gọi: lấy câu trả lời của RAG đọc đoạn trích ba tác nhân, thêm một tác nhân phản biện độc lập. Bản này xử lý đúng 77,0% trên Qwen và 74,6% trên Gemini, so với 86,1% và 80,3% của khung. Chỉ trên gpt-oss mới nói được là nó không kém quá 10 điểm. Vì vậy em giữ khung đầy đủ. (5.10, Bảng 5.21)
+**2b. ★ Bản đề xuất cuối dùng cổng cải tiến. Sao không lấy nó làm kết quả chính?**
+Vì em sửa cổng sau khi đã phân tích lỗi trên chính tập kiểm thử, lấy số đó làm kết quả chính thì giống chấm bài sau khi xem đáp án. Các phép thử H1–H4 vẫn là của cổng ban đầu. Bản cải tiến em báo ở mức thăm dò: trên Gemini và Qwen, từ chối nhầm từ 14 xuống 1, từ chối đúng 46 và 44, tỉ lệ xử lý đúng tăng 3,7 điểm nhưng p = 0,092. Muốn khẳng định thì phải có tình huống mới: khoảng 100 tình huống trả lời được cho việc từ chối nhầm, khoảng 400 tình huống cho tỉ lệ xử lý đúng. (5.10.2, Bảng 5.21, 6.3)
+
+**2c. Trước khi ra cổng này em đã thử những gì?**
+Bài có nói là đã thử một số biến thể khác trên cùng tập. Cụ thể: bản rút gọn 5 lượt gọi (77,0% trên Qwen, 74,6% trên Gemini, thấp hơn khung); đổi phản biện sang mô hình khác; ba mô hình bỏ phiếu; và một bản cổng trước chỉ xác nhận ý kiến của phản biện. Không cách nào hơn bản cuối. Bản cổng trước không có lợi trên gpt-oss, vì năm câu được mở lại chỉ một câu đúng; bản cuối em chưa chạy trên gpt-oss. (5.10.2)
+
+**2d. 86 tình huống viết thêm ở mục 5.10.2 là gì?**
+Là tình huống viết từ nguyên văn các Điều trong kho, dùng để kiểm cổng trước khi mở tập kiểm thử. 33 bản thiếu dữ kiện được tạo bằng cách xoá đúng một dữ kiện quyết định của bản đủ. Bộ này chưa có người học Luật duyệt nên em không gộp vào kết quả chính. (5.10.2)
 
 **3. Nhóm thiếu dữ kiện chiếm 27% là do em đặt. Đổi tỉ lệ thì sao?**
 Khung hơn tranh luận khi nhóm này chiếm trên khoảng 17%; thấp hơn thì tranh luận đứng đầu. Vì vậy nên đọc kết quả theo từng nhóm ở Bảng 5.7 chứ không chỉ đọc số tổng. Tần suất ngoài thực tế em chưa đo. (5.3, 6.2)
