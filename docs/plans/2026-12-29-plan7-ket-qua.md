@@ -1,6 +1,6 @@
 # Kết quả Kế hoạch 7: Qwen4-35B và B4 v2 (29/12/2026)
 
-> **Trạng thái:** nhóm Q, V1, V3, V4 xong. V2 (Gemini tự phản biện) mới có 62/122 câu, chạy nốt bằng khoá miễn phí sau 15:05 ngày 29/12 và chấm sau 17:00. p Holm của nhóm V vì vậy còn tạm, nhưng cách đọc V1, V3, V4 không đổi dù V2 ra sao (mục 4). Chưa sửa gì vào khoá luận.
+> **Trạng thái:** xong cả tám phép so (V2 chạy nốt và chấm lúc 10:45–11:01 ngày 29/12). Chưa sửa gì vào khoá luận.
 
 Thiết kế và cách đọc chốt trước lúc 18:44 ngày 28/12: `docs/specs/2026-12-28-plan7-qwen-b4-v2-design.md`. Bảng gốc: `results/locked-q4/model2.md`, `results/locked-q4/lean.md`, `results/plan7-analysis.log`. Sao lưu: `~/backups/plan7-2026-12-29/sau-qwen/`.
 
@@ -8,7 +8,7 @@ Thiết kế và cách đọc chốt trước lúc 18:44 ngày 28/12: `docs/spec
 
 1. **Các kết quả chính trên Gemini lặp lại trên Qwen:** tranh luận hơn RAG cơ bản, đoạn trích của ba tác nhân giúp RAG cơ bản, khung B4 từ chối nhiều hơn tranh luận khi thiếu dữ kiện. B4 là cấu hình tốt nhất trên Qwen: 105/122 (0,861).
 2. **Phép Q2 đạt nhưng không dùng để kết luận được:** một câu của Qwen thiếu một dấu ngoặc kép nên bị tính sai; sửa dấu thì Q2 không còn đạt (mục 3).
-3. **B4 v2 không thay được B4.** Trên Qwen, nó xử lý đúng ít hơn B4 9 điểm phần trăm (p = 0,053); chỉ trên `gpt-oss-120b` mới nói được là không kém quá 10 điểm.
+3. **B4 v2 không thay được B4.** Trên Qwen, nó xử lý đúng ít hơn B4 9 điểm phần trăm (p = 0,053); trên Gemini nó cũng thấp hơn, 91/122 so với 98/122 (p = 0,092). Chỉ trên `gpt-oss-120b` mới nói được là không kém quá 10 điểm.
 
 ## 2. Qwen có lặp lại kết quả của Gemini không
 
@@ -52,17 +52,26 @@ Phạm vi của lỗi: đã quét mọi lượt gọi có lưu vết và mọi p
 
 Xử lý đúng trên cả 122 tình huống; biên "không kém" chốt trước là 10 điểm phần trăm.
 
-| Mã | Mô hình | B4 v2 | B4 | Chênh [CI 95%] | Cụm v2/B4 | p | Từ chối đúng (v2 / B4) | Từ chối nhầm (v2 / B4) | Đọc |
+| Mã | Mô hình | B4 v2 | B4 | Chênh [CI 95%] | Cụm v2/B4 | p (p Holm) | Từ chối đúng (v2 / B4) | Từ chối nhầm (v2 / B4) | Đọc |
 |---|---|---|---|---|---|---|---|---|---|
-| V1 | Qwen | 94/122 | 105/122 | −0,090 [−0,167; −0,016] | 6/16 | 0,053 | 16 / 22 trên 33 | 2 / 4 trên 89 | Chưa đủ để nói không kém |
-| V2 | Gemini | chờ | 98/122 | chờ | chờ | chờ | chờ / 24 | chờ / 10 | chờ |
-| V3 | gpt-oss | 72/122 | 69/122 | +0,025 [−0,062; 0,110] | 15/11 | 0,557 | 18 / 19 | 8 / 12 | Không kém quá 10 điểm, 5 lượt gọi thay vì 14 |
-| V4 | Gemini trả lời, Qwen phản biện | 92/122 | 98/122 | −0,049 [−0,119; 0,024] | 7/13 | 0,263 | 19 / 24 | 3 / 10 | Chưa đủ để nói không kém |
+| V1 | Qwen | 94/122 | 105/122 | −0,090 [−0,167; −0,016] | 6/16 | 0,053 (0,210) | 16 / 22 trên 33 | 2 / 4 trên 89 | Chưa đủ để nói không kém |
+| V2 | Gemini | 91/122 | 98/122 | −0,057 [−0,113; 0,000] | 3/10 | 0,092 (0,277) | 21 / 24 | 7 / 10 | Chưa đủ để nói không kém |
+| V3 | gpt-oss | 72/122 | 69/122 | +0,025 [−0,062; 0,110] | 15/11 | 0,557 (0,557) | 18 / 19 | 8 / 12 | Không kém quá 10 điểm, 5 lượt gọi thay vì 14 |
+| V4 | Gemini trả lời, Qwen phản biện | 92/122 | 98/122 | −0,049 [−0,119; 0,024] | 7/13 | 0,263 (0,526) | 19 / 24 | 3 / 10 | Chưa đủ để nói không kém |
 
-- **Vì sao V1, V3, V4 không phụ thuộc V2:** cả ba p chưa hiệu chỉnh đều trên 0,05 nên không thể đạt sau Holm; phần "không kém" chỉ dựa vào khoảng tin cậy của từng phép.
-- **V1 là phép đáng tin nhất**, vì chưa ai xem kết quả của Qwen khi nghĩ ra B4 v2. Khoảng tin cậy nằm hẳn dưới 0 dù kiểm định dấu chưa đạt, nên nhiều khả năng B4 v2 kém B4 trên Qwen. V1 và V3 trái chiều; báo cả hai.
+- **Không phép nào đạt sau hiệu chỉnh Holm**, nên không nói được bản nào hơn. V1, V2, V4 đều nghiêng về B4; V2 và V4 dùng chung câu trả lời và chung B4 của Gemini nên không phải hai bằng chứng độc lập.
+- **V1 là phép đáng tin nhất**, vì chưa ai xem kết quả của Qwen khi nghĩ ra B4 v2. Khoảng tin cậy nằm hẳn dưới 0 dù kiểm định dấu chưa đạt, nên nhiều khả năng B4 v2 kém B4 trên Qwen. V1, V2 trái chiều V3; báo cả ba.
 - **B4 v2 thua ở đâu trên Qwen:** 9 tình huống B4 từ chối đúng mà v2 trả lời (chiều ngược lại 3), 7 câu B4 đúng mà v2 sai (một câu do JSON hỏng), 2 lần v2 từ chối nhầm; bù lại 4 câu B4 từ chối nhầm mà v2 đúng.
+- **Trên Gemini:** v2 kém ở 12 câu (6 câu trả lời sai, 2 lần từ chối nhầm, 4 lần trả lời khi thiếu dữ kiện), hơn ở 5 câu.
 - **Mất do rút gọn hay do đổi người phản biện?** Dùng Qwen làm phản biện (mô tả, điểm của giám khảo cũ): đặt trên câu trả lời của `b1_wide` được 93/122, đặt trên câu trả lời của B4 bỏ cổng được 99/122, B4 gốc 98/122. Phần giảm đi cùng việc rút gọn, không đi cùng việc đổi người phản biện.
+- **Hội đồng ba phản biện** (Gemini, Qwen, `gpt-oss-120b` cùng đọc đoạn trích của Gemini; từ chối khi ít nhất 2 trong 3 nêu thiếu; 7 lượt gọi). Đây là số mô tả theo thiết kế, p chưa hiệu chỉnh: 95/122 so với 98/122 của B4, −0,025 [−0,086; 0,039], 6/9 cụm, p = 0,607. Từ chối đúng 22 so với 24 trên 33, từ chối nhầm 4 so với 10 trên 89.
+
+| Cần mấy phản biện nêu thiếu | Từ chối đúng (33) | Từ chối nhầm (89) | Xử lý đúng (122) |
+|---|---|---|---|
+| Không dùng phản biện | 8 | 1 | 82 |
+| 3 trong 3 | 14 | 1 | 88 |
+| 2 trong 3 | 22 | 4 | 95 |
+| 1 trong 3 | 25 | 11 | 92 |
 
 **Đề nghị:** giữ B4 làm cấu hình đề xuất. B4 v2 viết ngắn như một phương án ít lượt gọi hơn, kèm cái giá của nó.
 
@@ -83,7 +92,7 @@ Tỉ lệ xử lý đúng theo nhóm, Qwen / Gemini, cùng phiên bản giám kh
 
 ## 6. Kiểm chứng
 
-- Tám trong chín cấu hình đủ 122 câu, đúng mô hình, k = 5, một phiên bản giám khảo, không dòng chấm hỏng (`results/check_plan7.py`, nay đếm cả câu đọc ra rỗng). Mỗi cấu hình của Qwen có 0–1 câu hỏng định dạng, dưới ngưỡng dừng 5%.
+- Cả chín cấu hình đủ 122 câu, đúng mô hình, k = 5, một phiên bản giám khảo, không dòng chấm hỏng (`results/check_plan7.py`, nay đếm cả câu đọc ra rỗng). Mỗi cấu hình của Qwen có 0–1 câu hỏng định dạng, dưới ngưỡng dừng 5%.
 - Dòng của một cấu hình có thể ghi nhiều mã commit, nhưng `legal_verify/`, `vendor/` và file tình huống giống hệt nhau giữa các commit đó.
 - Đếm lại độc lập từ JSON thô, không dùng mã của dự án (`results/audit-2026-12-29/recount.py`): số câu, số cụm, p khớp hoàn toàn; cận khoảng tin cậy lệch không quá 0,006.
 - 3–4 câu mỗi cấu hình của Qwen lẫn vài chữ Hán.
@@ -97,12 +106,13 @@ Tỉ lệ xử lý đúng theo nhóm, Qwen / Gemini, cùng phiên bản giám kh
 | Q1, Q3 dương, khả năng đạt khoảng một nửa | Cả hai đạt, chênh lệch còn lớn hơn trên Gemini |
 | Q2 không đạt | **Sai** theo phép đã chốt; đúng sau khi sửa dấu |
 | V1 chênh trong ±0,03; hạ lúc 18:45 thành "ngang hoặc thấp hơn B4" | **Sai** ở mức ±0,03; đúng chiều sau khi hạ |
+| V2: v2 khoảng 0,79 so với 0,803 | **Sai** về mức (0,746); đúng chiều |
 | V3: v2 khoảng 0,58 so với 0,566 | Đúng (0,590) |
 | V4 khoảng 0,81; hạ thành "ngang hoặc thấp hơn B4" | **Sai** về mức (0,754); đúng chiều sau khi hạ |
 
 ## 8. Chi phí
 
-DeepSeek 0,30 USD (300 lượt chấm, còn 2,03 USD). DeepInfra không đo được vì khoá không có quyền xem số dư; phần chạy tới 23:13 ngày 28/12 ước khoảng 3,5 USD. Chưa chấm từng mệnh đề của Qwen (2–5 USD, chỉ để mô tả), nên không có F_claim cho mô hình này.
+DeepSeek 0,30 USD (300 lượt chấm, còn 2,03 USD; V2 không tốn thêm vì mọi điểm đã có trong cache). Gemini chỉ dùng khoá miễn phí cho V2. DeepInfra không đo được vì khoá không có quyền xem số dư; phần chạy tới 23:13 ngày 28/12 ước khoảng 3,5 USD. Chưa chấm từng mệnh đề của Qwen (2–5 USD, chỉ để mô tả), nên không có F_claim cho mô hình này.
 
 ## 9. Câu soạn sẵn cho khoá luận (chờ tác giả duyệt)
 
@@ -128,9 +138,9 @@ Trong bài giữ mã M1–M4 cho cả hai mô hình, vì đó là cùng bốn ph
 >
 > **Trích dẫn.** Câu trả lời của Qwen dài gấp khoảng sáu lần của Gemini và dẫn nhiều Điều ngoài đáp án: độ chính xác trích dẫn của B4 là 0,252, so với 0,784 trên Gemini, còn độ đầy đủ là 0,925 so với 0,876. Trong các câu trích đủ Điều căn cứ, 0–14% bị chấm sai suy luận tuỳ cấu hình, so với 2–9% trên Gemini và 22–29% trên `gpt-oss-120b`.
 
-**Đoạn B4 rút gọn, cuối mục 5.10 (điền V2 khi có):**
+**Đoạn B4 rút gọn, cuối mục 5.10:**
 
-> **Một bản rút gọn của B4.** Đề tài thử thay hai vòng tranh luận, bước tổng hợp và vòng sửa bằng một lượt phản biện độc lập. Câu trả lời lấy từ B1 dùng đoạn trích của B2; tác nhân phản biện đọc cùng đoạn trích nhưng không thấy câu trả lời; hệ thống từ chối khi bản trả lời tự từ chối hoặc phản biện nêu dữ kiện còn thiếu. Bản này tốn 5 lượt gọi thay vì 13–15. Ý tưởng hình thành sau khi xem lỗi của B4 trên Gemini và `gpt-oss-120b`, nên phép thử đáng tin nhất là trên Qwen. Biên "không kém" được chốt trước ở 10 điểm phần trăm. Trên Qwen, bản rút gọn xử lý đúng 94/122 tình huống, B4 105/122 (−9,0 điểm, [−16,7; −1,6]), nên chưa đủ cơ sở để nói nó không kém B4. Trong 11 tình huống chênh lệch, sáu là lần từ chối đúng (16/33 so với 22/33), năm thuộc nhóm trả lời được (78/89 so với 83/89). Trên `gpt-oss-120b`, bản rút gọn không kém B4 quá 10 điểm (+2,5 điểm, [−6,2; 11,0]). *[Gemini: chờ V2.]* B4 đầy đủ vì vậy vẫn là cấu hình được đề xuất; bản rút gọn chỉ đáng cân nhắc khi cần giảm số lượt gọi.
+> **Một bản rút gọn của B4.** Đề tài thử thay hai vòng tranh luận, bước tổng hợp và vòng sửa bằng một lượt phản biện độc lập. Câu trả lời lấy từ B1 dùng đoạn trích của B2; tác nhân phản biện đọc cùng đoạn trích nhưng không thấy câu trả lời; hệ thống từ chối khi bản trả lời tự từ chối hoặc phản biện nêu dữ kiện còn thiếu. Bản này tốn 5 lượt gọi thay vì 13–15. Ý tưởng hình thành sau khi xem lỗi của B4 trên Gemini và `gpt-oss-120b`, nên phép thử đáng tin nhất là trên Qwen. Biên "không kém" được chốt trước ở 10 điểm phần trăm. Trên Qwen, bản rút gọn xử lý đúng 94/122 tình huống, B4 105/122 (−9,0 điểm, [−16,7; −1,6]), nên chưa đủ cơ sở để nói nó không kém B4. Trong 11 tình huống chênh lệch, sáu là lần từ chối đúng (16/33 so với 22/33), năm thuộc nhóm trả lời được (78/89 so với 83/89). Trên Gemini, bản rút gọn xử lý đúng 91/122 so với 98/122 (−5,7 điểm, [−11,3; 0,0]), cũng chưa đủ cơ sở. Trên `gpt-oss-120b`, bản rút gọn không kém B4 quá 10 điểm (+2,5 điểm, [−6,2; 11,0]). B4 đầy đủ vì vậy vẫn là cấu hình được đề xuất; bản rút gọn chỉ đáng cân nhắc khi cần giảm số lượt gọi.
 
 **Phụ lục A:** chuyển nguyên phần `gpt-oss-120b` của mục 5.10 hiện tại, đổi Bảng 5.19, 5.20 thành A.1, A.2, không bớt số nào.
 

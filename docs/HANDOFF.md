@@ -1,16 +1,16 @@
-# HANDOFF — KLTN (cập nhật 29/12/2026, 03:57)
+# HANDOFF — KLTN (cập nhật 29/12/2026, 11:15)
 
 Đọc file này đầu phiên mới để nối tiếp công việc. Đường dẫn tương đối tính từ `Graduation_Thesis/`, trừ khi ghi rõ là tính từ `vn-legal-verify/`. Từ 17/11 file này được theo dõi trong git (tác giả bỏ dòng gitignore); các commit `51a5705`..`77be429` còn chứa bản cũ (xem bẫy ở mục 5).
 
 **Từ 22/12 nhật ký từng phiên nằm ở file riêng `docs/NHAT_KY.md`** (giữ nguyên số mục 10–17; chỗ nào trong file này hay ở file khác ghi "mục 10"…"mục 17", "mục 15.6"… là mục của `NHAT_KY.md`). File này chỉ giữ trạng thái, quyết định, cách làm và việc tiếp theo. Cuối mỗi phiên: cập nhật mục 0 ở đây và thêm một mục nhật ký mới (22, 23…) ở cuối `NHAT_KY.md`; báo cáo tuần lấy nội dung từ `NHAT_KY.md`.
 
-## 0. Điểm dừng (thứ Ba 29/12/2026, 03:57)
+## 0. Điểm dừng (thứ Ba 29/12/2026, 11:15)
 
-**Kế hoạch 7: phần Qwen xong 03:45 ngày 29/12, kết quả ở `docs/plans/2026-12-29-plan7-ket-qua.md`** (đọc mục 1–4 trước). Tác giả chưa đọc, chưa sửa gì vào khoá luận. Q1, Q3, Q4 đạt; Q2 đạt (p 0,031) nhưng nhờ một câu Qwen thiếu dấu ngoặc trong JSON, sửa dấu thì p 0,063, nên **không kết luận từ Q2**; V1 không nói được B4 v2 không kém B4. B4 là cấu hình tốt nhất trên Qwen (105/122).
+**Kế hoạch 7: chạy và chấm xong cả tám phép so (11:01 ngày 29/12), kết quả ở `docs/plans/2026-12-29-plan7-ket-qua.md`** (đọc mục 1–4 trước). Tác giả chưa đọc, chưa sửa gì vào khoá luận. Q1, Q3, Q4 đạt; Q2 đạt (p 0,031) nhưng nhờ một câu Qwen thiếu dấu ngoặc trong JSON, sửa dấu thì p 0,063, nên **không kết luận từ Q2**; B4 v2 thấp hơn B4 trên Qwen (94 so với 105) và Gemini (91 so với 98), chưa phép nào có ý nghĩa thống kê, chỉ trên gpt-oss mới nói được là không kém quá 10 điểm. B4 là cấu hình tốt nhất trên Qwen (105/122).
 
-**Còn chờ của Kế hoạch 7:** V2, 60 câu Gemini tự phản biện. `results/plan7_wait.sh` đang chạy nền, sau 15:05 ngày 29/12 tự chạy bằng ba khoá miễn phí rồi chờ 17:00 mới chấm. Máy tắt hoặc phiên đóng thì chạy lại chính script đó (xem còn thiếu gì: thêm `--check`). Trong lúc chuỗi chạy **không sửa `legal_verify/`** ở cây chính. **Tác giả nhắc 29/12: chạy Gemini thì chỉ dùng khoá miễn phí, lâu cũng được.** `python -m legal_verify.run` chạy trần sẽ đọc `LLM_API_KEY` là khoá trả phí, nên đừng chép lệnh gợi ý trong log.
+**Còn lại của Kế hoạch 7:** Task 7, đưa vào khoá luận, chờ tác giả đọc báo cáo và chọn chỗ cắt trang (đề nghị: chuyển mục 4.6 sang phụ lục). **Chạy Gemini chỉ dùng khoá miễn phí, lâu cũng được (tác giả, 29/12)**: nay có bốn khoá, `LLM_API_KEY3` là khoá tác giả thêm sáng 29/12, đứng đầu danh sách trong `run_plan7_tonight.sh` và `run_nd.sh`. `python -m legal_verify.run` chạy trần sẽ đọc `LLM_API_KEY` là khoá trả phí, nên đừng chép lệnh gợi ý trong log.
 
-**Kế hoạch 8:** Task 1–5 xong ở worktree `.worktrees/plan8`, nhánh `plan8-decrees` (439 test đạt). Kho mở rộng 13 văn bản, 6.102 đoạn, mã `f02ba276c191`; độ phủ căn cứ trên tập phát triển 0,881 → 0,833 với ba truy vấn. Task 6 còn lượt chạy thử với mô hình thật, bằng khoá Gemini miễn phí sau 15:05 ngày 29/12; đã chạy khô bằng mô hình giả, luồng đúng. Task 7 chờ tác giả và người học Luật duyệt 32 tình huống, hạn 04/01. Sổ theo dõi: `.worktrees/plan8/.superpowers/sdd/2026-12-28-plan8-nghi-dinh-thong-tu/progress.md`.
+**Kế hoạch 8:** Task 1–6 xong ở worktree `.worktrees/plan8`, nhánh `plan8-decrees` (439 test đạt), chưa gộp vào `main` (làm ở Task 8, Step 1; điều kiện "Kế hoạch 7 xong Task 5" đã đủ). Kho mở rộng 13 văn bản, 6.102 đoạn, mã `f02ba276c191`; độ phủ căn cứ trên tập phát triển 0,881 → 0,833 với ba truy vấn. Chạy thử thật bằng Gemini 29/12: luồng đúng, 1/2 ca đọc được nghị định; ca còn lại bỏ sót Điều 80 NĐ 01/2021 vì tác nhân ghi tên luật vào truy vấn (chi tiết ở kế hoạch, Task 6), không chỉnh prompt. **Task 7 chờ tác giả và người học Luật duyệt 32 tình huống, hạn 04/01.** Sổ theo dõi: `.worktrees/plan8/.superpowers/sdd/2026-12-28-plan8-nghi-dinh-thong-tu/progress.md`.
 
 **Tác giả cho phép (28/12, trước khi ngủ):** làm mọi việc không cần quyết định, chạy xong thì báo. Không dùng `systemd-inhibit`, không đổi thiết lập nguồn.
 
@@ -30,10 +30,7 @@
 
 **Kế hoạch 7, ghi chú vận hành.** Kế hoạch: `docs/plans/2026-12-28-plan7-qwen-and-b4-v2.md`; thiết kế và cách đọc: `docs/specs/2026-12-28-plan7-qwen-b4-v2-design.md` (chốt 18:44 ngày 28/12, trước khi chạy). Lệnh cả chuỗi: `START=now results/run_plan7_tonight.sh >> results/plan7-chain.log 2>&1`, phần đã xong được bỏ qua; kiểm trước là không có tiến trình cũ: `pgrep -af "run_plan7|plan7_wait"`.
 - **Kiểm:** `PYTHONPATH=. .venv/bin/python results/check_plan7.py` (đủ câu, đúng mô hình, câu đọc ra rỗng); `.venv/bin/python results/audit-2026-12-29/recount.py` (đếm lại độc lập). Độ nhạy Q2: `results/audit-2026-12-29/sua_json.py`, tag `locked-q4-sua`. Số tính thêm: `docs/thesis/audit_stats.py`, nay in cả Qwen.
-- **Sau khi V2 xong:** kiểm và đếm lại, điền dòng V2 và p Holm ở mục 4 của báo cáo kết quả, sao lưu vào `~/backups/plan7-2026-12-29/`.
-- **Khi chốt kết quả:** `git checkout` lại 8 file `summary.json` cũ của `locked-m2` và `locked-v1-j2` (lệnh chấm chỉ đổi mốc `scored_at`), giữ `summary.md` có thêm dòng mới.
 - **Chỉ chấm lập luận** (`score --no-claims`), đủ cho cả tám phép so. Muốn có F_claim và lỗi E2 của Qwen thì nạp thêm khoảng 5 USD DeepSeek rồi chạy: `PYTHONPATH=. .venv/bin/python -m legal_verify.score --split locked --tag locked-q4 --configs b4,b1_wide,b4_v2,b2,b1` (chỉ chấm bù phần thiếu, ngoài 08–11 và 13–17 giờ).
-- **`results/locked-q4/lean.md` là bản tạm nếu chưa có V2:** Holm phải tính trên đủ bốn phép V1–V4. Khi phần Gemini đủ 122 câu thì chạy lại đúng script; nó tự chấm bù và tính lại mọi bảng.
 - **Đọc kết quả ở đâu:** Q1–Q4 `results/locked-q4/model2.md`; V1–V4 `results/locked-q4/lean.md`; phiếu phản biện `results/locked-q4/votes.md`; B4 thay phản biện bằng Qwen `results/locked-v1-jo/votes.md`; hội đồng 2/3 `results/locked-v1-jo/lean.md`; mọi bảng in cả vào `results/plan7-analysis.log`. Đọc theo quy tắc trong kế hoạch, báo tác giả trước khi viết vào khoá luận.
 
 **Thứ tự đề xuất:** 1, kèm B4 v2 (câu 7) trong cùng đợt chạy → 2 (tìm văn bản và soạn tình huống bắt đầu song song, vì phải chờ người duyệt) → 3. Lý do kèm B4 v2: câu trả lời của v2 chính là của `b1_wide`, nên chỉ thêm 122 lượt phản biện mỗi mô hình và không phải chấm thêm; Qwen lại là mô hình chưa ai xem kết quả trên tập kiểm thử. Phải chốt định nghĩa v2 và cách so trong cùng kế hoạch **trước khi** chạy Qwen.
@@ -164,7 +161,7 @@ Kế hoạch: `docs/plans/2026-12-21-plan5-second-generator.md` (tác giả duy�
   - Lưu ý khi viết: tổng hợp của B2 dùng câu vai "tổng hợp", `b1_wide` dùng prompt B1 (khác biệt này nằm trong X1); CI bootstrap của X1 không chứa 0 nhưng kiểm định dấu chỉ có 4 cụm lệch; H1 vẫn ủng hộ nhưng diễn giải đổi (phần lớn do truy xuất). Trên `dev-x`: `b1_wide` 21/21 ca trả lời được (chỉ để kiểm công cụ, không chỉnh gì).
 - **Khoá luận** (`docs/thesis/`, tác giả chưa duyệt file nào): đủ Chương 1–6, phần đầu, danh mục; sửa xong theo kiểm toán 22/12 (mục 0.01–0.03). Chương 5 có 5.1–5.12, Bảng 5.1–5.20, Hình 5.1–5.5. Tên tập trong bài: "tập kiểm thử" (122) và "tập phát triển" (28).
 - **Số dư DeepSeek:** 2,49 USD (23/12, sau Kế hoạch 6).
-- **Gemini (28/12):** khoá trả phí `LLM_API_KEY` còn khoảng 17.000 đồng và đã chạm hạn mức chi tháng của dự án, không dùng cho thử nghiệm nữa. Tác giả cho dùng ba khoá miễn phí `LLM_API_KEY1`, `LLM_API_KEY2`, `LLM_API_KEY_OLD`: mỗi khoá 15 lượt/phút, 500 lượt/ngày, đặt lại khoảng 15:00 (`freepool.py` trong `results/v2-thu-huong/ma_va_du_lieu/` chia lượt giữa ba khoá).
+- **Gemini (28/12):** khoá trả phí `LLM_API_KEY` còn khoảng 17.000 đồng và đã chạm hạn mức chi tháng của dự án, không dùng cho thử nghiệm nữa. Tác giả cho dùng bốn khoá miễn phí `LLM_API_KEY3` (thêm 29/12), `LLM_API_KEY1`, `LLM_API_KEY2`, `LLM_API_KEY_OLD`: mỗi khoá 15 lượt/phút, 500 lượt/ngày, đặt lại khoảng 15:00 (`freepool.py` trong `results/v2-thu-huong/ma_va_du_lieu/` chia lượt giữa ba khoá).
 
 ### 0.2 Việc chờ từ các phiên trước (danh sách hiện hành ở 0.00)
 

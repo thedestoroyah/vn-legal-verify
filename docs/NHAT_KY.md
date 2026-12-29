@@ -525,3 +525,11 @@ Trước phiên này (11/12, commit `6a3904a`, `613458a`): tập khoá chạy xo
 - **Chi phí:** DeepSeek 0,10 USD (cả kế hoạch 0,30), còn 2,03 USD. DeepInfra chưa đo được.
 - **Tác giả nhắc:** chạy Gemini thì ưu tiên khoá miễn phí, lâu cũng được. Đã kiểm mọi script còn phải chạy: chỉ dùng ba khoá miễn phí.
 - **Còn lại:** V2 (60 câu Gemini, sau 15:05), chạy thử Kế hoạch 8 bằng Gemini miễn phí, tác giả đọc kết quả và chọn chỗ cắt.
+
+### 22.7 V2 xong, chạy thử Kế hoạch 8 (29/12, 10:45 – 11:15)
+
+- Tác giả thêm khoá Gemini miễn phí thứ tư (`LLM_API_KEY3`) nên không phải chờ 15:05. 60 câu Gemini tự phản biện chạy 10:46–10:51, chấm 11:00, mọi điểm đã có trong cache nên không tốn thêm DeepSeek.
+- **V2:** B4 v2 91/122, B4 98/122, −0,057 [−0,113; 0,000], 3/10 cụm, p 0,092 (Holm 0,277): chưa đủ để nói không kém. p Holm của V1, V3, V4: 0,210; 0,557; 0,526. Cách đọc V1, V3, V4 không đổi.
+- **Hội đồng ba phản biện, 2 trong 3 phiếu (mô tả):** 95/122, −0,025 [−0,086; 0,039]; từ chối nhầm 4 so với 10 của B4, từ chối đúng 22 so với 24.
+- **Kiểm chứng:** `check_plan7.py` ĐẠT cả chín cấu hình; đếm lại độc lập khớp cả tám phép. Sao lưu ở `~/backups/plan7-2026-12-29/du-v2/`.
+- **Kế hoạch 8, Task 6:** chạy thử B4 trên hai ca mẫu với kho mở rộng, 26 lượt gọi miễn phí. Một ca đúng. Ca kia không đọc được Điều 80 NĐ 01/2021: cả ba truy vấn do mô hình viết đều có tên luật nên Điều này đứng hạng 7 và 10, bỏ tên luật thì lên hạng 1. Không chỉnh prompt; ghi thành rủi ro đã biết trước đợt chạy chính.
