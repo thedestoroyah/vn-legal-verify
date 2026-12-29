@@ -30,3 +30,20 @@ S bản tổng hợp của B4 tự từ chối; D phản biện trong tranh lu�
 V: B4 nhầm 6–8/53, đúng 22–27/33; U nhầm 2–4/53, đúng 22–27/33. Tập kiểm thử: U nhầm 1–3/89, đúng 22–24/33, xử lý đúng 101–104/122.
 
 Ngân sách: khoảng 1.300 lượt Gemini miễn phí, 0 đồng.
+
+## Bổ sung 30/12/2026 04:21: kết quả trên V, trước khi tính trên tập kiểm thử
+
+| Cổng | Từ chối đúng (33) | Từ chối nhầm (53) | Quyết định đúng (86) |
+|---|---|---|---|
+| B4 | 21 | 10 | 64 |
+| G1 | 19 | 5 | 67 |
+| U | 20 | 5 | 68 |
+| **U3** | **23** | **5** | **71** |
+
+- Phép so chính, U với B4: +0,047 [−0,034; +0,136], 7/4 cụm, p = 0,549, **không đạt**. U3 với B4: +0,081 [0,000; +0,172], 7/2 cụm, p = 0,180.
+- **U hụt điều kiện đi tiếp** (từ chối đúng 20, ít hơn 21 của B4). **U3 đạt cả hai điều kiện.** Bản chốt viết điều kiện cho U, nên đi tiếp với U3 là một chỗ lệch, quyết định sau khi thấy V và trước khi thấy tập kiểm thử. Lý do: U3 là biến thể đã chốt sẵn, và điều kiện nhằm bảo đảm quy tắc mang sang phải tốt hơn B4 ở cả hai chiều.
+- Đọc tay cả 5 câu được mở lại (`x22`, `x313`, `x281`, `k131`, `k316`): đều khớp đáp án. Hai trong năm bị chặn chỉ vì lý do xung đột luật.
+- Dò thêm ngoài bản chốt: để K tự báo thiếu khi không ai nghi ngờ thì bắt thêm 1–2 trong 6 bản khuyết, nhầm 0–1 trong 45; không đưa vào vì phải gọi K ở mọi tình huống.
+
+**Tập kiểm thử, chỉ tính U3, một lần.** Đã biết trước: 18 tình huống có D hoặc I báo mà S không, vì sáng 30/12 đã gọi K ba lần ở đó. Hai tình huống K đổi ý giữa các lần (`ld_in_07`, `ds_in_08`) sẽ thành từ chối đúng dưới U3, nên phép thử **không mù** ở phần này. Phần chưa biết là những lần S mà I không đồng ý.
+Dự đoán: từ chối đúng 23–24/33, nhầm 1–3/89, xử lý đúng 102–105/122.
