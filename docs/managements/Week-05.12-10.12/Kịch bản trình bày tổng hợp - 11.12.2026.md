@@ -80,3 +80,26 @@ Về rủi ro. Rủi ro lớn nhất là kết quả chấm chưa có, nên em c
 - **Sao trễ?** Thanh toán Gemini bị chặn từ 17/11 đến 09/12; từ 09/12 dùng khoá của một project khác đã bật thanh toán, cùng model và endpoint nên không phải chạy lại dev.
 - **B0 hai câu lỗi là gì?** Gemini trả nội dung rỗng với lý do `content_filter: RECITATION` (bộ lọc chép nguyên văn) vì B0 không có văn bản tham chiếu. Em chạy lại một lần vẫn bị chặn, giữ nguyên và khai trong khoá luận; không sửa prompt riêng cho B0 vì đó là chỉnh theo kết quả.
 - **Khi nào có kết quả chính thức?** Chấm DeepSeek khoảng 13 giờ, ngoài giờ cao điểm, dự kiến tuần 19–20; rồi chạy phân tích đã đăng ký trước.
+
+
+
+
+  Đây là bốn phép thử chính. H1 đạt trên Gemini. H2 không đạt vì vòng sửa chạy ở 31 câu nhưng chỉ chuyển được 2 câu từ sai thành đúng. H3 không đạt, và em thấy phép thử này yếu: khối thứ bậc chỉ được gọi ở 9 trên 33 tình huống xung đột, còn khi bỏ khối đó thì kết quả đã gần chạm trần. H4 có hai điều kiện. Điều kiện giảm trả lời thì đạt. Điều kiện giữ độ phủ thì không, vì mức giảm có thể tới gần 14 điểm, vượt ngưỡng 10 điểm em đặt trước. Hai giả thuyết không đạt em vẫn báo đúng như vậy trong khoá luận.
+
+Hôm trước, trên tập phát triển, em nói tranh luận là khối đóng góp nhiều nhất. Nhưng trong cấu hình tranh luận, mỗi tác nhân tự tìm luật, nên nó vừa có tranh luận vừa đọc gấp đôi số điều luật. Em tách ra bằng cách cho RAG một lượt đọc đúng những đoạn đó, không tranh luận. Kết quả là phần lớn khoảng cách đã được lấp. Phần còn lại, 4,5 điểm, thì chưa đủ để kết luận. Ở nhóm thiếu dữ kiện thì khác: đọc nhiều hơn lại làm mô hình trả lời nhiều hơn. Kết quả này làm yếu giả thuyết của em, nhưng em thấy cần báo với Thầy.
+
+
+
+
+Tập đoạn trích đó khác của B1 ở hai điểm: nhiều đoạn hơn, và được tìm bằng ba truy vấn. Em thử tách xem điểm nào quan trọng hơn, nhưng chưa phân định được. Cả hai bước đều tăng, mà 89 tình huống chưa đủ để khẳng định bước nào. Điều em thấy là với cùng khoảng 8 điều luật, ba truy vấn tìm trúng căn cứ nhiều hơn: 91 phần trăm so với 77 phần trăm.
+
+
+
+
+Mọi kết quả ở trên đều chạy trên Gemini, nên em cần biết đổi mô hình thì kết luận có còn đúng không. Em chọn gpt-oss 120b của OpenAI vì nó khác họ với cả Gemini lẫn giám khảo DeepSeek, và trọng số công khai nên người khác chạy lại được. Em không chỉnh prompt cho mô hình mới. Ở các tình huống trả lời được, tranh luận chỉ còn hơn RAG cơ bản khoảng 8 điểm, và chưa có ý nghĩa thống kê. Vì vậy em không nói tranh luận giúp ích nói chung, mà chỉ nói là đã thấy trên Gemini.
+
+Khi đã có đủ điều luật trong prompt, gpt-oss vẫn sai khoảng 30 phần trăm, Gemini dưới 11 phần trăm. Nhưng prompt em chỉnh trên Gemini và mẫu còn nhỏ, nên em chưa kết luận nguyên nhân. Em chỉ nói lợi ích của tranh luận phụ thuộc vào mô hình, chưa lặp lại được
+
+
+
+Đây là kết quả chắc nhất của khoá luận. Với 33 tình huống thiếu dữ kiện quyết định, hệ thống nên từ chối. Trên Gemini, tranh luận vẫn trả lời hơn một nửa, còn B4 chỉ khoảng một phần tư. Trên gpt-oss, hai con số là 72,7 và 42,4 phần trăm. Phép so sánh trên gpt-oss là phép thử chính, chốt trước khi chạy, và đạt. Trên Gemini nó là phép thử thăm dò. Cái giá là B4 từ chối nhầm 10 và 12 tình huống, nhiều hơn hẳn tranh luận. Con số này không cần giám khảo chấm, vì chỉ đếm câu có trả lời hay không. Vì vậy em đặt đóng góp chính của khoá luận ở đây.

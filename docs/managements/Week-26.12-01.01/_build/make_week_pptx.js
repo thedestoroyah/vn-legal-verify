@@ -151,7 +151,7 @@ const tableOpts = (o) => Object.assign({ fontFace: FONT, fontSize: 13, color: C.
   const s = contentSlide("H1 đạt, H4 đạt một phần", "H2 và H3 chưa đủ bằng chứng; phương pháp chốt ngày 17/11, trước khi chạy tập kiểm thử");
   const data = [
     ["H1", "Tranh luận (B2) hơn RAG cơ bản (B1) ở 89 tình huống trả lời được", "88,8% và 64,0%", "0,001", ["Đạt", "ok"], "Phần lớn nhờ đoạn trích, xem slide 5"],
-    ["H2", "Kiểm chứng bằng công cụ (B3) có ít mệnh đề lỗi hơn tự phản tỉnh (B1+)", "27,6% và 26,3%", "1,000", ["Chưa đủ bằng chứng", "part"], "Sửa 31/122 câu, chỉ 2 câu từ sai thành đúng"],
+    ["H2", "Kiểm chứng bằng công cụ (B3) có ít câu trả lời chứa mệnh đề thiếu căn cứ hoặc trích dẫn sai hơn tự phản tỉnh (B1+)", "27,6% và 26,3%", "1,000", ["Chưa đủ bằng chứng", "part"], "Sửa 31/122 câu, chỉ 2 câu từ sai thành đúng"],
     ["H3", "Khối thứ bậc luật giúp B4 ở 33 tình huống xung đột", "81,8% và 84,8%", "1,000", ["Chưa đủ bằng chứng", "part"], "Khối chỉ gọi mô hình ở 9/33 tình huống"],
     ["H4", "Cổng quyết định giảm trả lời ở 33 tình huống thiếu dữ kiện, vẫn giữ độ phủ", "27,3% và 51,5%", "0,023", ["Đạt một phần", "adj"], "Độ phủ giảm 7,9 điểm, có thể tới 13,8; ngưỡng là 10"],
   ];

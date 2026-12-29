@@ -30,7 +30,7 @@ Bài toán suy luận ngôn ngữ tự nhiên (Natural Language Inference, NLI) 
 
 ### 3.3.2 Phân rã mệnh đề và độ trung thực
 
-Một câu trả lời dài thường đúng một phần và sai một phần, nên chấm cả câu là một nhãn đúng hoặc sai sẽ mất thông tin. Min và cộng sự (2023) đề xuất FActScore: tách văn bản thành các sự kiện nguyên tử (atomic fact), kiểm từng sự kiện với một nguồn tri thức, rồi tính tỉ lệ sự kiện được nguồn hỗ trợ. Đề tài dùng cùng ý tưởng ở cấp mệnh đề pháp lý: F_claim là tỉ lệ mệnh đề được hỗ trợ trong câu trả lời. Chỉ số này được dùng ở hai nơi tách biệt nhau. Bộ kiểm chứng bên trong cấu hình B3, B4 tính F_claim nội bộ để quyết định sửa hay từ chối, còn bộ chấm tính F_claim của mọi cấu hình bằng một mô hình giám khảo khác (mục 3.6).
+Một câu trả lời dài thường đúng một phần và sai một phần, nên chấm cả câu là một nhãn đúng hoặc sai sẽ mất thông tin. Min và cộng sự (2023) đề xuất FActScore: tách văn bản thành các sự kiện nguyên tử (atomic fact), kiểm từng sự kiện với một nguồn tri thức, rồi tính tỉ lệ sự kiện được nguồn hỗ trợ. Đề tài dùng cùng ý tưởng ở cấp mệnh đề. Trong khoá luận, mệnh đề (claim) là một ý khẳng định nhỏ trong câu trả lời, có thể tách riêng để đối chiếu với điều luật hoặc dữ kiện của tình huống xem có căn cứ hay không. F_claim là tỉ lệ mệnh đề được hỗ trợ trong câu trả lời. Chỉ số này được dùng ở hai nơi tách biệt nhau. Bộ kiểm chứng bên trong cấu hình B3, B4 tính F_claim nội bộ để quyết định sửa hay từ chối, còn bộ chấm tính F_claim của mọi cấu hình bằng một mô hình giám khảo khác (mục 3.6).
 
 ### 3.3.3 Đánh giá trích dẫn
 
