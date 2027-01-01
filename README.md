@@ -2,7 +2,7 @@
 
 Khoá luận tốt nghiệp (Khoa CNTT, Đại học Tôn Đức Thắng, mã đề tài LV047): khung tự kiểm chứng đa tác nhân nhằm giảm hallucination của LLM trong suy luận văn bản quy phạm pháp luật Việt Nam.
 
-Tính lại từng bảng, hình của khoá luận từ kết quả đã lưu (không cần khoá API): `docs/nop_bai/readme.txt`, mục 3. Gói nộp dựng bằng `docs/nop_bai/dong_goi.py`.
+Tính lại từng bảng, hình của khoá luận từ kết quả đã lưu (không cần khoá API): theo `readme.txt` trong gói nộp, mục 3.
 
 ## Thư mục
 
@@ -10,7 +10,6 @@ Tính lại từng bảng, hình của khoá luận từ kết quả đã lưu (
 - `tests/`: test
 - `data/cases/`: bộ tình huống kiểm thử
 - `data/duoi_luat/`: 8 nghị định, thông tư đã tách, chưa dùng trong thực nghiệm nào (Kế hoạch 8, đề xuất)
-- `docs/`: khoá luận (`docs/thesis/`), thiết kế, kế hoạch, báo cáo cho Khoa, tư liệu; trạng thái hiện hành ở `docs/HANDOFF.md`
 - `archive/`: demo và pilot cũ, chỉ để tham khảo
 - `vendor/vn-legal-qa/`: phần mã và kho luật của dự án công nghệ thông tin mà khoá luận dùng lại, chép nguyên văn (xem README trong đó)
 
@@ -74,7 +73,7 @@ Kho luật mặc định là 5 văn bản trong `vendor/`. Đặt `LEGAL_CORPUS=
 
 ## Thực nghiệm bổ sung: tách tranh luận khỏi truy xuất (Kế hoạch 4)
 
-`b1_wide`: RAG một lượt bằng prompt B1, đọc đúng tập đoạn trích gộp của ba tác nhân B2 (ba truy vấn trúng cache của B2). Chạy dưới tag riêng, không ghi vào `locked-v1`. Kế hoạch và quy tắc đọc kết quả: `docs/plans/2026-12-14-plan4-retrieval-vs-debate.md`.
+`b1_wide`: RAG một lượt bằng prompt B1, đọc đúng tập đoạn trích gộp của ba tác nhân B2 (ba truy vấn trúng cache của B2). Chạy dưới tag riêng, không ghi vào `locked-v1`. Kế hoạch và quy tắc đọc kết quả được chốt trước khi chạy.
 
 ```bash
 PYTHONPATH=. $PY -m legal_verify.run --config b1_wide --split locked --allow-locked --tag locked-v1-x
@@ -92,4 +91,4 @@ Kiểm sau khi chạy: `seen_articles` của `b1_wide` phải trùng của B2 c�
 | 6 | RAG một truy vấn k = 11; chấm lại bằng phiên bản giám khảo mới | `locked-v1-k11`, `locked-v1-j2` |
 | 7 | Qwen4-35B và B4 v2 (rút gọn, 5 lượt gọi) | `locked-q4`, `locked-v1-j2`, `locked-v1-jo`, `locked-m2` |
 
-Thiết kế, phép so chốt trước và cách đọc nằm trong file kế hoạch cùng số ở `docs/plans/`.
+Phép so và cách đọc của từng kế hoạch được chốt trước khi chạy.
