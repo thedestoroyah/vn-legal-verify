@@ -18,6 +18,6 @@ results/examples/
 *.view.md
 graphify-out
 .worktrees/
-data/duoi_luat/kho/
+data/sub_law/kho/
 # khoá luận và tài liệu làm việc: repo git riêng ở docs/, chỉ có trên máy, không đưa lên GitHub
 /docs/

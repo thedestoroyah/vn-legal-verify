@@ -9,7 +9,7 @@ Tính lại từng bảng, hình của khoá luận từ kết quả đã lưu (
 - `legal_verify/`: mã nguồn (bộ test, pipeline, chấm điểm)
 - `tests/`: test
 - `data/cases/`: bộ tình huống kiểm thử
-- `data/duoi_luat/`: 8 nghị định, thông tư đã tách, chưa dùng trong thực nghiệm nào (Kế hoạch 8, đề xuất)
+- `data/sub_law/`: 8 nghị định, thông tư đã tách, chưa dùng trong thực nghiệm nào (Kế hoạch 8, đề xuất)
 - `archive/`: demo và pilot cũ, chỉ để tham khảo
 - `vendor/vn-legal-qa/`: phần mã và kho luật của dự án công nghệ thông tin mà khoá luận dùng lại, chép nguyên văn (xem README trong đó)
 
@@ -45,7 +45,7 @@ $PY -m legal_verify.agreement report --file data/agreement/claims.csv
 $PY -m legal_verify.analysis --split dev --tag <tag>    # bảng, kiểm định H1–H4, biểu đồ → results/<tag>/analysis/
 ```
 
-Kho luật mặc định là 5 văn bản trong `vendor/`. Đặt `LEGAL_CORPUS=data/duoi_luat/kho` cho mọi lệnh `run`, `score`, `cases` để dùng kho có thêm 8 nghị định, thông tư (dựng một lần bằng `data/duoi_luat/dung_kho.py`, khoảng 30 phút CPU). Mỗi câu trả lời ghi mã kho vào `trace["corpus"]`.
+Kho luật mặc định là 5 văn bản trong `vendor/`. Đặt `LEGAL_CORPUS=data/sub_law/kho` cho mọi lệnh `run`, `score`, `cases` để dùng kho có thêm 8 nghị định, thông tư (dựng một lần bằng `data/sub_law/build_corpus.py`, khoảng 30 phút CPU). Mỗi câu trả lời ghi mã kho vào `trace["corpus"]`.
 
 ## Chạy tập khoá (một lần)
 

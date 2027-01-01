@@ -1,6 +1,6 @@
 """Tách nghị định, thông tư từ trang Cổng Pháp luật quốc gia thành chunk cùng định dạng với kho luật hiện có.
 
-Chạy từ gốc repo: python data/duoi_luat/tach_van_ban.py <thư mục chứa <ItemID>.html>
+Chạy từ gốc repo: python data/sub_law/split_documents.py <thư mục chứa <ItemID>.html>
 Trang nguồn: https://phapluat.gov.vn/legal-documents/<ItemID> (cùng ItemID với vbpl.vn).
 """
 import html

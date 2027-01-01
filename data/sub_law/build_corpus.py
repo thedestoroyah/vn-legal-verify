@@ -1,7 +1,7 @@
-"""Dựng kho mở rộng data/duoi_luat/kho/ (5 văn bản của vn-legal-qa cộng 8 nghị định, thông tư), cùng bố cục để chọn bằng LEGAL_CORPUS.
+"""Dựng kho mở rộng data/sub_law/kho/ (5 văn bản của vn-legal-qa cộng 8 nghị định, thông tư), cùng bố cục để chọn bằng LEGAL_CORPUS.
 
 Chạy từ gốc repo, khoảng 30 phút CPU, cần khoảng 3 GB RAM trống; dừng giữa chừng thì chạy lại, đoạn đã nạp được bỏ qua:
-    PYTHONPATH=. .venv/bin/python data/duoi_luat/dung_kho.py
+    PYTHONPATH=. .venv/bin/python data/sub_law/build_corpus.py
 """
 import json
 import shutil

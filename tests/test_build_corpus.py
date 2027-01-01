@@ -8,9 +8,9 @@ from legal_verify.qa_bridge import ROOT
 from src.ingestion.index import build_index
 from src.ingestion.legal_chunker import write_jsonl
 
-spec = importlib.util.spec_from_file_location("dung_kho", ROOT / "data" / "duoi_luat" / "dung_kho.py")
-dung_kho = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(dung_kho)
+spec = importlib.util.spec_from_file_location("build_corpus", ROOT / "data" / "sub_law" / "build_corpus.py")
+build_corpus = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build_corpus)
 
 
 def _chunk(cid):
@@ -40,15 +40,15 @@ def corpora(tmp_path):
 def test_builds_merged_corpus_and_only_embeds_new_chunks(corpora, tmp_path):
     base, extra = corpora
     target, embedded = tmp_path / "kho", []
-    chunks = dung_kho.merge(target, extra, base)
+    chunks = build_corpus.merge(target, extra, base)
     assert [c["chunk_id"] for c in chunks][:3] == ["LTM2005_Dieu1", "LTM2005_Dieu2", "NDKM2018_Dieu1"] and len(chunks) == 5
     assert list(json.loads((target / "data/raw/laws.json").read_text(encoding="utf-8"))) == ["LTM2005", "NDKM2018"]
 
     def embed(texts):
         embedded.extend(texts)
         return _embed(texts)
-    assert dung_kho.index(target, chunks, embed, base) == 3 and len(embedded) == 3 and all("NDKM2018" in t for t in embedded)
-    assert dung_kho.index(target, chunks, embed, base) == 0 and len(embedded) == 3  # chạy lại không nạp thêm
+    assert build_corpus.index(target, chunks, embed, base) == 3 and len(embedded) == 3 and all("NDKM2018" in t for t in embedded)
+    assert build_corpus.index(target, chunks, embed, base) == 0 and len(embedded) == 3  # chạy lại không nạp thêm
 
 
 def test_merge_rejects_duplicate_law_codes(corpora, tmp_path):
@@ -58,18 +58,18 @@ def test_merge_rejects_duplicate_law_codes(corpora, tmp_path):
     (clash / "laws.json").write_text(json.dumps({"LTM2005": {}}), encoding="utf-8")
     write_jsonl(clash / "chunks.jsonl", [_chunk("LTM2005_Dieu1")])
     with pytest.raises(ValueError, match="LTM2005"):
-        dung_kho.merge(tmp_path / "kho", clash, base)
+        build_corpus.merge(tmp_path / "kho", clash, base)
 
 
 def test_reembeds_a_chunk_whose_text_changed(corpora, tmp_path):
     base, extra = corpora
     target, embedded = tmp_path / "kho", []
-    dung_kho.index(target, dung_kho.merge(target, extra, base), _embed, base)
+    build_corpus.index(target, build_corpus.merge(target, extra, base), _embed, base)
     fixed = [_chunk("NDKM2018_Dieu1"), {**_chunk("NDKM2018_Dieu2"), "content": "đã bỏ tiêu đề lẫn vào"}, _chunk("NDKM2018_Dieu3")]
     write_jsonl(extra / "chunks.jsonl", fixed)
 
     def embed(texts):
         embedded.extend(texts)
         return _embed(texts)
-    assert dung_kho.index(target, dung_kho.merge(target, extra, base), embed, base) == 1
+    assert build_corpus.index(target, build_corpus.merge(target, extra, base), embed, base) == 1
     assert len(embedded) == 1 and "đã bỏ tiêu đề lẫn vào" in embedded[0]

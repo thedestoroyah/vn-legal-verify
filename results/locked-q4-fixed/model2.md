@@ -1,4 +1,4 @@
-# Mô hình sinh thứ hai (locked-q4-sua), tham chiếu locked-v1-j2
+# Mô hình sinh thứ hai (locked-q4-fixed), tham chiếu locked-v1-j2
 
 Holm trên 4 phép thử, α = 0,05; M1–M3 chỉ số ok trên ca trả lời được, M4 tỉ lệ trả lời trên ca thiếu căn cứ (B4 thấp hơn là đạt).
 

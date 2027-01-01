@@ -1,6 +1,6 @@
 """So khung trên kho có thêm nghị định, thông tư với kho chỉ có luật (Kế hoạch 8): N1–N3, Holm trên ba phép thử. Chỉ đọc file.
 
-Chạy: python -m legal_verify.analysis.sub_law --cases data/duoi_luat/cases.jsonl --old nd-cu --new nd-moi
+Chạy: python -m legal_verify.analysis.sub_law --cases data/sub_law/cases.jsonl --old sub-law-old --new sub-law-new
 Ghi results/<new>/sub_law.md. Hai tag phải chạy trên hai kho khác nhau (trace["corpus"]) và do cùng một phiên bản giám khảo chấm.
 """
 import argparse
