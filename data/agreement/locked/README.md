@@ -18,7 +18,7 @@ Chốt ngày 28/12/2026, trước khi có người chấm:
 
 - **Phiếu gửi đi:** `docs/phieu_hoi_luat/phieu_cham_tap_kiem_thu.docx`, dựng bằng `make_phieu_cham.py` cùng thư mục. Phần A là đúng 30 câu ở `cham_mu.csv`. Phần B là 50 mệnh đề của tập kiểm thử (`claims.csv`, lệnh export ở dưới, hạt giống 2026), còn 47 sau khi gộp câu trùng; câu trùng nhận cùng một nhãn.
 - **Khác phiếu cũ:** mã trích đến cấp Điểm vẫn dẫn tới nguyên văn Điều; Phần B xếp theo mã tình huống, vì thứ tự trong `claims.csv` làm lộ nhãn (nhãn không đủ căn cứ nằm liền ở đầu). Mẫu mệnh đề ngày 17/11 mắc lỗi này.
-- **Cách dùng kết quả:** cao hay thấp đều đưa vào Bảng 5.4 làm số chính, thay hai mẫu ngày 17/11 (chấm có công cụ, file có sẵn nhãn giám khảo). Mục 5.1.5 vẫn nêu hai lần tác giả chấm: 22/30 và 20/30.
+- **Cách dùng kết quả:** cao hay thấp đều đưa vào Bảng 5.4 làm số chính, thay hai mẫu ngày 17/11 (chấm có công cụ, file có sẵn nhãn giám khảo). Khoá luận không nêu hai lần tác giả chấm (22/30 và 20/30) nữa; tác giả quyết định ngày 01/01/2027, khi chưa có kết quả của người học Luật, thay quy ước cũ là vẫn nêu cả hai. Trước khi phiếu về, bài giữ 22/30 vì đó là số duy nhất đo trên tập kiểm thử.
 - **Không gửi cho người chấm:** `answers.csv`, `claims.csv` (có nhãn giám khảo).
 
 ## File và cách làm
